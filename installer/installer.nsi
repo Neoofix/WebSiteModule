@@ -8,7 +8,7 @@ Unicode true
 
 !define NOM      "Révisions CFPT"
 !ifndef VERSION
-  !define VERSION "1.0.0"      ; remplacé par makensis -DVERSION=x.y.z
+  !define VERSION "1.0.1"      ; remplacé par makensis -DVERSION=x.y.z
 !endif
 !define DOSSIER  "Revisions-CFPT"
 !define CLE_DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${DOSSIER}"

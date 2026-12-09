@@ -1,0 +1,99 @@
+name: Installateur et release (brouillon)
+
+# Se lance tout seul :
+#  - à chaque push sur main  → version lue dans le fichier VERSION
+#  - en poussant un tag v1.2.3 → version = celle du tag
+#  - à la main : onglet Actions → ce workflow → « Run workflow » (version facultative)
+# Résultat : un BROUILLON de release (rien n'est publié tant qu'on ne clique pas « Publish »).
+# Si le brouillon de cette version existe déjà, ses fichiers sont simplement remplacés.
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (ex. 1.0.1, sans le v). Vide = fichier VERSION'
+        required: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # nécessaire pour créer la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déterminer la version
+        id: v
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then V="${GITHUB_REF_NAME#v}"
+          elif [ -n "${{ inputs.version }}" ]; then V="${{ inputs.version }}"
+          else V="$(tr -d ' \r\n' < VERSION)"; fi
+          if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then echo "Version invalide : $V (format attendu 1.2.3)"; exit 1; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Générer le site
+        run: node src/build.js
+
+      - name: Installer NSIS
+        run: sudo apt-get update -q && sudo apt-get install -y -q nsis
+
+      - name: Compiler l'installateur Windows
+        run: |
+          mkdir -p dist
+          makensis -V2 -DVERSION=${{ steps.v.outputs.version }} installer/installer.nsi
+
+      - name: Créer le zip portable
+        run: |
+          V=${{ steps.v.outputs.version }}
+          mkdir -p tmp/Revisions-CFPT
+          cp -r index.html README.md modules tmp/Revisions-CFPT/
+          (cd tmp && zip -qr ../dist/Revisions-CFPT-v$V.zip Revisions-CFPT)
+          ls -la dist
+
+      - name: Publier un brouillon de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          TAG=v$V
+          cat > notes.md <<NOTES
+          Site de révision **hors ligne** — Module 319 (C#) et CIE 187.
+
+          ## Installation (Windows, recommandé)
+          1. Télécharger \`Revisions-CFPT-Installateur-v$V.exe\`.
+          2. Double-cliquer → Suivant → Installer (pas besoin d'être administrateur).
+          3. Ouvrir le raccourci **Révisions CFPT** sur le Bureau.
+
+          Si Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires* → *Exécuter quand même*.
+
+          ## Version portable
+          Télécharger \`Revisions-CFPT-v$V.zip\`, **le décompresser** (clic droit → Extraire tout), puis ouvrir \`Revisions-CFPT/index.html\`.
+          Ne pas ouvrir \`index.html\` directement dans le zip : les liens vers les modules ne fonctionneraient pas.
+          NOTES
+          sed -i 's/^          //' notes.md
+          # cherche une release (brouillon compris) déjà associée à cette version
+          ETAT=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+                 --jq ".[] | select(.tag_name==\"$TAG\") | if .draft then \"brouillon\" else \"publiee\" end" | head -1)
+          if [ "$ETAT" = "publiee" ]; then
+            echo "::warning::La release $TAG est déjà publiée. Augmente le numéro dans le fichier VERSION pour créer un nouveau brouillon."
+          elif [ "$ETAT" = "brouillon" ]; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA" --notes-file notes.md
+            echo "Brouillon $TAG mis à jour."
+          else
+            gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" \
+              --title "Révisions CFPT $TAG" --notes-file notes.md
+            echo "Brouillon $TAG créé."
+          fi

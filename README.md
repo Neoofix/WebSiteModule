@@ -32,3 +32,26 @@ node src/build.js M187     # un seul module
 1. Créer un dossier source `src-<module>/` avec `layout.html` et `chapitres/*.html` (copier `src-m187/` comme modèle).
 2. Ajouter le module dans la liste `MODULES` de `src/build.js`.
 3. Ajouter un bloc dans la liste `MODULES` de `index.html` (titre, description, mots-clés pour la recherche, lien).
+
+## Installateur Windows
+
+Pour éviter les liens cassés (ouvrir `index.html` directement dans le `.zip` sans le décompresser), un installateur Windows est disponible. Il copie le site dans `%LOCALAPPDATA%\Revisions-CFPT` et crée un raccourci sur le Bureau et dans le menu Démarrer. Il n'a pas besoin des droits administrateur, et on le désinstalle depuis « Applications installées ».
+
+Le compiler (il faut [NSIS](https://nsis.sourceforge.io)) :
+
+```
+node src/build.js
+makensis installer/installer.nsi     # produit dist/Revisions-CFPT-Installateur-v1.0.0.exe
+```
+
+## Release automatique (GitHub Actions)
+
+Le workflow `.github/workflows/release.yml` génère le site, compile l'installateur `.exe` et le `.zip` portable, puis crée un **brouillon** de release avec les deux fichiers. Il reste à le relire et à cliquer sur « Publish release » (c'est à ce moment que GitHub crée le tag).
+
+Il se lance tout seul **à chaque push sur `main`** (sauf si seuls des `.md` changent). La version vient du fichier `VERSION` :
+- tant que la version n'est pas publiée, chaque push met à jour le même brouillon ;
+- une fois publiée, augmenter le numéro dans `VERSION` (ex. `1.0.1`) pour qu'un nouveau brouillon soit créé.
+
+Autres façons de le lancer : pousser un tag `v1.2.3`, ou onglet **Actions** → « Installateur et release (brouillon) » → **Run workflow**.
+
+Si l'étape de release échoue avec « Resource not accessible by integration » : Settings → Actions → General → Workflow permissions → « Read and write permissions ».

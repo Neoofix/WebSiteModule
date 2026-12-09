@@ -1,12 +1,15 @@
 ; Installateur Windows du site de révision hors ligne.
 ; Compiler depuis la racine du dépôt :  makensis installer/installer.nsi
 ; (après  node src/build.js)
+; Version :  makensis -DVERSION=1.2.0 installer/installer.nsi
 
 Unicode true
 !include "MUI2.nsh"
 
 !define NOM      "Révisions CFPT"
-!define VERSION  "1.0.0"
+!ifndef VERSION
+  !define VERSION "1.0.0"      ; remplacé par makensis -DVERSION=x.y.z
+!endif
 !define DOSSIER  "Revisions-CFPT"
 !define CLE_DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${DOSSIER}"
 

@@ -43,3 +43,10 @@ Le compiler (il faut [NSIS](https://nsis.sourceforge.io)) :
 node src/build.js
 makensis installer/installer.nsi     # produit dist/Revisions-CFPT-Installateur-v1.0.0.exe
 ```
+
+## Release automatique (GitHub Actions)
+
+Le workflow `.github/workflows/release.yml` génère le site, compile l'installateur `.exe` et le `.zip` portable, puis crée un **brouillon** de release avec les deux fichiers. Il reste à le relire et à cliquer sur « Publish release ».
+
+- Avec un tag : `git tag v1.0.1 && git push origin v1.0.1`
+- À la main : onglet **Actions** → « Installateur et release (brouillon) » → **Run workflow** (saisir la version). Ce bouton n'apparaît qu'une fois le workflow présent sur la branche `main`.

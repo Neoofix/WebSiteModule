@@ -1,0 +1,81 @@
+name: Installateur et release (brouillon)
+
+# Se lance :
+#  - en poussant un tag  v1.2.3  (git tag v1.2.3 && git push origin v1.2.3)
+#  - à la main : onglet Actions → ce workflow → « Run workflow » (saisir la version)
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (ex. 1.0.1, sans le v)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write   # nécessaire pour créer la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déterminer la version
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
+          if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then echo "Version invalide : $V (format attendu 1.2.3)"; exit 1; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Générer le site
+        run: node src/build.js
+
+      - name: Installer NSIS
+        run: sudo apt-get update -q && sudo apt-get install -y -q nsis
+
+      - name: Compiler l'installateur Windows
+        run: |
+          mkdir -p dist
+          makensis -V2 -DVERSION=${{ steps.v.outputs.version }} installer/installer.nsi
+
+      - name: Créer le zip portable
+        run: |
+          V=${{ steps.v.outputs.version }}
+          mkdir -p tmp/Revisions-CFPT
+          cp -r index.html README.md modules tmp/Revisions-CFPT/
+          (cd tmp && zip -qr ../dist/Revisions-CFPT-v$V.zip Revisions-CFPT)
+          ls -la dist
+
+      - name: Publier un brouillon de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          TAG=v$V
+          cat > notes.md <<NOTES
+          Site de révision **hors ligne** — Module 319 (C#) et CIE 187.
+
+          ## Installation (Windows, recommandé)
+          1. Télécharger \`Revisions-CFPT-Installateur-v$V.exe\`.
+          2. Double-cliquer → Suivant → Installer (pas besoin d'être administrateur).
+          3. Ouvrir le raccourci **Révisions CFPT** sur le Bureau.
+
+          Si Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires* → *Exécuter quand même*.
+
+          ## Version portable
+          Télécharger \`Revisions-CFPT-v$V.zip\`, **le décompresser** (clic droit → Extraire tout), puis ouvrir \`Revisions-CFPT/index.html\`.
+          Ne pas ouvrir \`index.html\` directement dans le zip : les liens vers les modules ne fonctionneraient pas.
+          NOTES
+          sed -i 's/^          //' notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" \
+              --title "Révisions CFPT $TAG" --notes-file notes.md
+          fi

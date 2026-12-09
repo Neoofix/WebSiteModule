@@ -45,10 +45,36 @@ Function Ouvrir
   ExecShell "open" "$INSTDIR\index.html"
 FunctionEnd
 
+; Si une version est déjà installée, on la désinstalle d'abord (sans fenêtre),
+; même si elle était dans un autre dossier, puis on installe la nouvelle.
+Function SupprimerAncienneVersion
+  ReadRegStr $0 HKCU "${CLE_DESINST}" "InstallLocation"
+  StrCmp $0 "" 0 +2
+    ReadRegStr $0 HKCU "Software\${DOSSIER}" "Dossier"
+  StrCmp $0 "" fin
+  IfFileExists "$0\Desinstaller.exe" 0 fichiers
+    ReadRegStr $1 HKCU "${CLE_DESINST}" "DisplayVersion"
+    DetailPrint "Suppression de l'ancienne version $1 ($0)..."
+    ; _?= : attend la fin du désinstallateur au lieu qu'il se copie ailleurs
+    ExecWait '"$0\Desinstaller.exe" /S _?=$0'
+    Delete "$0\Desinstaller.exe"
+  fichiers:
+  ; filet de sécurité : fichiers d'une version sans désinstallateur
+  RMDir /r "$0\modules"
+  Delete "$0\index.html"
+  Delete "$0\README.md"
+  Delete "$0\icone.ico"
+  RMDir "$0"
+  Delete "$DESKTOP\${NOM}.lnk"
+  RMDir /r "$SMPROGRAMS\${NOM}"
+  fin:
+FunctionEnd
+
 Section "Installer"
-  SetOutPath "$INSTDIR"
-  ; supprime une ancienne version pour éviter les fichiers périmés
+  Call SupprimerAncienneVersion
+  ; au cas où le dossier choisi contient des restes d'une installation manuelle
   RMDir /r "$INSTDIR\modules"
+  SetOutPath "$INSTDIR"
   File "..\index.html"
   File "..\README.md"
   File "icone.ico"

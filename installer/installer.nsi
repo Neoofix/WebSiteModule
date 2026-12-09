@@ -25,6 +25,8 @@ VIAddVersionKey "FileDescription" "Installateur ${NOM}"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 
+!define MUI_ICON   "icone.ico"
+!define MUI_UNICON "icone.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TEXT "Ce programme installe le site de révision hors ligne (Module 319 — C# et CIE 187) sur cet ordinateur.$\r$\n$\r$\nAucune connexion internet n'est nécessaire.$\r$\n$\r$\nUn raccourci sera créé sur le Bureau et dans le menu Démarrer."
 !define MUI_FINISHPAGE_RUN
@@ -49,6 +51,7 @@ Section "Installer"
   RMDir /r "$INSTDIR\modules"
   File "..\index.html"
   File "..\README.md"
+  File "icone.ico"
   SetOutPath "$INSTDIR\modules\M319"
   File "..\modules\M319\index.html"
   SetOutPath "$INSTDIR\modules\M187"
@@ -56,13 +59,14 @@ Section "Installer"
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Desinstaller.exe"
-  CreateShortCut "$DESKTOP\${NOM}.lnk" "$INSTDIR\index.html"
+  CreateShortCut "$DESKTOP\${NOM}.lnk" "$INSTDIR\index.html" "" "$INSTDIR\icone.ico" 0
   CreateDirectory "$SMPROGRAMS\${NOM}"
-  CreateShortCut "$SMPROGRAMS\${NOM}\${NOM}.lnk" "$INSTDIR\index.html"
+  CreateShortCut "$SMPROGRAMS\${NOM}\${NOM}.lnk" "$INSTDIR\index.html" "" "$INSTDIR\icone.ico" 0
   CreateShortCut "$SMPROGRAMS\${NOM}\Désinstaller.lnk" "$INSTDIR\Desinstaller.exe"
 
   WriteRegStr HKCU "Software\${DOSSIER}" "Dossier" "$INSTDIR"
   WriteRegStr HKCU "${CLE_DESINST}" "DisplayName" "${NOM}"
+  WriteRegStr HKCU "${CLE_DESINST}" "DisplayIcon" "$INSTDIR\icone.ico"
   WriteRegStr HKCU "${CLE_DESINST}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${CLE_DESINST}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${CLE_DESINST}" "UninstallString" '"$INSTDIR\Desinstaller.exe"'
@@ -76,6 +80,7 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\modules"
   Delete "$INSTDIR\index.html"
   Delete "$INSTDIR\README.md"
+  Delete "$INSTDIR\icone.ico"
   Delete "$INSTDIR\Desinstaller.exe"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "${CLE_DESINST}"

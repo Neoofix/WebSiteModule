@@ -29,6 +29,20 @@
     GetYesNoFromUser: { id: 'lib-get-yes-no', deps: [], code: "// Pose une question oui/non. Retourne true pour oui, false pour non.\nbool GetYesNoFromUser(string question)\n{\n    while (true)\n    {\n        Console.WriteLine(question);\n        // Trim enlève les espaces, ToLower met tout en minuscules\n        string reponse = (Console.ReadLine() ?? \"\").Trim().ToLower();\n\n        if (reponse == \"o\" || reponse == \"oui\" || reponse == \"y\" || reponse == \"yes\")\n        {\n            return true;\n        }\n        if (reponse == \"n\" || reponse == \"non\" || reponse == \"no\")\n        {\n            return false;\n        }\n\n        Console.WriteLine(\"Répondez par o (oui) ou n (non).\");\n    }\n}" },
     GetLetterFromUser: { id: 'lib-get-letter', deps: [], code: "// Demande UNE lettre. Retourne la lettre en MAJUSCULE.\nchar GetLetterFromUser(string question)\n{\n    Console.WriteLine(question);\n    string saisie = (Console.ReadLine() ?? \"\").Trim();\n\n    // Valide seulement si : exactement 1 caractère ET c'est une lettre\n    while (saisie.Length != 1 || !char.IsLetter(saisie[0]))\n    {\n        Console.WriteLine(\"Entrez UNE seule lettre :\");\n        saisie = (Console.ReadLine() ?? \"\").Trim();\n    }\n\n    // saisie[0] = le premier (et seul) caractère du texte\n    return char.ToUpper(saisie[0]);\n}" },
     GetCharFromUser: { id: 'lib-get-char', deps: [], code: "// Demande UN caractère (n'importe lequel) et le retourne\nchar GetCharFromUser(string question)\n{\n    Console.WriteLine(question);\n    string saisie = Console.ReadLine() ?? \"\";\n\n    // Length != 1 : vide (0) ou trop long (2 et plus) → on redemande\n    while (saisie.Length != 1)\n    {\n        Console.WriteLine(\"Entrez UN seul caractère :\");\n        saisie = Console.ReadLine() ?? \"\";\n    }\n    return saisie[0]; // le premier (et seul) caractère\n}" },
+    // --- ajoutés avec la section « Dessin » de la bibliothèque
+    GetCharChoiceFromUser: { id: 'lib-get-char-choice', deps: [], code: "// Demande UNE lettre parmi celles de « choixPossibles » (ex. \"ntb\").\n// Accepte aussi les majuscules (N, T, B) et ignore les espaces autour.\nchar GetCharChoiceFromUser(string question, string choixPossibles)\n{\n    Console.Write(question);\n    string saisie = (Console.ReadLine() ?? \"\").Trim().ToLower();\n\n    // pas exactement 1 caractère, OU caractère absent de la liste → on redemande\n    while (saisie.Length != 1 || !choixPossibles.Contains(saisie[0]))\n    {\n        Console.WriteLine($\"Entrez une seule lettre parmi : {choixPossibles}\");\n        Console.Write(question);\n        saisie = (Console.ReadLine() ?? \"\").Trim().ToLower();\n    }\n    return saisie[0];\n}" },
+    DessinerLigne: { id: 'lib-dessiner-ligne', deps: [], code: "// Dessine une ligne horizontale de « longueur » caractères\nvoid DessinerLigne(int longueur, char caractere)\n{\n    for (int i = 0; i < longueur; i++)\n    {\n        Console.Write(caractere);\n    }\n    Console.WriteLine();\n}" },
+    DessinerPyramide: { id: 'lib-dessiner-pyramide', deps: [], code: "// Pyramide : la ligne n a (hauteur - n) espaces puis (2n - 1) caractères\nvoid DessinerPyramide(int hauteur, char caractere)\n{\n    for (int ligne = 1; ligne <= hauteur; ligne++)\n    {\n        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));\n    }\n}" },
+    DessinerPyramideInversee: { id: 'lib-dessiner-pyramide', deps: [], code: "// Pyramide à l'envers : on fait la même chose en comptant à rebours\nvoid DessinerPyramideInversee(int hauteur, char caractere)\n{\n    for (int ligne = hauteur; ligne >= 1; ligne--)\n    {\n        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));\n    }\n}" },
+    DessinerLosange: { id: 'lib-dessiner-losange', deps: [], code: "// Losange : une pyramide (haut) puis une pyramide inversée sans sa grande ligne (bas)\nvoid DessinerLosange(int demiHauteur, char caractere)\n{\n    for (int ligne = 1; ligne <= demiHauteur; ligne++)\n    {\n        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));\n    }\n    for (int ligne = demiHauteur - 1; ligne >= 1; ligne--)\n    {\n        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));\n    }\n}" },
+    DessinerSapin: { id: 'lib-dessiner-sapin', deps: [], code: "// Sapin de Noël : feuillage en / | \\ et tronc proportionnel\nvoid DessinerSapin(int hauteur)\n{\n    // Feuillage\n    for (int ligne = 1; ligne <= hauteur; ligne++)\n    {\n        string gauche = new string('/', ligne - 1);\n        string droite = new string('\\\\', ligne - 1);   // '\\\\' = UN caractère \\\n        string centre = \"|\";\n        if (ligne == 1)\n        {\n            centre = \"^\";   // la pointe\n        }\n        Console.WriteLine(new string(' ', hauteur - ligne) + gauche + centre + droite);\n    }\n\n    // Tronc : largeur ≈ hauteur / 3 (impaire), hauteur ≈ hauteur / 4 (au moins 1)\n    int largeurTronc = hauteur / 3;\n    if (largeurTronc % 2 == 0)\n    {\n        largeurTronc++;\n    }\n    int lignesTronc = Math.Max(1, hauteur / 4);\n    int marge = hauteur - 1 - largeurTronc / 2;   // centré sous la pointe\n    for (int i = 0; i < lignesTronc; i++)\n    {\n        Console.WriteLine(new string(' ', marge) + new string('|', largeurTronc));\n    }\n}" },
+    DessinerBarriere: { id: 'lib-dessiner-barriere', deps: [], code: "// Barrière : « nbPoteaux » poteaux, des traverses (---) sur la 2e et l'avant-dernière ligne\nvoid DessinerBarriere(int nbPoteaux, int hauteur)\n{\n    // Les pointes des poteaux\n    for (int p = 0; p < nbPoteaux; p++)\n    {\n        Console.Write(\"^   \");\n    }\n    Console.WriteLine();\n\n    for (int ligne = 1; ligne <= hauteur; ligne++)\n    {\n        bool traverse = ligne == 2 || ligne == hauteur - 1;\n        for (int p = 0; p < nbPoteaux; p++)\n        {\n            Console.Write('|');\n            if (p < nbPoteaux - 1)          // pas d'espace après le dernier poteau\n            {\n                if (traverse)\n                {\n                    Console.Write(\"---\");\n                }\n                else\n                {\n                    Console.Write(\"   \");\n                }\n            }\n        }\n        Console.WriteLine();\n    }\n}" },
+    DessinerDamier: { id: 'lib-dessiner-damier', deps: [], code: "// Damier : une case sur deux. (ligne + colonne) pair → case pleine\nvoid DessinerDamier(int taille)\n{\n    for (int ligne = 0; ligne < taille; ligne++)\n    {\n        for (int colonne = 0; colonne < taille; colonne++)\n        {\n            if ((ligne + colonne) % 2 == 0)\n            {\n                Console.Write(\"##\");\n            }\n            else\n            {\n                Console.Write(\"  \");\n            }\n        }\n        Console.WriteLine();\n    }\n}" },
+    DessinerEscalier: { id: 'lib-dessiner-escalier', deps: [], code: "// Escalier : chaque marche est décalée de « largeurMarche » vers la droite\nvoid DessinerEscalier(int nbMarches, int largeurMarche)\n{\n    for (int marche = 0; marche < nbMarches; marche++)\n    {\n        string decalage = new string(' ', marche * largeurMarche);\n        Console.WriteLine(decalage + new string('_', largeurMarche));\n        Console.WriteLine(decalage + new string(' ', largeurMarche) + \"|\");\n    }\n}" },
+    DessinerCercle: { id: 'lib-dessiner-cercle', deps: [], code: "// Disque de rayon r : on dessine les cases dont la distance au centre est ≤ r\n// (x² + y² ≤ r², le théorème de Pythagore). Le « + rayon » arrondit les bords.\nvoid DessinerCercle(int rayon, char caractere)\n{\n    for (int y = -rayon; y <= rayon; y++)\n    {\n        for (int x = -rayon; x <= rayon; x++)\n        {\n            if (x * x + y * y <= rayon * rayon + rayon)\n            {\n                Console.Write(caractere);\n                Console.Write(' ');    // un espace : les caractères sont 2x plus hauts que larges\n            }\n            else\n            {\n                Console.Write(\"  \");\n            }\n        }\n        Console.WriteLine();\n    }\n}" },
+    CreerGrille: { id: 'lib-dessin-grille', deps: [], code: "// Crée une grille (tableau 2D) remplie d'un caractère de fond\nchar[,] CreerGrille(int largeur, int hauteur, char fond)\n{\n    char[,] grille = new char[hauteur, largeur];   // [ligne, colonne]\n    for (int y = 0; y < hauteur; y++)\n    {\n        for (int x = 0; x < largeur; x++)\n        {\n            grille[y, x] = fond;\n        }\n    }\n    return grille;\n}" },
+    DessinerPoint: { id: 'lib-dessin-grille', deps: [], code: "// Place un caractère en colonne x, ligne y (0,0 = en haut à gauche)\nvoid DessinerPoint(char[,] grille, int x, int y, char caractere)\n{\n    // GetLength(0) = nombre de lignes, GetLength(1) = nombre de colonnes\n    if (y >= 0 && y < grille.GetLength(0) && x >= 0 && x < grille.GetLength(1))\n    {\n        grille[y, x] = caractere;\n    }\n}" },
+    AfficherGrille: { id: 'lib-dessin-grille', deps: [], code: "// Affiche toute la grille, ligne par ligne\nvoid AfficherGrille(char[,] grille)\n{\n    for (int y = 0; y < grille.GetLength(0); y++)\n    {\n        for (int x = 0; x < grille.GetLength(1); x++)\n        {\n            Console.Write(grille[y, x]);\n        }\n        Console.WriteLine();\n    }\n}" },
     GetStringChoiceFromUser: { id: 'lib-get-string-choice', deps: [], code: "// Demande un mot qui doit être dans choixValides (majuscules ignorées).\n// Retourne le mot en minuscules.\nstring GetStringChoiceFromUser(string question, string[] choixValides)\n{\n    while (true)\n    {\n        Console.WriteLine(question);\n        string reponse = (Console.ReadLine() ?? \"\").Trim().ToLower();\n\n        // On cherche la réponse dans la liste des choix valides\n        for (int i = 0; i < choixValides.Length; i++)\n        {\n            if (reponse == choixValides[i].ToLower())\n            {\n                return reponse; // trouvé : on sort de la fonction\n            }\n        }\n\n        Console.WriteLine(\"Réponse invalide. Choix possibles : \" + string.Join(\", \", choixValides));\n    }\n}" },
     AfficherTableau: { id: 'lib-afficher-tableau', deps: [], code: "// Affiche un tableau d'entiers : [4] [8] [15]\nvoid AfficherTableau(int[] tableau)\n{\n    for (int i = 0; i < tableau.Length; i++)\n    {\n        Console.Write($\"[{tableau[i]}] \");\n    }\n    Console.WriteLine(); // retour à la ligne à la fin\n}" },
     AfficherTableauString: { id: 'lib-afficher-tableau-string', deps: [], code: "// Affiche un tableau de textes : [Laurent] [Anne] [Cyril]\nvoid AfficherTableauString(string[] tableau)\n{\n    for (int i = 0; i < tableau.Length; i++)\n    {\n        Console.Write($\"[{tableau[i]}] \");\n    }\n    Console.WriteLine();\n}" },
@@ -207,6 +221,13 @@
     cercle: 'cercle cercles rayon disque circonference',
     rectangle: 'rectangle rectangles',
     triangle: 'triangle triangles pyramide sapin',
+    sapin: 'sapin sapins noel',
+    boule: 'boule boules guirlande guirlandes decoration decorations',
+    barriere: 'barriere barrieres cloture clotures poteau poteaux palissade palissades',
+    losange: 'losange losanges diamant diamants',
+    escalier: 'escalier escaliers',
+    abonnement: 'abonnement abonnements fitness',
+    parmi: 'parmi',
     carre: 'carre carres',
     etoile: 'etoile etoiles asterisque asterisques motif dessiner dessine dessin forme',
     tablemulti: 'tablemulti multiplication multiplications livret',
@@ -811,7 +832,9 @@
     'nombres-puissance-racine': 'Puissance, racine, abs', 'nombres-element-hasard': 'Élément au hasard', 'nombres-de-pile-face': 'Dé, pile ou face', 'nombres-pourcentage': 'Pourcentage de chance',
     'nombres-sans-doublon': 'Tirage sans doublon', 'nombres-melanger': 'Mélanger un tableau',
     'structure-hello-world': 'Hello World', 'structure-squelette': 'Squelette pour le test', 'structure-commentaires': 'Les commentaires', 'lib-intro-depart': 'Program.cs de départ',
-    'algo-decouper': 'Entrées → traitement → sorties'
+    'algo-decouper': 'Entrées → traitement → sorties',
+    'ex-sapin': 'Exercice : sapin de Noël', 'ex-abonnement': 'Exercice : abonnement salle de sport', 'ex-fonctions-rolex': 'Exercices fonctions (Rolex)',
+    'nombres-random-shared': 'Random.Shared'
   };
   function lk(ids) {
     var out = [];
@@ -1580,7 +1603,18 @@
       var n = clampN(pick(p.countN, p.dim2, p.nums[0]), 1, 30, 5);
       var pyr = /\bpyramide|centre|sapin|isocele\b/.test(p.s), inv = p.reverse || /\binverse|a l envers|tete en bas\b/.test(p.s);
       var code, s = new Sim(), l, k;
-      if (pyr) {
+      if (pyr && inv) {
+        code = D(R`
+          // Pyramide à l'envers de ${n} lignes : on compte à rebours
+          int hauteur = ${n};
+          for (int ligne = hauteur; ligne >= 1; ligne--)
+          {
+              Console.Write(new string(' ', hauteur - ligne));
+              Console.WriteLine(new string('*', 2 * ligne - 1));
+          }
+        `);
+        for (l = n; l >= 1; l--) s.wl(new Array(n - l + 1).join(' ') + new Array(2 * l).join('*'));
+      } else if (pyr) {
         code = D(R`
           // Pyramide centrée de ${n} lignes
           int hauteur = ${n};
@@ -1622,7 +1656,7 @@
         `);
         for (l = 1; l <= n; l++) s.wl(new Array(l + 1).join('*'));
       }
-      k = pyr ? 'Pyramide' : inv ? 'Triangle inversé' : 'Triangle';
+      k = pyr && inv ? 'Pyramide inversée' : pyr ? 'Pyramide' : inv ? 'Triangle inversé' : 'Triangle';
       return {
         titre: k + ' d\'étoiles (' + n + ' lignes)', interp: k + ' d\'étoiles de ' + n + ' lignes',
         code: code, sim: s,
@@ -6352,6 +6386,170 @@
      5.15 Compléments : options supplémentaires de recettes existantes
           (pour que la notion demandée ne soit jamais ignorée)
      --------------------------------------------------------- */
+
+  /* ---------------------------------------------------------
+     5.15 Dessin dans la console (section « Dessin » de la bibliothèque)
+          + exercices sapin, abonnement, EstMajeur, choix d'une lettre
+     Le code C# vient de la bibliothèque (compilé et testé avec .NET 8) ;
+     les sorties sont recalculées ici et vérifiées avec CS.run.
+     --------------------------------------------------------- */
+  var SAPIN_FNS = "// Feuillage : la ligne n° « ligne » a (hauteur - ligne) espaces,\n// puis (ligne - 1) « / », le centre, puis (ligne - 1) « \\ ».\nvoid AfficherFeuillage(int hauteur, bool avecBoules)\n{\n    for (int ligne = 1; ligne <= hauteur; ligne++)\n    {\n        Console.Write(new string(' ', hauteur - ligne));\n\n        for (int i = 1; i < ligne; i++)\n        {\n            AfficherBranche('/', avecBoules);\n        }\n\n        if (ligne == 1)\n        {\n            Console.Write('^');   // la pointe\n        }\n        else\n        {\n            Console.Write('|');   // le centre\n        }\n\n        for (int i = 1; i < ligne; i++)\n        {\n            AfficherBranche('\\\\', avecBoules);   // '\\\\' = UN seul caractère \\\n        }\n        Console.WriteLine();\n    }\n}\n\n// Affiche une branche, ou parfois une boule de couleur (1 chance sur 5)\nvoid AfficherBranche(char branche, bool avecBoules)\n{\n    if (avecBoules && Random.Shared.Next(5) == 0)\n    {\n        ConsoleColor[] couleurs = { ConsoleColor.Red, ConsoleColor.Yellow, ConsoleColor.Cyan };\n        Console.ForegroundColor = couleurs[Random.Shared.Next(couleurs.Length)];\n        Console.Write('o');\n        Console.ResetColor();\n    }\n    else\n    {\n        Console.Write(branche);\n    }\n}\n\n// Tronc centré sous le sapin. La colonne du centre est la n° (hauteur - 1).\nvoid AfficherTronc(int hauteur, int largeur, int lignes)\n{\n    int marge = hauteur - 1 - largeur / 2;\n    for (int i = 0; i < lignes; i++)\n    {\n        Console.WriteLine(new string(' ', marge) + new string('|', largeur));\n    }\n}\n\n// Largeur du tronc : environ 1/3 de la hauteur, toujours impaire (pour être centrée)\nint LargeurTronc(int hauteur)\n{\n    int largeur = hauteur / 3;\n    if (largeur % 2 == 0)\n    {\n        largeur++;\n    }\n    return largeur;\n}\n\n// Hauteur du tronc : environ 1/4 de la hauteur, au moins 1 ligne\nint HauteurTronc(int hauteur)\n{\n    return Math.Max(1, hauteur / 4);\n}";
+  var ABO_CODE = "// ===== Calcul d'un abonnement à la salle de sport =====\n\n// ---------- Constantes (les tarifs, faciles à changer) ----------\nconst double PRIX_MENSUEL = 40.0;\nconst double RABAIS_AGE = 10.0;      // moins de 18 ans ou 65 ans et plus\nconst double RABAIS_DUREE = 5.0;     // 12 mois ou plus\nconst int MOIS_RABAIS = 12;\n\n// ---------- Programme principal ----------\nbool continuer;\ndo\n{\n    Console.WriteLine(\"=== ABONNEMENT SALLE DE SPORT ===\");\n    int age = GetIntBetweenFromUser(\"Votre âge : \", 1, 120);\n    int nbMois = GetIntBetweenFromUser(\"Nombre de mois (1 à 36) : \", 1, 36);\n\n    double prixMensuel = CalculerPrixMensuel(age, nbMois);\n    double prixTotal = prixMensuel * nbMois;\n\n    Console.WriteLine();\n    Console.WriteLine($\"Prix par mois : {prixMensuel:F2} CHF\");\n    Console.WriteLine($\"Prix total    : {prixTotal:F2} CHF ({nbMois} mois)\");\n    Console.WriteLine();\n\n    continuer = GetYesNoFromUser(\"Calculer un autre abonnement ? (o/n) : \");\n    Console.WriteLine();\n} while (continuer);\n\nConsole.WriteLine(\"Merci d'avoir utilisé notre calculateur, à bientôt à la salle de sport !\");\n\n\n// ---------- Fonctions ----------\n\n// Calcule le prix d'un mois selon l'âge et la durée (les rabais s'additionnent)\ndouble CalculerPrixMensuel(int age, int nbMois)\n{\n    double prix = PRIX_MENSUEL;\n\n    if (age < 18 || age >= 65)\n    {\n        prix -= RABAIS_AGE;\n        Console.WriteLine($\"Rabais âge : -{RABAIS_AGE} CHF par mois\");\n    }\n    if (nbMois >= MOIS_RABAIS)\n    {\n        prix -= RABAIS_DUREE;\n        Console.WriteLine($\"Rabais {MOIS_RABAIS} mois et plus : -{RABAIS_DUREE} CHF par mois\");\n    }\n    return prix;\n}\n\n// Demande un entier entre min et max (bornes incluses)\nint GetIntBetweenFromUser(string question, int min, int max)\n{\n    int nombre;\n    Console.Write(question);\n    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)\n    {\n        Console.ForegroundColor = ConsoleColor.Red;\n        Console.Write($\"Nombre entre {min} et {max}, recommencez : \");\n        Console.ResetColor();\n    }\n    return nombre;\n}\n\n// Question oui/non, insensible aux majuscules : \"Oui\", \"OUI\", \"o\"…\nbool GetYesNoFromUser(string question)\n{\n    while (true)\n    {\n        Console.Write(question);\n        string reponse = (Console.ReadLine() ?? \"\").Trim().ToLower();\n        if (reponse == \"o\" || reponse == \"oui\")\n        {\n            return true;\n        }\n        if (reponse == \"n\" || reponse == \"non\")\n        {\n            return false;\n        }\n        Console.WriteLine(\"Répondez par o (oui) ou n (non).\");\n    }\n}";
+  function rp(c, n) { return n > 0 ? new Array(n + 1).join(c) : ''; }
+  function numAfter(p, re, def) { var m = re.exec(p.s0); return m ? +m[1] : (p.nums.length ? p.nums[0] : def); }
+  var DESSIN_EXPL = '<p>Une <strong>ligne = un tour de boucle</strong>. Pour chaque ligne, on compte les espaces et les caractères, puis on trouve la formule avec <code>ligne</code> et <code>hauteur</code>. <code>new string(\'*\', 5)</code> crée directement <code>"*****"</code>.</p>';
+
+  function simSapin(s, h) {
+    for (var l = 1; l <= h; l++) s.wl(rp(' ', h - l) + rp('/', l - 1) + (l === 1 ? '^' : '|') + rp('\\', l - 1));
+    var w = Math.floor(h / 3); if (w % 2 === 0) w++;
+    var n = Math.max(1, Math.floor(h / 4)), m = h - 1 - Math.floor(w / 2);
+    for (var i = 0; i < n; i++) s.wl(rp(' ', m) + rp('|', w));
+  }
+  rxRecipe({
+    id: 'dessin-sapin', fam: 'Dessin', rx: /\bsapins?\b|\barbres? de noel\b/, rxw: 14, kw: { sapin: 4, boule: 2 },
+    make: function (p, s) {
+      var h = clampN(numAfter(p, /\bhauteur (?:de )?(\d+)/, 7), 3, 20, 7);
+      var boules = p.has('boule');
+      if (boules) {
+        var code = prog('// Sapin de ' + h + ' lignes avec des boules de Noël de couleur (au hasard)\nint hauteur = ' + h + ';\nAfficherFeuillage(hauteur, true);\nAfficherTronc(hauteur, LargeurTronc(hauteur), HauteurTronc(hauteur));', [{ code: SAPIN_FNS }]);
+        return { titre: 'Sapin de Noël avec boules (' + h + ' lignes)', interp: 'Dessiner un sapin de ' + h + ' lignes avec des boules de couleur placées au hasard', code: code, noSortie: true,
+          expl: '<p>Le feuillage : la ligne n° <code>ligne</code> a <code>hauteur - ligne</code> espaces, puis <code>ligne - 1</code> « / », le centre, et <code>ligne - 1</code> « \\ ». <code>AfficherBranche</code> remplace parfois une branche par un <code>o</code> de couleur (1 chance sur 5 avec <code>Random.Shared.Next(5) == 0</code>).</p>',
+          liens: ['ex-sapin', 'lib-dessiner-sapin', 'console-couleurs', 'nombres-random-shared'] };
+      }
+      simSapin(s, h);
+      return {
+        titre: 'Sapin de Noël (' + h + ' lignes)', interp: 'Dessiner un sapin de Noël de ' + h + ' lignes avec un tronc proportionnel',
+        code: prog('DessinerSapin(' + h + ');', ['DessinerSapin']),
+        expl: '<p>Le feuillage : la ligne n° <code>ligne</code> a <code>hauteur - ligne</code> espaces, puis <code>ligne - 1</code> « / », le centre (<code>^</code> pour la pointe, sinon <code>|</code>), puis <code>ligne - 1</code> « \\ ». ' +
+          'Le centre est toujours dans la colonne <code>hauteur - 1</code> : un tronc de largeur impaire <code>L</code> est centré avec <code>hauteur - 1 - L / 2</code> espaces devant. Écris <code>\'\\\\\'</code> pour UN caractère « \\ ».</p>',
+        vars: [{ titre: 'Avec des boules de Noël de couleur', code: prog('int hauteur = ' + h + ';\nAfficherFeuillage(hauteur, true);\nAfficherTronc(hauteur, LargeurTronc(hauteur), HauteurTronc(hauteur));', [{ code: SAPIN_FNS }]) }],
+        liens: ['ex-sapin', 'lib-dessiner-sapin', 'lib-dessin-methode', 'strings-echappement', 'boucles-avance-imbriquees']
+      };
+    }
+  });
+
+  rxRecipe({
+    id: 'dessin-losange', fam: 'Dessin', rx: /\blosanges?\b|\bdiamants?\b/, rxw: 14,
+    make: function (p, s) {
+      var n = clampN(numAfter(p, /\bdemi hauteur (?:de )?(\d+)/, 4), 2, 15, 4), l;
+      for (l = 1; l <= n; l++) s.wl(rp(' ', n - l) + rp('*', 2 * l - 1));
+      for (l = n - 1; l >= 1; l--) s.wl(rp(' ', n - l) + rp('*', 2 * l - 1));
+      return { titre: 'Losange d\'étoiles', interp: 'Dessiner un losange : une pyramide de ' + n + ' lignes puis la même à l\'envers', code: prog('DessinerLosange(' + n + ', \'*\');', ['DessinerLosange']),
+        expl: '<p>Un losange = une <strong>pyramide</strong> (ligne n : <code>hauteur - n</code> espaces et <code>2n - 1</code> étoiles) puis la même <strong>à l\'envers</strong>, sans répéter la grande ligne du milieu. Hauteur totale : <code>2 × ' + n + ' − 1 = ' + (2 * n - 1) + '</code> lignes.</p>',
+        liens: ['lib-dessiner-losange', 'lib-dessin-methode', 'boucles-for-rebours', 'string-methodes-new-string'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'dessin-barriere', fam: 'Dessin', rx: /\bbarrieres?\b|\bclotures?\b|\bpalissades?\b/, rxw: 14,
+    make: function (p, s) {
+      var mp = /(\d+) poteaux?\b/.exec(p.s0), mh = /\bhauteur (?:de )?(\d+)/.exec(p.s0);
+      var nb = clampN(mp ? +mp[1] : (p.nums.length && !mh ? p.nums[0] : 5), 2, 15, 5), h = clampN(mh ? +mh[1] : 5, 4, 15, 5);
+      s.wl(rp('^   ', nb));
+      for (var l = 1; l <= h; l++) { var t = (l === 2 || l === h - 1), r = ''; for (var k = 0; k < nb; k++) { r += '|'; if (k < nb - 1) r += t ? '---' : '   '; } s.wl(r); }
+      return { titre: 'Barrière (' + nb + ' poteaux)', interp: 'Dessiner une barrière de ' + nb + ' poteaux sur ' + h + ' lignes avec deux traverses', code: prog('DessinerBarriere(' + nb + ', ' + h + ');', ['DessinerBarriere']),
+        expl: '<p>Chaque ligne répète le même motif pour chaque poteau : un <code>|</code> suivi de 3 caractères — des espaces, ou <code>---</code> sur les lignes des traverses (la 2<sup>e</sup> et l\'avant-dernière). Le <code>if (p &lt; nbPoteaux - 1)</code> évite d\'ajouter un morceau après le dernier poteau.</p>',
+        liens: ['lib-dessiner-barriere', 'lib-dessin-methode', 'boucles-avance-imbriquees'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'dessin-escalier', fam: 'Dessin', rx: /\bescaliers?\b/, rxw: 14,
+    make: function (p, s) {
+      var mm = /(\d+) marches?\b/.exec(p.s0), ml = /\blargeur (?:de )?(\d+)/.exec(p.s0);
+      var n = clampN(mm ? +mm[1] : (p.nums.length && !ml ? p.nums[0] : 4), 1, 12, 4), w = clampN(ml ? +ml[1] : 3, 1, 8, 3);
+      for (var m = 0; m < n; m++) { var d = rp(' ', m * w); s.wl(d + rp('_', w)); s.wl(d + rp(' ', w) + '|'); }
+      return { titre: 'Escalier (' + n + ' marches)', interp: 'Dessiner un escalier de ' + n + ' marches de ' + w + ' caractères', code: prog('DessinerEscalier(' + n + ', ' + w + ');', ['DessinerEscalier']),
+        expl: '<p>Chaque marche fait 2 lignes, décalées de <code>marche × largeurMarche</code> espaces : plus on descend, plus on va à droite.</p>',
+        liens: ['lib-dessiner-escalier', 'lib-dessin-methode', 'string-methodes-new-string'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'dessin-cercle', fam: 'Dessin', rx: /\b(?:dessin\w*|etoiles?|forme|rond|disque)\b.*\bcercle\b|\bcercle\b.*\b(?:etoiles?|dessin\w*|forme|o)\b|\b(?:disque|rond) (?:d etoiles|de o)\b/, rxw: 14, no: { aire: 20, calcul: 6 },
+    make: function (p, s) {
+      var r = clampN(numAfter(p, /\brayon (?:de )?(\d+)/, 5), 2, 15, 5);
+      for (var y = -r; y <= r; y++) { var row = ''; for (var x = -r; x <= r; x++) row += x * x + y * y <= r * r + r ? 'o ' : '  '; s.wl(row); }
+      return { titre: 'Cercle (disque) de rayon ' + r, interp: 'Dessiner un disque de rayon ' + r + ' avec des « o »', code: prog('DessinerCercle(' + r + ', \'o\');', ['DessinerCercle']),
+        expl: '<p>On parcourt un carré de <code>-rayon</code> à <code>+rayon</code> et on dessine une case quand elle est assez proche du centre : <code>x * x + y * y &lt;= rayon * rayon</code> (Pythagore). Le <code>+ rayon</code> arrondit les bords. Un espace après chaque caractère compense le fait qu\'un caractère est 2 fois plus haut que large.</p>',
+        liens: ['lib-dessiner-cercle', 'boucles-avance-imbriquees', 'nombres-puissance-racine'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'dessin-grille', fam: 'Dessin', rx: /\b(?:points?|pixels?|bonhomme|smiley|visage|dessin libre)\b.*\bgrille\b|\bgrille\b.*\b(?:points?|pixels?|dessin\w*|bonhomme|smiley|visage)\b|\bdessin libre\b/, rxw: 13, no: { morpion: 10 },
+    make: function (p, s) {
+      var main = D(R`
+        // Un bonhomme dans une grille de 11 x 7
+        char[,] grille = CreerGrille(11, 7, '.');
+        DessinerPoint(grille, 3, 1, 'O');      // les yeux
+        DessinerPoint(grille, 7, 1, 'O');
+        DessinerPoint(grille, 5, 3, '^');      // le nez
+        for (int x = 2; x <= 8; x++)           // la bouche
+        {
+            DessinerPoint(grille, x, 5, '_');
+        }
+        AfficherGrille(grille);
+      `);
+      ['...........', '...O...O...', '...........', '.....^.....', '...........', '.._______..', '...........'].forEach(function (l) { s.wl(l); });
+      return { titre: 'Dessiner librement dans une grille', interp: 'Créer une grille de caractères (tableau 2D), y placer des points, puis l\'afficher', code: prog(main, ['CreerGrille', 'DessinerPoint', 'AfficherGrille']),
+        expl: '<p>La grille est un <code>char[,]</code> : <code>grille[y, x]</code> avec <code>y</code> = ligne et <code>x</code> = colonne (0,0 en haut à gauche). <code>DessinerPoint</code> vérifie les limites avec <code>GetLength</code> : un point en dehors est ignoré au lieu de faire planter le programme.</p>',
+        liens: ['lib-dessin-grille', 'tableaux-2d-cest-quoi', 'tableaux-2d-parcourir'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'choix-lettre', fam: 'Saisie', rx: /\b(?:lettres?|caracteres?|chars?|choix|choisir|mode|options?)\b.*\b(?:parmi|entre) [a-z] (?:(?:ou|et) )?[a-z]\b/, rxw: 14, no: { nombre: 10 },
+    make: function (p, s) {
+      var m = /\b(?:parmi|entre) ((?:[a-z] (?:(?:ou|et) )?){1,9}[a-z])\b/.exec(p.s0), L = '';
+      (m ? m[1] : 'a b c').split(' ').forEach(function (t) { if (t.length === 1 && L.indexOf(t) < 0) L += t; });
+      if (L.length < 2) L = 'abc';
+      var liste = L.split('').join(', '), q = 'Votre choix (' + liste + ') : ';
+      var main = 'char choix = GetCharChoiceFromUser("' + q + '", "' + L + '");\nConsole.WriteLine($"Vous avez choisi : {choix}");';
+      s.w(q); s.inp1('xy'); s.wl('Entrez une seule lettre parmi : ' + L); s.w(q); s.inp1(L.charAt(1).toUpperCase()); s.wl('Vous avez choisi : ' + L.charAt(1));
+      var cases = L.split('').map(function (c) { return "    case '" + c + "':\n        Console.WriteLine(\"Choix " + c + "\");\n        break;"; }).join('\n');
+      return { titre: 'Demander une lettre parmi ' + liste, interp: 'Demander UNE lettre parmi « ' + L + ' » et redemander tant que la saisie n\'est pas valide', code: prog(main, ['GetCharChoiceFromUser']),
+        expl: '<p><code>choixPossibles.Contains(saisie[0])</code> cherche la lettre dans le texte <code>"' + L + '"</code> : une seule fonction pour 2, 3 ou 10 choix. <code>ToLower()</code> accepte aussi les majuscules.</p>',
+        vars: [{ titre: 'Ensuite : un switch sur la lettre', code: prog(main.split('\n')[0] + '\nswitch (choix)\n{\n' + cases + '\n}', ['GetCharChoiceFromUser']) }],
+        liens: ['lib-get-char-choice', 'string-methodes-contains', 'switch-char'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'abonnement', fam: 'Programmes', rx: /\babonnements?\b|\bsalle de sport\b|\bfitness\b/, rxw: 14,
+    make: function (p, s) {
+      s.wl('=== ABONNEMENT SALLE DE SPORT ===');
+      s.w('Votre âge : '); s.inp1('16'); s.w('Nombre de mois (1 à 36) : '); s.inp1('12');
+      s.wl('Rabais âge : -10 CHF par mois').wl('Rabais 12 mois et plus : -5 CHF par mois').wl('');
+      s.wl('Prix par mois : 25,00 CHF').wl('Prix total    : 300,00 CHF (12 mois)').wl('');
+      s.w('Calculer un autre abonnement ? (o/n) : '); s.inp1('n'); s.wl('');
+      s.wl('Merci d\'avoir utilisé notre calculateur, à bientôt à la salle de sport !');
+      return { titre: 'Calcul d\'un abonnement (rabais âge et durée)', interp: 'Abonnement à 40 CHF par mois : −10 CHF si moins de 18 ans ou 65 ans et plus, −5 CHF dès 12 mois, puis « autre abonnement ? »', code: ABO_CODE,
+        expl: '<p>Les tarifs sont des <strong>constantes</strong> en haut : faciles à adapter à ton énoncé. Les deux rabais sont deux <code>if</code> séparés (pas <code>else if</code>) pour pouvoir <strong>s\'additionner</strong>. Les saisies sont bornées (pas d\'âge négatif ni de 0 mois) et <code>{prix:F2}</code> affiche 2 décimales.</p>',
+        liens: ['ex-abonnement', 'variables-const', 'lib-get-int-between', 'lib-get-yes-no', 'boucles-while-do-while', 'strings-formats'] };
+    }
+  });
+
+  rxRecipe({
+    id: 'est-majeur', fam: 'Fonctions', rx: /\b(?:fonction|methode|bool|booleen|retourne|renvoie)\b.*\b(?:majeur|majeure|mineur|mineure|majorite)\b|\b(?:majeur|majeure|mineur|mineure|majorite)\b.*\b(?:fonction|methode|bool|booleen)\b|\bestmajeur\b/, rxw: 14,
+    make: function (p, s) {
+      var fn = { code: '// true si la personne est majeure (18 ans en Suisse) : >= et pas >\nbool EstMajeur(int age)\n{\n    return age >= 18;   // la comparaison donne déjà un bool\n}' };
+      var main, fns = [fn];
+      var aff = 'if (EstMajeur(age))\n{\n    Console.WriteLine($"{age} ans : majeur");\n}\nelse\n{\n    Console.WriteLine($"{age} ans : mineur");\n}';
+      if (p.has('demander')) {
+        main = 'int age = GetIntBetweenFromUser("Quel est votre âge ?", 0, 120);\n' + aff;
+        fns.push('GetIntBetweenFromUser');
+        s.wl('Quel est votre âge ?'); s.inp1('17'); s.wl('17 ans : mineur');
+      } else {
+        main = '// C\'est l\'APPELANT qui affiche : la fonction ne fait que répondre true / false\nint[] ages = { 12, 18, 24 };\nforeach (int age in ages)\n{\n' + ind(aff, 4) + '\n}';
+        s.wl('12 ans : mineur').wl('18 ans : majeur').wl('24 ans : majeur');
+      }
+      return { titre: 'Fonction EstMajeur (retourne un bool)', interp: 'Une fonction qui retourne true si l\'âge est de 18 ans ou plus', code: prog(main, fns),
+        expl: '<p>À 18 ans on est majeur : il faut <code>&gt;=</code> (avec <code>&gt;</code>, 18 serait « mineur »). Une fonction qui <strong>retourne</strong> un <code>bool</code> ne devrait pas afficher elle-même : c\'est l\'appelant qui décide quoi faire de la réponse.</p>',
+        liens: ['ex-fonctions-rolex', 'fonctions-retour', 'operateurs-comparaison', 'variables-bool'] };
+    }
+  });
+
   function recipe(id) { for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) return RECIPES[i]; return null; }
   function wrap(id, fn) { var r = recipe(id); if (!r) return; var g = r.gen; r.gen = function (p) { return fn(p, g); }; }
   function tune(id, o) { var r = recipe(id); if (!r) return; for (var k in o) { if (k === 'no' || k === 'kw') r[k] = Object.assign({}, r[k] || {}, o[k]); else r[k] = o[k]; } }
@@ -6696,7 +6894,7 @@
     'lire un nombre à virgule', 'un tableau de 5 entiers au hasard entre 1 et 50 et afficher le plus grand', 'demande 4 notes et calcule la moyenne', 'un menu avec 3 choix',
     'tant que l\'utilisateur ne tape pas oui', 'rejouer o/n', 'afficher bonjour en rouge', 'nombre aléatoire entre 1 et 6', 'liste de prénoms', 'vérifier si un nombre est pair',
     'inverser un mot', 'compter les voyelles d\'une phrase', 'si l\'âge est plus grand que 18 afficher majeur sinon mineur', 'switch sur le jour de la semaine', 'attendre 2 secondes',
-    'effacer l\'écran', 'fonction qui calcule la TVA', 'tableau à 2 dimensions 3x3', 'nombre mystère', 'shifumi', 'pendu', 'table de multiplication de 7', 'triangle d\'étoiles de 5 lignes',
+    'effacer l\'écran', 'fonction qui calcule la TVA', 'tableau à 2 dimensions 3x3', 'nombre mystère', 'shifumi', 'pendu', 'table de multiplication de 7', 'triangle d\'étoiles de 5 lignes', 'dessiner un sapin de Noël de 9 lignes', 'un losange d\'étoiles', 'dessiner une barrière de 6 poteaux', 'demander une lettre parmi n, t ou b', 'calculer le prix d\'un abonnement à la salle de sport', 'fonction EstMajeur qui retourne un bool',
     'trier un tableau', 'calculatrice', 'ticket de caisse', 'mot de passe avec 3 essais', 'demander le prénom et l\'âge', 'lancer un dé 10 fois', 'tirer 6 nombres sans doublon entre 1 et 49',
     'aire d\'un cercle', 'convertir un texte en nombre', 'afficher 2 chiffres après la virgule', 'menu en boucle avec quitter', 'quiz de 3 questions', 'boucle while', 'do while', 'Euromillions'
   ];
@@ -6705,7 +6903,7 @@
     'lib-jeux-rejouer': 'Modèle « Rejouer ? »', 'lib-jeux-menu': 'Modèle : menu en boucle', 'lib-jeux-nombre-mystere': 'Modèle : nombre mystère', 'lib-jeux-shifumi': 'Modèle : shifumi',
     'lib-jeux-pendu': 'Modèle : pendu', 'lib-jeux-euromillions': 'Modèle : Euromillions', 'lib-jeux-caisse': 'Modèle : caisse', 'lib-jeux-quiz': 'Modèle : quiz', 'lib-jeux-des': 'Modèle : duel de dés',
     'lib-jeux-combat': 'Modèle : combat', 'lib-afficher-ticket': 'AfficherTicket', 'lib-calculer-avec-verification': 'CalculerAvecVerification', 'lib-calculer-vitesse': 'CalculerVitesse',
-    'lib-grille-2d': 'CreerGrille', 'lib-intro-depart': 'Program.cs de départ'
+    'lib-grille-2d': 'CreerGrille', 'lib-intro-depart': 'Program.cs de départ', 'lib-dessin-methode': 'Méthode pour dessiner une forme'
   };
   // lk amélioré : titres des fiches de la bibliothèque
   lk = function (ids) {
@@ -6719,6 +6917,7 @@
         if (!t) for (var k in LIB) if (LIB[k].id === id) { t = k; break; }
         return push('📚 ' + (t || 'Bibliothèque') + ' (bibliothèque)', '#' + id);
       }
+      if (/^ex-/.test(id) && TITRES[id]) return push('✏️ ' + TITRES[id], '#' + id);   // exercice corrigé
       if (TITRES[id]) push('📖 ' + TITRES[id], '#' + id);
     });
     return out;

@@ -11613,7 +11613,7 @@ Fin du programme. Au revoir !</code></pre>
         <tr><td>demander un prix / nombre à virgule</td><td><a href="#lib-get-double">GetDoubleFromUser</a> · <a href="#lib-get-double-between">GetDoubleBetweenFromUser</a> · <a href="#lib-get-number-double">GetNumberDoubleFromUser</a></td></tr>
         <tr><td>demander un texte, un prénom</td><td><a href="#lib-get-string">GetStringFromUser</a> · <a href="#lib-get-string-choice">GetStringChoiceFromUser</a></td></tr>
         <tr><td>demander oui / non, rejouer ?</td><td><a href="#lib-get-yes-no">GetYesNoFromUser</a> · modèle <a href="#lib-jeux-rejouer">Rejouer</a></td></tr>
-        <tr><td>demander un caractère (opérateur…)</td><td><a href="#lib-get-char">GetCharFromUser</a></td></tr>
+        <tr><td>demander un caractère (opérateur…)</td><td><a href="#lib-get-char">GetCharFromUser</a> · <a href="#lib-get-char-choice">GetCharChoiceFromUser</a> (parmi une liste : n / t / b…)</td></tr>
         <tr><td>demander plusieurs valeurs (tableau)</td><td><a href="#lib-get-int-array">GetIntArrayFromUser</a> · <a href="#lib-get-double-array">GetDoubleArrayFromUser</a> · <a href="#lib-get-string-array">GetStringArrayFromUser</a> · <a href="#lib-get-char-array">GetCharArrayFromUser</a></td></tr>
         <tr><td>demander une liste (taille inconnue)</td><td><a href="#lib-get-int-list">GetIntListFromUser</a> · <a href="#lib-get-string-list">GetStringListFromUser</a></td></tr>
         <tr><td>demander une lettre (pendu)</td><td><a href="#lib-get-letter">GetLetterFromUser</a></td></tr>
@@ -11633,6 +11633,10 @@ Fin du programme. Au revoir !</code></pre>
         <tr><td>calculer la TVA, un rabais, arrondir</td><td><a href="#lib-calculer-tva">CalculerTVA</a> · <a href="#lib-prix-ttc-ht">PrixTTC / PrixHT</a> · <a href="#lib-appliquer-rabais">AppliquerRabais</a> · <a href="#lib-arrondir">Arrondir</a></td></tr>
         <tr><td>une calculatrice</td><td><a href="#lib-calculer">Calculer</a> · <a href="#lib-calculer-avec-verification">CalculerAvecVerification</a></td></tr>
         <tr><td>du hasard</td><td><a href="#lib-nombre-aleatoire">NombreAleatoire</a> · <a href="#lib-lancer-de">LancerDe</a> · <a href="#lib-pile-ou-face">PileOuFace</a> · <a href="#lib-chance">Chance</a> · <a href="#lib-element-aleatoire">ElementAleatoire</a></td></tr>
+        <tr><td>dessiner une ligne, un rectangle, un carré</td><td><a href="#lib-dessiner-ligne">DessinerLigne</a> · <a href="#lib-dessiner-rectangle">DessinerRectangle / Vide</a></td></tr>
+        <tr><td>dessiner un triangle, une pyramide, un losange</td><td><a href="#lib-dessin-methode">la méthode</a> · <a href="#lib-dessiner-triangle">DessinerTriangle</a> · <a href="#lib-dessiner-pyramide">DessinerPyramide</a> · <a href="#lib-dessiner-losange">DessinerLosange</a></td></tr>
+        <tr><td>dessiner un sapin, une barrière, un damier…</td><td><a href="#lib-dessiner-sapin">DessinerSapin</a> · <a href="#lib-dessiner-barriere">DessinerBarriere</a> · <a href="#lib-dessiner-damier">DessinerDamier</a> · <a href="#lib-dessiner-escalier">DessinerEscalier</a> · <a href="#lib-dessiner-cercle">DessinerCercle</a></td></tr>
+        <tr><td>dessiner librement (points dans une grille)</td><td><a href="#lib-dessin-grille">CreerGrille / DessinerPoint / AfficherGrille</a></td></tr>
         <tr><td>un jeu complet</td><td><a href="#lib-jeux-nombre-mystere">Nombre mystère</a> · <a href="#lib-jeux-shifumi">Shifumi</a> · <a href="#lib-jeux-quiz">Quiz</a> · <a href="#lib-jeux-combat">Combat</a> · <a href="#lib-jeux-pendu">Pendu</a> · <a href="#lib-jeux-des">Dés</a></td></tr>
       </tbody>
     </table>
@@ -12018,6 +12022,39 @@ Entrez UN seul caractère :
 Opérateur choisi : *</code></pre>
     </details>
     <div class="box warn">Ta première version faisait directement <code>Console.ReadLine()[0]</code> : si l'utilisateur appuie sur Entrée sans rien taper, le programme <strong>plante</strong> (IndexOutOfRangeException). La boucle <code>while</code> évite ça.</div>
+  </section>
+
+  <section class="topic" id="lib-get-char-choice" data-tags="getcharchoicefromuser demander lettre parmi choix mode n t b o n r m un caractère autorisé liste majuscule minuscule">
+    <h2>GetCharChoiceFromUser</h2>
+    <p class="lib-sig">char GetCharChoiceFromUser(string question, string choixPossibles)</p>
+    <p>Demande <strong>une lettre parmi une liste</strong> (par ex. <code>"ntb"</code> ou <code>"rm"</code>) et redemande tant que la saisie n'en fait pas partie. Les majuscules et les espaces autour sont acceptés. Une seule fonction pour tous les petits menus à lettres, quel que soit le nombre de choix.</p>
+<pre><code class="cs">// Demande UNE lettre parmi celles de « choixPossibles » (ex. "ntb").
+// Accepte aussi les majuscules (N, T, B) et ignore les espaces autour.
+char GetCharChoiceFromUser(string question, string choixPossibles)
+{
+    Console.Write(question);
+    string saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+    // pas exactement 1 caractère, OU caractère absent de la liste → on redemande
+    while (saisie.Length != 1 || !choixPossibles.Contains(saisie[0]))
+    {
+        Console.WriteLine($"Entrez une seule lettre parmi : {choixPossibles}");
+        Console.Write(question);
+        saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+    }
+    return saisie[0];
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">char mode = GetCharChoiceFromUser("Mode (n = normal, t = tronc, b = boules) : ", "ntb");
+Console.WriteLine($"Mode choisi : {mode}");</code></pre>
+<pre class="console"><code>Mode (n = normal, t = tronc, b = boules) : x
+Entrez une seule lettre parmi : ntb
+Mode (n = normal, t = tronc, b = boules) : nt
+Entrez une seule lettre parmi : ntb
+Mode (n = normal, t = tronc, b = boules) :  T
+Mode choisi : t</code></pre>
+    </details>
+    <div class="box tip"><code>choixPossibles.Contains(saisie[0])</code> cherche le caractère dans le texte : c'est plus court et plus sûr que <code>saisie[0] != tab[0] &amp;&amp; saisie[0] != tab[1] &amp;&amp; …</code>, et ça marche avec 2, 3 ou 10 lettres. Utilisée dans l'exercice <a href="#ex-sapin">Sapin de Noël</a>.</div>
   </section>
 
   <section class="topic" id="lib-get-int-array" data-tags="getintarrayfromuser remplir tableau utilisateur saisir demander plusieurs nombres boucle for remplirgrille grille saisie tableau taille">
@@ -14939,6 +14976,485 @@ Console.WriteLine($"Vitesse moyenne : {vitesse:F2} km/h");
 Console.WriteLine($"Soit : {KmhVersMs(vitesse):F2} m/s");</code></pre>
 <pre class="console"><code>Vitesse moyenne : 13,20 km/h
 Soit : 3,67 m/s</code></pre>
+    </details>
+  </section>
+</article>
+<article class="chapter" id="lib-dessin" data-part="code" data-group="Dessin" data-title="Dessin dans la console" data-icon="✏️">
+  <p class="lead">Des fonctions pour <strong>dessiner avec des caractères</strong> : ligne, rectangle, triangle, pyramide, losange, sapin, barrière, damier, escalier, cercle, et une grille 2D pour placer des points où on veut. Chaque fonction est indépendante : copie-la sous ton programme et appelle-la.</p>
+
+  <section class="topic" id="lib-dessin-methode" data-tags="méthode dessiner forme boucles imbriquées ligne espaces étoiles compter formule pyramide comment faire dessin console">
+    <h2>La méthode pour dessiner n'importe quelle forme</h2>
+    <ol>
+      <li><strong>Dessine la forme sur papier</strong> (ou dans un commentaire) pour une petite taille, par ex. hauteur 4.</li>
+      <li><strong>Une ligne = un tour de boucle</strong> : <code>for (int ligne = 1; ligne &lt;= hauteur; ligne++)</code>.</li>
+      <li>Pour chaque ligne, <strong>compte</strong> les espaces et les caractères, puis trouve la formule avec <code>ligne</code> et <code>hauteur</code> :</li>
+    </ol>
+    <table>
+      <tr><th>Ligne</th><th>Dessin (· = espace)</th><th>Espaces = hauteur − ligne</th><th>Étoiles = 2 × ligne − 1</th></tr>
+      <tr><td>1</td><td><code>···*</code></td><td>3</td><td>1</td></tr>
+      <tr><td>2</td><td><code>··***</code></td><td>2</td><td>3</td></tr>
+      <tr><td>3</td><td><code>·*****</code></td><td>1</td><td>5</td></tr>
+      <tr><td>4</td><td><code>*******</code></td><td>0</td><td>7</td></tr>
+    </table>
+<pre><code class="cs">// Pyramide de hauteur 4, écrite « à la main » avec deux boucles
+int hauteur = 4;
+for (int ligne = 1; ligne &lt;= hauteur; ligne++)        // 1 tour = 1 ligne
+{
+    for (int i = 0; i &lt; hauteur - ligne; i++)        // d'abord les espaces
+    {
+        Console.Write(' ');
+    }
+    for (int i = 0; i &lt; 2 * ligne - 1; i++)          // puis les étoiles
+    {
+        Console.Write('*');
+    }
+    Console.WriteLine();                              // fin de la ligne
+}</code></pre>
+<pre class="console"><code>   *
+  ***
+ *****
+*******</code></pre>
+    <div class="box tip"><code>new string('*', 5)</code> crée directement <code>"*****"</code> : ça remplace la boucle intérieure. Les fonctions ci-dessous l'utilisent pour être plus courtes. Voir <a href="#string-methodes-new-string">new string</a>.</div>
+    <div class="box warn">Pour écrire le caractère <code>\</code>, il faut le doubler : <code>'\\'</code> (sinon C# croit que c'est le début d'un caractère spécial comme <code>\n</code>). Voir <a href="#strings-echappement">échappement</a>.</div>
+  </section>
+
+  <section class="topic" id="lib-dessiner-ligne" data-tags="dessinerligne ligne horizontale séparateur trait = - caractère répéter">
+    <h2>DessinerLigne</h2>
+    <p class="lib-sig">void DessinerLigne(int longueur, char caractere)</p>
+    <p>Une ligne horizontale de <code>longueur</code> fois le même caractère, puis un retour à la ligne. Pratique pour séparer des parties.</p>
+<pre><code class="cs">// Dessine une ligne horizontale de « longueur » caractères
+void DessinerLigne(int longueur, char caractere)
+{
+    for (int i = 0; i &lt; longueur; i++)
+    {
+        Console.Write(caractere);
+    }
+    Console.WriteLine();
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerLigne(20, '=');
+Console.WriteLine("   MENU PRINCIPAL");
+DessinerLigne(20, '=');
+DessinerLigne(20, '-');</code></pre>
+<pre class="console"><code>====================
+   MENU PRINCIPAL
+====================
+--------------------</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-rectangle" data-tags="dessinerrectangle dessinerrectanglevide rectangle carré plein vide bord cadre largeur hauteur">
+    <h2>DessinerRectangle / DessinerRectangleVide</h2>
+    <p class="lib-sig">void DessinerRectangle(int largeur, int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerRectangleVide(int largeur, int hauteur, char caractere)</p>
+    <p>Un rectangle plein, ou seulement son bord. Un <strong>carré</strong> est un rectangle avec <code>largeur == hauteur</code>.</p>
+<pre><code class="cs">// Rectangle plein : « hauteur » lignes de « largeur » caractères
+void DessinerRectangle(int largeur, int hauteur, char caractere)
+{
+    for (int ligne = 0; ligne &lt; hauteur; ligne++)
+    {
+        Console.WriteLine(new string(caractere, largeur));
+    }
+}
+
+// Rectangle vide (seulement le bord)
+void DessinerRectangleVide(int largeur, int hauteur, char caractere)
+{
+    for (int ligne = 0; ligne &lt; hauteur; ligne++)
+    {
+        if (ligne == 0 || ligne == hauteur - 1)
+        {
+            Console.WriteLine(new string(caractere, largeur));          // 1re et dernière ligne : pleines
+        }
+        else
+        {
+            Console.WriteLine(caractere + new string(' ', largeur - 2) + caractere);   // bord gauche + vide + bord droit
+        }
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerRectangle(10, 3, '#');
+Console.WriteLine();
+DessinerRectangleVide(10, 4, '*');
+Console.WriteLine();
+DessinerRectangle(4, 4, 'O');   // un carré = un rectangle aussi large que haut</code></pre>
+<pre class="console"><code>##########
+##########
+##########
+
+**********
+*        *
+*        *
+**********
+
+OOOO
+OOOO
+OOOO
+OOOO</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-triangle" data-tags="dessinertriangle dessinertriangledroite triangle rectangle escalier gauche droite aligné">
+    <h2>DessinerTriangle / DessinerTriangleDroite</h2>
+    <p class="lib-sig">void DessinerTriangle(int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerTriangleDroite(int hauteur, char caractere)</p>
+    <p>Un triangle rectangle collé à gauche (la ligne n a n caractères) ou collé à droite (on ajoute des espaces devant).</p>
+<pre><code class="cs">// Triangle rectangle collé à gauche : la ligne n a n caractères
+void DessinerTriangle(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(caractere, ligne));
+    }
+}
+
+// Triangle rectangle collé à droite : (hauteur - n) espaces, puis n caractères
+void DessinerTriangleDroite(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, ligne));
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerTriangle(4, '*');
+Console.WriteLine();
+DessinerTriangleDroite(4, '*');</code></pre>
+<pre class="console"><code>*
+**
+***
+****
+
+   *
+  **
+ ***
+****</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-pyramide" data-tags="dessinerpyramide dessinerpyramideinversee pyramide inversée triangle isocèle centré étoiles 2n-1">
+    <h2>DessinerPyramide / DessinerPyramideInversee</h2>
+    <p class="lib-sig">void DessinerPyramide(int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerPyramideInversee(int hauteur, char caractere)</p>
+    <p>Une pyramide centrée (la forme de la <a href="#lib-dessin-methode">méthode</a>), et la même à l'envers : il suffit de compter à rebours.</p>
+<pre><code class="cs">// Pyramide : la ligne n a (hauteur - n) espaces puis (2n - 1) caractères
+void DessinerPyramide(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}
+
+// Pyramide à l'envers : on fait la même chose en comptant à rebours
+void DessinerPyramideInversee(int hauteur, char caractere)
+{
+    for (int ligne = hauteur; ligne &gt;= 1; ligne--)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerPyramide(4, '*');
+Console.WriteLine();
+DessinerPyramideInversee(4, '*');</code></pre>
+<pre class="console"><code>   *
+  ***
+ *****
+*******
+
+*******
+ *****
+  ***
+   *</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-losange" data-tags="dessinerlosange losange diamant pyramide double haut bas">
+    <h2>DessinerLosange</h2>
+    <p class="lib-sig">void DessinerLosange(int demiHauteur, char caractere)</p>
+    <p>Une pyramide, puis la même à l'envers <strong>sans</strong> sa grande ligne (sinon elle apparaît deux fois). Hauteur totale : <code>2 × demiHauteur − 1</code>.</p>
+<pre><code class="cs">// Losange : une pyramide (haut) puis une pyramide inversée sans sa grande ligne (bas)
+void DessinerLosange(int demiHauteur, char caractere)
+{
+    for (int ligne = 1; ligne &lt;= demiHauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+    for (int ligne = demiHauteur - 1; ligne &gt;= 1; ligne--)
+    {
+        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerLosange(4, '*');</code></pre>
+<pre class="console"><code>   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-sapin" data-tags="dessinersapin sapin noël noel arbre tronc proportionnel feuillage / | \ ^">
+    <h2>DessinerSapin</h2>
+    <p class="lib-sig">void DessinerSapin(int hauteur)</p>
+    <p>Un sapin avec <code>/</code>, <code>|</code>, <code>\</code>, une pointe <code>^</code> et un tronc proportionnel centré. La version complète avec menu et boules de Noël est dans l'exercice <a href="#ex-sapin">Sapin de Noël</a>.</p>
+<pre><code class="cs">// Sapin de Noël : feuillage en / | \ et tronc proportionnel
+void DessinerSapin(int hauteur)
+{
+    // Feuillage
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        string gauche = new string('/', ligne - 1);
+        string droite = new string('\\', ligne - 1);   // '\\' = UN caractère \
+        string centre = "|";
+        if (ligne == 1)
+        {
+            centre = "^";   // la pointe
+        }
+        Console.WriteLine(new string(' ', hauteur - ligne) + gauche + centre + droite);
+    }
+
+    // Tronc : largeur ≈ hauteur / 3 (impaire), hauteur ≈ hauteur / 4 (au moins 1)
+    int largeurTronc = hauteur / 3;
+    if (largeurTronc % 2 == 0)
+    {
+        largeurTronc++;
+    }
+    int lignesTronc = Math.Max(1, hauteur / 4);
+    int marge = hauteur - 1 - largeurTronc / 2;   // centré sous la pointe
+    for (int i = 0; i &lt; lignesTronc; i++)
+    {
+        Console.WriteLine(new string(' ', marge) + new string('|', largeurTronc));
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerSapin(7);</code></pre>
+<pre class="console"><code>      ^
+     /|\
+    //|\\
+   ///|\\\
+  ////|\\\\
+ /////|\\\\\
+//////|\\\\\\
+     |||</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-barriere" data-tags="dessinerbarriere barrière barriere clôture cloture poteaux traverses palissade">
+    <h2>DessinerBarriere</h2>
+    <p class="lib-sig">void DessinerBarriere(int nbPoteaux, int hauteur)</p>
+    <p>Des poteaux <code>|</code> avec une pointe <code>^</code>, reliés par deux traverses <code>---</code> (2<sup>e</sup> et avant-dernière ligne). Hauteur conseillée : 4 ou plus.</p>
+<pre><code class="cs">// Barrière : « nbPoteaux » poteaux, des traverses (---) sur la 2e et l'avant-dernière ligne
+void DessinerBarriere(int nbPoteaux, int hauteur)
+{
+    // Les pointes des poteaux
+    for (int p = 0; p &lt; nbPoteaux; p++)
+    {
+        Console.Write("^   ");
+    }
+    Console.WriteLine();
+
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        bool traverse = ligne == 2 || ligne == hauteur - 1;
+        for (int p = 0; p &lt; nbPoteaux; p++)
+        {
+            Console.Write('|');
+            if (p &lt; nbPoteaux - 1)          // pas d'espace après le dernier poteau
+            {
+                if (traverse)
+                {
+                    Console.Write("---");
+                }
+                else
+                {
+                    Console.Write("   ");
+                }
+            }
+        }
+        Console.WriteLine();
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerBarriere(5, 5);</code></pre>
+<pre class="console"><code>^   ^   ^   ^   ^
+|   |   |   |   |
+|---|---|---|---|
+|   |   |   |   |
+|---|---|---|---|
+|   |   |   |   |</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-damier" data-tags="dessinerdamier damier échiquier echiquier cases noir blanc pair impair modulo">
+    <h2>DessinerDamier</h2>
+    <p class="lib-sig">void DessinerDamier(int taille)</p>
+    <p>Un damier de <code>taille × taille</code> cases. L'astuce : une case est pleine quand <code>(ligne + colonne) % 2 == 0</code>. Chaque case fait 2 caractères de large pour paraître carrée.</p>
+<pre><code class="cs">// Damier : une case sur deux. (ligne + colonne) pair → case pleine
+void DessinerDamier(int taille)
+{
+    for (int ligne = 0; ligne &lt; taille; ligne++)
+    {
+        for (int colonne = 0; colonne &lt; taille; colonne++)
+        {
+            if ((ligne + colonne) % 2 == 0)
+            {
+                Console.Write("##");
+            }
+            else
+            {
+                Console.Write("  ");
+            }
+        }
+        Console.WriteLine();
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerDamier(8);</code></pre>
+<pre class="console"><code>##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-escalier" data-tags="dessinerescalier escalier marches décalage">
+    <h2>DessinerEscalier</h2>
+    <p class="lib-sig">void DessinerEscalier(int nbMarches, int largeurMarche)</p>
+    <p>Un escalier qui descend : chaque marche est décalée de <code>largeurMarche</code> espaces de plus que la précédente.</p>
+<pre><code class="cs">// Escalier : chaque marche est décalée de « largeurMarche » vers la droite
+void DessinerEscalier(int nbMarches, int largeurMarche)
+{
+    for (int marche = 0; marche &lt; nbMarches; marche++)
+    {
+        string decalage = new string(' ', marche * largeurMarche);
+        Console.WriteLine(decalage + new string('_', largeurMarche));
+        Console.WriteLine(decalage + new string(' ', largeurMarche) + "|");
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerEscalier(4, 3);</code></pre>
+<pre class="console"><code>___
+   |
+   ___
+      |
+      ___
+         |
+         ___
+            |</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-cercle" data-tags="dessinercercle cercle disque rond rayon pythagore distance x² y²">
+    <h2>DessinerCercle</h2>
+    <p class="lib-sig">void DessinerCercle(int rayon, char caractere)</p>
+    <p>Un disque : on parcourt un carré de <code>-rayon</code> à <code>+rayon</code> et on dessine les cases assez proches du centre (théorème de Pythagore). Un caractère sur deux est un espace, car dans la console un caractère est environ 2 fois plus haut que large.</p>
+<pre><code class="cs">// Disque de rayon r : on dessine les cases dont la distance au centre est ≤ r
+// (x² + y² ≤ r², le théorème de Pythagore). Le « + rayon » arrondit les bords.
+void DessinerCercle(int rayon, char caractere)
+{
+    for (int y = -rayon; y &lt;= rayon; y++)
+    {
+        for (int x = -rayon; x &lt;= rayon; x++)
+        {
+            if (x * x + y * y &lt;= rayon * rayon + rayon)
+            {
+                Console.Write(caractere);
+                Console.Write(' ');    // un espace : les caractères sont 2x plus hauts que larges
+            }
+            else
+            {
+                Console.Write("  ");
+            }
+        }
+        Console.WriteLine();
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">DessinerCercle(5, 'o');</code></pre>
+<pre class="console"><code>      o o o o o
+    o o o o o o o
+  o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+  o o o o o o o o o
+    o o o o o o o
+      o o o o o</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessin-grille" data-tags="creergrille dessinerpoint affichergrille grille tableau 2d char[,] point coordonnées x y pixel dessin libre GetLength">
+    <h2>CreerGrille / DessinerPoint / AfficherGrille</h2>
+    <p class="lib-sig">char[,] CreerGrille(int largeur, int hauteur, char fond)</p>
+    <p class="lib-sig">void DessinerPoint(char[,] grille, int x, int y, char caractere)</p>
+    <p class="lib-sig">void AfficherGrille(char[,] grille)</p>
+    <p>Pour dessiner <strong>librement</strong> : on prépare une « toile » (un <a href="#tableaux-2d">tableau 2D</a>), on place des caractères aux coordonnées voulues (<code>x</code> = colonne, <code>y</code> = ligne, <code>0,0</code> en haut à gauche), puis on affiche tout. Un point en dehors de la grille est simplement ignoré (pas d'IndexOutOfRangeException).</p>
+<pre><code class="cs">// Crée une grille (tableau 2D) remplie d'un caractère de fond
+char[,] CreerGrille(int largeur, int hauteur, char fond)
+{
+    char[,] grille = new char[hauteur, largeur];   // [ligne, colonne]
+    for (int y = 0; y &lt; hauteur; y++)
+    {
+        for (int x = 0; x &lt; largeur; x++)
+        {
+            grille[y, x] = fond;
+        }
+    }
+    return grille;
+}
+
+// Place un caractère en colonne x, ligne y (0,0 = en haut à gauche)
+void DessinerPoint(char[,] grille, int x, int y, char caractere)
+{
+    // GetLength(0) = nombre de lignes, GetLength(1) = nombre de colonnes
+    if (y &gt;= 0 &amp;&amp; y &lt; grille.GetLength(0) &amp;&amp; x &gt;= 0 &amp;&amp; x &lt; grille.GetLength(1))
+    {
+        grille[y, x] = caractere;
+    }
+}
+
+// Affiche toute la grille, ligne par ligne
+void AfficherGrille(char[,] grille)
+{
+    for (int y = 0; y &lt; grille.GetLength(0); y++)
+    {
+        for (int x = 0; x &lt; grille.GetLength(1); x++)
+        {
+            Console.Write(grille[y, x]);
+        }
+        Console.WriteLine();
+    }
+}</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">// Un bonhomme dans une grille de 11 x 7
+char[,] grille = CreerGrille(11, 7, '.');
+DessinerPoint(grille, 3, 1, 'O');      // les yeux
+DessinerPoint(grille, 7, 1, 'O');
+DessinerPoint(grille, 5, 3, '^');      // le nez
+for (int x = 2; x &lt;= 8; x++)           // la bouche
+{
+    DessinerPoint(grille, x, 5, '_');
+}
+DessinerPoint(grille, 50, 50, '#');    // hors de la grille : ignoré, pas de plantage
+AfficherGrille(grille);</code></pre>
+<pre class="console"><code>...........
+...O...O...
+...........
+.....^.....
+...........
+.._______..
+...........</code></pre>
     </details>
   </section>
 </article>
@@ -19112,6 +19628,818 @@ for (int i = 0; i &lt; historique.Count; i++)
     Console.WriteLine($"{i + 1}. {historique[i]}");
 }</code></pre>
     </details>
+  </section>
+</article>
+
+
+<!-- ===== 65-exercices-2.html ===== -->
+<!-- =====================================================================
+     EXERCICES CORRIGÉS (suite) : sapin, abonnement, fonctions, boucles for
+     Tout le code de cette page a été compilé (.NET 8, 0 avertissement)
+     et exécuté : les sorties console sont les vraies sorties.
+     ===================================================================== -->
+
+<!-- ============================ SAPIN DE NOËL ============================ -->
+<article class="chapter" id="ex-sapin" data-group="Exercices corrigés" data-title="Sapin de Noël (3 modes)" data-icon="🎄">
+  <p class="lead">Dessiner un sapin dans la console avec des boucles <code>for</code> imbriquées, laisser l'utilisateur choisir la hauteur (au hasard ou à la main) et le mode (normal, tronc proportionnel, boules de Noël), puis proposer de rejouer. C'est l'exercice parfait pour apprendre à <strong>découper en fonctions</strong>.</p>
+
+  <section class="topic" id="ex-sapin-enonce" data-tags="exercice sapin noël noel dessin étoiles boucle for imbriquée hauteur tronc boules mode énoncé enonce consigne">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Affiche un titre « Exo 1 : Sapin de Noël » encadré de <code>=</code>.</li>
+      <li>Demande le <strong>mode</strong> : <kbd>n</kbd> normal, <kbd>t</kbd> tronc proportionnel, <kbd>b</kbd> boules de Noël. Toute autre saisie est refusée.</li>
+      <li>Demande comment choisir la <strong>hauteur</strong> : <kbd>r</kbd> au hasard, <kbd>m</kbd> manuelle (entre 3 et 20).</li>
+      <li>Dessine le sapin : la pointe <code>^</code>, puis des lignes <code>/</code> à gauche, <code>|</code> au centre, <code>\</code> à droite. En mode <em>normal</em>, le tronc fait 1 caractère ; en mode <em>tronc</em>, il est proportionnel à la hauteur ; en mode <em>boules</em>, des <code>o</code> de couleur apparaissent au hasard dans le feuillage.</li>
+      <li>Demande « Voulez-vous rejouer ? (o/n) ».</li>
+    </ol>
+    <h3>Exemple d'exécution</h3>
+<pre class="console"><code>Votre mode : t
+Hauteur : r = au hasard, m = manuelle : m
+Hauteur du sapin (3 à 20) : 12
+
+           ^
+          /|\
+         //|\\
+        ///|\\\
+       ////|\\\\
+      /////|\\\\\
+     //////|\\\\\\
+    ///////|\\\\\\\
+   ////////|\\\\\\\\
+  /////////|\\\\\\\\\
+ //////////|\\\\\\\\\\
+///////////|\\\\\\\\\\\
+         |||||
+         |||||
+         |||||</code></pre>
+  </section>
+
+  <section class="topic" id="ex-sapin-analyse" data-tags="analyse méthode sapin ligne espaces formule hauteur - ligne 2n-1 centre colonne découper fonctions">
+    <h2>Analyse / méthode</h2>
+    <p>Avant de coder, on regarde <strong>une ligne</strong> du sapin et on compte. Pour un sapin de hauteur <code>h</code>, la ligne n° <code>ligne</code> (de 1 à h) contient :</p>
+    <table>
+      <tr><th>Morceau</th><th>Combien ?</th><th>Exemple h = 5, ligne 3</th></tr>
+      <tr><td>espaces</td><td><code>h - ligne</code></td><td>2 espaces</td></tr>
+      <tr><td><code>/</code></td><td><code>ligne - 1</code></td><td><code>//</code></td></tr>
+      <tr><td>centre</td><td>1 (<code>^</code> sur la ligne 1, sinon <code>|</code>)</td><td><code>|</code></td></tr>
+      <tr><td><code>\</code></td><td><code>ligne - 1</code></td><td><code>\\</code></td></tr>
+    </table>
+    <p>Le centre du sapin est donc toujours dans la colonne n° <code>h - 1</code> (en comptant depuis 0). Pour centrer un tronc de largeur <code>L</code> (impaire), il faut <code>h - 1 - L / 2</code> espaces devant.</p>
+    <table>
+      <tr><th>Fonction</th><th>Rôle</th></tr>
+      <tr><td><code>AfficherTitre(numero, nom)</code></td><td>titre encadré, le cadre suit la longueur du texte</td></tr>
+      <tr><td><code>GetCharChoiceFromUser(question, "ntb")</code></td><td>UNE lettre parmi une liste (remplace tes 2 fonctions presque identiques)</td></tr>
+      <tr><td><code>GetIntBetweenFromUser</code></td><td>la hauteur entre 3 et 20</td></tr>
+      <tr><td><code>AfficherFeuillage(hauteur, avecBoules)</code></td><td>le triangle (commun aux 3 modes)</td></tr>
+      <tr><td><code>AfficherBranche(branche, avecBoules)</code></td><td>un <code>/</code> ou <code>\</code>, ou parfois une boule</td></tr>
+      <tr><td><code>AfficherTronc(hauteur, largeur, lignes)</code></td><td>le tronc centré</td></tr>
+      <tr><td><code>LargeurTronc</code> / <code>HauteurTronc</code></td><td>les proportions du tronc</td></tr>
+    </table>
+    <div class="box tip">Les fonctions réutilisables pour dessiner (sapin, pyramide, losange, barrière, damier…) sont regroupées dans la bibliothèque : <a href="#lib-dessin">Dessin dans la console</a>.</div>
+  </section>
+
+  <section class="topic" id="ex-sapin-eleve" data-tags="code élève eleve critique erreurs sapin SeparationExo new Random duplication GetCharFromUserMN rdm.Next 20 exclu">
+    <h2>Ton code : ce qui marche et ce qu'on peut améliorer</h2>
+    <p>Ton programme <strong>compile sans avertissement</strong> et le sapin est bien dessiné (tronc centré compris). Bravo ! Voici quand même ce qu'un prof relèverait :</p>
+    <h3>1. Le cadre du titre a une formule « magique »</h3>
+<pre class="bad"><code class="cs">for (int i = 0; i &lt; nom.Length + id + 6 + 7; i++)   // pourquoi + id ? pourquoi 6 + 7 ?</code></pre>
+    <p>Ça tombe juste avec <code>id = 1</code>, mais <code>id</code> est le <em>numéro</em>, pas son nombre de chiffres. Avec l'exo 12 « Barrière » :</p>
+<pre class="console"><code>===================
+===  1 : Sapin  ===
+===================
+=================================
+===  12 : Barrière  ===
+=================================</code></pre>
+<pre class="good"><code class="cs">string texte = $"===  Exo {numero} : {nom}  ===";
+string ligne = new string('=', texte.Length);   // la largeur suit le texte, toujours juste</code></pre>
+    <h3>2. Deux fonctions presque identiques</h3>
+    <p><code>GetCharFromUserMN</code> (2 lettres) et <code>GetCharFromUser</code> (3 lettres) font la même chose. Et le message d'erreur de la 2<sup>e</sup> n'affiche que 2 lettres sur 3. Une seule fonction suffit si on passe les lettres autorisées dans un <code>string</code> : <code>GetCharChoiceFromUser(question, "ntb")</code> avec <code>choixPossibles.Contains(saisie[0])</code>. Elle accepte aussi <kbd>N</kbd> majuscule grâce à <code>ToLower()</code>.</p>
+    <h3>3. Le hasard</h3>
+<pre class="bad"><code class="cs">Random rdm = new Random();
+nb = rdm.Next(3, 20);       // 20 n'est JAMAIS tiré, et 3 / 20 sont écrits en dur</code></pre>
+    <p>Dans <code>Next(min, max)</code>, <code>max</code> est <strong>exclu</strong>. On écrit <code>Random.Shared.Next(HAUTEUR_MIN, HAUTEUR_MAX + 1)</code> avec des <a href="#variables-const">constantes</a>, au lieu d'un tableau <code>hauteurMinMax</code>. Voir <a href="#nombres-random-shared">Random.Shared</a>.</p>
+    <h3>4. Du code copié-collé</h3>
+    <p><code>AfficherSapinSimple</code> et <code>AfficherSapinTroncProportionnel</code> contiennent la même boucle du feuillage. On la met dans <strong>une</strong> fonction <code>AfficherFeuillage</code> et seul le tronc change. Du coup le mode <kbd>b</kbd> (« NON DISPONIBLE ») devient facile : un paramètre <code>avecBoules</code> en plus.</p>
+    <h3>5. Petits détails</h3>
+    <ul>
+      <li>Le <code>else</code> de <code>DefinirLaHauteur</code> ne peut jamais arriver (la saisie est déjà vérifiée) : du code mort.</li>
+      <li><code>Console.WriteLine(" ")</code> ajoute un espace invisible en fin de ligne : <code>Console.WriteLine()</code> suffit.</li>
+      <li>Noms : <code>userChoix</code> → <code>choixHauteur</code> (camelCase et en français), <code>carateresSapin</code> (faute de frappe), <code>Start</code> → <code>AfficherTitre</code> (le nom dit ce que fait la fonction).</li>
+      <li>Fautes dans les messages : « votre mode », « Choisissez », « s'est produite », « Désolé ». Un correcteur lit aussi ça !</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex-sapin-corrige" data-tags="corrigé corrige solution complet sapin AfficherFeuillage AfficherTronc AfficherBranche GetCharChoiceFromUser switch boules couleur">
+    <h2>Corrigé complet</h2>
+    <p>Un seul <code>Program.cs</code>. Le programme principal est en haut et se lit comme une recette ; les fonctions sont en dessous, rangées par thème.</p>
+<pre class="good"><code class="cs">// ===== Exo 1 : Sapin de Noël =====
+
+// ---------- Constantes ----------
+const int HAUTEUR_MIN = 3;
+const int HAUTEUR_MAX = 20;
+
+// ---------- Programme principal ----------
+bool rejouer;
+do
+{
+    Console.Clear();
+    AfficherTitre(1, "Sapin de Noël");
+
+    EcrireCouleur("n = normal   t = tronc proportionnel   b = boules de Noël", ConsoleColor.DarkGreen);
+    char mode = GetCharChoiceFromUser("Votre mode : ", "ntb");
+    char choixHauteur = GetCharChoiceFromUser("Hauteur : r = au hasard, m = manuelle : ", "rm");
+
+    int hauteur;
+    if (choixHauteur == 'r')
+    {
+        // Next(min, max) : max est EXCLU, donc + 1 pour pouvoir tirer 20
+        hauteur = Random.Shared.Next(HAUTEUR_MIN, HAUTEUR_MAX + 1);
+        Console.WriteLine($"Hauteur tirée au hasard : {hauteur}");
+    }
+    else
+    {
+        hauteur = GetIntBetweenFromUser($"Hauteur du sapin ({HAUTEUR_MIN} à {HAUTEUR_MAX}) : ", HAUTEUR_MIN, HAUTEUR_MAX);
+    }
+    Console.WriteLine();
+
+    switch (mode)
+    {
+        case 'n':
+            AfficherFeuillage(hauteur, false);
+            AfficherTronc(hauteur, 1, 1);
+            break;
+        case 't':
+            AfficherFeuillage(hauteur, false);
+            AfficherTronc(hauteur, LargeurTronc(hauteur), HauteurTronc(hauteur));
+            break;
+        case 'b':
+            AfficherFeuillage(hauteur, true);
+            AfficherTronc(hauteur, LargeurTronc(hauteur), HauteurTronc(hauteur));
+            break;
+    }
+    Console.WriteLine();
+
+    rejouer = GetYesNoFromUser("Voulez-vous rejouer ? (o/n)");
+} while (rejouer);
+
+EcrireCouleur("Merci d'avoir joué, au revoir !", ConsoleColor.Green);
+
+
+// ---------- Dessin du sapin ----------
+
+// Feuillage : la ligne n° « ligne » a (hauteur - ligne) espaces,
+// puis (ligne - 1) « / », le centre, puis (ligne - 1) « \ ».
+void AfficherFeuillage(int hauteur, bool avecBoules)
+{
+    for (int ligne = 1; ligne &lt;= hauteur; ligne++)
+    {
+        Console.Write(new string(' ', hauteur - ligne));
+
+        for (int i = 1; i &lt; ligne; i++)
+        {
+            AfficherBranche('/', avecBoules);
+        }
+
+        if (ligne == 1)
+        {
+            Console.Write('^');   // la pointe
+        }
+        else
+        {
+            Console.Write('|');   // le centre
+        }
+
+        for (int i = 1; i &lt; ligne; i++)
+        {
+            AfficherBranche('\\', avecBoules);   // '\\' = UN seul caractère \
+        }
+        Console.WriteLine();
+    }
+}
+
+// Affiche une branche, ou parfois une boule de couleur (1 chance sur 5)
+void AfficherBranche(char branche, bool avecBoules)
+{
+    if (avecBoules &amp;&amp; Random.Shared.Next(5) == 0)
+    {
+        ConsoleColor[] couleurs = { ConsoleColor.Red, ConsoleColor.Yellow, ConsoleColor.Cyan };
+        Console.ForegroundColor = couleurs[Random.Shared.Next(couleurs.Length)];
+        Console.Write('o');
+        Console.ResetColor();
+    }
+    else
+    {
+        Console.Write(branche);
+    }
+}
+
+// Tronc centré sous le sapin. La colonne du centre est la n° (hauteur - 1).
+void AfficherTronc(int hauteur, int largeur, int lignes)
+{
+    int marge = hauteur - 1 - largeur / 2;
+    for (int i = 0; i &lt; lignes; i++)
+    {
+        Console.WriteLine(new string(' ', marge) + new string('|', largeur));
+    }
+}
+
+// Largeur du tronc : environ 1/3 de la hauteur, toujours impaire (pour être centrée)
+int LargeurTronc(int hauteur)
+{
+    int largeur = hauteur / 3;
+    if (largeur % 2 == 0)
+    {
+        largeur++;
+    }
+    return largeur;
+}
+
+// Hauteur du tronc : environ 1/4 de la hauteur, au moins 1 ligne
+int HauteurTronc(int hauteur)
+{
+    return Math.Max(1, hauteur / 4);
+}
+
+
+// ---------- Affichage ----------
+
+void AfficherTitre(int numero, string nom)
+{
+    string texte = $"===  Exo {numero} : {nom}  ===";
+    string ligne = new string('=', texte.Length);   // la largeur suit le texte
+    Console.WriteLine(ligne);
+    Console.WriteLine(texte);
+    Console.WriteLine(ligne);
+    Console.WriteLine();
+}
+
+void EcrireCouleur(string texte, ConsoleColor couleur)
+{
+    Console.ForegroundColor = couleur;
+    Console.WriteLine(texte);
+    Console.ResetColor(); // TRÈS important, sinon tout reste en couleur !
+}
+
+
+// ---------- Saisies ----------
+
+// Demande UNE lettre parmi celles de « choixPossibles » (ex. "ntb")
+char GetCharChoiceFromUser(string question, string choixPossibles)
+{
+    Console.Write(question);
+    string saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+    while (saisie.Length != 1 || !choixPossibles.Contains(saisie[0]))
+    {
+        EcrireCouleur($"Entrez une seule lettre parmi : {choixPossibles}", ConsoleColor.Red);
+        Console.Write(question);
+        saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+    }
+    return saisie[0];
+}
+
+// Demande un entier entre min et max (bornes incluses)
+int GetIntBetweenFromUser(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre &lt; min || nombre &gt; max)
+    {
+        EcrireCouleur($"Erreur : entrez un nombre entre {min} et {max}.", ConsoleColor.Red);
+        Console.Write(question);
+    }
+    return nombre;
+}
+
+// Question oui/non : true pour oui, false pour non
+bool GetYesNoFromUser(string question)
+{
+    while (true)
+    {
+        EcrireCouleur(question, ConsoleColor.Yellow);
+        string reponse = (Console.ReadLine() ?? "").Trim().ToLower();
+        if (reponse == "o" || reponse == "oui")
+        {
+            return true;
+        }
+        if (reponse == "n" || reponse == "non")
+        {
+            return false;
+        }
+        EcrireCouleur("Répondez par o (oui) ou n (non).", ConsoleColor.Red);
+    }
+}</code></pre>
+    <h3>Exécution (les 3 modes)</h3>
+<pre class="console"><code>===============================
+===  Exo 1 : Sapin de Noël  ===
+===============================
+
+n = normal   t = tronc proportionnel   b = boules de Noël
+Votre mode : x
+Entrez une seule lettre parmi : ntb
+Votre mode : n
+Hauteur : r = au hasard, m = manuelle : m
+Hauteur du sapin (3 à 20) : 5
+
+    ^
+   /|\
+  //|\\
+ ///|\\\
+////|\\\\
+    |
+
+Voulez-vous rejouer ? (o/n)
+o
+===============================
+===  Exo 1 : Sapin de Noël  ===
+===============================
+
+n = normal   t = tronc proportionnel   b = boules de Noël
+Votre mode : t
+Hauteur : r = au hasard, m = manuelle : m
+Hauteur du sapin (3 à 20) : 12
+
+           ^
+          /|\
+         //|\\
+        ///|\\\
+       ////|\\\\
+      /////|\\\\\
+     //////|\\\\\\
+    ///////|\\\\\\\
+   ////////|\\\\\\\\
+  /////////|\\\\\\\\\
+ //////////|\\\\\\\\\\
+///////////|\\\\\\\\\\\
+         |||||
+         |||||
+         |||||
+
+Voulez-vous rejouer ? (o/n)
+o
+===============================
+===  Exo 1 : Sapin de Noël  ===
+===============================
+
+n = normal   t = tronc proportionnel   b = boules de Noël
+Votre mode : b
+Hauteur : r = au hasard, m = manuelle : m
+Hauteur du sapin (3 à 20) : 9
+
+        ^
+       /|o
+      //|o\
+     o/o|\\\
+    /oo/|\o\\
+   //o//|o\\\\
+  /o////|\\\\\\
+ ///////|\\o\\\\
+oo/////o|\\\\\\\\
+       |||
+       |||
+
+Voulez-vous rejouer ? (o/n)
+n
+Merci d'avoir joué, au revoir !</code></pre>
+    <div class="box info">Dans la vraie console, les <code>o</code> du mode <kbd>b</kbd> sont en rouge, jaune ou cyan, et leur place change à chaque fois (hasard). Les <code>Console.Clear()</code> effacent l'écran entre deux parties.</div>
+  </section>
+
+  <section class="topic" id="ex-sapin-plus-loin" data-tags="aller plus loin variante étoile guirlande neige plusieurs étages sapin">
+    <h2>Pour aller plus loin</h2>
+    <ul>
+      <li>Une <strong>étoile</strong> jaune <code>*</code> à la place du <code>^</code> (utilise <a href="#lib-ecrire-couleur">EcrireCouleur</a> sans retour à la ligne).</li>
+      <li>Un sapin à <strong>plusieurs étages</strong> : appelle le feuillage 3 fois avec des hauteurs croissantes.</li>
+      <li>Une <strong>forêt</strong> : demande combien de sapins et dessine-les les uns sous les autres avec des hauteurs au hasard.</li>
+    </ul>
+  </section>
+</article>
+
+<!-- ============================ ABONNEMENT ============================ -->
+<article class="chapter" id="ex-abonnement" data-group="Exercices corrigés" data-title="Abonnement à la salle de sport" data-icon="🏋️">
+  <p class="lead">Calculer le prix d'un abonnement selon l'âge et la durée, avec des rabais qui s'additionnent, et proposer de recommencer. Un exercice typique de test : saisies sécurisées, conditions, constantes et format monétaire.</p>
+
+  <section class="topic" id="ex-abonnement-enonce" data-tags="exercice abonnement salle de sport fitness prix mois rabais âge age jeune senior 18 65 12 mois énoncé enonce consigne">
+    <h2>Énoncé</h2>
+    <ul>
+      <li>Un mois coûte <strong>40 CHF</strong>.</li>
+      <li>Moins de 18 ans ou 65 ans et plus : <strong>−10 CHF</strong> par mois.</li>
+      <li>Abonnement de 12 mois ou plus : <strong>−5 CHF</strong> par mois (cumulable avec le rabais d'âge).</li>
+      <li>Demande l'âge et le nombre de mois, affiche le prix par mois et le prix total, puis propose de calculer un autre abonnement.</li>
+    </ul>
+    <table>
+      <tr><th>Âge</th><th>Mois</th><th>Prix / mois</th><th>Total</th></tr>
+      <tr><td>30</td><td>6</td><td>40 CHF</td><td>240 CHF</td></tr>
+      <tr><td>16</td><td>12</td><td>25 CHF</td><td>300 CHF</td></tr>
+      <tr><td>70</td><td>6</td><td>30 CHF</td><td>180 CHF</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex-abonnement-eleve" data-tags="code élève eleve critique erreurs abonnement âge négatif 0 mois Oui majuscule CS8600 null write using">
+    <h2>Ton code : ce qui marche et ce qu'on peut améliorer</h2>
+    <p>Le calcul est juste et la boucle « autre abonnement ? » est une bonne idée. Mais en testant des saisies « bizarres », on trouve des problèmes :</p>
+<pre class="console"><code>Entrez-votre âge :
+-5
+Entrez le nombre de mois souhaités
+
+0
+Un instant SVP, nous calculons le prix de voter abonnement...
+
+Le prix total de votre abonnement des de : 0 CHF
+
+Voulez-vous calculer un autre abonnement ? (oui/non)
+Oui
+
+=======================================================================================
+Merci d'avoir utiliser notre calculateur d'abonnement, a bientôt à la salle de sport !
+=======================================================================================</code></pre>
+    <ol>
+      <li><strong>Âge −5 et 0 mois acceptés</strong> → « 0 CHF ». <code>GetNumberFromUser</code> vérifie seulement que c'est un nombre : il faut des bornes (<a href="#lib-get-int-between">GetIntBetweenFromUser</a>).</li>
+      <li><strong>« Oui » quitte le programme</strong> : seuls <code>"oui"</code> et <code>"OUI"</code> sont testés. Avec <code>.Trim().ToLower()</code>, toutes les variantes marchent (<a href="#lib-get-yes-no">GetYesNoFromUser</a>).</li>
+      <li><strong>Avertissement CS8600</strong> sur <code>string demande = Console.ReadLine();</code> → écrire <code>Console.ReadLine() ?? ""</code>.</li>
+      <li><code>using System.Runtime.InteropServices;</code> ne sert à rien : à supprimer.</li>
+      <li>La fonction <code>write</code> ne fait que renommer <code>Console.WriteLine</code> (et un nom de fonction commence par une majuscule) : elle n'apporte rien, autant écrire <code>Console.WriteLine</code>.</li>
+      <li>Les prix <code>40</code>, <code>10</code>, <code>5</code>, <code>12</code> sont « en dur » dans le code : des <a href="#variables-const">constantes</a> en haut du programme sont plus faciles à changer.</li>
+      <li>Un prix s'affiche avec 2 décimales : <code>{prixTotal:F2}</code> (<a href="#strings-formats">formats</a>). Et attention aux fautes : « votre », « est de », « utilisé ».</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-abonnement-corrige" data-tags="corrigé corrige solution complet abonnement CalculerPrixMensuel constantes const F2 GetIntBetweenFromUser GetYesNoFromUser do while">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">// ===== Calcul d'un abonnement à la salle de sport =====
+
+// ---------- Constantes (les tarifs, faciles à changer) ----------
+const double PRIX_MENSUEL = 40.0;
+const double RABAIS_AGE = 10.0;      // moins de 18 ans ou 65 ans et plus
+const double RABAIS_DUREE = 5.0;     // 12 mois ou plus
+const int MOIS_RABAIS = 12;
+
+// ---------- Programme principal ----------
+bool continuer;
+do
+{
+    Console.WriteLine("=== ABONNEMENT SALLE DE SPORT ===");
+    int age = GetIntBetweenFromUser("Votre âge : ", 1, 120);
+    int nbMois = GetIntBetweenFromUser("Nombre de mois (1 à 36) : ", 1, 36);
+
+    double prixMensuel = CalculerPrixMensuel(age, nbMois);
+    double prixTotal = prixMensuel * nbMois;
+
+    Console.WriteLine();
+    Console.WriteLine($"Prix par mois : {prixMensuel:F2} CHF");
+    Console.WriteLine($"Prix total    : {prixTotal:F2} CHF ({nbMois} mois)");
+    Console.WriteLine();
+
+    continuer = GetYesNoFromUser("Calculer un autre abonnement ? (o/n) : ");
+    Console.WriteLine();
+} while (continuer);
+
+Console.WriteLine("Merci d'avoir utilisé notre calculateur, à bientôt à la salle de sport !");
+
+
+// ---------- Fonctions ----------
+
+// Calcule le prix d'un mois selon l'âge et la durée (les rabais s'additionnent)
+double CalculerPrixMensuel(int age, int nbMois)
+{
+    double prix = PRIX_MENSUEL;
+
+    if (age &lt; 18 || age &gt;= 65)
+    {
+        prix -= RABAIS_AGE;
+        Console.WriteLine($"Rabais âge : -{RABAIS_AGE} CHF par mois");
+    }
+    if (nbMois &gt;= MOIS_RABAIS)
+    {
+        prix -= RABAIS_DUREE;
+        Console.WriteLine($"Rabais {MOIS_RABAIS} mois et plus : -{RABAIS_DUREE} CHF par mois");
+    }
+    return prix;
+}
+
+// Demande un entier entre min et max (bornes incluses)
+int GetIntBetweenFromUser(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre &lt; min || nombre &gt; max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write($"Nombre entre {min} et {max}, recommencez : ");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+// Question oui/non, insensible aux majuscules : "Oui", "OUI", "o"…
+bool GetYesNoFromUser(string question)
+{
+    while (true)
+    {
+        Console.Write(question);
+        string reponse = (Console.ReadLine() ?? "").Trim().ToLower();
+        if (reponse == "o" || reponse == "oui")
+        {
+            return true;
+        }
+        if (reponse == "n" || reponse == "non")
+        {
+            return false;
+        }
+        Console.WriteLine("Répondez par o (oui) ou n (non).");
+    }
+}</code></pre>
+<pre class="console"><code>=== ABONNEMENT SALLE DE SPORT ===
+Votre âge : abc
+Nombre entre 1 et 120, recommencez : 16
+Nombre de mois (1 à 36) : 0
+Nombre entre 1 et 36, recommencez : 12
+Rabais âge : -10 CHF par mois
+Rabais 12 mois et plus : -5 CHF par mois
+
+Prix par mois : 25,00 CHF
+Prix total    : 300,00 CHF (12 mois)
+
+Calculer un autre abonnement ? (o/n) : Oui
+
+=== ABONNEMENT SALLE DE SPORT ===
+Votre âge : 70
+Nombre de mois (1 à 36) : 6
+Rabais âge : -10 CHF par mois
+
+Prix par mois : 30,00 CHF
+Prix total    : 180,00 CHF (6 mois)
+
+Calculer un autre abonnement ? (o/n) : n
+
+Merci d'avoir utilisé notre calculateur, à bientôt à la salle de sport !</code></pre>
+    <div class="box tip">La boucle est un <code>do … while</code> : on calcule <strong>au moins une fois</strong>, puis on demande. Plus besoin d'initialiser <code>continuer = true</code> avant la boucle. Voir <a href="#boucles-while-do-while">do…while</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ FONCTIONS (ROLEX) ============================ -->
+<article class="chapter" id="ex-fonctions-rolex" data-group="Exercices corrigés" data-title="Exercices fonctions (série Rolex)" data-icon="⌚">
+  <p class="lead">Cinq petits exercices pour maîtriser les <a href="#fonctions">fonctions</a> : sans paramètre, avec paramètre(s), avec une valeur de retour, et avec un <code>bool</code>.</p>
+
+  <section class="topic" id="ex-fonctions-rolex-enonce" data-tags="exercice fonctions Rolex DireBonjour DireBonjourA Carre Multiplier EstMajeur paramètre retour énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li><code>DireBonjour()</code> affiche « Bonjour tout le monde ! ».</li>
+      <li><code>DireBonjourA(prenom)</code> dit bonjour à la personne. Appelle-la pour 3 prénoms.</li>
+      <li><code>Carre(nombre)</code> <strong>retourne</strong> le carré. Affiche le carré de 8.</li>
+      <li><code>Multiplier(a, b)</code> retourne le produit. Affiche 4 × 7.</li>
+      <li><code>EstMajeur(age)</code> retourne <code>true</code> si la personne est majeure (18 ans en Suisse).</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-fonctions-rolex-eleve" data-tags="code élève eleve critique EstMajeur > >= 18 majeur WriteLine dans fonction bool résultat ignoré">
+    <h2>Ton code : le piège de l'exercice 5</h2>
+    <p>Les exercices 1 à 4 sont justes. Pour le 5, testons la valeur limite <strong>18</strong> :</p>
+<pre class="bad"><code class="cs">bool estMajeur = EstMajeur(18);
+Console.WriteLine(estMajeur);
+
+bool EstMajeur(int age)
+{
+    if (age &gt; 18)
+    {
+        Console.WriteLine("il est majeur");
+        return true;
+    }
+    else
+    {
+        Console.WriteLine("il est petit");
+        return false;
+    }
+}</code></pre>
+<pre class="console"><code>il est petit
+False</code></pre>
+    <ol>
+      <li><strong>À 18 ans on est majeur</strong> : il faut <code>&gt;=</code> et pas <code>&gt;</code>. Teste toujours la valeur limite ! (<a href="#operateurs-comparaison">comparaisons</a>)</li>
+      <li>Une fonction qui <strong>retourne</strong> un <code>bool</code> ne devrait pas afficher : c'est l'appelant qui décide quoi faire du résultat (l'afficher, s'en servir dans un <code>if</code>…). Sinon, impossible de l'utiliser « en silence ».</li>
+      <li>Le <code>if … return true; else return false;</code> peut s'écrire en une ligne : <code>return age &gt;= 18;</code> (la comparaison est déjà un <code>bool</code>).</li>
+      <li>Ex. 3 et 4 : la variable <code>result</code> n'est pas fausse, mais <code>return nombre * nombre;</code> suffit. Et un nom clair (<code>Multiplier</code> plutôt que <code>Multi</code>) aide à relire.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-fonctions-rolex-corrige" data-tags="corrigé corrige solution complet fonctions DireBonjour Carre Multiplier EstMajeur foreach">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">// ===== Exercices fonctions (série Rolex) =====
+
+// 1. Fonction sans paramètre et sans retour
+DireBonjour();
+
+// 2. Fonction avec un paramètre
+DireBonjourA("Léon");
+DireBonjourA("Sara");
+DireBonjourA("Arthur");
+
+// 3. Fonction qui RETOURNE un résultat
+int nbCarre = Carre(8);
+Console.WriteLine($"Le carré de 8 est {nbCarre}");
+
+// 4. Deux paramètres
+Console.WriteLine($"4 x 7 = {Multiplier(4, 7)}");
+
+// 5. Fonction qui retourne un bool : c'est l'APPELANT qui affiche
+int[] ages = { 12, 18, 24 };
+foreach (int age in ages)
+{
+    if (EstMajeur(age))
+    {
+        Console.WriteLine($"{age} ans : majeur");
+    }
+    else
+    {
+        Console.WriteLine($"{age} ans : mineur");
+    }
+}
+
+
+void DireBonjour()
+{
+    Console.WriteLine("Bonjour tout le monde !");
+}
+
+void DireBonjourA(string prenom)
+{
+    Console.WriteLine($"Bonjour {prenom} !");
+}
+
+int Carre(int nombre)
+{
+    return nombre * nombre;
+}
+
+int Multiplier(int a, int b)
+{
+    return a * b;
+}
+
+// 18 ans = majeur en Suisse, donc &gt;= (et pas &gt;)
+bool EstMajeur(int age)
+{
+    return age &gt;= 18;
+}</code></pre>
+<pre class="console"><code>Bonjour tout le monde !
+Bonjour Léon !
+Bonjour Sara !
+Bonjour Arthur !
+Le carré de 8 est 64
+4 x 7 = 28
+12 ans : mineur
+18 ans : majeur
+24 ans : majeur</code></pre>
+  </section>
+</article>
+
+<!-- ============================ BOUCLES FOR ============================ -->
+<article class="chapter" id="ex-boucles-for" data-group="Exercices corrigés" data-title="Exercices boucles for (8 exos)" data-icon="🔁">
+  <p class="lead">Huit exercices progressifs sur la <a href="#boucles-for">boucle for</a> : compter, compter à rebours, avancer de 2, additionner, table de multiplication, parcourir un tableau, <code>break</code>/<code>continue</code> et boucles imbriquées.</p>
+
+  <section class="topic" id="ex-boucles-for-enonce" data-tags="exercice boucle for compter rebours pairs somme 1 à 100 table multiplication tableau notes break continue imbriquées énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Affiche les nombres de 0 à 10.</li>
+      <li>Compte à rebours de 10 à 0, puis « Décollage ! ».</li>
+      <li>Affiche les nombres pairs de 0 à 20.</li>
+      <li>Calcule la somme 1 + 2 + … + 100.</li>
+      <li>Demande un nombre et affiche sa table de multiplication (1 à 10).</li>
+      <li>Affiche chaque note du tableau <code>{ 12, 8, 15, 6, 18 }</code> avec son index.</li>
+      <li>De 1 à 20 : arrête-toi à 15 (<code>break</code>) et saute les multiples de 3 (<code>continue</code>).</li>
+      <li>Affiche une table de multiplication 5 × 5 (deux boucles imbriquées).</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-boucles-for-eleve" data-tags="code élève eleve critique boucle for somme afficher dans la boucle i < 22 i <= 4 Length alignement">
+    <h2>Ton code : les points à corriger</h2>
+    <p>Tout fonctionne ! Quelques réflexes à prendre :</p>
+    <h3>Exo 4 : on affiche la somme APRÈS la boucle</h3>
+<pre class="bad"><code class="cs">for (int i = 0; i &lt;= 100; i = i + 1)
+{
+    total = total + i;
+    Console.WriteLine(total);   // affiche 101 lignes : 0, 1, 3, 6, 10…
+}</code></pre>
+    <p>Le <code>WriteLine</code> doit être <strong>après</strong> l'accolade fermante : on additionne dans la boucle, on affiche une seule fois à la fin (<a href="#algos-classiques-accumulateur">accumulateur</a>). Et <code>total += i;</code> / <code>i++</code> sont plus courts.</p>
+    <h3>Exo 6 : jamais de taille « en dur »</h3>
+<pre class="bad"><code class="cs">for (int i = 0; i &lt;= 4; i++)        // si on ajoute une note, elle est oubliée</code></pre>
+<pre class="good"><code class="cs">for (int i = 0; i &lt; notes.Length; i++)   // marche quelle que soit la taille</code></pre>
+    <p>Voir <a href="#boucles-for-piege-length">le piège de Length</a>.</p>
+    <h3>Les bornes « bizarres »</h3>
+    <p><code>i &lt; 11</code> et <code>i &lt; 22</code> marchent, mais <code>i &lt;= 10</code> et <code>i &lt;= 20</code> disent directement « jusqu'à 10 » et « jusqu'à 20 » : le code se lit mieux.</p>
+    <h3>Exo 8 : aligner les colonnes</h3>
+    <p>Avec <code>Console.Write($"{i * j} ")</code>, les colonnes se décalent dès qu'un nombre a 2 chiffres. Le format <code>{valeur,4}</code> réserve 4 caractères et aligne à droite.</p>
+  </section>
+
+  <section class="topic" id="ex-boucles-for-corrige" data-tags="corrigé corrige solution complet boucles for 8 exercices somme 5050 table multiplication alignement ,4 break continue">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">// ===== Exercices boucles for =====
+
+// 1. Compter de 0 à 10
+for (int i = 0; i &lt;= 10; i++)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+// 2. Compte à rebours
+for (int i = 10; i &gt;= 0; i--)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine("Décollage !");
+
+// 3. Les nombres pairs de 0 à 20 (on avance de 2)
+for (int i = 0; i &lt;= 20; i += 2)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+// 4. Somme de 1 à 100 : on additionne DANS la boucle, on affiche APRÈS
+int total = 0;
+for (int i = 1; i &lt;= 100; i++)
+{
+    total += i;
+}
+Console.WriteLine($"Somme de 1 à 100 = {total}");
+
+// 5. Table de multiplication d'un nombre choisi
+int nombre = GetIntFromUser("Table de multiplication de : ");
+for (int i = 1; i &lt;= 10; i++)
+{
+    Console.WriteLine($"{nombre} x {i,2} = {nombre * i,3}");
+}
+
+// 6. Parcourir un tableau : notes.Length au lieu de 4 écrit « en dur »
+int[] notes = { 12, 8, 15, 6, 18 };
+for (int i = 0; i &lt; notes.Length; i++)
+{
+    Console.WriteLine($"Note à l'index {i} : {notes[i]}");
+}
+
+// 7. break et continue : on s'arrête à 15, on saute les multiples de 3
+for (int i = 1; i &lt;= 20; i++)
+{
+    if (i == 15)
+    {
+        break;      // sort de la boucle
+    }
+    if (i % 3 == 0)
+    {
+        continue;   // passe directement au tour suivant
+    }
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+// 8. Boucles imbriquées : table de 5 x 5 bien alignée
+for (int ligne = 1; ligne &lt;= 5; ligne++)
+{
+    for (int colonne = 1; colonne &lt;= 5; colonne++)
+    {
+        Console.Write($"{ligne * colonne,4}");   // ,4 = sur 4 caractères, aligné à droite
+    }
+    Console.WriteLine();
+}
+
+
+int GetIntFromUser(string question)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.Write("Ce n'est pas un nombre valide, réessayez : ");
+    }
+    return nombre;
+}</code></pre>
+<pre class="console"><code>0 1 2 3 4 5 6 7 8 9 10
+10 9 8 7 6 5 4 3 2 1 0 Décollage !
+0 2 4 6 8 10 12 14 16 18 20
+Somme de 1 à 100 = 5050
+Table de multiplication de : abc
+Ce n'est pas un nombre valide, réessayez : 7
+7 x  1 =   7
+7 x  2 =  14
+7 x  3 =  21
+7 x  4 =  28
+7 x  5 =  35
+7 x  6 =  42
+7 x  7 =  49
+7 x  8 =  56
+7 x  9 =  63
+7 x 10 =  70
+Note à l'index 0 : 12
+Note à l'index 1 : 8
+Note à l'index 2 : 15
+Note à l'index 3 : 6
+Note à l'index 4 : 18
+1 2 4 5 7 8 10 11 13 14
+   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25</code></pre>
+    <div class="box tip">Tu veux dessiner des formes avec des boucles imbriquées (rectangle, triangle, pyramide, damier…) ? Tout est dans <a href="#lib-dessin">Dessin dans la console</a>.</div>
   </section>
 </article>
 

@@ -316,7 +316,7 @@ Fin du programme. Au revoir !
         <tr><td>demander un prix / nombre à virgule</td><td><a href="#lib-get-double">GetDoubleFromUser</a> · <a href="#lib-get-double-between">GetDoubleBetweenFromUser</a> · <a href="#lib-get-number-double">GetNumberDoubleFromUser</a></td></tr>
         <tr><td>demander un texte, un prénom</td><td><a href="#lib-get-string">GetStringFromUser</a> · <a href="#lib-get-string-choice">GetStringChoiceFromUser</a></td></tr>
         <tr><td>demander oui / non, rejouer ?</td><td><a href="#lib-get-yes-no">GetYesNoFromUser</a> · modèle <a href="#lib-jeux-rejouer">Rejouer</a></td></tr>
-        <tr><td>demander un caractère (opérateur…)</td><td><a href="#lib-get-char">GetCharFromUser</a></td></tr>
+        <tr><td>demander un caractère (opérateur…)</td><td><a href="#lib-get-char">GetCharFromUser</a> · <a href="#lib-get-char-choice">GetCharChoiceFromUser</a> (parmi une liste : n / t / b…)</td></tr>
         <tr><td>demander plusieurs valeurs (tableau)</td><td><a href="#lib-get-int-array">GetIntArrayFromUser</a> · <a href="#lib-get-double-array">GetDoubleArrayFromUser</a> · <a href="#lib-get-string-array">GetStringArrayFromUser</a> · <a href="#lib-get-char-array">GetCharArrayFromUser</a></td></tr>
         <tr><td>demander une liste (taille inconnue)</td><td><a href="#lib-get-int-list">GetIntListFromUser</a> · <a href="#lib-get-string-list">GetStringListFromUser</a></td></tr>
         <tr><td>demander une lettre (pendu)</td><td><a href="#lib-get-letter">GetLetterFromUser</a></td></tr>
@@ -336,6 +336,10 @@ Fin du programme. Au revoir !
         <tr><td>calculer la TVA, un rabais, arrondir</td><td><a href="#lib-calculer-tva">CalculerTVA</a> · <a href="#lib-prix-ttc-ht">PrixTTC / PrixHT</a> · <a href="#lib-appliquer-rabais">AppliquerRabais</a> · <a href="#lib-arrondir">Arrondir</a></td></tr>
         <tr><td>une calculatrice</td><td><a href="#lib-calculer">Calculer</a> · <a href="#lib-calculer-avec-verification">CalculerAvecVerification</a></td></tr>
         <tr><td>du hasard</td><td><a href="#lib-nombre-aleatoire">NombreAleatoire</a> · <a href="#lib-lancer-de">LancerDe</a> · <a href="#lib-pile-ou-face">PileOuFace</a> · <a href="#lib-chance">Chance</a> · <a href="#lib-element-aleatoire">ElementAleatoire</a></td></tr>
+        <tr><td>dessiner une ligne, un rectangle, un carré</td><td><a href="#lib-dessiner-ligne">DessinerLigne</a> · <a href="#lib-dessiner-rectangle">DessinerRectangle / Vide</a></td></tr>
+        <tr><td>dessiner un triangle, une pyramide, un losange</td><td><a href="#lib-dessin-methode">la méthode</a> · <a href="#lib-dessiner-triangle">DessinerTriangle</a> · <a href="#lib-dessiner-pyramide">DessinerPyramide</a> · <a href="#lib-dessiner-losange">DessinerLosange</a></td></tr>
+        <tr><td>dessiner un sapin, une barrière, un damier…</td><td><a href="#lib-dessiner-sapin">DessinerSapin</a> · <a href="#lib-dessiner-barriere">DessinerBarriere</a> · <a href="#lib-dessiner-damier">DessinerDamier</a> · <a href="#lib-dessiner-escalier">DessinerEscalier</a> · <a href="#lib-dessiner-cercle">DessinerCercle</a></td></tr>
+        <tr><td>dessiner librement (points dans une grille)</td><td><a href="#lib-dessin-grille">CreerGrille / DessinerPoint / AfficherGrille</a></td></tr>
         <tr><td>un jeu complet</td><td><a href="#lib-jeux-nombre-mystere">Nombre mystère</a> · <a href="#lib-jeux-shifumi">Shifumi</a> · <a href="#lib-jeux-quiz">Quiz</a> · <a href="#lib-jeux-combat">Combat</a> · <a href="#lib-jeux-pendu">Pendu</a> · <a href="#lib-jeux-des">Dés</a></td></tr>
       </tbody>
     </table>
@@ -787,6 +791,45 @@ Opérateur choisi : *
 </code></pre>
     </details>
     <div class="box warn">Ta première version faisait directement <code>Console.ReadLine()[0]</code> : si l'utilisateur appuie sur Entrée sans rien taper, le programme <strong>plante</strong> (IndexOutOfRangeException). La boucle <code>while</code> évite ça.</div>
+  </section>
+
+  <section class="topic" id="lib-get-char-choice" data-tags="getcharchoicefromuser demander lettre parmi choix mode n t b o n r m un caractère autorisé liste majuscule minuscule">
+    <h2>GetCharChoiceFromUser</h2>
+    <p class="lib-sig">char GetCharChoiceFromUser(string question, string choixPossibles)</p>
+    <p>Demande <strong>une lettre parmi une liste</strong> (par ex. <code>"ntb"</code> ou <code>"rm"</code>) et redemande tant que la saisie n'en fait pas partie. Les majuscules et les espaces autour sont acceptés. Une seule fonction pour tous les petits menus à lettres, quel que soit le nombre de choix.</p>
+<pre><code class="cs">
+// Demande UNE lettre parmi celles de « choixPossibles » (ex. "ntb").
+// Accepte aussi les majuscules (N, T, B) et ignore les espaces autour.
+char GetCharChoiceFromUser(string question, string choixPossibles)
+{
+    Console.Write(question);
+    string saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+
+    // pas exactement 1 caractère, OU caractère absent de la liste → on redemande
+    while (saisie.Length != 1 || !choixPossibles.Contains(saisie[0]))
+    {
+        Console.WriteLine($"Entrez une seule lettre parmi : {choixPossibles}");
+        Console.Write(question);
+        saisie = (Console.ReadLine() ?? "").Trim().ToLower();
+    }
+    return saisie[0];
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+char mode = GetCharChoiceFromUser("Mode (n = normal, t = tronc, b = boules) : ", "ntb");
+Console.WriteLine($"Mode choisi : {mode}");
+</code></pre>
+<pre class="console"><code>
+Mode (n = normal, t = tronc, b = boules) : x
+Entrez une seule lettre parmi : ntb
+Mode (n = normal, t = tronc, b = boules) : nt
+Entrez une seule lettre parmi : ntb
+Mode (n = normal, t = tronc, b = boules) :  T
+Mode choisi : t
+</code></pre>
+    </details>
+    <div class="box tip"><code>choixPossibles.Contains(saisie[0])</code> cherche le caractère dans le texte : c'est plus court et plus sûr que <code>saisie[0] != tab[0] &amp;&amp; saisie[0] != tab[1] &amp;&amp; …</code>, et ça marche avec 2, 3 ou 10 lettres. Utilisée dans l'exercice <a href="#ex-sapin">Sapin de Noël</a>.</div>
   </section>
 
   <section class="topic" id="lib-get-int-array" data-tags="getintarrayfromuser remplir tableau utilisateur saisir demander plusieurs nombres boucle for remplirgrille grille saisie tableau taille">
@@ -4278,6 +4321,555 @@ Console.WriteLine($"Soit : {KmhVersMs(vitesse):F2} m/s");
 <pre class="console"><code>
 Vitesse moyenne : 13,20 km/h
 Soit : 3,67 m/s
+</code></pre>
+    </details>
+  </section>
+</article>
+<article class="chapter" id="lib-dessin" data-part="code" data-group="Dessin" data-title="Dessin dans la console" data-icon="✏️">
+  <p class="lead">Des fonctions pour <strong>dessiner avec des caractères</strong> : ligne, rectangle, triangle, pyramide, losange, sapin, barrière, damier, escalier, cercle, et une grille 2D pour placer des points où on veut. Chaque fonction est indépendante : copie-la sous ton programme et appelle-la.</p>
+
+  <section class="topic" id="lib-dessin-methode" data-tags="méthode dessiner forme boucles imbriquées ligne espaces étoiles compter formule pyramide comment faire dessin console">
+    <h2>La méthode pour dessiner n'importe quelle forme</h2>
+    <ol>
+      <li><strong>Dessine la forme sur papier</strong> (ou dans un commentaire) pour une petite taille, par ex. hauteur 4.</li>
+      <li><strong>Une ligne = un tour de boucle</strong> : <code>for (int ligne = 1; ligne &lt;= hauteur; ligne++)</code>.</li>
+      <li>Pour chaque ligne, <strong>compte</strong> les espaces et les caractères, puis trouve la formule avec <code>ligne</code> et <code>hauteur</code> :</li>
+    </ol>
+    <table>
+      <tr><th>Ligne</th><th>Dessin (· = espace)</th><th>Espaces = hauteur − ligne</th><th>Étoiles = 2 × ligne − 1</th></tr>
+      <tr><td>1</td><td><code>···*</code></td><td>3</td><td>1</td></tr>
+      <tr><td>2</td><td><code>··***</code></td><td>2</td><td>3</td></tr>
+      <tr><td>3</td><td><code>·*****</code></td><td>1</td><td>5</td></tr>
+      <tr><td>4</td><td><code>*******</code></td><td>0</td><td>7</td></tr>
+    </table>
+<pre><code class="cs">
+// Pyramide de hauteur 4, écrite « à la main » avec deux boucles
+int hauteur = 4;
+for (int ligne = 1; ligne <= hauteur; ligne++)        // 1 tour = 1 ligne
+{
+    for (int i = 0; i < hauteur - ligne; i++)        // d'abord les espaces
+    {
+        Console.Write(' ');
+    }
+    for (int i = 0; i < 2 * ligne - 1; i++)          // puis les étoiles
+    {
+        Console.Write('*');
+    }
+    Console.WriteLine();                              // fin de la ligne
+}
+</code></pre>
+<pre class="console"><code>
+   *
+  ***
+ *****
+*******
+</code></pre>
+    <div class="box tip"><code>new string('*', 5)</code> crée directement <code>"*****"</code> : ça remplace la boucle intérieure. Les fonctions ci-dessous l'utilisent pour être plus courtes. Voir <a href="#string-methodes-new-string">new string</a>.</div>
+    <div class="box warn">Pour écrire le caractère <code>\</code>, il faut le doubler : <code>'\\'</code> (sinon C# croit que c'est le début d'un caractère spécial comme <code>\n</code>). Voir <a href="#strings-echappement">échappement</a>.</div>
+  </section>
+
+  <section class="topic" id="lib-dessiner-ligne" data-tags="dessinerligne ligne horizontale séparateur trait = - caractère répéter">
+    <h2>DessinerLigne</h2>
+    <p class="lib-sig">void DessinerLigne(int longueur, char caractere)</p>
+    <p>Une ligne horizontale de <code>longueur</code> fois le même caractère, puis un retour à la ligne. Pratique pour séparer des parties.</p>
+<pre><code class="cs">
+// Dessine une ligne horizontale de « longueur » caractères
+void DessinerLigne(int longueur, char caractere)
+{
+    for (int i = 0; i < longueur; i++)
+    {
+        Console.Write(caractere);
+    }
+    Console.WriteLine();
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerLigne(20, '=');
+Console.WriteLine("   MENU PRINCIPAL");
+DessinerLigne(20, '=');
+DessinerLigne(20, '-');
+</code></pre>
+<pre class="console"><code>
+====================
+   MENU PRINCIPAL
+====================
+--------------------
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-rectangle" data-tags="dessinerrectangle dessinerrectanglevide rectangle carré plein vide bord cadre largeur hauteur">
+    <h2>DessinerRectangle / DessinerRectangleVide</h2>
+    <p class="lib-sig">void DessinerRectangle(int largeur, int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerRectangleVide(int largeur, int hauteur, char caractere)</p>
+    <p>Un rectangle plein, ou seulement son bord. Un <strong>carré</strong> est un rectangle avec <code>largeur == hauteur</code>.</p>
+<pre><code class="cs">
+// Rectangle plein : « hauteur » lignes de « largeur » caractères
+void DessinerRectangle(int largeur, int hauteur, char caractere)
+{
+    for (int ligne = 0; ligne < hauteur; ligne++)
+    {
+        Console.WriteLine(new string(caractere, largeur));
+    }
+}
+
+// Rectangle vide (seulement le bord)
+void DessinerRectangleVide(int largeur, int hauteur, char caractere)
+{
+    for (int ligne = 0; ligne < hauteur; ligne++)
+    {
+        if (ligne == 0 || ligne == hauteur - 1)
+        {
+            Console.WriteLine(new string(caractere, largeur));          // 1re et dernière ligne : pleines
+        }
+        else
+        {
+            Console.WriteLine(caractere + new string(' ', largeur - 2) + caractere);   // bord gauche + vide + bord droit
+        }
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerRectangle(10, 3, '#');
+Console.WriteLine();
+DessinerRectangleVide(10, 4, '*');
+Console.WriteLine();
+DessinerRectangle(4, 4, 'O');   // un carré = un rectangle aussi large que haut
+</code></pre>
+<pre class="console"><code>
+##########
+##########
+##########
+
+**********
+*        *
+*        *
+**********
+
+OOOO
+OOOO
+OOOO
+OOOO
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-triangle" data-tags="dessinertriangle dessinertriangledroite triangle rectangle escalier gauche droite aligné">
+    <h2>DessinerTriangle / DessinerTriangleDroite</h2>
+    <p class="lib-sig">void DessinerTriangle(int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerTriangleDroite(int hauteur, char caractere)</p>
+    <p>Un triangle rectangle collé à gauche (la ligne n a n caractères) ou collé à droite (on ajoute des espaces devant).</p>
+<pre><code class="cs">
+// Triangle rectangle collé à gauche : la ligne n a n caractères
+void DessinerTriangle(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne <= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(caractere, ligne));
+    }
+}
+
+// Triangle rectangle collé à droite : (hauteur - n) espaces, puis n caractères
+void DessinerTriangleDroite(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne <= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, ligne));
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerTriangle(4, '*');
+Console.WriteLine();
+DessinerTriangleDroite(4, '*');
+</code></pre>
+<pre class="console"><code>
+*
+**
+***
+****
+
+   *
+  **
+ ***
+****
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-pyramide" data-tags="dessinerpyramide dessinerpyramideinversee pyramide inversée triangle isocèle centré étoiles 2n-1">
+    <h2>DessinerPyramide / DessinerPyramideInversee</h2>
+    <p class="lib-sig">void DessinerPyramide(int hauteur, char caractere)</p>
+    <p class="lib-sig">void DessinerPyramideInversee(int hauteur, char caractere)</p>
+    <p>Une pyramide centrée (la forme de la <a href="#lib-dessin-methode">méthode</a>), et la même à l'envers : il suffit de compter à rebours.</p>
+<pre><code class="cs">
+// Pyramide : la ligne n a (hauteur - n) espaces puis (2n - 1) caractères
+void DessinerPyramide(int hauteur, char caractere)
+{
+    for (int ligne = 1; ligne <= hauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}
+
+// Pyramide à l'envers : on fait la même chose en comptant à rebours
+void DessinerPyramideInversee(int hauteur, char caractere)
+{
+    for (int ligne = hauteur; ligne >= 1; ligne--)
+    {
+        Console.WriteLine(new string(' ', hauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerPyramide(4, '*');
+Console.WriteLine();
+DessinerPyramideInversee(4, '*');
+</code></pre>
+<pre class="console"><code>
+   *
+  ***
+ *****
+*******
+
+*******
+ *****
+  ***
+   *
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-losange" data-tags="dessinerlosange losange diamant pyramide double haut bas">
+    <h2>DessinerLosange</h2>
+    <p class="lib-sig">void DessinerLosange(int demiHauteur, char caractere)</p>
+    <p>Une pyramide, puis la même à l'envers <strong>sans</strong> sa grande ligne (sinon elle apparaît deux fois). Hauteur totale : <code>2 × demiHauteur − 1</code>.</p>
+<pre><code class="cs">
+// Losange : une pyramide (haut) puis une pyramide inversée sans sa grande ligne (bas)
+void DessinerLosange(int demiHauteur, char caractere)
+{
+    for (int ligne = 1; ligne <= demiHauteur; ligne++)
+    {
+        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+    for (int ligne = demiHauteur - 1; ligne >= 1; ligne--)
+    {
+        Console.WriteLine(new string(' ', demiHauteur - ligne) + new string(caractere, 2 * ligne - 1));
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerLosange(4, '*');
+</code></pre>
+<pre class="console"><code>
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-sapin" data-tags="dessinersapin sapin noël noel arbre tronc proportionnel feuillage / | \ ^">
+    <h2>DessinerSapin</h2>
+    <p class="lib-sig">void DessinerSapin(int hauteur)</p>
+    <p>Un sapin avec <code>/</code>, <code>|</code>, <code>\</code>, une pointe <code>^</code> et un tronc proportionnel centré. La version complète avec menu et boules de Noël est dans l'exercice <a href="#ex-sapin">Sapin de Noël</a>.</p>
+<pre><code class="cs">
+// Sapin de Noël : feuillage en / | \ et tronc proportionnel
+void DessinerSapin(int hauteur)
+{
+    // Feuillage
+    for (int ligne = 1; ligne <= hauteur; ligne++)
+    {
+        string gauche = new string('/', ligne - 1);
+        string droite = new string('\\', ligne - 1);   // '\\' = UN caractère \
+        string centre = "|";
+        if (ligne == 1)
+        {
+            centre = "^";   // la pointe
+        }
+        Console.WriteLine(new string(' ', hauteur - ligne) + gauche + centre + droite);
+    }
+
+    // Tronc : largeur ≈ hauteur / 3 (impaire), hauteur ≈ hauteur / 4 (au moins 1)
+    int largeurTronc = hauteur / 3;
+    if (largeurTronc % 2 == 0)
+    {
+        largeurTronc++;
+    }
+    int lignesTronc = Math.Max(1, hauteur / 4);
+    int marge = hauteur - 1 - largeurTronc / 2;   // centré sous la pointe
+    for (int i = 0; i < lignesTronc; i++)
+    {
+        Console.WriteLine(new string(' ', marge) + new string('|', largeurTronc));
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerSapin(7);
+</code></pre>
+<pre class="console"><code>
+      ^
+     /|\
+    //|\\
+   ///|\\\
+  ////|\\\\
+ /////|\\\\\
+//////|\\\\\\
+     |||
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-barriere" data-tags="dessinerbarriere barrière barriere clôture cloture poteaux traverses palissade">
+    <h2>DessinerBarriere</h2>
+    <p class="lib-sig">void DessinerBarriere(int nbPoteaux, int hauteur)</p>
+    <p>Des poteaux <code>|</code> avec une pointe <code>^</code>, reliés par deux traverses <code>---</code> (2<sup>e</sup> et avant-dernière ligne). Hauteur conseillée : 4 ou plus.</p>
+<pre><code class="cs">
+// Barrière : « nbPoteaux » poteaux, des traverses (---) sur la 2e et l'avant-dernière ligne
+void DessinerBarriere(int nbPoteaux, int hauteur)
+{
+    // Les pointes des poteaux
+    for (int p = 0; p < nbPoteaux; p++)
+    {
+        Console.Write("^   ");
+    }
+    Console.WriteLine();
+
+    for (int ligne = 1; ligne <= hauteur; ligne++)
+    {
+        bool traverse = ligne == 2 || ligne == hauteur - 1;
+        for (int p = 0; p < nbPoteaux; p++)
+        {
+            Console.Write('|');
+            if (p < nbPoteaux - 1)          // pas d'espace après le dernier poteau
+            {
+                if (traverse)
+                {
+                    Console.Write("---");
+                }
+                else
+                {
+                    Console.Write("   ");
+                }
+            }
+        }
+        Console.WriteLine();
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerBarriere(5, 5);
+</code></pre>
+<pre class="console"><code>
+^   ^   ^   ^   ^
+|   |   |   |   |
+|---|---|---|---|
+|   |   |   |   |
+|---|---|---|---|
+|   |   |   |   |
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-damier" data-tags="dessinerdamier damier échiquier echiquier cases noir blanc pair impair modulo">
+    <h2>DessinerDamier</h2>
+    <p class="lib-sig">void DessinerDamier(int taille)</p>
+    <p>Un damier de <code>taille × taille</code> cases. L'astuce : une case est pleine quand <code>(ligne + colonne) % 2 == 0</code>. Chaque case fait 2 caractères de large pour paraître carrée.</p>
+<pre><code class="cs">
+// Damier : une case sur deux. (ligne + colonne) pair → case pleine
+void DessinerDamier(int taille)
+{
+    for (int ligne = 0; ligne < taille; ligne++)
+    {
+        for (int colonne = 0; colonne < taille; colonne++)
+        {
+            if ((ligne + colonne) % 2 == 0)
+            {
+                Console.Write("##");
+            }
+            else
+            {
+                Console.Write("  ");
+            }
+        }
+        Console.WriteLine();
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerDamier(8);
+</code></pre>
+<pre class="console"><code>
+##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##
+##  ##  ##  ##
+  ##  ##  ##  ##
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-escalier" data-tags="dessinerescalier escalier marches décalage">
+    <h2>DessinerEscalier</h2>
+    <p class="lib-sig">void DessinerEscalier(int nbMarches, int largeurMarche)</p>
+    <p>Un escalier qui descend : chaque marche est décalée de <code>largeurMarche</code> espaces de plus que la précédente.</p>
+<pre><code class="cs">
+// Escalier : chaque marche est décalée de « largeurMarche » vers la droite
+void DessinerEscalier(int nbMarches, int largeurMarche)
+{
+    for (int marche = 0; marche < nbMarches; marche++)
+    {
+        string decalage = new string(' ', marche * largeurMarche);
+        Console.WriteLine(decalage + new string('_', largeurMarche));
+        Console.WriteLine(decalage + new string(' ', largeurMarche) + "|");
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerEscalier(4, 3);
+</code></pre>
+<pre class="console"><code>
+___
+   |
+   ___
+      |
+      ___
+         |
+         ___
+            |
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessiner-cercle" data-tags="dessinercercle cercle disque rond rayon pythagore distance x² y²">
+    <h2>DessinerCercle</h2>
+    <p class="lib-sig">void DessinerCercle(int rayon, char caractere)</p>
+    <p>Un disque : on parcourt un carré de <code>-rayon</code> à <code>+rayon</code> et on dessine les cases assez proches du centre (théorème de Pythagore). Un caractère sur deux est un espace, car dans la console un caractère est environ 2 fois plus haut que large.</p>
+<pre><code class="cs">
+// Disque de rayon r : on dessine les cases dont la distance au centre est ≤ r
+// (x² + y² ≤ r², le théorème de Pythagore). Le « + rayon » arrondit les bords.
+void DessinerCercle(int rayon, char caractere)
+{
+    for (int y = -rayon; y <= rayon; y++)
+    {
+        for (int x = -rayon; x <= rayon; x++)
+        {
+            if (x * x + y * y <= rayon * rayon + rayon)
+            {
+                Console.Write(caractere);
+                Console.Write(' ');    // un espace : les caractères sont 2x plus hauts que larges
+            }
+            else
+            {
+                Console.Write("  ");
+            }
+        }
+        Console.WriteLine();
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+DessinerCercle(5, 'o');
+</code></pre>
+<pre class="console"><code>
+      o o o o o
+    o o o o o o o
+  o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+o o o o o o o o o o o
+  o o o o o o o o o
+    o o o o o o o
+      o o o o o
+</code></pre>
+    </details>
+  </section>
+
+  <section class="topic" id="lib-dessin-grille" data-tags="creergrille dessinerpoint affichergrille grille tableau 2d char[,] point coordonnées x y pixel dessin libre GetLength">
+    <h2>CreerGrille / DessinerPoint / AfficherGrille</h2>
+    <p class="lib-sig">char[,] CreerGrille(int largeur, int hauteur, char fond)</p>
+    <p class="lib-sig">void DessinerPoint(char[,] grille, int x, int y, char caractere)</p>
+    <p class="lib-sig">void AfficherGrille(char[,] grille)</p>
+    <p>Pour dessiner <strong>librement</strong> : on prépare une « toile » (un <a href="#tableaux-2d">tableau 2D</a>), on place des caractères aux coordonnées voulues (<code>x</code> = colonne, <code>y</code> = ligne, <code>0,0</code> en haut à gauche), puis on affiche tout. Un point en dehors de la grille est simplement ignoré (pas d'IndexOutOfRangeException).</p>
+<pre><code class="cs">
+// Crée une grille (tableau 2D) remplie d'un caractère de fond
+char[,] CreerGrille(int largeur, int hauteur, char fond)
+{
+    char[,] grille = new char[hauteur, largeur];   // [ligne, colonne]
+    for (int y = 0; y < hauteur; y++)
+    {
+        for (int x = 0; x < largeur; x++)
+        {
+            grille[y, x] = fond;
+        }
+    }
+    return grille;
+}
+
+// Place un caractère en colonne x, ligne y (0,0 = en haut à gauche)
+void DessinerPoint(char[,] grille, int x, int y, char caractere)
+{
+    // GetLength(0) = nombre de lignes, GetLength(1) = nombre de colonnes
+    if (y >= 0 && y < grille.GetLength(0) && x >= 0 && x < grille.GetLength(1))
+    {
+        grille[y, x] = caractere;
+    }
+}
+
+// Affiche toute la grille, ligne par ligne
+void AfficherGrille(char[,] grille)
+{
+    for (int y = 0; y < grille.GetLength(0); y++)
+    {
+        for (int x = 0; x < grille.GetLength(1); x++)
+        {
+            Console.Write(grille[y, x]);
+        }
+        Console.WriteLine();
+    }
+}
+</code></pre>
+    <details><summary>Exemple d'utilisation</summary>
+<pre><code class="cs">
+// Un bonhomme dans une grille de 11 x 7
+char[,] grille = CreerGrille(11, 7, '.');
+DessinerPoint(grille, 3, 1, 'O');      // les yeux
+DessinerPoint(grille, 7, 1, 'O');
+DessinerPoint(grille, 5, 3, '^');      // le nez
+for (int x = 2; x <= 8; x++)           // la bouche
+{
+    DessinerPoint(grille, x, 5, '_');
+}
+DessinerPoint(grille, 50, 50, '#');    // hors de la grille : ignoré, pas de plantage
+AfficherGrille(grille);
+</code></pre>
+<pre class="console"><code>
+...........
+...O...O...
+...........
+.....^.....
+...........
+.._______..
+...........
 </code></pre>
     </details>
   </section>

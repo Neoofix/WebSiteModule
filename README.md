@@ -46,7 +46,12 @@ makensis installer/installer.nsi     # produit dist/Revisions-CFPT-Installateur-
 
 ## Release automatique (GitHub Actions)
 
-Le workflow `.github/workflows/release.yml` génère le site, compile l'installateur `.exe` et le `.zip` portable, puis crée un **brouillon** de release avec les deux fichiers. Il reste à le relire et à cliquer sur « Publish release ».
+Le workflow `.github/workflows/release.yml` génère le site, compile l'installateur `.exe` et le `.zip` portable, puis crée un **brouillon** de release avec les deux fichiers. Il reste à le relire et à cliquer sur « Publish release » (c'est à ce moment que GitHub crée le tag).
 
-- Avec un tag : `git tag v1.0.1 && git push origin v1.0.1`
-- À la main : onglet **Actions** → « Installateur et release (brouillon) » → **Run workflow** (saisir la version). Ce bouton n'apparaît qu'une fois le workflow présent sur la branche `main`.
+Il se lance tout seul **à chaque push sur `main`** (sauf si seuls des `.md` changent). La version vient du fichier `VERSION` :
+- tant que la version n'est pas publiée, chaque push met à jour le même brouillon ;
+- une fois publiée, augmenter le numéro dans `VERSION` (ex. `1.0.1`) pour qu'un nouveau brouillon soit créé.
+
+Autres façons de le lancer : pousser un tag `v1.2.3`, ou onglet **Actions** → « Installateur et release (brouillon) » → **Run workflow**.
+
+Si l'étape de release échoue avec « Resource not accessible by integration » : Settings → Actions → General → Workflow permissions → « Read and write permissions ».

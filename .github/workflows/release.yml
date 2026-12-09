@@ -1,17 +1,25 @@
 name: Installateur et release (brouillon)
 
-# Se lance :
-#  - en poussant un tag  v1.2.3  (git tag v1.2.3 && git push origin v1.2.3)
-#  - à la main : onglet Actions → ce workflow → « Run workflow » (saisir la version)
+# Se lance tout seul :
+#  - à chaque push sur main  → version lue dans le fichier VERSION
+#  - en poussant un tag v1.2.3 → version = celle du tag
+#  - à la main : onglet Actions → ce workflow → « Run workflow » (version facultative)
+# Résultat : un BROUILLON de release (rien n'est publié tant qu'on ne clique pas « Publish »).
+# Si le brouillon de cette version existe déjà, ses fichiers sont simplement remplacés.
 on:
   push:
+    branches: [main]
     tags: ['v*.*.*']
+    paths-ignore: ['**.md']
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version (ex. 1.0.1, sans le v)'
-        required: true
-        default: '1.0.0'
+        description: 'Version (ex. 1.0.1, sans le v). Vide = fichier VERSION'
+        required: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: write   # nécessaire pour créer la release
@@ -25,7 +33,9 @@ jobs:
       - name: Déterminer la version
         id: v
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then V="${GITHUB_REF_NAME#v}"
+          elif [ -n "${{ inputs.version }}" ]; then V="${{ inputs.version }}"
+          else V="$(tr -d ' \r\n' < VERSION)"; fi
           if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then echo "Version invalide : $V (format attendu 1.2.3)"; exit 1; fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
 
@@ -73,9 +83,17 @@ jobs:
           Ne pas ouvrir \`index.html\` directement dans le zip : les liens vers les modules ne fonctionneraient pas.
           NOTES
           sed -i 's/^          //' notes.md
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          # cherche une release (brouillon compris) déjà associée à cette version
+          ETAT=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+                 --jq ".[] | select(.tag_name==\"$TAG\") | if .draft then \"brouillon\" else \"publiee\" end" | head -1)
+          if [ "$ETAT" = "publiee" ]; then
+            echo "::warning::La release $TAG est déjà publiée. Augmente le numéro dans le fichier VERSION pour créer un nouveau brouillon."
+          elif [ "$ETAT" = "brouillon" ]; then
             gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA" --notes-file notes.md
+            echo "Brouillon $TAG mis à jour."
           else
             gh release create "$TAG" dist/* --draft --target "$GITHUB_SHA" \
               --title "Révisions CFPT $TAG" --notes-file notes.md
+            echo "Brouillon $TAG créé."
           fi

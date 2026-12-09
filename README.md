@@ -32,3 +32,14 @@ node src/build.js M187     # un seul module
 1. Créer un dossier source `src-<module>/` avec `layout.html` et `chapitres/*.html` (copier `src-m187/` comme modèle).
 2. Ajouter le module dans la liste `MODULES` de `src/build.js`.
 3. Ajouter un bloc dans la liste `MODULES` de `index.html` (titre, description, mots-clés pour la recherche, lien).
+
+## Installateur Windows
+
+Pour éviter les liens cassés (ouvrir `index.html` directement dans le `.zip` sans le décompresser), un installateur Windows est disponible. Il copie le site dans `%LOCALAPPDATA%\Revisions-CFPT` et crée un raccourci sur le Bureau et dans le menu Démarrer. Il n'a pas besoin des droits administrateur, et on le désinstalle depuis « Applications installées ».
+
+Le compiler (il faut [NSIS](https://nsis.sourceforge.io)) :
+
+```
+node src/build.js
+makensis installer/installer.nsi     # produit dist/Revisions-CFPT-Installateur-v1.0.0.exe
+```

@@ -1,0 +1,626 @@
+<!-- =====================================================================
+     LE MATÉRIEL : architecture matérielle + compatibilité et prérequis OS
+     Source : SdC CIE 187 - Jour 1 (chapitres 1 et 2 du cours)
+     ===================================================================== -->
+
+<!-- ===================== ARCHITECTURE MATÉRIELLE ===================== -->
+<article class="chapter" id="materiel" data-group="Le matériel" data-title="Architecture matérielle">
+  <p class="lead">Avant d'installer un système d'exploitation, il faut savoir <strong>sur quoi</strong> il va tourner. Ce chapitre passe en revue chaque composant d'un PC (carte mère, processeur, mémoire, stockage, carte graphique, alimentation, boîtier), les « routes » qui les relient (les bus) et les prises pour brancher l'extérieur, puis montre comment choisir une configuration selon le métier de l'utilisateur.</p>
+
+  <section class="topic" id="materiel-pourquoi" data-tags="pourquoi matériel hardware introduction compatibilité performance diagnostic panne besoin métier bug 1947 papillon mite">
+    <h2>Pourquoi s'intéresser au matériel ?</h2>
+    <p>Un ordinateur est un ensemble de <strong>pièces physiques</strong> (le <em>hardware</em>) qui travaillent ensemble. Le système d'exploitation (l'OS, <em>Operating System</em>, par exemple Windows ou Linux) est le <em>logiciel</em> (<em>software</em>) qui les fait fonctionner. Si on ne connaît pas le matériel, on ne peut pas :</p>
+    <ul>
+      <li><strong>vérifier la compatibilité</strong> avec un OS (ex. Windows 11 refuse certains processeurs) ;</li>
+      <li><strong>repérer une limite de performance</strong> (ex. un PC lent parce qu'il a un disque mécanique) ;</li>
+      <li><strong>diagnostiquer une panne</strong> (ex. le PC bipe au démarrage : souvent la RAM) ;</li>
+      <li><strong>adapter la configuration au métier</strong> (un graphiste n'a pas les mêmes besoins qu'une secrétaire).</li>
+    </ul>
+    <div class="box info"><strong>Anecdote du cours :</strong> en 1947, des ingénieurs ont trouvé un vrai insecte (une mite, souvent appelée « papillon ») coincé dans un relais du calculateur Harvard Mark II. Ils l'ont scotché dans leur journal avec la mention « premier cas réel de bug trouvé ». Précision : le mot <em>bug</em> (« bestiole ») était déjà utilisé par les ingénieurs avant cette date pour parler d'un défaut ; l'histoire l'a simplement rendu célèbre.</div>
+  </section>
+
+  <section class="topic" id="materiel-vue-ensemble" data-tags="composants internes liste vue d'ensemble carte mère cpu ram stockage gpu alimentation psu boîtier refroidissement components">
+    <h2>Les composants internes : vue d'ensemble</h2>
+    <p>Un poste de travail contient toujours les mêmes grandes familles de composants. Retiens le rôle de chacun avec une image simple :</p>
+    <table>
+      <thead><tr><th>Composant</th><th>Sigle / nom anglais</th><th>Rôle</th><th>Image pour retenir</th></tr></thead>
+      <tbody>
+        <tr><td>Carte mère</td><td><em>Motherboard</em></td><td>Relie et alimente tous les composants</td><td>La colonne vertébrale / le réseau routier</td></tr>
+        <tr><td>Processeur</td><td>CPU (<em>Central Processing Unit</em>)</td><td>Exécute les instructions, fait les calculs</td><td>Le cerveau</td></tr>
+        <tr><td>Mémoire vive</td><td>RAM (<em>Random Access Memory</em>)</td><td>Garde les données en cours d'utilisation</td><td>Le bloc-notes / le plan de travail</td></tr>
+        <tr><td>Stockage</td><td>HDD, SSD</td><td>Garde les données de façon permanente</td><td>L'armoire / la bibliothèque</td></tr>
+        <tr><td>Carte graphique</td><td>GPU (<em>Graphics Processing Unit</em>)</td><td>Calcule les images envoyées à l'écran</td><td>Le spécialiste du dessin</td></tr>
+        <tr><td>Alimentation</td><td>PSU (<em>Power Supply Unit</em>)</td><td>Transforme le 230 V du secteur en basses tensions</td><td>Le poumon électrique</td></tr>
+        <tr><td>Boîtier + refroidissement</td><td><em>Case</em>, <em>cooling</em></td><td>Protège, fixe et refroidit les pièces</td><td>La carrosserie et le radiateur</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Règle d'or du chapitre : <strong>tous ces éléments doivent être compatibles entre eux</strong> (processeur avec la carte mère, RAM avec la carte mère, carte mère avec le boîtier, alimentation avec la consommation totale…). Voir <a href="#materiel-compat-composants">Compatibilité entre composants</a>.</div>
+    <p>Tu as fait l'inventaire de ces composants sur un vrai PC dans l'<strong>exercice 1</strong> (analyser l'architecture matérielle d'un poste).</p>
+  </section>
+
+  <section class="topic" id="materiel-carte-mere" data-tags="carte mère motherboard mainboard format atx micro-atx matx mini-itx e-atx socket chipset pch bios uefi connecteurs slots form factor">
+    <h2>La carte mère</h2>
+    <p>La <strong>carte mère</strong> est le grand circuit imprimé sur lequel tout se branche. Sans elle, chaque pièce resterait isolée. Ses quatre rôles :</p>
+    <ol>
+      <li><strong>Relier</strong> les composants entre eux (pistes de cuivre = les bus).</li>
+      <li><strong>Distribuer l'électricité</strong> reçue de l'alimentation, avec la bonne tension pour chaque composant.</li>
+      <li><strong>Contenir le firmware</strong> (BIOS ou UEFI), le petit programme qui démarre le PC (voir <a href="#firmware">Firmware : BIOS et UEFI</a>).</li>
+      <li><strong>Offrir des connecteurs</strong> : socket du processeur, slots RAM, slots PCIe, ports SATA et M.2, ports USB, audio, réseau…</li>
+    </ol>
+    <h3>Les caractéristiques à connaître</h3>
+    <ul>
+      <li><strong>Format</strong> (<em>form factor</em>) : la taille et la position des trous de fixation. Il détermine dans quel boîtier la carte rentre.</li>
+      <li><strong>Socket</strong> : l'emplacement du processeur. Un processeur ne rentre que dans le socket prévu pour sa génération.</li>
+      <li><strong>Chipset</strong> : la puce qui gère une grande partie des échanges (ports SATA, USB, une partie des lignes PCIe…). Il détermine aussi les fonctions disponibles (nombre de ports, overclocking possible ou non).</li>
+      <li><strong>Firmware BIOS/UEFI</strong> : stocké dans une puce de mémoire flash sur la carte.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Format</th><th>Taille</th><th>Slots RAM / PCIe typiques</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>E-ATX (<em>Extended ATX</em>)</td><td>305 × 330 mm</td><td>Beaucoup</td><td>Stations haut de gamme, serveurs</td></tr>
+        <tr><td>ATX (<em>Advanced Technology eXtended</em>)</td><td>305 × 244 mm</td><td>4 RAM, plusieurs PCIe</td><td>Standard des PC de bureau</td></tr>
+        <tr><td>Micro-ATX (mATX)</td><td>244 × 244 mm</td><td>2 à 4 RAM, moins de PCIe</td><td>PC de bureau compacts, PC d'entreprise</td></tr>
+        <tr><td>Mini-ITX</td><td>170 × 170 mm</td><td>2 RAM, 1 seul PCIe</td><td>Petits PC multimédia, très compacts</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>Précision sur le chipset.</strong> Le support dit que le chipset est le « chef d'orchestre » entre processeur et mémoire. C'était vrai sur les vieux PC. Aujourd'hui, le <strong>contrôleur mémoire est intégré au processeur</strong> : la RAM est reliée <strong>directement</strong> au CPU, de même que le slot PCIe principal (carte graphique) et souvent le premier slot M.2. Le chipset (chez Intel : PCH, <em>Platform Controller Hub</em>) gère surtout le « reste » : SATA, USB, ports réseau, slots PCIe secondaires.</div>
+    <div class="box tip">Le nom du chipset est écrit dans le nom de la carte mère : <em>ASUS TUF GAMING <strong>Z790</strong>-PLUS</em>, <em>MSI <strong>B760</strong> GAMING PLUS</em> (cartes choisies dans l'exercice 2). Chez Intel, Z = haut de gamme (overclocking), B = milieu de gamme, H = entrée de gamme.</div>
+  </section>
+
+  <section class="topic" id="materiel-cpu" data-tags="processeur cpu central processing unit ghz gigahertz fréquence cœurs coeurs cores threads hyper-threading smt socket lga1700 lga1851 am4 am5 intel amd cache igpu suffixe f k">
+    <h2>Le processeur (CPU)</h2>
+    <p>Le <strong>processeur</strong> ou <strong>CPU</strong> (<em>Central Processing Unit</em>, unité centrale de traitement) est le cerveau du PC : il <strong>décode les instructions</strong> des programmes, <strong>fait les calculs</strong>, puis envoie les résultats aux autres composants. Ouvrir un logiciel, charger une page web, compiler un programme : tout passe par lui.</p>
+    <h3>Ses caractéristiques</h3>
+    <ul>
+      <li><strong>Fréquence</strong> en <strong>gigahertz (GHz)</strong> : nombre de cycles d'horloge par seconde. 3 GHz = 3 milliards de cycles par seconde.</li>
+      <li><strong>Cœurs</strong> (<em>cores</em>) : des « petits cerveaux » qui travaillent <strong>en parallèle</strong>. Plus il y a de cœurs, plus le CPU gère de tâches en même temps.</li>
+      <li><strong>Threads</strong> (fils d'exécution) : des tâches logiques qu'un cœur peut traiter. Grâce à l'<em>Hyper-Threading</em> (Intel) ou au SMT (<em>Simultaneous Multi-Threading</em>, AMD), un cœur peut traiter 2 threads. Exemple : 6 cœurs / 12 threads.</li>
+      <li><strong>Socket</strong> : le support sur la carte mère. Exemples : Intel <strong>LGA1700</strong> (Core 12e à 14e génération), Intel LGA1851 (Core Ultra 200), AMD <strong>AM4</strong> (Ryzen jusqu'à la série 5000), AMD <strong>AM5</strong> (Ryzen 7000 et plus).</li>
+      <li><strong>Mémoire cache</strong> : petite mémoire ultra-rapide intégrée au CPU (L1, L2, L3) qui évite d'aller chercher sans cesse dans la RAM.</li>
+    </ul>
+    <div class="box warn"><strong>Les GHz ne disent pas tout.</strong> Le support dit que la fréquence « détermine combien d'opérations le processeur peut réaliser par seconde ». C'est une simplification : un processeur récent fait <strong>plus de travail par cycle</strong> qu'un ancien. Un Core i5 de 14e génération à 3,5 GHz est beaucoup plus rapide qu'un Core i5-4590 à 3,3 GHz (celui de l'exercice 1). On ne compare les GHz qu'entre processeurs de la même génération.</div>
+    <div class="box tip"><strong>Lire une référence Intel :</strong> <em>Core i5-14600<strong>KF</strong></em> = gamme i5, 14e génération, K = débloqué pour l'overclocking, <strong>F = pas de puce graphique intégrée</strong>. Un processeur « F » <strong>oblige à ajouter une carte graphique dédiée</strong>, sinon pas d'image à l'écran.</div>
+    <div class="box exam">À savoir : CPU = <em>Central Processing Unit</em> ; vitesse en GHz ; les <strong>cœurs</strong> travaillent en parallèle ; le processeur doit avoir le même <strong>socket</strong> que la carte mère.</div>
+  </section>
+
+  <section class="topic" id="materiel-ram" data-tags="ram mémoire vive random access memory volatile barrette dimm so-dimm sodimm ddr3 ddr4 ddr5 dual channel double canal slots mhz mt/s go">
+    <h2>La mémoire vive (RAM)</h2>
+    <p>La <strong>RAM</strong> (<em>Random Access Memory</em>, mémoire à accès aléatoire) est le <strong>plan de travail</strong> de l'ordinateur : elle contient les programmes et les données <strong>en cours d'utilisation</strong>, pour que le processeur y accède très vite.</p>
+    <ul>
+      <li><strong>Rapide mais temporaire</strong> : beaucoup plus rapide qu'un SSD, mais elle <strong>s'efface quand on coupe le courant</strong>. On dit qu'elle est <strong>volatile</strong>.</li>
+      <li><strong>Quantité</strong> (en Go) : plus il y en a, plus on peut ouvrir de programmes <strong>simultanément</strong> sans ralentir. Quand la RAM est pleine, Windows déplace des données vers le disque (fichier d'échange <code>pagefile.sys</code>), ce qui est beaucoup plus lent.</li>
+    </ul>
+    <h3>Formats de barrettes</h3>
+    <ul>
+      <li><strong>DIMM</strong> (<em>Dual Inline Memory Module</em>) : barrette de taille normale, pour les PC de bureau.</li>
+      <li><strong>SO-DIMM</strong> (<em>Small Outline DIMM</em>) : barrette plus courte, pour les portables et mini-PC.</li>
+    </ul>
+    <p>Elles s'insèrent dans des emplacements appelés <strong>slots DIMM</strong> (ou slots mémoire).</p>
+    <h3>Les générations DDR</h3>
+    <p>DDR = <em>Double Data Rate</em> (la mémoire transfère des données deux fois par cycle). Chaque génération a une <strong>encoche placée ailleurs</strong> : on ne peut physiquement pas mettre de la DDR4 dans un slot DDR5.</p>
+    <table>
+      <thead><tr><th>Génération</th><th>Années</th><th>Vitesses courantes</th><th>Tension</th><th>Exemple de plateforme</th></tr></thead>
+      <tbody>
+        <tr><td>DDR3</td><td>2007 – ~2015</td><td>1066 à 1866 MT/s</td><td>1,5 V (DDR3L : 1,35 V)</td><td>Intel Core 4e gén. (i5-4590 de l'exercice 1)</td></tr>
+        <tr><td>DDR4</td><td>2015 – aujourd'hui</td><td>2133 à 3200 MT/s</td><td>1,2 V</td><td>Ryzen AM4, Intel 6e à 14e gén. (selon carte)</td></tr>
+        <tr><td>DDR5</td><td>2021 – aujourd'hui</td><td>4800 à 8000 MT/s et plus</td><td>1,1 V</td><td>Ryzen AM5, Intel 12e gén. et plus (selon carte)</td></tr>
+      </tbody>
+    </table>
+    <p>MT/s = millions de transferts par seconde (souvent écrit « MHz » dans les boutiques, par abus de langage : DDR4-3200).</p>
+    <div class="box warn">Pour Intel 12e à 14e génération, c'est la <strong>carte mère</strong> qui décide : il existe des cartes B760 en DDR4 et d'autres en DDR5. La carte de Léon dans l'exercice 2 s'appelle d'ailleurs <em>B760 GAMING PLUS WIFI <strong>DDR4</strong></em>. Toujours vérifier la génération de RAM supportée dans la fiche de la carte mère.</div>
+    <div class="box tip"><strong>Dual channel (double canal) :</strong> avec <strong>2 barrettes identiques</strong> placées dans les bons slots (souvent de la même couleur, voir le manuel), le processeur lit les deux en même temps : la bande passante double. 2 × 8 Go est donc plus performant que 1 × 16 Go. Inversement, 4 × 2 Go remplit tous les slots et empêche d'en ajouter (constat de l'exercice 1).</div>
+  </section>
+
+  <section class="topic" id="materiel-stockage" data-tags="stockage mémoire de masse hdd hard disk drive disque dur ssd solid state drive nvme sata m.2 mémoire flash clé usb carte sd débit temps d'accès to go permanent non volatile">
+    <h2>Le stockage : HDD, SSD SATA, SSD NVMe</h2>
+    <p>Le <strong>stockage</strong> (ou mémoire de masse) garde les données <strong>de façon permanente</strong>, même PC éteint : système d'exploitation, logiciels, documents, photos… C'est l'opposé de la RAM (non volatile).</p>
+    <ul>
+      <li><strong>HDD</strong> (<em>Hard Disk Drive</em>, disque dur) : des <strong>plateaux magnétiques</strong> qui tournent (5400 ou 7200 tours/minute) et une <strong>tête de lecture</strong> qui se déplace, comme un tourne-disque. Grande capacité, prix bas, mais lent et fragile aux chocs.</li>
+      <li><strong>SSD</strong> (<em>Solid State Drive</em>) : de la <strong>mémoire flash</strong> (comme une clé USB, en bien plus rapide). Aucune pièce mobile : silencieux, résistant, très rapide.
+        <ul>
+          <li><strong>SSD SATA</strong> : se branche comme un disque dur, sur un port SATA. Limité par l'interface SATA à environ <strong>550 Mo/s</strong>.</li>
+          <li><strong>SSD NVMe</strong> : utilise le bus <strong>PCI Express</strong> (comme la carte graphique). Plusieurs <strong>Go/s</strong>. NVMe = <em>Non-Volatile Memory Express</em>, le protocole conçu pour les SSD.</li>
+        </ul>
+      </li>
+      <li><strong>Clés USB et cartes SD</strong> : petits supports amovibles en mémoire flash. Pratiques pour transporter des fichiers, mais moins rapides, moins fiables et moins durables qu'un SSD interne.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Critère</th><th>HDD</th><th>SSD SATA</th><th>SSD NVMe</th></tr></thead>
+      <tbody>
+        <tr><td>Technologie</td><td>Plateaux magnétiques + tête</td><td>Mémoire flash</td><td>Mémoire flash</td></tr>
+        <tr><td>Interface</td><td>SATA</td><td>SATA</td><td>PCIe (souvent connecteur M.2)</td></tr>
+        <tr><td>Débit typique</td><td>100 – 250 Mo/s</td><td>~ 550 Mo/s</td><td>3 500 Mo/s (PCIe 3.0) à 7 000+ Mo/s (PCIe 4.0)</td></tr>
+        <tr><td>Temps d'accès</td><td>5 à 10 ms (la tête doit se déplacer)</td><td>~ 0,1 ms</td><td>moins de 0,1 ms</td></tr>
+        <tr><td>Prix par To</td><td>Le moins cher</td><td>Moyen</td><td>Un peu plus cher</td></tr>
+        <tr><td>Bruit, chocs</td><td>Bruyant, fragile</td><td>Silencieux, robuste</td><td>Silencieux, robuste</td></tr>
+        <tr><td>Usage conseillé</td><td>Archives, gros fichiers, sauvegardes</td><td>OS + logiciels sur PC modeste</td><td>OS, VM, montage vidéo, tout usage exigeant</td></tr>
+      </tbody>
+    </table>
+    <div class="box info"><strong>Débit</strong> = quantité de données lues/écrites par seconde (important pour copier un gros fichier). <strong>Temps d'accès</strong> = délai avant d'obtenir la première donnée (important pour démarrer Windows, qui lit des milliers de petits fichiers). C'est surtout le temps d'accès qui rend un SSD tellement plus agréable qu'un HDD.</div>
+    <div class="box warn"><strong>Unités :</strong> Mo/s (méga<strong>octets</strong>) ≠ Mbit/s (méga<strong>bits</strong>). 1 octet = 8 bits. Le SATA III est annoncé à 6 Gbit/s, ce qui donne environ 600 Mo/s théoriques, 550 Mo/s en pratique. Autre piège : un disque de « 1 To » apparaît comme « 931 Go » dans Windows, car le fabricant compte en puissances de 10 et Windows en puissances de 2.</div>
+    <div class="box exam">Le résumé du cours : le <strong>HDD</strong> est champion du rapport capacité/prix (stockage de fichiers), le <strong>SSD SATA</strong> est le bon compromis (OS et logiciels), le <strong>SSD NVMe</strong> est le choix pour les performances maximales.</div>
+  </section>
+
+  <section class="topic" id="materiel-gpu" data-tags="carte graphique gpu graphics processing unit intégrée dédiée igpu chipset graphique pcie vram 3d jeux montage vidéo ia cuda">
+    <h2>La carte graphique (GPU)</h2>
+    <p>Le <strong>GPU</strong> (<em>Graphics Processing Unit</em>) transforme les données en <strong>images</strong> affichables par l'écran. Là où le CPU est un généraliste avec quelques cœurs puissants, le GPU possède des <strong>milliers de petits cœurs</strong> qui font des millions de calculs simples <strong>en parallèle</strong> : parfait pour la 3D, les jeux, le montage vidéo, mais aussi l'intelligence artificielle et le calcul scientifique.</p>
+    <table>
+      <thead><tr><th></th><th>GPU intégré (iGPU)</th><th>Carte graphique dédiée</th></tr></thead>
+      <tbody>
+        <tr><td>Où ?</td><td>Dans le processeur</td><td>Carte séparée dans un slot <strong>PCIe x16</strong></td></tr>
+        <tr><td>Mémoire</td><td>Utilise une partie de la RAM</td><td>Sa propre mémoire rapide (VRAM, ex. 8 ou 12 Go)</td></tr>
+        <tr><td>Puissance</td><td>Suffisante pour bureautique, vidéo, développement</td><td>Jeux, 3D, montage vidéo, IA</td></tr>
+        <tr><td>Consommation</td><td>Faible</td><td>Élevée (100 à 450 W) → alimentation adaptée</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Sur un PC avec carte dédiée, l'écran doit être branché <strong>sur la carte graphique</strong> (ports horizontaux en bas du boîtier), pas sur les sorties de la carte mère. Erreur classique : « pas d'image » alors que tout fonctionne.</div>
+  </section>
+
+  <section class="topic" id="materiel-alimentation" data-tags="alimentation psu power supply unit watts w 230v 12v 5v 3.3v 80 plus bronze silver gold platinum titanium rendement modulaire semi-modulaire connecteur atx 24 broches eps pcie">
+    <h2>L'alimentation (PSU)</h2>
+    <p>L'<strong>alimentation</strong> ou <strong>PSU</strong> (<em>Power Supply Unit</em>) convertit le courant <strong>alternatif 230 V</strong> du secteur (en Europe et en Suisse) en courant <strong>continu basse tension</strong> utilisable par les composants : <strong>12 V</strong> (processeur, carte graphique), <strong>5 V</strong> et <strong>3,3 V</strong> (électronique, SSD, USB).</p>
+    <h3>Les trois critères de choix</h3>
+    <ul>
+      <li><strong>Puissance</strong> en watts (W) : doit couvrir la consommation de tous les composants, avec une marge (environ 20 à 30 %). Ordres de grandeur : bureautique ~ 400 W ; PC de jeu ou de montage : 650 à 850 W ou plus.</li>
+      <li><strong>Certification 80 PLUS</strong> : le <strong>rendement</strong>, c'est-à-dire la part de l'électricité réellement transmise aux composants (le reste part en chaleur). Niveaux du plus bas au plus haut : 80 PLUS (standard), <strong>Bronze, Silver, Gold, Platinum, Titanium</strong>. Une alimentation « 80 PLUS » garantit au moins 80 % de rendement ; une Titanium dépasse 90 %.</li>
+      <li><strong>Modularité</strong> :
+        <ul>
+          <li><strong>non modulaire</strong> : tous les câbles sont fixés (les inutiles encombrent le boîtier) ;</li>
+          <li><strong>semi-modulaire</strong> : câbles essentiels fixés (carte mère, CPU), les autres amovibles ;</li>
+          <li><strong>modulaire</strong> : tous les câbles sont amovibles → montage plus propre, meilleur flux d'air.</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>Connecteurs principaux</h3>
+    <table>
+      <thead><tr><th>Connecteur</th><th>Alimente</th></tr></thead>
+      <tbody>
+        <tr><td>ATX 24 broches</td><td>La carte mère</td></tr>
+        <tr><td>EPS 4+4 broches (« CPU »)</td><td>Le processeur</td></tr>
+        <tr><td>PCIe 6+2 broches, ou 12V-2x6 / 12VHPWR (16 broches)</td><td>La carte graphique dédiée</td></tr>
+        <tr><td>SATA (alimentation)</td><td>Disques HDD et SSD SATA, lecteur DVD</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Les PC de marque (Dell, HP, Fujitsu, Lenovo…) utilisent souvent des alimentations et connecteurs <strong>propriétaires</strong>. L'alimentation Fujitsu 250 W de l'exercice 1 a un connecteur 16 broches spécifique : impossible de la remplacer par une alimentation ATX standard sans adaptateur, et 250 W ne suffit pas pour une vraie carte graphique.</div>
+  </section>
+
+  <section class="topic" id="materiel-boitier" data-tags="boîtier boitier case tour full tower mid tower mini tower mini-itx refroidissement cooling ventilateur ventirad watercooling aio pâte thermique flux d'air câble management cable management tdp">
+    <h2>Le boîtier et le refroidissement</h2>
+    <p>Le <strong>boîtier</strong> n'est pas qu'une boîte. Il :</p>
+    <ul>
+      <li><strong>protège</strong> les composants (poussière, chocs, interférences électromagnétiques) ;</li>
+      <li><strong>fixe</strong> chaque pièce à sa place (carte mère, disques, alimentation) ;</li>
+      <li><strong>organise le flux d'air</strong> avec ses grilles, ventilateurs et filtres anti-poussière ;</li>
+      <li>apporte l'<strong>ergonomie</strong> (ports USB en façade, boutons accessibles) et l'esthétique (vitre, éclairage RGB).</li>
+    </ul>
+    <table>
+      <thead><tr><th>Taille de boîtier</th><th>Cartes mères acceptées</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>Full Tower</td><td>E-ATX, ATX (et plus petites)</td><td>Configurations haut de gamme, beaucoup de disques</td></tr>
+        <tr><td>Mid Tower</td><td>ATX, Micro-ATX, Mini-ITX</td><td>Le format standard</td></tr>
+        <tr><td>Mini Tower / boîtier Mini-ITX</td><td>Micro-ATX ou Mini-ITX</td><td>PC discrets, multimédia</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Un boîtier accepte les cartes de son format <strong>et les formats plus petits</strong>, jamais l'inverse : une carte ATX ne rentre pas dans un boîtier Mini-ITX.</div>
+    <h3>Le refroidissement</h3>
+    <p>Les composants transforment l'électricité en chaleur. Trop chauds, ils <strong>ralentissent</strong> pour se protéger (<em>throttling</em>), puis le PC s'éteint. Les solutions :</p>
+    <ul>
+      <li><strong>Ventirad</strong> (ventilateur + radiateur) posé sur le processeur, avec de la <strong>pâte thermique</strong> entre les deux pour bien transmettre la chaleur ;</li>
+      <li><strong>Watercooling</strong> (refroidissement liquide), souvent en kit tout-en-un (AIO) avec un radiateur de 240 ou 360 mm ;</li>
+      <li><strong>Ventilateurs de boîtier</strong> : en général l'air frais entre à l'avant et l'air chaud sort à l'arrière et en haut.</li>
+    </ul>
+    <p>Le dissipateur se choisit selon le <strong>TDP</strong> (<em>Thermal Design Power</em>, chaleur à évacuer en watts) du processeur. Dans l'exercice 2, tu as choisi un watercooling 360 mm pour un i9-14900K (très chaud) et Léon un ventirad double tour pour un i5 : deux choix cohérents.</p>
+    <div class="box info"><strong>Câble management</strong> : des câbles en vrac transforment le boîtier en « plat de spaghettis ». Bien ranger les câbles (derrière la carte mère, avec des serre-câbles) n'est pas que de l'esthétique : meilleur flux d'air, maintenance plus facile, moins de risques de panne.</div>
+  </section>
+
+  <section class="topic" id="materiel-bus" data-tags="bus systèmes de bus bus mémoire pcie pci express lignes lanes x1 x4 x16 sata m.2 m2 nvme interfaces internes connecteurs internes débit gen3 gen4 gen5">
+    <h2>Bus et interfaces internes : PCIe, SATA, M.2</h2>
+    <p>Les composants échangent sans cesse des données. Les <strong>bus</strong> sont les <strong>circuits de communication</strong> qui transportent ces données, comme un <strong>réseau routier</strong> :</p>
+    <ul>
+      <li><strong>Bus mémoire</strong> : l'<strong>autoroute</strong> directe entre le CPU et la RAM.</li>
+      <li><strong>PCI Express (PCIe)</strong> : la <strong>voie rapide</strong> pour les composants puissants : carte graphique, carte réseau, carte son, SSD NVMe.</li>
+      <li><strong>SATA</strong> (<em>Serial ATA</em>) : pour les disques durs et SSD SATA, et les lecteurs DVD.</li>
+      <li><strong>USB</strong> : la <strong>route d'accès</strong> pratique pour les périphériques externes.</li>
+    </ul>
+    <h3>Le PCI Express en détail</h3>
+    <p>Un lien PCIe est composé de <strong>lignes</strong> (<em>lanes</em>). Un slot <strong>x16</strong> a 16 lignes (carte graphique), un slot <strong>x1</strong> une seule (carte réseau, carte son). Chaque génération double le débit par ligne :</p>
+    <table>
+      <thead><tr><th>Génération</th><th>Débit par ligne (environ)</th><th>Débit en x4 (SSD NVMe)</th><th>Débit en x16 (GPU)</th></tr></thead>
+      <tbody>
+        <tr><td>PCIe 3.0</td><td>1 Go/s</td><td>~ 4 Go/s</td><td>~ 16 Go/s</td></tr>
+        <tr><td>PCIe 4.0</td><td>2 Go/s</td><td>~ 8 Go/s</td><td>~ 32 Go/s</td></tr>
+        <tr><td>PCIe 5.0</td><td>4 Go/s</td><td>~ 16 Go/s</td><td>~ 64 Go/s</td></tr>
+      </tbody>
+    </table>
+    <h3>SATA et M.2</h3>
+    <table>
+      <thead><tr><th>Interface</th><th>Ce que c'est</th><th>Débit max</th><th>Pour quoi</th></tr></thead>
+      <tbody>
+        <tr><td>SATA III</td><td>Un câble de données + un câble d'alimentation par disque</td><td>6 Gbit/s ≈ 600 Mo/s</td><td>HDD, SSD SATA 2,5", lecteur DVD</td></tr>
+        <tr><td>M.2</td><td>Un <strong>format</strong> de petite carte vissée directement sur la carte mère (ex. 2280 = 22 mm × 80 mm)</td><td>Dépend de ce qui passe dedans</td><td>SSD NVMe (le plus souvent), SSD M.2 SATA, cartes Wi-Fi</td></tr>
+        <tr><td>PCIe / NVMe</td><td>Le bus et le protocole utilisés par les SSD rapides</td><td>Plusieurs Go/s</td><td>SSD NVMe</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>M.2 n'est pas synonyme de NVMe.</strong> M.2 décrit la <strong>forme</strong> du connecteur ; NVMe décrit le <strong>protocole</strong> qui passe sur le bus PCIe. Il existe des SSD M.2 <strong>SATA</strong> (limités à ~550 Mo/s) qui ressemblent à s'y méprendre à des NVMe. Avant d'acheter, vérifie que le slot M.2 de la carte mère accepte le type de SSD choisi.</div>
+    <p>Dans l'exercice 1, tu as compté les interfaces de la carte mère : 4 slots RAM, 6 ports SATA, des slots PCIe x16, x4 et x1, mais <strong>aucun port M.2</strong> (pas de NVMe possible sans carte adaptatrice PCIe).</p>
+  </section>
+
+  <section class="topic" id="materiel-peripheriques" data-tags="périphériques interfaces externes ports connectique usb hdmi displayport dvi vga ethernet rj45 wi-fi jack bluetooth carte sd thunderbolt usb-c ps/2 port série com">
+    <h2>Périphériques et interfaces externes</h2>
+    <p>Un <strong>périphérique</strong> est un appareil branché à l'ordinateur (clavier, écran, imprimante…). Chaque type d'interface a un usage prévu :</p>
+    <table>
+      <thead><tr><th>Interface</th><th>Usage typique</th><th>À retenir</th></tr></thead>
+      <tbody>
+        <tr><td>USB (type A, type C)</td><td>Clavier, souris, imprimante, clé USB, disque externe</td><td>Universel, branchable à chaud (<em>hot-plug</em>)</td></tr>
+        <tr><td>HDMI, DisplayPort, DVI, VGA</td><td>Écrans, projecteurs, TV</td><td>Voir <a href="#materiel-video">les connecteurs vidéo</a></td></tr>
+        <tr><td>Ethernet (prise RJ45)</td><td>Réseau filaire</td><td>Stable et rapide (1 Gbit/s, parfois 2,5 Gbit/s)</td></tr>
+        <tr><td>Wi-Fi</td><td>Réseau sans fil</td><td>Flexible mais dépend du signal</td></tr>
+        <tr><td>Jack 3,5 mm</td><td>Casque, enceintes, micro</td><td>Vert = sortie son, rose = micro, bleu = entrée ligne</td></tr>
+        <tr><td>Bluetooth</td><td>Casque, souris, clavier sans fil</td><td>Courte portée (~10 m)</td></tr>
+        <tr><td>Lecteur de cartes (SD, microSD)</td><td>Photos d'appareil photo, smartphone</td><td>Transfert de fichiers</td></tr>
+        <tr><td>Thunderbolt / USB-C</td><td>Stations d'accueil, écrans, disques rapides</td><td>Données + vidéo + alimentation dans un seul câble</td></tr>
+        <tr><td>PS/2 (rond, violet/vert)</td><td>Vieux clavier et souris</td><td>Ancien, <strong>pas branchable à chaud</strong></td></tr>
+        <tr><td>Port série (COM, DB9)</td><td>Vieux équipements, configuration de switchs/routeurs</td><td>Ancien port de communication, <strong>pas un port vidéo</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="box info"><strong>Exemples du cours :</strong> une imprimante se branche plutôt en USB pour un usage personnel, mais en réseau (Ethernet ou Wi-Fi) dans un bureau où plusieurs personnes l'utilisent. Un seul câble USB-C peut alimenter un portable, transférer des données et afficher sur un écran externe.</div>
+  </section>
+
+  <section class="topic" id="materiel-usb" data-tags="usb versions usb 2.0 usb 3.0 usb 3.1 usb 3.2 gen 1 gen 2 usb4 usb-c type-c type-a thunderbolt vitesse mbit/s gbit/s port bleu">
+    <h2>Les versions USB</h2>
+    <p>USB = <em>Universal Serial Bus</em>. « Toutes les versions USB ne se valent pas » : la vitesse dépend de la <strong>version</strong>, pas de la forme de la prise.</p>
+    <table>
+      <thead><tr><th>Version (nom actuel)</th><th>Ancien nom</th><th>Débit max</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr><td>USB 2.0</td><td>Hi-Speed</td><td>480 Mbit/s</td><td>Lent : suffit pour clavier, souris, imprimante</td></tr>
+        <tr><td>USB 3.2 Gen 1</td><td>USB 3.0</td><td>5 Gbit/s</td><td>Port souvent <strong>bleu</strong></td></tr>
+        <tr><td>USB 3.2 Gen 2</td><td>USB 3.1</td><td>10 Gbit/s</td><td>Port parfois rouge ou turquoise</td></tr>
+        <tr><td>USB 3.2 Gen 2x2</td><td>–</td><td>20 Gbit/s</td><td>Uniquement en USB-C</td></tr>
+        <tr><td>USB4 / Thunderbolt 4</td><td>–</td><td>40 Gbit/s</td><td>USB-C, écrans et stations d'accueil</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>USB-C est une forme de prise, pas une vitesse.</strong> Un port USB-C peut n'être qu'en USB 2.0 (480 Mbit/s), et tous les ports USB-C ne transportent pas la vidéo ni la charge. Il faut lire la fiche technique ou les petits logos à côté du port (éclair = Thunderbolt, « DP » = sortie vidéo).</div>
+    <div class="box tip">Pour une clé USB d'installation Windows, un port USB 3 accélère la copie. Mais si le PC ne démarre pas sur la clé, essaie un port <strong>USB 2.0 à l'arrière</strong> (branché directement sur la carte mère) : certains firmwares gèrent mal les ports en façade ou les ports USB 3 au démarrage.</div>
+  </section>
+
+  <section class="topic" id="materiel-video" data-tags="connecteurs vidéo écran vga dvi hdmi displayport dp analogique numérique résolution 4k 8k hz audio daisy chain mst displayport alt mode">
+    <h2>Les connecteurs vidéo</h2>
+    <table>
+      <thead><tr><th>Connecteur</th><th>Signal</th><th>Audio ?</th><th>Résolution max typique</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>VGA (D-Sub 15 broches, bleu)</td><td>Analogique</td><td>Non</td><td>Jusqu'à ~ 2048 × 1536, image floue en haute résolution</td><td>Vieux écrans, projecteurs</td></tr>
+        <tr><td>DVI (<em>Digital Visual Interface</em>, blanc)</td><td>Numérique (DVI-D) ou mixte (DVI-I)</td><td>Non (en général)</td><td>2560 × 1600 en Dual Link</td><td>Écrans des années 2005-2015</td></tr>
+        <tr><td>HDMI (<em>High-Definition Multimedia Interface</em>)</td><td>Numérique</td><td>Oui</td><td>4K à 60 Hz (HDMI 2.0), 4K 120 Hz / 8K (HDMI 2.1)</td><td>TV, écrans, projecteurs récents</td></tr>
+        <tr><td>DisplayPort (DP)</td><td>Numérique</td><td>Oui</td><td>4K à 120 Hz et plus (DP 1.4), 8K et plus (DP 2.x)</td><td>Écrans PC, hautes fréquences, plusieurs écrans en chaîne</td></tr>
+        <tr><td>USB-C (mode DisplayPort) / Thunderbolt</td><td>Numérique</td><td>Oui</td><td>Comme DisplayPort</td><td>Portables, stations d'accueil</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">À savoir distinguer : <strong>VGA = analogique</strong> (le plus ancien) ; <strong>DVI, HDMI, DisplayPort = numériques</strong> ; HDMI et DisplayPort transportent aussi le <strong>son</strong>. HDMI = monde TV, DisplayPort = monde PC.</div>
+  </section>
+
+  <section class="topic" id="materiel-compat-composants" data-tags="compatibilité composants socket chipset génération ram format boîtier alimentation puissance longueur carte graphique ventirad hauteur montage pc configurateur">
+    <h2>Compatibilité entre composants</h2>
+    <p>Quand on assemble ou fait évoluer un PC (comme dans l'exercice 2), on vérifie ces points dans l'ordre :</p>
+    <ol>
+      <li><strong>Processeur ↔ carte mère</strong> : même <strong>socket</strong> ET chipset compatible avec la génération (parfois une mise à jour du BIOS est nécessaire).</li>
+      <li><strong>RAM ↔ carte mère</strong> : même <strong>génération DDR</strong>, bon format (DIMM sur PC de bureau, SO-DIMM sur portable), capacité max supportée.</li>
+      <li><strong>Stockage ↔ carte mère</strong> : assez de ports SATA, slot M.2 compatible NVMe ou SATA.</li>
+      <li><strong>Carte mère ↔ boîtier</strong> : format (ATX, Micro-ATX, Mini-ITX).</li>
+      <li><strong>Carte graphique ↔ boîtier</strong> : longueur disponible (une RTX peut dépasser 30 cm) ; <strong>↔ alimentation</strong> : puissance et connecteurs.</li>
+      <li><strong>Refroidissement ↔ boîtier et socket</strong> : hauteur du ventirad, emplacement pour le radiateur du watercooling, fixation pour le socket.</li>
+      <li><strong>Alimentation</strong> : puissance totale + marge, connecteurs nécessaires.</li>
+      <li><strong>Processeur sans iGPU</strong> (suffixe F chez Intel) → carte graphique obligatoire.</li>
+    </ol>
+    <div class="box tip">Les sites de configuration (ex. PCPartPicker) et les listes de compatibilité des fabricants (« QVL », <em>Qualified Vendor List</em>, pour la RAM) font ces vérifications automatiquement, mais un technicien doit savoir les faire lui-même.</div>
+  </section>
+
+  <section class="topic" id="materiel-performances" data-tags="performances caractéristiques goulot d'étranglement bottleneck lenteur pc lent impact composants quel composant améliorer upgrade évolution">
+    <h2>Caractéristiques et performances</h2>
+    <p>Les performances d'un PC dépendent de :</p>
+    <ul>
+      <li>la <strong>vitesse et le nombre de cœurs</strong> du processeur ;</li>
+      <li>la <strong>quantité et la rapidité</strong> de la RAM ;</li>
+      <li>le <strong>type et la capacité</strong> du stockage (SSD ou HDD) ;</li>
+      <li>la <strong>carte graphique</strong> (intégrée ou dédiée) ;</li>
+      <li>les <strong>connectiques</strong> (USB, HDMI, DisplayPort…).</li>
+    </ul>
+    <p>Un PC n'est jamais plus rapide que son <strong>maillon le plus faible</strong> : c'est le <strong>goulot d'étranglement</strong> (<em>bottleneck</em>). Quelques symptômes et leur cause probable :</p>
+    <table>
+      <thead><tr><th>Symptôme</th><th>Composant probablement en cause</th><th>Évolution la plus rentable</th></tr></thead>
+      <tbody>
+        <tr><td>Démarrage et ouverture des programmes très lents, disque à 100 % dans le Gestionnaire des tâches</td><td>HDD</td><td>Remplacer par un SSD</td></tr>
+        <tr><td>Tout ralentit quand on ouvre beaucoup d'onglets ou de programmes</td><td>RAM insuffisante</td><td>Ajouter de la RAM</td></tr>
+        <tr><td>Compilation, encodage vidéo, VM très lents, CPU à 100 %</td><td>Processeur</td><td>Processeur avec plus de cœurs</td></tr>
+        <tr><td>Jeux ou rendu 3D saccadés</td><td>GPU</td><td>Carte graphique dédiée</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Sur un vieux PC (comme celui de l'exercice 1, avec HDD et 8 Go de DDR3), le passage <strong>HDD → SSD</strong> est presque toujours l'amélioration la plus visible pour le prix le plus bas.</div>
+  </section>
+
+  <section class="topic" id="materiel-dimensionnement" data-tags="dimensionnement configuration besoin métier usage bureautique développement développeur virtualisation labo graphisme vidéo 3d choix poste budget profil">
+    <h2>Dimensionner un poste selon l'usage métier</h2>
+    <p><strong>Dimensionner</strong> un poste, c'est choisir la puissance de chaque composant selon ce que l'utilisateur fait vraiment. Trop faible : il perd du temps. Trop puissant : l'entreprise gaspille de l'argent. Les recommandations du cours :</p>
+    <table>
+      <thead><tr><th>Profil</th><th>CPU</th><th>RAM</th><th>Stockage</th><th>GPU</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bureautique</strong> (mails, Office, web)</td><td>2 à 4 cœurs</td><td>8 Go</td><td>SSD 256 Go</td><td>Intégré</td></tr>
+        <tr><td><strong>Développement</strong></td><td>6 à 8 cœurs</td><td>16 Go ou plus</td><td>SSD NVMe 500 Go à 1 To</td><td>Intégré (hors 3D)</td></tr>
+        <tr><td><strong>Labo / virtualisation</strong> (plusieurs VM)</td><td>8 à 16 cœurs ou plus</td><td>32 Go ou plus</td><td>SSD NVMe rapide pour les VM actives + stockage secondaire (SSD/HDD)</td><td>Intégré (hors 3D)</td></tr>
+        <tr><td><strong>Graphisme / vidéo / 3D</strong></td><td>8 cœurs ou plus</td><td>32 Go ou plus</td><td>SSD NVMe 1 To + stockage secondaire</td><td>Dédiée haut de gamme</td></tr>
+      </tbody>
+    </table>
+    <p>VM = <em>Virtual Machine</em> (machine virtuelle) : un ordinateur simulé dans un autre. Chaque VM réserve une partie de la RAM et des cœurs du PC hôte : c'est pour cela que la virtualisation demande autant de RAM.</p>
+    <div class="box exam">Question type : « Quel poste pour un développeur ? » → justifier <strong>chaque composant</strong> par le besoin (compilation = cœurs, VM/IDE = RAM, temps de chargement = SSD NVMe, pas de 3D = GPU intégré).</div>
+    <p>Tu as appliqué cette démarche dans l'<strong>exercice 1</strong> (analyse métier du poste i5-4590 : bureautique oui, virtualisation lourde non) et dans l'<strong>exercice 2</strong> (concevoir un PC adapté à un besoin et à un budget).</p>
+  </section>
+
+  <section class="topic" id="materiel-identifier" data-tags="identifier matériel commandes msinfo32 informations système gestionnaire des tâches dxdiag systeminfo powershell get-ciminstance win32_processor win32_physicalmemory get-physicaldisk cpu-z inventaire">
+    <h2>Identifier le matériel depuis Windows</h2>
+    <p>Pas besoin d'ouvrir le boîtier pour faire l'inventaire. Outils graphiques (<kbd>Win</kbd> + <kbd>R</kbd> puis taper le nom) :</p>
+    <ul>
+      <li><code>msinfo32</code> (Informations système) : processeur, RAM totale, mode BIOS, carte mère, version du BIOS.</li>
+      <li><code>taskmgr</code> (Gestionnaire des tâches) → onglet <strong>Performances</strong> : cœurs, threads, vitesse de la RAM, slots utilisés, type de disque (SSD/HDD), GPU.</li>
+      <li><code>dxdiag</code> : carte graphique et sa mémoire.</li>
+      <li><code>devmgmt.msc</code> (Gestionnaire de périphériques) : tout le matériel détecté et l'état des pilotes.</li>
+    </ul>
+    <p>En <strong>PowerShell</strong> :</p>
+<pre class="console"><code>
+PS C:\> Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+
+Name                                     NumberOfCores NumberOfLogicalProcessors
+----                                     ------------- -------------------------
+Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz              4                         4
+
+PS C:\> Get-CimInstance Win32_PhysicalMemory | Select-Object DeviceLocator, Capacity, Speed
+
+DeviceLocator   Capacity Speed
+-------------   -------- -----
+ChannelA-DIMM0 2147483648  1600
+ChannelA-DIMM1 2147483648  1600
+ChannelB-DIMM0 2147483648  1600
+ChannelB-DIMM1 2147483648  1600
+
+PS C:\> Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, Size
+
+FriendlyName              MediaType BusType          Size
+------------              --------- -------          ----
+ST500DM002-1BD142         HDD       SATA     500107862016
+</code></pre>
+    <p>Lecture : 4 cœurs / 4 threads (pas d'Hyper-Threading sur un i5 de cette génération), 4 barrettes de 2 Go (capacité en octets : 2 147 483 648 = 2 Go) à 1600 MT/s (DDR3), un disque dur SATA de 500 Go.</p>
+    <div class="box info"><code>Number of logical processors</code> = nombre de threads. Si ce nombre est le double du nombre de cœurs, le processeur utilise l'Hyper-Threading / SMT.</div>
+  </section>
+
+  <section class="topic" id="materiel-questions" data-tags="questions révision quiz test examen architecture matérielle entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Cite les quatre rôles de la carte mère.
+        <details><summary>Réponse</summary>Relier les composants entre eux ; distribuer l'électricité avec les bonnes tensions ; contenir le firmware BIOS/UEFI qui initialise le matériel au démarrage ; offrir les connecteurs (socket, slots RAM, PCIe, SATA, M.2, USB…) qui permettent la communication.</details></li>
+      <li>Pourquoi dit-on que la RAM est « volatile » ? Quelle conséquence pratique ?
+        <details><summary>Réponse</summary>Elle perd tout son contenu quand le courant est coupé. Un document non enregistré (qui n'est qu'en RAM) est perdu lors d'une coupure ; seul ce qui est sur le stockage (HDD/SSD) est conservé.</details></li>
+      <li>Différence entre DIMM et SO-DIMM ? Peut-on mettre de la DDR4 dans un slot DDR5 ?
+        <details><summary>Réponse</summary>DIMM = barrette standard pour PC de bureau ; SO-DIMM = barrette compacte pour portables. Non : chaque génération DDR a une encoche placée différemment, c'est physiquement impossible et électriquement incompatible.</details></li>
+      <li>Classe HDD, SSD SATA et SSD NVMe du plus lent au plus rapide et indique l'interface de chacun.
+        <details><summary>Réponse</summary>HDD (SATA, ~100-250 Mo/s, temps d'accès en ms) &lt; SSD SATA (SATA, ~550 Mo/s) &lt; SSD NVMe (PCIe, plusieurs Go/s).</details></li>
+      <li>Un SSD au format M.2 est-il forcément un NVMe ?
+        <details><summary>Réponse</summary>Non. M.2 est le format physique ; il existe des SSD M.2 SATA, limités à ~550 Mo/s. NVMe est le protocole sur bus PCIe.</details></li>
+      <li>Que signifie la certification 80 PLUS Gold d'une alimentation ?
+        <details><summary>Réponse</summary>C'est un niveau de rendement énergétique : l'alimentation transmet aux composants une grande partie de l'électricité consommée (environ 90 %) et en perd peu en chaleur. Les niveaux vont de 80 PLUS standard à Titanium (Bronze, Silver, Gold, Platinum entre les deux).</details></li>
+      <li>Quels connecteurs vidéo sont numériques ? Lesquels transportent le son ?
+        <details><summary>Réponse</summary>Numériques : DVI, HDMI, DisplayPort (et USB-C en mode DisplayPort). VGA est analogique. Le son passe par HDMI et DisplayPort.</details></li>
+      <li>Propose une configuration pour un poste de virtualisation (labo) et justifie.
+        <details><summary>Réponse</summary>CPU 8 à 16 cœurs (chaque VM utilise des cœurs), 32 Go de RAM ou plus (chaque VM réserve sa propre mémoire), SSD NVMe rapide pour les VM actives + stockage secondaire pour les images et sauvegardes, GPU intégré suffisant (pas de 3D).</details></li>
+    </ol>
+  </section>
+</article>
+
+
+<!-- ===================== COMPATIBILITÉ ET PRÉREQUIS ===================== -->
+<article class="chapter" id="compatibilite" data-group="Le matériel" data-title="Compatibilité et prérequis OS">
+  <p class="lead">Avant d'installer un système d'exploitation, on vérifie que le poste peut vraiment l'accueillir : bon processeur et bonne architecture, assez de RAM et de stockage, firmware et modules de sécurité adaptés (UEFI, Secure Boot, TPM), pilotes disponibles. Ce contrôle évite une installation impossible ou un poste instable.</p>
+
+  <section class="topic" id="compatibilite-pourquoi" data-tags="pourquoi vérifier compatibilité prérequis exigences configuration requise requirements installation impossible instable">
+    <h2>Pourquoi vérifier la compatibilité ?</h2>
+    <p>Avant toute installation, il faut s'assurer que :</p>
+    <ul>
+      <li>le <strong>matériel est supporté</strong> par l'OS ;</li>
+      <li>les <strong>performances seront suffisantes</strong> pour l'usage prévu ;</li>
+      <li>les <strong>pilotes sont disponibles</strong> ;</li>
+      <li>les <strong>exigences de sécurité</strong> sont respectées (TPM, Secure Boot).</li>
+    </ul>
+    <p>Sinon, on risque : une <strong>installation impossible</strong>, un <strong>système instable</strong> (plantages, écrans bleus), des <strong>performances insuffisantes</strong> ou du <strong>matériel qui ne fonctionne pas</strong> (pas de son, pas de réseau…).</p>
+  </section>
+
+  <section class="topic" id="compatibilite-role-os" data-tags="rôle système d'exploitation os operating system définition interface matériel applications gestion mémoire processus fichiers utilisateurs noyau kernel">
+    <h2>Rôle d'un système d'exploitation</h2>
+    <p>Le <strong>système d'exploitation</strong> (OS, <em>Operating System</em>) est l'<strong>intermédiaire entre le matériel et les applications</strong>. Une application ne parle jamais directement au disque ou à la carte réseau : elle demande à l'OS, qui s'en charge. Il assure :</p>
+    <table>
+      <thead><tr><th>Fonction</th><th>Concrètement</th></tr></thead>
+      <tbody>
+        <tr><td>Gestion du matériel</td><td>Communique avec chaque composant grâce aux <strong>pilotes</strong></td></tr>
+        <tr><td>Gestion de la mémoire</td><td>Attribue de la RAM à chaque programme, sans qu'ils se marchent dessus</td></tr>
+        <tr><td>Gestion des processus</td><td>Partage le temps du processeur entre les programmes (multitâche)</td></tr>
+        <tr><td>Gestion du système de fichiers</td><td>Organise fichiers et dossiers sur les disques (NTFS, ext4…)</td></tr>
+        <tr><td>Gestion des utilisateurs</td><td>Comptes, mots de passe, droits d'accès</td></tr>
+        <tr><td>Interface</td><td>Graphique (bureau, fenêtres) ou en ligne de commande (CMD, PowerShell, terminal Linux)</td></tr>
+      </tbody>
+    </table>
+    <p>Le cœur de l'OS, qui fait ce travail, s'appelle le <strong>noyau</strong> (<em>kernel</em>).</p>
+    <div class="box exam">Un OS ne peut fonctionner que si le matériel est compatible. Il dépend directement du <strong>processeur</strong>, de la <strong>mémoire vive</strong>, du <strong>stockage</strong> et du <strong>firmware</strong>. Un OS récent sur un poste ancien peut parfois fonctionner, mais avec des performances très limitées.</div>
+  </section>
+
+  <section class="topic" id="compatibilite-composants" data-tags="compatibilité processeur cpu ram mémoire stockage carte graphique gpu périphériques points à vérifier minimum recommandé espace disque">
+    <h2>Les points à vérifier, composant par composant</h2>
+    <table>
+      <thead><tr><th>Composant</th><th>Points à vérifier</th><th>Si ça ne va pas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Processeur</strong></td><td>Architecture supportée (32 bits, 64 bits, ARM) ; fréquence minimale ; nombre de cœurs ; présence dans la liste des CPU supportés par l'OS</td><td>Installation <strong>impossible</strong> ; lenteur pour compilation, virtualisation, applications lourdes</td></tr>
+        <tr><td><strong>RAM</strong></td><td>Quantité minimale et recommandée ; type compatible ; marge pour évoluer</td><td>Ralentissements, instabilité</td></tr>
+        <tr><td><strong>Stockage</strong></td><td>Capacité minimale ; type (HDD/SSD) ; place pour les mises à jour ; interface compatible (pilote du contrôleur)</td><td>Démarrage et chargement lents, mises à jour qui échouent faute de place</td></tr>
+        <tr><td><strong>Carte graphique et périphériques</strong></td><td>Support de l'affichage ; résolution ; pilotes disponibles ; périphériques spécifiques (imprimante, lecteur de badge…)</td><td>Affichage dégradé, périphérique inutilisable</td></tr>
+      </tbody>
+    </table>
+    <div class="box info">Exemples du cours : OS bureautique → 8 Go de RAM conseillés ; développement / VM → 16 Go recommandés ; poste bureautique → GPU intégré suffisant ; graphisme / 3D → carte dédiée nécessaire. Un SSD améliore fortement l'expérience (temps de démarrage, chargement des applications, fluidité).</div>
+    <div class="box warn">Attention à ne pas confondre <strong>minimum</strong> et <strong>recommandé</strong>. Le minimum officiel de Windows 11 est <strong>4 Go</strong> de RAM (tu l'as noté dans ta check-list de l'exercice 4) ; les « 8 Go minimum » du cours sont une <strong>recommandation</strong> pour un poste bureautique confortable, pas une exigence de Microsoft.</div>
+  </section>
+
+  <section class="topic" id="compatibilite-architectures" data-tags="architecture processeur x86 x64 x86_64 amd64 arm arm64 aarch64 apple silicon snapdragon intel amd iso jeu d'instructions">
+    <h2>Architectures processeur : x86 et ARM</h2>
+    <p>Un OS est compilé pour une <strong>architecture</strong> de processeur, c'est-à-dire un « langage machine » précis (jeu d'instructions). Un Windows pour x86 ne démarre pas sur un processeur ARM, et inversement : il faut l'<strong>ISO</strong> correspondante.</p>
+    <ul>
+      <li><strong>x86</strong> : la famille Intel et AMD (PC classiques, serveurs).</li>
+      <li><strong>ARM</strong> : Apple Silicon (M1, M2…), Qualcomm Snapdragon, smartphones, tablettes.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Critère</th><th>x86 (Intel / AMD)</th><th>ARM (Apple Silicon / Snapdragon)</th></tr></thead>
+      <tbody>
+        <tr><td>OS compatibles</td><td>Windows, Linux, Windows Server</td><td>Windows on ARM, macOS, Linux ARM, Android, iOS</td></tr>
+        <tr><td>Logiciels</td><td>Le standard du marché (Office, Adobe, VMware…)</td><td>Il faut des versions ARM (ou une émulation, plus lente)</td></tr>
+        <tr><td>Image d'installation</td><td>ISO standard (Windows x64, Linux x86_64)</td><td>ISO spécifique ARM</td></tr>
+        <tr><td>Performance brute</td><td>Très élevée (VM, compilation, calculs lourds)</td><td>Bonne, optimisée pour l'autonomie</td></tr>
+        <tr><td>Consommation</td><td>Plus élevée</td><td>Très faible</td></tr>
+        <tr><td>Usage principal</td><td>PC professionnels, serveurs, virtualisation, développement</td><td>Smartphones, tablettes, Mac, portables ARM</td></tr>
+        <tr><td>Tendance</td><td>Standard dominant</td><td>Forte progression</td></tr>
+      </tbody>
+    </table>
+    <div class="box info"><strong>Les noms à reconnaître :</strong> x86 en 32 bits est souvent simplement appelé <strong>x86</strong> (ou i386, i686) ; x86 en 64 bits s'appelle <strong>x64</strong>, <strong>x86_64</strong> ou <strong>AMD64</strong> (c'est AMD qui a créé cette extension 64 bits). ARM 64 bits s'appelle <strong>ARM64</strong> ou <strong>AArch64</strong>. Aujourd'hui, la majorité des postes professionnels sont en <strong>x64</strong>.</div>
+  </section>
+
+  <section class="topic" id="compatibilite-32-64" data-tags="32 bits 64 bits largeur architecture 4 go mémoire adressable x86 x64 legacy windows 32 bits program files (x86)">
+    <h2>32 bits ou 64 bits ?</h2>
+    <p>La <strong>largeur</strong> d'architecture (32 ou 64 bits) est la taille des adresses que le processeur manipule. Avec 32 bits, on peut numéroter 2^32 (2 puissance 32) cases mémoire = environ <strong>4 Go</strong> : c'est la limite de RAM utilisable par un OS 32 bits.</p>
+    <table>
+      <thead><tr><th>Critère</th><th>32 bits</th><th>64 bits</th></tr></thead>
+      <tbody>
+        <tr><td>Mémoire adressable</td><td>~ 4 Go maximum</td><td>Bien plus de 4 Go (jusqu'à plusieurs To)</td></tr>
+        <tr><td>Performance</td><td>Limitée</td><td>Supérieure</td></tr>
+        <tr><td>Logiciels</td><td>Anciens logiciels uniquement</td><td>Logiciels récents + la plupart des anciens logiciels 32 bits</td></tr>
+        <tr><td>Sécurité</td><td>Limitée</td><td>Améliorée</td></tr>
+        <tr><td>Usage actuel</td><td>Legacy, en disparition</td><td>Standard professionnel</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Un processeur 64 bits peut faire tourner un OS 32 bits, mais un processeur 32 bits ne peut <strong>pas</strong> faire tourner un OS 64 bits. Windows 11 n'existe <strong>qu'en 64 bits</strong>. Sous Windows 64 bits, les programmes 32 bits s'installent dans <code>C:\Program Files (x86)</code>.</div>
+  </section>
+
+  <section class="topic" id="compatibilite-securite" data-tags="modules de sécurité matériels tpm trusted platform module tpm 2.0 ptt ftpm secure boot démarrage sécurisé bitlocker chiffrement clés windows 11">
+    <h2>Modules de sécurité matériels : TPM et Secure Boot</h2>
+    <p>Certains OS exigent des fonctions de sécurité liées au matériel :</p>
+    <ul>
+      <li><strong>TPM</strong> (<em>Trusted Platform Module</em>, module de plateforme sécurisée) : une puce (ou une fonction du processeur) qui <strong>stocke des clés de chiffrement</strong> de façon protégée. Elle sert par exemple à BitLocker (chiffrement du disque) et à Windows Hello. Version exigée par Windows 11 : <strong>TPM 2.0</strong>.</li>
+      <li><strong>Secure Boot</strong> (démarrage sécurisé) : fonction de l'UEFI qui <strong>vérifie que le programme de démarrage est signé</strong> et autorisé, pour empêcher un logiciel malveillant de se lancer avant Windows. Détails dans <a href="#firmware-secure-boot">Secure Boot</a>.</li>
+    </ul>
+    <p>Ces options s'activent généralement dans le <strong>BIOS/UEFI</strong>. Sur les PC récents, le TPM n'est souvent pas une puce séparée mais une fonction du processeur : <strong>Intel PTT</strong> (<em>Platform Trust Technology</em>) ou <strong>AMD fTPM</strong> (<em>firmware TPM</em>). Si elle est désactivée dans l'UEFI, Windows dit « TPM introuvable » alors que le matériel en est capable : c'est la situation de l'exercice 4 (TPM 2.0 présent mais désactivé).</p>
+  </section>
+
+  <section class="topic" id="compatibilite-firmware" data-tags="compatibilité firmware bios uefi version mise à jour mode uefi legacy csm secure boot">
+    <h2>Compatibilité du firmware</h2>
+    <p>Le firmware (BIOS ou UEFI) doit aussi convenir à l'OS :</p>
+    <ul>
+      <li><strong>Version adaptée</strong> : une mise à jour du BIOS/UEFI peut être nécessaire (support d'un nouveau processeur, correction de bugs, TPM).</li>
+      <li><strong>Mode UEFI ou Legacy (CSM)</strong> : certains OS exigent le mode UEFI (Windows 11).</li>
+      <li><strong>Support du Secure Boot</strong>.</li>
+    </ul>
+    <p>Tout cela est expliqué en détail dans le chapitre <a href="#firmware">Firmware : BIOS et UEFI</a>.</p>
+  </section>
+
+  <section class="topic" id="compatibilite-windows11" data-tags="windows 11 configuration requise exigences prérequis minimum windows 10 fin de support tpm 2.0 uefi secure boot 64 go 4 go processeur compatible 8e génération contrôle d'intégrité pc health check">
+    <h2>Exemple : les exigences de Windows 11</h2>
+    <p>Windows 11 est l'exemple parfait d'OS qui refuse du matériel parfaitement fonctionnel. Exigences officielles de Microsoft, comparées à Windows 10 :</p>
+    <table>
+      <thead><tr><th>Élément</th><th>Windows 10</th><th>Windows 11</th></tr></thead>
+      <tbody>
+        <tr><td>Processeur</td><td>1 GHz, presque tous les x86</td><td>1 GHz, <strong>2 cœurs</strong>, 64 bits, <strong>dans la liste officielle</strong> (en gros Intel Core 8e génération et plus, AMD Ryzen 2000 et plus)</td></tr>
+        <tr><td>Architecture</td><td>32 ou 64 bits</td><td><strong>64 bits uniquement</strong> (x64 ou ARM64)</td></tr>
+        <tr><td>RAM</td><td>1 Go (32 bits) / 2 Go (64 bits)</td><td><strong>4 Go</strong></td></tr>
+        <tr><td>Stockage</td><td>32 Go</td><td><strong>64 Go</strong></td></tr>
+        <tr><td>Firmware</td><td>BIOS ou UEFI</td><td><strong>UEFI</strong>, compatible Secure Boot</td></tr>
+        <tr><td>TPM</td><td>Non exigé</td><td><strong>TPM 2.0</strong></td></tr>
+        <tr><td>Carte graphique</td><td>DirectX 9</td><td>DirectX 12, pilote WDDM 2.0</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>Précision sur le Secure Boot.</strong> Le support dit « Windows 11 nécessite Secure Boot activé ». L'exigence officielle de Microsoft est un PC <strong>compatible</strong> Secure Boot (<em>Secure Boot capable</em>), donc en mode UEFI. Dans la pratique on l'<strong>active</strong> quand même, car c'est la configuration recommandée et certains outils de vérification le contrôlent : en entreprise, retiens « UEFI + Secure Boot activé + TPM 2.0 activé ».</div>
+    <div class="box info">Windows 10 n'est plus pris en charge par Microsoft depuis le <strong>14 octobre 2025</strong> (plus de mises à jour de sécurité gratuites). C'est pourquoi la question « ce poste peut-il passer à Windows 11 ? » est devenue très fréquente en support.</div>
+    <p>Tu as appliqué ce tableau dans l'<strong>exercice 3</strong> : le poste A (Core i5-6500 de 6e génération, BIOS Legacy, pas de TPM) est compatible Windows 10 mais <strong>pas</strong> Windows 11 ; le poste B (Ryzen 5 3600, UEFI, TPM 2.0) est compatible avec les deux.</p>
+  </section>
+
+  <section class="topic" id="compatibilite-verifier" data-tags="vérifier compatibilité commandes msinfo32 systeminfo tpm.msc get-tpm pc health check contrôle d'intégrité du pc mode bios état du démarrage sécurisé">
+    <h2>Vérifier la compatibilité avec les outils Windows</h2>
+    <ul>
+      <li><strong>Contrôle d'intégrité du PC</strong> (<em>PC Health Check</em>), outil de Microsoft : dit directement si le PC peut passer à Windows 11 et pourquoi.</li>
+      <li><code>msinfo32</code> : lignes <strong>Mode BIOS</strong> (« UEFI » ou « Hérité » = Legacy), <strong>État du démarrage sécurisé</strong>, processeur, mémoire physique installée.</li>
+      <li><code>tpm.msc</code> : console de gestion du TPM (présence, version de spécification 2.0).</li>
+    </ul>
+<pre class="console"><code>
+C:\> systeminfo
+Nom de l'hôte:                              PC-ATELIER-07
+Nom du système d'exploitation:              Microsoft Windows 10 Professionnel
+Type du système:                            x64-based PC
+Processeur(s):                              1 processeur(s) installé(s).
+                                            [01]: Intel64 Family 6 Model 94 ~3201 MHz
+Version du BIOS:                            American Megatrends Inc. 1.40, 15/03/2019
+Mémoire physique totale:                    8 078 Mo
+</code></pre>
+    <p>En PowerShell <strong>en tant qu'administrateur</strong> :</p>
+<pre class="console"><code>
+PS C:\> Get-Tpm
+
+TpmPresent                : True
+TpmReady                  : True
+TpmEnabled                : True
+TpmActivated              : True
+TpmOwned                  : True
+ManufacturerIdTxt         : INTC
+
+PS C:\> Confirm-SecureBootUEFI
+True
+</code></pre>
+    <p>Lecture : <code>TpmPresent : True</code> = un TPM est disponible et activé dans le firmware. <code>Confirm-SecureBootUEFI</code> renvoie <code>True</code> si Secure Boot est actif, <code>False</code> s'il est désactivé, et une erreur (« non pris en charge sur cette plateforme ») si le PC a démarré en mode Legacy.</p>
+  </section>
+
+  <section class="topic" id="compatibilite-pilotes" data-tags="pilotes drivers identification préparation carte réseau chipset contrôleur stockage carte graphique id matériel vendor ven dev clé usb pilotes avant installation">
+    <h2>Identifier et préparer les pilotes</h2>
+    <p>Un <strong>pilote</strong> (<em>driver</em>) est un petit logiciel qui apprend à l'OS comment parler à un composant précis. Sans le bon pilote : <strong>matériel non reconnu</strong> ou <strong>fonctionnalités limitées</strong>. Les pilotes les plus critiques :</p>
+    <ul>
+      <li><strong>Carte réseau</strong> (Ethernet et Wi-Fi) : sans elle, pas d'Internet, donc pas de mises à jour ni de téléchargement des autres pilotes ;</li>
+      <li><strong>Chipset</strong> : stabilité et gestion d'énergie ;</li>
+      <li><strong>Contrôleur de stockage</strong> (RAID, Intel RST/VMD) : sans lui, l'installateur peut ne voir <strong>aucun disque</strong> ;</li>
+      <li><strong>Carte graphique</strong> : résolution correcte, accélération.</li>
+    </ul>
+    <div class="box warn"><strong>Problème très fréquent :</strong> après l'installation, le réseau ne fonctionne pas. Impossible alors de télécharger les mises à jour et les pilotes : le poste est inutilisable en entreprise. <strong>Bonne pratique :</strong> télécharger les pilotes essentiels <strong>avant</strong> l'installation, sur le site du fabricant du PC ou de la carte mère, et les garder sur une clé USB.</div>
+    <div class="box tip">Pour trouver le pilote d'un « Périphérique inconnu » : Gestionnaire de périphériques → clic droit → <strong>Propriétés</strong> → onglet <strong>Détails</strong> → <strong>ID du matériel</strong>. On y lit par exemple <code>PCI\VEN_8086&DEV_15BC</code> : VEN = fabricant (8086 = Intel), DEV = modèle. Une recherche de ces codes donne le composant exact.</div>
+  </section>
+
+  <section class="topic" id="compatibilite-checklist" data-tags="méthodologie checklist check-list vérification avant installation étapes mise en situation windows 11 poste ancien">
+    <h2>Méthodologie : la check-list avant installation</h2>
+    <ol class="checklist">
+      <li>Vérifier que le <strong>CPU</strong> est compatible (architecture, liste officielle).</li>
+      <li>Vérifier que la <strong>RAM</strong> est suffisante.</li>
+      <li>Vérifier la <strong>capacité de stockage</strong> (OS + mises à jour + données).</li>
+      <li>Vérifier que le <strong>firmware</strong> est compatible (UEFI, Secure Boot, TPM, version).</li>
+      <li>Identifier les <strong>pilotes</strong> nécessaires et les préparer.</li>
+    </ol>
+    <p>Objectif : garantir une installation <strong>stable et fonctionnelle</strong>.</p>
+    <h3>Mise en situation du cours : Windows 11 sur un poste ancien</h3>
+    <p>Questions à se poser : le processeur est-il dans la liste ? La RAM est-elle suffisante ? Le TPM est-il <strong>présent et activé</strong> ? Le mode <strong>UEFI</strong> est-il actif (et pas le CSM) ? Les pilotes existent-ils pour Windows 11 ?</p>
+    <div class="box exam">Distingue bien deux cas qui tombent souvent : <strong>incompatible</strong> (le matériel ne peut pas : CPU trop ancien, pas de TPM → il faut changer du matériel) et <strong>mal configuré</strong> (le matériel peut, mais le réglage est mauvais : CSM activé, Secure Boot désactivé, TPM désactivé → il suffit de changer des paramètres dans l'UEFI). Tu as rencontré le premier cas dans l'<strong>exercice 3</strong> (poste A) et le second dans l'<strong>exercice 4</strong> (i7-10700 avec CSM, Secure Boot et TPM désactivés).</div>
+  </section>
+
+  <section class="topic" id="compatibilite-questions" data-tags="questions révision quiz test examen compatibilité prérequis os entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Cite au moins quatre fonctions d'un système d'exploitation.
+        <details><summary>Réponse</summary>Gestion du matériel (via les pilotes), de la mémoire, des processus, du système de fichiers, des utilisateurs, et fourniture d'une interface graphique ou en ligne de commande.</details></li>
+      <li>Que signifient x86, x64 et ARM64 ? Peut-on installer une ISO Windows x64 sur un portable Snapdragon ?
+        <details><summary>Réponse</summary>x86 = architecture Intel/AMD (souvent sous-entendu 32 bits) ; x64 (x86_64, AMD64) = la même en 64 bits ; ARM64 = architecture ARM 64 bits. Non : un processeur ARM a besoin d'une ISO ARM64.</details></li>
+      <li>Pourquoi un Windows 32 bits n'utilise-t-il pas 8 Go de RAM ?
+        <details><summary>Réponse</summary>Avec des adresses de 32 bits, on ne peut adresser que 2^32 octets ≈ 4 Go. Le reste de la RAM est ignoré. Il faut un OS 64 bits.</details></li>
+      <li>Que signifie TPM et à quoi sert-il ?
+        <details><summary>Réponse</summary>Trusted Platform Module : module matériel de sécurité qui stocke des clés de chiffrement de façon protégée (BitLocker, Windows Hello). Windows 11 exige un TPM 2.0.</details></li>
+      <li>Un PC récent indique « TPM introuvable ». Faut-il forcément acheter une puce TPM ?
+        <details><summary>Réponse</summary>Non. Sur la plupart des PC récents, le TPM est intégré au processeur (Intel PTT, AMD fTPM) et simplement désactivé dans l'UEFI. Il faut l'activer dans le firmware.</details></li>
+      <li>Pourquoi le pilote réseau est-il le plus critique à préparer avant l'installation ?
+        <details><summary>Réponse</summary>Sans réseau, on ne peut ni télécharger les mises à jour, ni récupérer les autres pilotes, ni joindre le domaine de l'entreprise : le poste est bloqué. On le télécharge donc à l'avance sur une clé USB.</details></li>
+      <li>Donne les 5 étapes de la check-list avant installation.
+        <details><summary>Réponse</summary>1) CPU compatible ; 2) RAM suffisante ; 3) capacité de stockage ; 4) firmware compatible (UEFI, Secure Boot, TPM) ; 5) pilotes nécessaires identifiés.</details></li>
+    </ol>
+  </section>
+</article>

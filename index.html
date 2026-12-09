@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions — Accueil</title>
+<style>
+:root {
+  --bg: #f7f7f5; --bg-elev: #ffffff; --bg-soft: #efeeea;
+  --text: #1f2124; --text-soft: #5f646b; --border: #dedcd6;
+  --accent: #2d5b8a; --accent-soft: #e7eef6; --mark: #f6e3a1;
+  --radius: 6px;
+  --font-title: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Code", monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #161718; --bg-elev: #1c1e20; --bg-soft: #24272a;
+  --text: #e4e2dd; --text-soft: #9d9b94; --border: #303336;
+  --accent: #8db4dd; --accent-soft: #1e2a37; --mark: #5a4b16;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.65; }
+a { color: inherit; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.brand-logo { display: inline-grid; place-items: center; height: 30px; padding: 0 8px; border-radius: 4px; background: var(--text); color: var(--bg); font-size: 13px; letter-spacing: .02em; }
+.icon-btn { border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); width: 38px; height: 38px; border-radius: var(--radius); cursor: pointer; font-size: 17px; }
+.icon-btn:hover { background: var(--bg-soft); }
+
+main { max-width: 820px; margin: 0 auto; padding: 48px 24px 64px; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); margin: 0 0 6px; }
+h1 { font-family: var(--font-title); font-weight: 600; font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+.lead { color: var(--text-soft); font-size: 17.5px; margin: 0 0 28px; max-width: 60ch; }
+
+/* Recherche de modules */
+.search { position: relative; margin-bottom: 26px; }
+.search input {
+  width: 100%; height: 46px; padding: 0 84px 0 40px;
+  font-size: 15.5px; color: var(--text); background: var(--bg-elev);
+  border: 1px solid var(--border); border-radius: var(--radius); outline: none;
+}
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-soft); font-size: 18px; pointer-events: none; }
+.search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; background: var(--bg); }
+
+/* Arborescence : Accueil → modules */
+.tree-root { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 6px; }
+.modules { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--border); }
+.modules li { position: relative; }
+.modules li::before { content: ""; position: absolute; left: -18px; top: 34px; width: 14px; border-top: 1px solid var(--border); }
+.module {
+  display: grid; grid-template-columns: 88px 1fr auto; gap: 4px 18px; align-items: start;
+  padding: 18px 16px; margin: 6px 0; text-decoration: none; color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev);
+}
+a.module:hover, a.module.active { border-color: var(--accent); }
+a.module:hover .go, a.module.active .go { color: var(--accent); }
+.code { font-family: var(--font-mono); font-size: 14px; font-weight: 700; padding-top: 3px; }
+.title { font-family: var(--font-title); font-size: 20px; font-weight: 600; line-height: 1.3; }
+.desc { grid-column: 2; color: var(--text-soft); font-size: 14.5px; margin: 0; }
+.tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tags span { font-size: 12px; color: var(--text-soft); border: 1px solid var(--border); border-radius: 3px; padding: 0 7px; }
+.go { grid-column: 3; grid-row: 1; color: var(--text-soft); font-size: 14px; font-weight: 600; white-space: nowrap; padding-top: 3px; }
+.module.soon { border-style: dashed; background: transparent; color: var(--text-soft); }
+.module.soon .title { color: var(--text-soft); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.empty { padding: 18px 16px; color: var(--text-soft); border: 1px dashed var(--border); border-radius: var(--radius); margin: 6px 0; }
+
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-soft); font-size: 13.5px; }
+footer code { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg-soft); padding: 1px 5px; border-radius: 3px; }
+
+@media (max-width: 620px) {
+  h1 { font-size: 30px; }
+  .module { grid-template-columns: 1fr; }
+  .desc, .tags, .go { grid-column: 1; }
+  .go { grid-row: auto; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-logo">CFPT</span><span>Révisions</span></div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer le thème" title="Thème clair / sombre">◐</button>
+</header>
+
+<main>
+  <p class="kicker">Accueil</p>
+  <h1>Mes modules de révision</h1>
+  <p class="lead">Choisis un module, ou cherche un sujet pour trouver le module qui en parle. Tout fonctionne sans internet.</p>
+
+  <div class="search">
+    <span class="ico">⌕</span>
+    <input id="q" type="search" placeholder="Rechercher un module (ex : 187, C#, UEFI, boucle, réseau)" autocomplete="off" spellcheck="false" aria-label="Rechercher un module">
+    <kbd>Ctrl K</kbd>
+  </div>
+
+  <div class="tree-root">Accueil</div>
+  <ul class="modules" id="modules"></ul>
+
+  <footer>Pour revenir ici, ouvre <code>index.html</code> ou clique sur ⌂ en haut à gauche d'un module.</footer>
+</main>
+
+<script>
+// =====================================================================
+//  LISTE DES MODULES : pour ajouter un module, ajoute un bloc ici.
+//  - lien     : page du module (modules/<CODE>/index.html)
+//  - motsCles : sujets du module, utilisés par la recherche
+//  - pret     : true = disponible ; false = affiché « À venir »
+// =====================================================================
+var MODULES = [
+  {
+    code: '319',
+    titre: 'Concevoir et implémenter des applications',
+    description: 'C# procédural en console : théorie, code à copier, testeur de code, analyseur d\'erreurs et assistant.',
+    tags: ['C#', 'Console', 'Test du 14 décembre'],
+    motsCles: 'programmation c# csharp console variable type int double string char bool boucle for while do foreach condition if else switch tableau liste list fonction tryparse random readline writeline thread sleep clear shifumi pendu euromillions nombre mystere algorithme',
+    lien: 'modules/M319/index.html',
+    pret: true
+  },
+  {
+    code: 'CIE 187',
+    titre: 'Mettre en service un poste de travail ICT',
+    description: 'Matériel, BIOS/UEFI, partitions, démarrage, installation et configuration de l\'OS, droits d\'accès, réseau et diagnostic.',
+    tags: ['Windows', 'Matériel', 'Réseau'],
+    motsCles: 'poste de travail ict systeme exploitation os windows installation materiel hardware carte mere cpu processeur ram memoire ssd hdd nvme disque gpu alimentation bios uefi post secure boot demarrage boot partition partitionnement mbr gpt ntfs fat32 exfat diskpart pilote driver mise a jour ergonomie utilisateur compte groupe droits ntfs partage acces reseau ip dhcp dns passerelle masque ipconfig ping tracert nslookup pare-feu antivirus securite diagnostic depannage observateur evenements gestionnaire des taches imprimante',
+    lien: 'modules/M187/index.html',
+    pret: true
+  },
+  {
+    code: '—',
+    titre: 'Prochain module',
+    description: 'Le prochain module de révision sera ajouté ici.',
+    tags: [],
+    motsCles: '',
+    lien: '',
+    pret: false
+  }
+];
+
+(function () {
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // minuscules + sans accents, caractère par caractère (les positions restent alignées pour surligner)
+  function norm(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) { var c = s[i], d = c.normalize('NFD').replace(/[̀-ͯ]/g, ''); out += (d || c)[0].toLowerCase(); }
+    return out;
+  }
+  function highlight(text, terms) {
+    if (!terms.length) return esc(text);
+    var n = norm(text), ranges = [];
+    terms.forEach(function (t) { var p = n.indexOf(t); while (p >= 0) { ranges.push([p, p + t.length]); p = n.indexOf(t, p + t.length); } });
+    ranges.sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', last = 0;
+    ranges.forEach(function (r) { if (r[0] < last) return; out += esc(text.slice(last, r[0])) + '<mark>' + esc(text.slice(r[0], r[1])) + '</mark>'; last = r[1]; });
+    return out + esc(text.slice(last));
+  }
+
+  // Thème clair / sombre (même réglage que dans les modules)
+  var theme;
+  try { theme = localStorage.getItem('theme'); } catch (e) {}
+  if (!theme) theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  });
+
+  var list = document.getElementById('modules');
+  var input = document.getElementById('q');
+
+  function render() {
+    var terms = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+    var shown = MODULES.map(function (m) {
+      if (!terms.length) return { m: m, score: 0 };
+      var hay = { code: norm(m.code), titre: norm(m.titre), desc: norm(m.description), tags: norm(m.tags.join(' ')), mots: norm(m.motsCles || '') };
+      var score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], s = 0;
+        if (hay.code.indexOf(t) >= 0) s += 10;
+        if (hay.titre.indexOf(t) >= 0) s += 6;
+        if (hay.tags.indexOf(t) >= 0) s += 4;
+        if (hay.desc.indexOf(t) >= 0) s += 3;
+        if (hay.mots.indexOf(t) >= 0) s += 2;
+        if (!s) return null;      // chaque mot cherché doit être trouvé
+        score += s;
+      }
+      return { m: m, score: score };
+    }).filter(Boolean);
+    if (terms.length) shown = shown.filter(function (x) { return x.m.pret; }).sort(function (a, b) { return b.score - a.score; });
+
+    if (!shown.length) {
+      list.innerHTML = '<li><div class="empty">Aucun module ne parle de « ' + esc(input.value.trim()) + ' ».</div></li>';
+      return;
+    }
+    list.innerHTML = shown.map(function (x, i) {
+      var m = x.m;
+      var inner =
+        '<span class="code">' + highlight(m.code, terms) + '</span>' +
+        '<span class="title">' + highlight(m.titre, terms) + '</span>' +
+        '<span class="go">' + (m.pret ? 'Ouvrir →' : 'À venir') + '</span>' +
+        '<p class="desc">' + highlight(m.description || '', terms) + '</p>' +
+        (m.tags.length ? '<div class="tags">' + m.tags.map(function (t) { return '<span>' + highlight(t, terms) + '</span>'; }).join('') + '</div>' : '');
+      return '<li>' + (m.pret
+        ? '<a class="module' + (terms.length && i === 0 ? ' active' : '') + '" href="' + esc(m.lien) + '">' + inner + '</a>'
+        : '<div class="module soon" aria-disabled="true">' + inner + '</div>') + '</li>';
+    }).join('');
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var a = list.querySelector('a.module'); if (a) location.href = a.getAttribute('href'); }
+    else if (e.key === 'Escape') { input.value = ''; render(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select(); }
+    else if (e.key === '/' && tag !== 'INPUT') { e.preventDefault(); input.focus(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

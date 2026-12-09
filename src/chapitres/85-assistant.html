@@ -1,0 +1,23 @@
+<article class="chapter" id="assistant" data-part="outils" data-group="Outils" data-title="Assistant de code" data-icon="💡" data-hidden="true">
+  <p class="lead">Écris en français ce dont tu as besoin (« une boucle qui tourne 7 fois », « demander un nombre entre 1 et 10 », « un tableau de 5 notes et la moyenne »…) : l'assistant te donne le code C# prêt à copier, dans le style du cours, avec une explication.</p>
+
+  <section class="topic" id="assistant-outil" data-tags="assistant générer générateur code automatique je veux comment faire donne moi aide écrire programme boucle tableau saisie exemple">
+    <h2>Dis-moi ce dont tu as besoin</h2>
+    <div class="csa-host" id="assistant-app">
+      <div class="csu-loading">Chargement de l'assistant… (si ce message reste affiché, le JavaScript est désactivé dans ton navigateur)</div>
+    </div>
+  </section>
+
+  <section class="topic" id="assistant-aide" data-tags="assistant limites comment ça marche intelligence artificielle ia reformuler vérifier">
+    <h2>Comment ça marche (et ses limites)</h2>
+    <ul>
+      <li>Ce n'est <strong>pas une vraie intelligence artificielle</strong> et il n'y a pas besoin d'internet : l'assistant reconnaît des <strong>mots-clés</strong> (boucle, tableau, demander, hasard, si… sinon…) et les <strong>valeurs</strong> de ta phrase (nombres, « entre 1 et 10 », « de 2 en 2 », « en rouge », « 2 secondes », un texte entre guillemets…), puis il assemble du code à partir de modèles.</li>
+      <li>Il comprend les notions du cours M319 : variables, console, saisies avec <code>TryParse</code>, conditions, <code>switch</code>, boucles, tableaux, <code>List</code>, fonctions, <code>Math</code>, <code>Random</code>, et quelques programmes complets (nombre mystère, shifumi, pendu, calculatrice…).</li>
+      <li>Il tolère les fautes de frappe courantes (« bouckle », « tablau », « aleatoir »). Les nombres peuvent être écrits en chiffres ou en lettres (« sept », « vingt et un »).</li>
+      <li>Si ta demande n'est pas comprise, <strong>reformule</strong> avec des mots simples et une seule idée à la fois, ou clique sur un exemple proche.</li>
+      <li>Plusieurs résultats ? Le premier est l'interprétation la plus probable ; les suivants sont d'autres façons de comprendre ta phrase.</li>
+    </ul>
+    <div class="box warn"><strong>Vérifie toujours le code</strong> : lis-le, teste-le (bouton <strong>▶ Tester</strong>) et adapte-le à ton exercice (noms de variables, messages, bornes). Au test, tu dois être capable d'expliquer chaque ligne que tu rends.</div>
+    <div class="box tip">Le bouton <strong>🔍 Expliquer</strong> ouvre le code dans l'analyseur, qui l'explique ligne par ligne. Les sorties d'exemple montrent ce qu'affiche vraiment le programme (avec des valeurs tapées en exemple).</div>
+  </section>
+</article>

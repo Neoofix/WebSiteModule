@@ -1,0 +1,3156 @@
+<!-- =====================================================================
+     Chapitres : Tableaux, Tableaux 2D, Listes, Fonctions, Math et Random
+     ===================================================================== -->
+
+<article class="chapter" id="tableaux" data-group="Tableaux et fonctions" data-title="Tableaux (array)" data-icon="🗃️">
+  <p class="lead">Un tableau, c'est <strong>une seule variable qui contient plusieurs valeurs du même type</strong>, rangées dans des cases numérotées. Indispensable dès qu'on a « plein de nombres » ou « plein de mots » à gérer (notes, prix, mots du pendu, lieux du lapin Grobert…).</p>
+
+  <section class="topic" id="tableaux-cest-quoi" data-tags="array tableau tableaux c'est quoi définition casier casiers boîte case cases plusieurs valeurs collection tableu tablau">
+    <h2>C'est quoi un tableau ?</h2>
+    <p>Imagine une rangée de <strong>casiers numérotés</strong> (comme les casiers de l'école). Chaque casier contient <strong>une</strong> valeur, et on retrouve une valeur grâce au <strong>numéro du casier</strong>, qu'on appelle l'<strong>index</strong> (ou indice).</p>
+    <p>Sans tableau, pour 5 notes il faudrait 5 variables :</p>
+<pre class="bad"><code class="cs">
+int note1 = 5;
+int note2 = 4;
+int note3 = 6;
+int note4 = 3;
+int note5 = 5;
+// Et si on a 30 notes ? 30 variables... impossible à parcourir avec une boucle !
+</code></pre>
+    <p>Avec un tableau, une seule variable suffit :</p>
+<pre class="good"><code class="cs">
+int[] notes = [5, 4, 6, 3, 5];
+</code></pre>
+    <p>Voici à quoi ressemble ce tableau « en mémoire » :</p>
+    <table>
+      <tr><th>Index</th><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>3</strong></td><td><strong>4</strong></td></tr>
+      <tr><th>Valeur</th><td>5</td><td>4</td><td>6</td><td>3</td><td>5</td></tr>
+    </table>
+    <ul>
+      <li>Toutes les cases ont <strong>le même type</strong> (ici que des <code>int</code>).</li>
+      <li>Le nombre de cases est <strong>fixé à la création</strong> (ici 5 cases).</li>
+      <li>La première case a l'index <strong>0</strong>, pas 1 !</li>
+    </ul>
+    <div class="box info">Le type s'écrit avec des crochets : <code>int[]</code> se lit « tableau d'entiers », <code>string[]</code> « tableau de textes », <code>double[]</code> « tableau de nombres à virgule », <code>char[]</code> « tableau de caractères », <code>bool[]</code> « tableau de vrai/faux ». En anglais, un tableau se dit <em>array</em>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-declarer" data-tags="déclarer créer new int[5] taille valeurs par défaut 0 null false vide tableau vide declaration initialiser">
+    <h2>Créer un tableau vide avec <code>new</code></h2>
+    <p>Pour créer un tableau dont on connaît la <strong>taille</strong> mais pas encore les valeurs, on utilise <code>new</code> :</p>
+<pre><code class="cs">
+int[] nombres = new int[5];   // 5 cases, numérotées de 0 à 4
+</code></pre>
+    <p>On lit : « je crée un tableau d'entiers appelé <code>nombres</code>, qui contient <strong>5</strong> cases ». Le type est écrit deux fois : à gauche (<code>int[]</code>) et à droite (<code>new int[5]</code>).</p>
+    <h3>Valeurs par défaut</h3>
+    <p>Au départ, les cases ne sont pas « vides » : C# met automatiquement une <strong>valeur par défaut</strong> selon le type.</p>
+    <table>
+      <tr><th>Déclaration</th><th>Valeur de chaque case au départ</th></tr>
+      <tr><td><code>new int[5]</code></td><td><code>0</code></td></tr>
+      <tr><td><code>new double[5]</code></td><td><code>0</code> (0.0)</td></tr>
+      <tr><td><code>new bool[5]</code></td><td><code>false</code></td></tr>
+      <tr><td><code>new char[5]</code></td><td><code>'\0'</code> (caractère « nul », invisible)</td></tr>
+      <tr><td><code>new string[5]</code></td><td><code>null</code> (= « rien », ce n'est <strong>pas</strong> <code>""</code>)</td></tr>
+    </table>
+<pre><code class="cs">
+int[] nombres = new int[3];
+Console.WriteLine(nombres[0]);   // 0
+
+bool[] lettresTrouvees = new bool[3];
+Console.WriteLine(lettresTrouvees[1]);   // False
+</code></pre>
+<pre class="console"><code>
+0
+False
+</code></pre>
+    <div class="box warn">Une case d'un <code>string[]</code> créé avec <code>new</code> vaut <code>null</code>. L'afficher donne une ligne vide, mais appeler une méthode dessus (ex. <code>mots[0].Length</code>) plante avec une <code>NullReferenceException</code>. Remplis les cases avant de t'en servir.</div>
+    <div class="box tip">La taille peut être une variable : <code>int[] grille = new int[nbTirage];</code>. Voir <a href="#tableaux-taille-demandee">taille demandée à l'utilisateur</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-deux-methodes" data-tags="méthode 1 méthode 2 déclaration assignation initialiser avec valeurs crochets accolades collection expression { } [ ] remplir case par case tableauEleves">
+    <h2>Les 2 méthodes du cours pour remplir un tableau</h2>
+    <h3>Méthode 1 : créer la taille, puis remplir case par case</h3>
+<pre><code class="cs">
+string[] tableauEleves = new string[8];
+tableauEleves[0] = "Laurent";
+tableauEleves[1] = "Anne";
+tableauEleves[2] = "Sandrine";
+tableauEleves[3] = "Sébastien";
+tableauEleves[4] = "Dido";
+tableauEleves[5] = "Cristian";
+tableauEleves[6] = "Arielle";
+tableauEleves[7] = "Cyril";
+</code></pre>
+    <p>Utile quand les valeurs arrivent <strong>plus tard</strong> (saisie de l'utilisateur, nombres aléatoires, calculs…).</p>
+    <h3>Méthode 2 : donner directement toutes les valeurs</h3>
+    <p>La taille est calculée toute seule (ici 8). Deux écritures possibles, qui font <strong>exactement la même chose</strong> :</p>
+<pre><code class="cs">
+// Avec des crochets [ ] (C# 12, celle du cours)
+string[] tableauElevesM2 = [
+    "Laurent",   // 0
+    "Anne",      // 1
+    "Sandrine",  // 2
+    "Sébastien", // 3
+    "Dido",      // 4
+    "Cristian",  // 5
+    "Arielle",   // 6
+    "Cyril"      // 7
+];
+
+// Avec des accolades { } (écriture classique, celle du pendu du prof)
+string[] mots = { "BANANE", "POMME", "ORDINATEUR" };
+</code></pre>
+    <div class="box tip">Mettre l'index en commentaire à côté de chaque valeur (<code>// 0</code>, <code>// 1</code>…) comme dans le cours aide énormément à ne pas se tromper d'index.</div>
+    <div class="box warn">On ne peut pas mélanger : <code>int[] t = new int[3] [1, 2, 3];</code> ne compile pas. Par contre <code>int[] t = new int[] { 1, 2, 3 };</code> est aussi valide (ancienne écriture).</div>
+    <div class="box exam">Les deux méthodes peuvent tomber. Méthode 2 quand on connaît les valeurs à l'avance (liste de mots, de lieux, de choix Pierre/Feuille/Ciseaux) ; méthode 1 + boucle quand l'utilisateur ou <code>Random</code> les fournit.</div>
+  </section>
+
+  <section class="topic" id="tableaux-index" data-tags="index indice commence à 0 zéro dernier élément Length - 1 premier case position Length taille longueur nombre de cases count size">
+    <h2>Les index commencent à 0 et <code>.Length</code></h2>
+    <p>Dans un tableau de <strong>N</strong> cases, les index vont de <strong>0</strong> à <strong>N - 1</strong>.</p>
+<pre><code class="cs">
+string[] location = ["Terrier", "Prairie", "Forêt", "Bosquet"];
+</code></pre>
+    <table>
+      <tr><th>Index</th><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>3</strong></td></tr>
+      <tr><th>Valeur</th><td>"Terrier"</td><td>"Prairie"</td><td>"Forêt"</td><td>"Bosquet"</td></tr>
+    </table>
+    <p><code>.Length</code> donne le <strong>nombre de cases</strong> (ici 4). Le dernier index est donc toujours <code>Length - 1</code>.</p>
+<pre><code class="cs">
+Console.WriteLine(location.Length);                    // 4
+Console.WriteLine(location[0]);                        // premier : Terrier
+Console.WriteLine(location[location.Length - 1]);      // dernier : Bosquet
+</code></pre>
+<pre class="console"><code>
+4
+Terrier
+Bosquet
+</code></pre>
+    <div class="box warn"><code>location[location.Length]</code> (sans le <code>- 1</code>) plante : l'index 4 n'existe pas. Voir <a href="#tableaux-index-out-of-range">IndexOutOfRangeException</a>.</div>
+    <div class="box info"><code>Length</code> s'écrit <strong>sans parenthèses</strong> (c'est une propriété, pas une méthode) : <code>tab.Length</code> et pas <code>tab.Length()</code>. Pour une <a href="#listes-count">liste</a>, c'est <code>Count</code>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-lire-modifier" data-tags="lire une case modifier changer remplacer accéder accès valeur tab[i] crochets assigner affecter">
+    <h2>Lire et modifier une case</h2>
+    <p>On accède à une case avec <code>nomDuTableau[index]</code>. Ça s'utilise exactement comme une variable normale.</p>
+<pre><code class="cs">
+int[] notes = [5, 4, 6];
+
+// Lire
+int premiere = notes[0];
+Console.WriteLine($"Première note : {premiere}");
+
+// Modifier
+notes[1] = 6;                 // la case 1 vaut maintenant 6
+notes[2] = notes[2] - 1;      // on enlève 1 à la case 2
+
+// Utiliser dans un calcul
+int total = notes[0] + notes[1] + notes[2];
+Console.WriteLine($"Notes : {notes[0]}, {notes[1]}, {notes[2]} → total {total}");
+</code></pre>
+<pre class="console"><code>
+Première note : 5
+Notes : 5, 6, 5 → total 16
+</code></pre>
+    <div class="box tip">L'index peut être une variable ou un calcul : <code>notes[i]</code>, <code>notes[i + 1]</code>, <code>mots[Random.Shared.Next(mots.Length)]</code>. C'est ce qui rend les tableaux si pratiques avec les boucles.</div>
+  </section>
+
+  <section class="topic" id="tableaux-parcourir-for" data-tags="parcourir boucle for tableau i Length afficher tout chaque case itérer loop">
+    <h2>Parcourir un tableau avec <code>for</code></h2>
+    <p>La boucle <code>for</code> est faite pour les tableaux : la variable <code>i</code> prend successivement chaque index, de 0 à <code>Length - 1</code>.</p>
+<pre><code class="cs">
+string[] tableauEleves = ["Laurent", "Anne", "Sandrine", "Sébastien"];
+
+for (int i = 0; i < tableauEleves.Length; i++)
+{
+    Console.WriteLine($"Élève n°{i} : {tableauEleves[i]}");
+}
+</code></pre>
+<pre class="console"><code>
+Élève n°0 : Laurent
+Élève n°1 : Anne
+Élève n°2 : Sandrine
+Élève n°3 : Sébastien
+</code></pre>
+    <ul>
+      <li><code>int i = 0</code> : on commence à la première case.</li>
+      <li><code>i < tableauEleves.Length</code> : on s'arrête <strong>avant</strong> Length (strictement plus petit, <strong>pas</strong> <code><=</code>).</li>
+      <li><code>i++</code> : on passe à la case suivante.</li>
+    </ul>
+    <div class="box tip">Pour afficher « 1, 2, 3… » à l'utilisateur au lieu de « 0, 1, 2… », écris <code>{i + 1}</code> dans le texte, sans toucher à l'index.</div>
+    <div class="box tip">Parcourir à l'envers : <code>for (int i = tab.Length - 1; i >= 0; i--)</code>.</div>
+    <div class="box warn">Utilise <code>tab.Length</code> plutôt qu'un nombre écrit à la main (<code>i < 8</code>) : si tu changes la taille du tableau, la boucle reste juste.</div>
+  </section>
+
+  <section class="topic" id="tableaux-foreach" data-tags="foreach for each pour chaque parcourir lire sans index in var item élément boucle">
+    <h2>Parcourir un tableau avec <code>foreach</code></h2>
+    <p><code>foreach</code> veut dire « pour chaque ». Il donne directement <strong>chaque valeur</strong>, sans s'occuper des index.</p>
+<pre><code class="cs">
+string[] fruits = ["pomme", "banane", "kiwi"];
+
+foreach (string fruit in fruits)
+{
+    Console.WriteLine($"J'aime la {fruit}");
+}
+</code></pre>
+<pre class="console"><code>
+J'aime la pomme
+J'aime la banane
+J'aime la kiwi
+</code></pre>
+    <p>On lit : « pour chaque <code>string</code> que j'appelle <code>fruit</code>, <strong>dans</strong> (<code>in</code>) le tableau <code>fruits</code> ».</p>
+    <h3>for ou foreach ?</h3>
+    <table>
+      <tr><th>Je veux…</th><th>Boucle</th></tr>
+      <tr><td>Juste lire / afficher / additionner chaque valeur</td><td><code>foreach</code> (plus simple) ou <code>for</code></td></tr>
+      <tr><td>Connaître la position (index) de la valeur</td><td><code>for</code></td></tr>
+      <tr><td><strong>Modifier</strong> les cases du tableau</td><td><code>for</code> obligatoire</td></tr>
+      <tr><td>Remplir un tableau (saisie, Random)</td><td><code>for</code> obligatoire</td></tr>
+    </table>
+<pre class="bad"><code class="cs">
+foreach (int n in nombres)
+{
+    n = 0;   // ERREUR de compilation : la variable du foreach est en lecture seule
+}
+</code></pre>
+    <div class="box info">Le nom de la variable du <code>foreach</code> (ici <code>fruit</code>) est libre. Habitude : le tableau au pluriel (<code>fruits</code>), la variable au singulier (<code>fruit</code>).</div>
+  </section>
+
+  <section class="topic" id="tableaux-afficher" data-tags="afficher tableau string.Join join virgule [1] [2] [3] crochets System.Int32[] Console.Write sur une ligne affichage DisplayNumbers">
+    <h2>Afficher un tableau</h2>
+    <div class="box warn">
+      <p><code>Console.WriteLine(tableau)</code> n'affiche <strong>pas</strong> les valeurs, mais le nom du type :</p>
+<pre><code class="cs">
+int[] nombres = [1, 2, 3];
+Console.WriteLine(nombres);
+</code></pre>
+<pre class="console"><code>
+System.Int32[]
+</code></pre>
+    </div>
+    <h3>Méthode 1 : une boucle avec <code>Console.Write</code></h3>
+<pre><code class="cs">
+int[] nombres = [1, 2, 3];
+
+for (int i = 0; i < nombres.Length; i++)
+{
+    Console.Write($"[{nombres[i]}] ");   // Write = reste sur la même ligne
+}
+Console.WriteLine();                      // retour à la ligne à la fin
+</code></pre>
+<pre class="console"><code>
+[1] [2] [3]
+</code></pre>
+    <h3>Méthode 2 : <code>string.Join</code></h3>
+    <p><code>string.Join(séparateur, tableau)</code> colle toutes les valeurs en un seul texte, avec le séparateur entre chaque :</p>
+<pre><code class="cs">
+int[] nombres = [1, 2, 3];
+Console.WriteLine(string.Join(", ", nombres));
+Console.WriteLine(string.Join(" - ", nombres));
+Console.WriteLine("Tirage : " + string.Join(" ", nombres));
+</code></pre>
+<pre class="console"><code>
+1, 2, 3
+1 - 2 - 3
+Tirage : 1 2 3
+</code></pre>
+    <div class="box exam">Ces 2 méthodes sont celles de l'exercice 4 du prof. La version boucle <code>[1] [2] [3]</code> est celle de la fonction <code>DisplayNumbers</code> du corrigé Euromillions (voir <a href="#fonctions-parametres-tableau">paramètre tableau</a>).</div>
+  </section>
+
+  <section class="topic" id="tableaux-saisie" data-tags="remplir tableau saisie utilisateur clavier ReadLine TryParse boucle for demander entrer valeurs input">
+    <h2>Remplir un tableau avec la saisie de l'utilisateur</h2>
+    <p>On crée le tableau avec sa taille (<a href="#tableaux-deux-methodes">méthode 1</a>), puis une boucle <code>for</code> demande une valeur pour chaque case.</p>
+<pre><code class="cs">
+int[] notes = new int[3];
+
+for (int i = 0; i < notes.Length; i++)
+{
+    notes[i] = DemanderEntier($"Note n°{i + 1} :");
+}
+
+Console.WriteLine("Tes notes : " + string.Join(", ", notes));
+
+// Fonction qui demande un entier jusqu'à ce que la saisie soit valide
+// Entrée : la question à afficher
+// Sortie : l'entier saisi
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Ce n'est pas un nombre valide. Réessaie :");
+    }
+    return nombre;
+}
+</code></pre>
+<pre class="console"><code>
+Note n°1 :
+5
+Note n°2 :
+abc
+Ce n'est pas un nombre valide. Réessaie :
+4
+Note n°3 :
+6
+Tes notes : 5, 4, 6
+</code></pre>
+    <div class="box tip">Ne réécris jamais le <code>while (!int.TryParse…)</code> dans la boucle : mets-le dans une fonction (<code>DemanderEntier</code>, <code>GetNumberFromUser</code>…) et appelle-la. Voir <a href="#fonctions-pourquoi">Fonctions</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-random" data-tags="remplir tableau aléatoire hasard random Random.Shared.Next tirage nombres aléatoires EffectuerTirage euromillions">
+    <h2>Remplir un tableau avec des nombres aléatoires</h2>
+<pre><code class="cs">
+int[] tirage = new int[5];
+
+for (int i = 0; i < tirage.Length; i++)
+{
+    tirage[i] = Random.Shared.Next(1, 51);   // entre 1 et 50 (le 51 est exclu)
+}
+
+Console.WriteLine("Tirage : " + string.Join(" ", tirage));
+</code></pre>
+<pre class="console"><code>
+Tirage : 12 47 3 29 47
+</code></pre>
+    <p>(Les nombres changent à chaque exécution.)</p>
+    <div class="box warn">Avec cette méthode, un même nombre peut sortir deux fois (ici 47). Pour un tirage <strong>sans doublon</strong>, voir <a href="#nombres-sans-doublon">tirer sans doublon</a>.</div>
+    <div class="box info">Tout sur <code>Random.Shared.Next</code> (et pourquoi le maximum est exclu) : <a href="#nombres-random-shared">Random.Shared</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-taille-demandee" data-tags="taille demandée utilisateur taille variable new double[nombreObj] combien nombre d'objets dynamique tableau de taille inconnue prix TTC">
+    <h2>Taille du tableau demandée à l'utilisateur</h2>
+    <p>La taille n'est pas obligée d'être écrite en dur : ça peut être une <strong>variable</strong>, par exemple un nombre demandé à l'utilisateur. Une fois le tableau créé, sa taille ne change plus.</p>
+<pre><code class="cs">
+// Exemple « prix TTC » : on ne sait pas d'avance combien d'objets il y a
+int nombreObj = DemanderEntier("Combien d'objets as-tu achetés ?");
+
+double[] prix = new double[nombreObj];   // exactement nombreObj cases
+
+for (int i = 0; i < prix.Length; i++)
+{
+    prix[i] = DemanderDouble($"Prix de l'objet {i + 1} en CHF :");
+}
+
+double totalHT = 0;
+for (int i = 0; i < prix.Length; i++)
+{
+    totalHT = totalHT + prix[i];
+}
+
+double totalTTC = totalHT + totalHT * 8.1 / 100;
+Console.WriteLine($"Total HT : {totalHT} CHF");
+Console.WriteLine($"Total TTC : {Math.Round(totalTTC, 2)} CHF");
+
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < 1)
+    {
+        Console.WriteLine("Entre un nombre entier positif :");
+    }
+    return nombre;
+}
+
+double DemanderDouble(string question)
+{
+    double nombre;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre) || nombre < 0)
+    {
+        Console.WriteLine("Entre un prix valide :");
+    }
+    return nombre;
+}
+</code></pre>
+<pre class="console"><code>
+Combien d'objets as-tu achetés ?
+2
+Prix de l'objet 1 en CHF :
+10
+Prix de l'objet 2 en CHF :
+5
+Total HT : 15 CHF
+Total TTC : 16,22 CHF
+</code></pre>
+    <div class="box warn">Si l'utilisateur tape 0 ou un nombre négatif, <code>new double[-1]</code> plante. C'est pour ça que <code>DemanderEntier</code> refuse ici les nombres plus petits que 1.</div>
+  </section>
+
+  <section class="topic" id="tableaux-somme-moyenne" data-tags="somme total additionner moyenne average sum calculer tableau accumulateur division double cast">
+    <h2>Somme et moyenne d'un tableau</h2>
+    <p>Principe de l'<strong>accumulateur</strong> : une variable qui commence à 0 et à laquelle on ajoute chaque case.</p>
+<pre><code class="cs">
+int[] notes = [5, 4, 6, 3];
+
+int somme = 0;
+for (int i = 0; i < notes.Length; i++)
+{
+    somme += notes[i];          // même chose que somme = somme + notes[i];
+}
+
+double moyenne = (double)somme / notes.Length;
+
+Console.WriteLine($"Somme : {somme}");
+Console.WriteLine($"Moyenne : {moyenne}");
+</code></pre>
+<pre class="console"><code>
+Somme : 18
+Moyenne : 4,5
+</code></pre>
+    <div class="box warn"><strong>Division entière</strong> : <code>somme / notes.Length</code> avec deux <code>int</code> donne 4 (et non 4.5) ! Il faut convertir un des deux en <code>double</code> : <code>(double)somme / notes.Length</code>. Ou déclarer <code>somme</code> en <code>double</code> dès le départ.</div>
+    <div class="box tip">Version <code>foreach</code> (plus courte) : <code>foreach (int note in notes) { somme += note; }</code></div>
+  </section>
+
+  <section class="topic" id="tableaux-max-min" data-tags="maximum minimum plus grand plus petit max min meilleure note tableau chercher le plus grand record">
+    <h2>Trouver le maximum et le minimum</h2>
+    <p>Idée : on suppose que la <strong>première case</strong> est la plus grande, puis on compare avec toutes les autres. Si on trouve plus grand, on le garde.</p>
+<pre><code class="cs">
+int[] notes = [4, 6, 3, 5];
+
+int max = notes[0];
+int min = notes[0];
+
+for (int i = 1; i < notes.Length; i++)
+{
+    if (notes[i] > max)
+    {
+        max = notes[i];
+    }
+    if (notes[i] < min)
+    {
+        min = notes[i];
+    }
+}
+
+Console.WriteLine($"Meilleure note : {max}");
+Console.WriteLine($"Moins bonne note : {min}");
+</code></pre>
+<pre class="console"><code>
+Meilleure note : 6
+Moins bonne note : 3
+</code></pre>
+    <div class="box warn">Ne commence pas avec <code>int max = 0;</code> : si toutes les valeurs sont négatives (ex. températures), le résultat serait faux. Et <code>int min = 0;</code> est faux dès que toutes les valeurs sont positives ! Partir de <code>notes[0]</code> marche toujours.</div>
+    <div class="box tip">Pour savoir <strong>où</strong> est le max (son index), garde aussi une variable <code>int indexMax = 0;</code> que tu mets à jour avec <code>indexMax = i;</code> dans le <code>if</code>. Pratique avec des <a href="#tableaux-paralleles">tableaux parallèles</a> (« quel article est le plus cher ? »).</div>
+  </section>
+
+  <section class="topic" id="tableaux-chercher" data-tags="chercher rechercher trouver valeur existe contient est dans le tableau bool trouve index position search find break">
+    <h2>Chercher une valeur dans un tableau</h2>
+    <p>On parcourt le tableau et on utilise une variable <code>bool</code> qui passe à <code>true</code> quand on trouve.</p>
+<pre><code class="cs">
+string[] mots = ["BANANE", "POMME", "SOURIS"];
+string recherche = "POMME";
+
+bool trouve = false;
+int position = -1;              // -1 = « pas trouvé »
+
+for (int i = 0; i < mots.Length; i++)
+{
+    if (mots[i] == recherche)
+    {
+        trouve = true;
+        position = i;
+        break;                  // inutile de continuer
+    }
+}
+
+if (trouve)
+{
+    Console.WriteLine($"{recherche} trouvé à l'index {position}");
+}
+else
+{
+    Console.WriteLine($"{recherche} n'est pas dans le tableau");
+}
+</code></pre>
+<pre class="console"><code>
+POMME trouvé à l'index 1
+</code></pre>
+    <div class="box warn">Ne mets pas de <code>else</code> « pas trouvé » <strong>dans</strong> la boucle : il s'afficherait pour chaque case différente ! On décide « trouvé / pas trouvé » <strong>après</strong> la boucle.</div>
+    <div class="box tip">Raccourci : <code>Array.IndexOf(mots, "POMME")</code> donne directement l'index (ou -1). Voir <a href="#tableaux-array-methodes">Array.Sort / IndexOf</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-compter" data-tags="compter combien nombre de fois occurrences compteur correspondances count ++ += =+ euromillions">
+    <h2>Compter des éléments</h2>
+    <p>Un <strong>compteur</strong> : une variable qui commence à 0 et qu'on augmente de 1 à chaque fois que la condition est vraie.</p>
+<pre><code class="cs">
+int[] notes = [5, 3, 6, 4, 3, 5];
+
+int nbInsuffisantes = 0;
+for (int i = 0; i < notes.Length; i++)
+{
+    if (notes[i] < 4)
+    {
+        nbInsuffisantes++;      // +1
+    }
+}
+
+Console.WriteLine($"Il y a {nbInsuffisantes} note(s) insuffisante(s).");
+</code></pre>
+<pre class="console"><code>
+Il y a 2 note(s) insuffisante(s).
+</code></pre>
+    <h3>Compter les correspondances entre 2 tableaux (Euromillions)</h3>
+<pre><code class="cs">
+int[] grille = [7, 12, 25, 33, 41];
+int[] tirage = [12, 3, 41, 18, 7];
+
+int correspondance = 0;
+for (int i = 0; i < grille.Length; i++)         // chaque numéro joué
+{
+    for (int j = 0; j < tirage.Length; j++)     // comparé à chaque numéro tiré
+    {
+        if (tirage[j] == grille[i])
+        {
+            correspondance++;
+        }
+    }
+}
+Console.WriteLine($"Il y a {correspondance} correspondance(s).");
+</code></pre>
+<pre class="console"><code>
+Il y a 3 correspondance(s).
+</code></pre>
+    <div class="box warn">Attention à l'ordre des symboles : <code>compteur += 1;</code> ajoute 1. Mais <code>compteur =+ 1;</code> veut dire <code>compteur = +1;</code> → le compteur reste bloqué à 1 ! (Erreur classique qui compile sans prévenir.)</div>
+  </section>
+
+  <section class="topic" id="tableaux-index-out-of-range" data-tags="IndexOutOfRangeException erreur index hors limites Index was outside the bounds of the array plantage crash exception dépassement plus petit ou égal Length out of bounds">
+    <h2>L'erreur IndexOutOfRangeException</h2>
+    <p>Si on demande une case qui n'existe pas, le programme <strong>plante</strong> pendant l'exécution :</p>
+<pre class="bad"><code class="cs">
+int[] nombres = [10, 20, 30];      // index 0, 1, 2
+
+for (int i = 0; i <= nombres.Length; i++)   // <= : i va jusqu'à 3 !
+{
+    Console.WriteLine(nombres[i]);
+}
+</code></pre>
+<pre class="console"><code>
+10
+20
+30
+Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+</code></pre>
+    <p>Traduction : « l'index était en dehors des limites du tableau ». Causes fréquentes :</p>
+    <ul>
+      <li><code>i <= tab.Length</code> au lieu de <code>i < tab.Length</code> ;</li>
+      <li><code>tab[tab.Length]</code> au lieu de <code>tab[tab.Length - 1]</code> pour le dernier ;</li>
+      <li>utiliser directement le choix de l'utilisateur (1, 2, 3) comme index au lieu de <code>choix - 1</code> ;</li>
+      <li>index négatif (<code>tab[-1]</code>) ;</li>
+      <li><code>Random.Shared.Next(1, tab.Length + 1)</code> au lieu de <code>Random.Shared.Next(tab.Length)</code>.</li>
+    </ul>
+    <div class="box exam">Si ton programme plante au test avec cette erreur, Visual Studio surligne la ligne fautive : regarde l'index utilisé (survole <code>i</code> avec la souris pour voir sa valeur) et compare-le à <code>Length - 1</code>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-taille-fixe" data-tags="taille fixe ajouter un élément agrandir impossible Add tableau plein Resize push append redimensionner">
+    <h2>Taille fixe : on ne peut pas ajouter de case</h2>
+    <p>Un tableau a une taille <strong>définitive</strong> dès sa création. Il n'existe <strong>pas</strong> de <code>tab.Add(...)</code> pour un tableau.</p>
+<pre class="bad"><code class="cs">
+int[] nombres = new int[3];
+nombres.Add(5);      // ERREUR : 'int[]' ne contient pas de définition pour 'Add'
+nombres[3] = 5;      // PLANTE : IndexOutOfRangeException (seulement 0, 1, 2)
+</code></pre>
+    <p>Solutions :</p>
+    <ul>
+      <li>Si on connaît le nombre maximum : créer un tableau assez grand + un compteur qui dit combien de cases sont utilisées (c'est ce que fait le prof avec <code>int[] mesEssais = new int[100];</code> et <code>compteur</code>).</li>
+      <li>Si la taille change souvent : utiliser une <a href="#listes-pourquoi">liste <code>List<int></code></a>, qui grandit toute seule avec <code>Add</code>.</li>
+    </ul>
+<pre><code class="cs">
+// Tableau "assez grand" + compteur
+int[] mesEssais = new int[100];
+int nbEssais = 0;
+
+mesEssais[nbEssais] = 42;  nbEssais++;   // ajout du 1er essai
+mesEssais[nbEssais] = 17;  nbEssais++;   // ajout du 2e essai
+
+for (int i = 0; i < nbEssais; i++)       // on n'affiche que les cases utilisées
+{
+    Console.Write($"[{mesEssais[i]}] ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+[42] [17]
+</code></pre>
+  </section>
+
+  <section class="topic" id="tableaux-copier" data-tags="copier copie tableau référence tab2 = tab1 même tableau dupliquer clone Array.Copy piège modification">
+    <h2>Copier un tableau (le piège de la référence)</h2>
+    <p>Avec un <code>int</code>, <code>b = a</code> copie la valeur. Avec un <strong>tableau</strong>, <code>tab2 = tab1</code> ne copie <strong>pas</strong> les cases : les deux variables désignent <strong>le même tableau</strong> (on copie la « référence », comme deux étiquettes collées sur la même boîte).</p>
+<pre class="bad"><code class="cs">
+int[] tab1 = [1, 2, 3];
+int[] tab2 = tab1;        // PAS une copie !
+
+tab2[0] = 99;
+
+Console.WriteLine(tab1[0]);   // 99 : tab1 a aussi changé !
+</code></pre>
+<pre class="console"><code>
+99
+</code></pre>
+    <p>Pour une vraie copie, on crée un <strong>nouveau</strong> tableau et on copie case par case :</p>
+<pre class="good"><code class="cs">
+int[] tab1 = [1, 2, 3];
+int[] tab2 = new int[tab1.Length];
+
+for (int i = 0; i < tab1.Length; i++)
+{
+    tab2[i] = tab1[i];
+}
+
+tab2[0] = 99;
+Console.WriteLine($"tab1[0] = {tab1[0]}, tab2[0] = {tab2[0]}");
+</code></pre>
+<pre class="console"><code>
+tab1[0] = 1, tab2[0] = 99
+</code></pre>
+    <div class="box info">Raccourci : <code>Array.Copy(tab1, tab2, tab1.Length);</code> fait la même boucle (tab2 doit déjà être créé avec <code>new</code>).</div>
+    <div class="box warn">Même chose quand on passe un tableau à une fonction : la fonction reçoit <strong>le même tableau</strong>, donc si elle modifie des cases, le tableau d'origine est modifié. Voir <a href="#fonctions-parametres-tableau">paramètre tableau</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-array-methodes" data-tags="Array.Sort trier tri ordre croissant décroissant Array.Reverse inverser Array.IndexOf position chercher sort reverse alphabétique">
+    <h2><code>Array.Sort</code>, <code>Array.Reverse</code>, <code>Array.IndexOf</code></h2>
+    <p>C# fournit quelques outils tout faits pour les tableaux. Ils s'écrivent <code>Array.Methode(tableau)</code>.</p>
+<pre><code class="cs">
+int[] nombres = [42, 7, 19, 3];
+
+Array.Sort(nombres);              // trie dans l'ordre croissant (modifie le tableau)
+Console.WriteLine(string.Join(", ", nombres));
+
+Array.Reverse(nombres);           // inverse l'ordre → décroissant
+Console.WriteLine(string.Join(", ", nombres));
+
+int position = Array.IndexOf(nombres, 19);   // index de la valeur 19
+Console.WriteLine($"19 est à l'index {position}");
+
+int absent = Array.IndexOf(nombres, 100);
+Console.WriteLine($"100 → {absent}");        // -1 = pas trouvé
+
+string[] prenoms = ["Zoé", "Anne", "Marc"];
+Array.Sort(prenoms);              // ordre alphabétique
+Console.WriteLine(string.Join(", ", prenoms));
+</code></pre>
+<pre class="console"><code>
+3, 7, 19, 42
+42, 19, 7, 3
+19 est à l'index 1
+100 → -1
+Anne, Marc, Zoé
+</code></pre>
+    <div class="box warn"><code>Array.Sort</code> ne renvoie rien : il modifie directement le tableau. N'écris pas <code>nombres = Array.Sort(nombres);</code> (erreur de compilation).</div>
+    <div class="box warn">Trier des tableaux parallèles (noms + prix) avec <code>Array.Sort</code> sur un seul des deux casse la correspondance entre eux !</div>
+  </section>
+
+  <section class="topic" id="tableaux-paralleles" data-tags="tableaux parallèles deux tableaux même index nom prix migros ticket article correspondance associés">
+    <h2>Tableaux parallèles (exemple Migros)</h2>
+    <p>Pour stocker plusieurs informations sur un même « objet » (nom + prix), on utilise <strong>deux tableaux de même taille</strong> : la case <code>i</code> de l'un correspond à la case <code>i</code> de l'autre.</p>
+<pre><code class="cs">
+string[] nom = [
+    "Pommes - Gala",        // 0
+    "Viande hachée",        // 1
+    "Lait entier",          // 2
+    "Farine fleur"          // 3
+];
+
+double[] prix = [
+    2.80,                   // 0 → pommes
+    7.50,                   // 1 → viande
+    1.80,                   // 2 → lait
+    1.90                    // 3 → farine
+];
+
+double total = 0;
+Console.WriteLine("==============================");
+Console.WriteLine("= MIGROS");
+Console.WriteLine("==============================");
+for (int i = 0; i < nom.Length; i++)
+{
+    Console.WriteLine($"{nom[i],-20} CHF {prix[i]:F2}");
+    total += prix[i];
+}
+Console.WriteLine("==============================");
+Console.WriteLine($"{"TOTAL",-20} CHF {total:F2}");
+</code></pre>
+<pre class="console"><code>
+==============================
+= MIGROS
+==============================
+Pommes - Gala        CHF 2,80
+Viande hachée        CHF 7,50
+Lait entier          CHF 1,80
+Farine fleur         CHF 1,90
+==============================
+TOTAL                CHF 14,00
+</code></pre>
+    <ul>
+      <li><code>{nom[i],-20}</code> : prend 20 caractères, aligné à gauche → les prix sont alignés en colonne (plus fiable que des <code>\t</code>).</li>
+      <li><code>{prix[i]:F2}</code> : affiche 2 chiffres après la virgule.</li>
+    </ul>
+    <div class="box exam">Avec une boucle, ajouter un 5e article = ajouter une ligne dans chaque tableau. Le reste du code ne change pas. C'est exactement l'intérêt des tableaux par rapport à <code>article1</code>, <code>article2</code>…</div>
+  </section>
+
+  <section class="topic" id="tableaux-string-menu" data-tags="tableau de string menu choix mots pendu lieux lapin Grobert location shifumi pierre feuille ciseaux listeChoix mot au hasard">
+    <h2>Tableau de <code>string</code> : menu, mots, lieux</h2>
+    <h3>Afficher un menu à partir d'un tableau</h3>
+<pre><code class="cs">
+string[] listeChoix = ["Pierre", "Feuille", "Ciseaux"];
+
+Console.WriteLine("Choisissez votre symbole :");
+for (int i = 0; i < listeChoix.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {listeChoix[i]}");    // affiche 1, 2, 3
+}
+
+int choix = 2;                                      // ex. l'utilisateur tape 2
+Console.WriteLine($"Vous avez choisi : {listeChoix[choix - 1]}");   // -1 → index 1
+</code></pre>
+<pre class="console"><code>
+Choisissez votre symbole :
+1. Pierre
+2. Feuille
+3. Ciseaux
+Vous avez choisi : Feuille
+</code></pre>
+    <h3>Choisir un mot au hasard (pendu)</h3>
+<pre><code class="cs">
+string[] mots = { "BANANE", "POMME", "ORDINATEUR", "CLAVIER", "SOURIS",
+                  "MAISON", "VOITURE", "CHOCOLAT", "SOLEIL", "MONTAGNE" };
+
+int index = Random.Shared.Next(mots.Length);   // 0 à 9
+string motSecret = mots[index];
+</code></pre>
+    <h3>Le lapin Grobert</h3>
+<pre><code class="cs">
+string[] location = ["Terrier", "Prairie", "Forêt", "Bosquet", "Pré", "Clairière", "Rivière", "Lac"];
+
+string origine = location[0];
+for (int i = 0; i < 7; i++)
+{
+    string destination = location[Random.Shared.Next(location.Length)];
+    Console.WriteLine($"Grobert va de {origine} à {destination}");
+    origine = destination;
+}
+Console.WriteLine("Grobert est fatigué, il rentre au Terrier");
+</code></pre>
+    <div class="box tip">Une <code>string</code> se comporte aussi un peu comme un tableau de <code>char</code> : <code>motSecret[0]</code> est la première lettre et <code>motSecret.Length</code> le nombre de lettres. Pratique pour le pendu.</div>
+  </section>
+
+  <section class="topic" id="tableaux-exercices" data-tags="exercices tableau entraînement solution corrigé pratique mini-exercices">
+    <h2>Mini-exercices</h2>
+    <h3>1. Températures</h3>
+    <p>Crée un tableau avec les températures <code>12, -3, 8, 15, 4</code>. Affiche-les sous la forme <code>[12] [-3] [8] [15] [4]</code>, puis la moyenne et la température maximale.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[] temperatures = [12, -3, 8, 15, 4];
+
+int somme = 0;
+int max = temperatures[0];
+for (int i = 0; i < temperatures.Length; i++)
+{
+    Console.Write($"[{temperatures[i]}] ");
+    somme += temperatures[i];
+    if (temperatures[i] > max)
+    {
+        max = temperatures[i];
+    }
+}
+Console.WriteLine();
+
+double moyenne = (double)somme / temperatures.Length;
+Console.WriteLine($"Moyenne : {moyenne}");
+Console.WriteLine($"Maximum : {max}");
+</code></pre>
+<pre class="console"><code>
+[12] [-3] [8] [15] [4]
+Moyenne : 7,2
+Maximum : 15
+</code></pre>
+    </details>
+    <h3>2. Notes de l'utilisateur</h3>
+    <p>Demande à l'utilisateur combien de notes il a, puis chaque note (avec <code>int.TryParse</code>). Affiche le nombre de notes insuffisantes (plus petites que 4).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nbNotes = DemanderEntier("Combien de notes ?");
+int[] notes = new int[nbNotes];
+
+for (int i = 0; i < notes.Length; i++)
+{
+    notes[i] = DemanderEntier($"Note {i + 1} :");
+}
+
+int nbInsuffisantes = 0;
+foreach (int note in notes)
+{
+    if (note < 4)
+    {
+        nbInsuffisantes++;
+    }
+}
+Console.WriteLine($"Notes : {string.Join(", ", notes)}");
+Console.WriteLine($"{nbInsuffisantes} note(s) insuffisante(s)");
+
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < 0)
+    {
+        Console.WriteLine("Saisie invalide. " + question);
+    }
+    return nombre;
+}
+</code></pre>
+    </details>
+    <h3>3. Le plus cher</h3>
+    <p>Avec les tableaux parallèles <code>nom</code> et <code>prix</code> de l'<a href="#tableaux-paralleles">exemple Migros</a>, affiche le nom de l'article le plus cher.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string[] nom = ["Pommes - Gala", "Viande hachée", "Lait entier", "Farine fleur"];
+double[] prix = [2.80, 7.50, 1.80, 1.90];
+
+int indexMax = 0;
+for (int i = 1; i < prix.Length; i++)
+{
+    if (prix[i] > prix[indexMax])
+    {
+        indexMax = i;
+    }
+}
+Console.WriteLine($"Le plus cher : {nom[indexMax]} ({prix[indexMax]} CHF)");
+</code></pre>
+<pre class="console"><code>
+Le plus cher : Viande hachée (7,5 CHF)
+</code></pre>
+    </details>
+    <h3>4. À l'envers</h3>
+    <p>Sans <code>Array.Reverse</code>, affiche les mots <code>["un", "deux", "trois", "quatre"]</code> du dernier au premier.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string[] mots = ["un", "deux", "trois", "quatre"];
+
+for (int i = mots.Length - 1; i >= 0; i--)
+{
+    Console.WriteLine(mots[i]);
+}
+</code></pre>
+<pre class="console"><code>
+quatre
+trois
+deux
+un
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="tableaux-2d" data-group="Tableaux et fonctions" data-title="Tableaux à 2 dimensions" data-icon="🔲">
+  <p class="lead">Un tableau à 2 dimensions, c'est une <strong>grille</strong> : des lignes et des colonnes, comme un tableau Excel, un plateau de morpion ou une bataille navale.</p>
+
+  <section class="topic" id="tableaux-2d-cest-quoi" data-tags="tableau 2D deux dimensions grille matrice lignes colonnes plateau multidimensionnel 2 dimensions array 2d tableau à double entrée">
+    <h2>C'est quoi un tableau 2D ?</h2>
+    <p>Un tableau « normal » est une <strong>rangée</strong> de cases (1 dimension). Un tableau 2D est une <strong>grille</strong> : chaque case est repérée par <strong>deux</strong> index, <strong>[ligne, colonne]</strong>.</p>
+    <p>Grille de 3 lignes et 3 colonnes (<code>int[,] grille = new int[3, 3];</code>) :</p>
+    <table>
+      <tr><th></th><th>colonne 0</th><th>colonne 1</th><th>colonne 2</th></tr>
+      <tr><th>ligne 0</th><td>[0, 0]</td><td>[0, 1]</td><td>[0, 2]</td></tr>
+      <tr><th>ligne 1</th><td>[1, 0]</td><td>[1, 1]</td><td>[1, 2]</td></tr>
+      <tr><th>ligne 2</th><td>[2, 0]</td><td>[2, 1]</td><td>[2, 2]</td></tr>
+    </table>
+    <div class="box info">Le type s'écrit avec une <strong>virgule</strong> dans les crochets : <code>int[,]</code>, <code>char[,]</code>, <code>string[,]</code>. La virgule veut dire « 2 dimensions ».</div>
+    <div class="box tip">Pour s'en souvenir : on donne toujours d'abord la <strong>ligne</strong> (on descend), puis la <strong>colonne</strong> (on va à droite). Comme dans « L C » : Ligne, Colonne.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-declarer" data-tags="déclarer tableau 2D new int[3,3] créer grille vide taille lignes colonnes valeurs par défaut">
+    <h2>Créer une grille vide : <code>new int[3, 3]</code></h2>
+<pre><code class="cs">
+int[,] grille = new int[3, 3];       // 3 lignes, 3 colonnes = 9 cases (toutes à 0)
+char[,] plateau = new char[6, 7];    // 6 lignes, 7 colonnes (Puissance 4)
+bool[,] touche = new bool[10, 10];   // bataille navale : tout à false
+</code></pre>
+    <p>Les valeurs par défaut sont les mêmes que pour un tableau simple (<code>0</code>, <code>false</code>, <code>null</code>, <code>'\0'</code>). Voir <a href="#tableaux-declarer">valeurs par défaut</a>.</p>
+    <div class="box warn">Pour un <code>char[,]</code> de morpion, les cases valent <code>'\0'</code> (invisible) au départ. On les remplit en général avec <code>' '</code> (espace) ou <code>'.'</code> avec une double boucle avant de commencer. Voir <a href="#tableaux-2d-parcourir">parcourir une grille</a>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-valeurs" data-tags="tableau 2D avec valeurs accolades { { } } char[,] initialiser calculatrice opérateurs priorité ordreOperateur">
+    <h2>Créer une grille avec ses valeurs</h2>
+    <p>On écrit chaque <strong>ligne</strong> entre accolades, et toutes les lignes dans une grande accolade :</p>
+<pre><code class="cs">
+// Calculatrice : priorité des opérateurs (ligne 0 = le plus prioritaire)
+char[,] ordreOperateur = { { '^', '√' }, { '*', '/' }, { '-', '+' } };
+
+int[,] grille = {
+    { 1, 2, 3 },     // ligne 0
+    { 4, 5, 6 },     // ligne 1
+    { 7, 8, 9 }      // ligne 2
+};
+</code></pre>
+    <table>
+      <tr><th><code>ordreOperateur</code></th><th>colonne 0</th><th>colonne 1</th></tr>
+      <tr><th>ligne 0</th><td>'^'</td><td>'√'</td></tr>
+      <tr><th>ligne 1</th><td>'*'</td><td>'/'</td></tr>
+      <tr><th>ligne 2</th><td>'-'</td><td>'+'</td></tr>
+    </table>
+    <div class="box warn">Toutes les lignes doivent avoir le <strong>même nombre</strong> de colonnes, sinon erreur de compilation. Et pour un tableau 2D, on utilise les accolades <code>{ }</code> (pas les crochets <code>[ ]</code>).</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-acces" data-tags="accéder case lire modifier grille[ligne, colonne] tableau 2D index virgule">
+    <h2>Lire et modifier une case : <code>grille[ligne, colonne]</code></h2>
+<pre><code class="cs">
+int[,] grille = {
+    { 1, 2, 3 },
+    { 4, 5, 6 },
+    { 7, 8, 9 }
+};
+
+Console.WriteLine(grille[0, 0]);   // ligne 0, colonne 0 → 1
+Console.WriteLine(grille[1, 2]);   // ligne 1, colonne 2 → 6
+Console.WriteLine(grille[2, 1]);   // ligne 2, colonne 1 → 8
+
+grille[1, 1] = 0;                  // on remplace le 5 du milieu par 0
+Console.WriteLine(grille[1, 1]);
+</code></pre>
+<pre class="console"><code>
+1
+6
+8
+0
+</code></pre>
+    <div class="box warn">En C#, on écrit <code>grille[1, 2]</code> avec une virgule. L'écriture <code>grille[1][2]</code> (comme en JavaScript ou Python) ne marche pas avec un <code>int[,]</code>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-getlength" data-tags="GetLength(0) GetLength(1) nombre de lignes colonnes taille dimension Length total tableau 2D">
+    <h2><code>GetLength(0)</code> et <code>GetLength(1)</code></h2>
+    <p>Pour un tableau 2D, on a besoin de deux tailles :</p>
+    <ul>
+      <li><code>grille.GetLength(0)</code> = nombre de <strong>lignes</strong> (dimension 0) ;</li>
+      <li><code>grille.GetLength(1)</code> = nombre de <strong>colonnes</strong> (dimension 1).</li>
+    </ul>
+<pre><code class="cs">
+char[,] plateau = new char[6, 7];
+
+Console.WriteLine($"Lignes : {plateau.GetLength(0)}");
+Console.WriteLine($"Colonnes : {plateau.GetLength(1)}");
+Console.WriteLine($"Nombre total de cases : {plateau.Length}");
+</code></pre>
+<pre class="console"><code>
+Lignes : 6
+Colonnes : 7
+Nombre total de cases : 42
+</code></pre>
+    <div class="box warn">Sur un tableau 2D, <code>.Length</code> donne le nombre <strong>total</strong> de cases (6 × 7 = 42), pas le nombre de lignes ! Dans les boucles, utilise <code>GetLength(0)</code> et <code>GetLength(1)</code>.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-parcourir" data-tags="parcourir double boucle for imbriquée boucles imbriquées tableau 2D remplir grille ligne colonne nested loop">
+    <h2>Parcourir une grille : la double boucle</h2>
+    <p>Une boucle pour les <strong>lignes</strong>, et <strong>dedans</strong> une boucle pour les <strong>colonnes</strong>. Pour chaque ligne, on passe sur toutes ses colonnes.</p>
+<pre><code class="cs">
+int[,] grille = new int[3, 4];
+
+// Remplir : chaque case reçoit ligne * 10 + colonne
+for (int ligne = 0; ligne < grille.GetLength(0); ligne++)
+{
+    for (int colonne = 0; colonne < grille.GetLength(1); colonne++)
+    {
+        grille[ligne, colonne] = ligne * 10 + colonne;
+    }
+}
+
+// Afficher : une ligne de la grille = une ligne de la console
+for (int ligne = 0; ligne < grille.GetLength(0); ligne++)
+{
+    for (int colonne = 0; colonne < grille.GetLength(1); colonne++)
+    {
+        Console.Write($"{grille[ligne, colonne],3} ");   // ,3 = largeur 3 pour aligner
+    }
+    Console.WriteLine();     // fin de la ligne → retour à la ligne
+}
+</code></pre>
+<pre class="console"><code>
+  0   1   2   3
+ 10  11  12  13
+ 20  21  22  23
+</code></pre>
+    <div class="box warn">Le <code>Console.WriteLine()</code> doit être <strong>après</strong> la boucle des colonnes mais <strong>dans</strong> la boucle des lignes. Sinon tout s'affiche sur une seule ligne (ou une valeur par ligne).</div>
+    <div class="box tip">Nomme tes variables <code>ligne</code> et <code>colonne</code> (ou <code>i</code> et <code>j</code>) : avec des noms clairs, on ne les inverse plus.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-afficher" data-tags="afficher grille plateau jeu damier bataille navale affichage tableau 2D bordures numéros de colonnes">
+    <h2>Afficher un plateau de jeu</h2>
+    <p>On peut ajouter des numéros de lignes/colonnes pour que le joueur s'y retrouve :</p>
+<pre><code class="cs">
+char[,] plateau = new char[4, 5];
+
+// Remplir avec de l'eau '~'
+for (int l = 0; l < plateau.GetLength(0); l++)
+{
+    for (int c = 0; c < plateau.GetLength(1); c++)
+    {
+        plateau[l, c] = '~';
+    }
+}
+plateau[1, 3] = 'X';     // un bateau touché
+
+// En-tête avec les numéros de colonnes
+Console.Write("  ");
+for (int c = 0; c < plateau.GetLength(1); c++)
+{
+    Console.Write($"{c + 1} ");
+}
+Console.WriteLine();
+
+for (int l = 0; l < plateau.GetLength(0); l++)
+{
+    Console.Write($"{l + 1} ");                  // numéro de ligne
+    for (int c = 0; c < plateau.GetLength(1); c++)
+    {
+        Console.Write($"{plateau[l, c]} ");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+  1 2 3 4 5
+1 ~ ~ ~ ~ ~
+2 ~ ~ ~ X ~
+3 ~ ~ ~ ~ ~
+4 ~ ~ ~ ~ ~
+</code></pre>
+    <div class="box tip">Si le joueur tape « ligne 2, colonne 4 », la case est <code>plateau[2 - 1, 4 - 1]</code> = <code>plateau[1, 3]</code>. Toujours <strong>-1</strong> entre ce que voit l'humain et l'index.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-morpion" data-tags="morpion tic tac toe jeu plateau char[,] X O gagner victoire ligne colonne diagonale exemple complet">
+    <h2>Exemple : un morpion simple</h2>
+    <h3>Afficher le plateau</h3>
+<pre><code class="cs">
+char[,] plateau = {
+    { 'X', 'O', 'X' },
+    { ' ', 'X', ' ' },
+    { 'O', ' ', 'O' }
+};
+
+for (int ligne = 0; ligne < plateau.GetLength(0); ligne++)
+{
+    Console.WriteLine($" {plateau[ligne, 0]} | {plateau[ligne, 1]} | {plateau[ligne, 2]}");
+    if (ligne < plateau.GetLength(0) - 1)
+    {
+        Console.WriteLine("---+---+---");     // séparateur sauf après la dernière ligne
+    }
+}
+</code></pre>
+<pre class="console"><code>
+ X | O | X
+---+---+---
+   | X |
+---+---+---
+ O |   | O
+</code></pre>
+    <h3>Le jeu complet (2 joueurs)</h3>
+<pre><code class="cs">
+char[,] plateau = new char[3, 3];
+
+// Toutes les cases vides au départ
+for (int l = 0; l < 3; l++)
+{
+    for (int c = 0; c < 3; c++)
+    {
+        plateau[l, c] = ' ';
+    }
+}
+
+char joueur = 'X';
+bool gagne = false;
+int nbCoups = 0;
+
+while (!gagne && nbCoups < 9)
+{
+    AfficherPlateau(plateau);
+    Console.WriteLine($"Joueur {joueur}, à toi !");
+    int ligne = DemanderEntierEntre("Ligne (1-3) :", 1, 3) - 1;
+    int colonne = DemanderEntierEntre("Colonne (1-3) :", 1, 3) - 1;
+
+    if (plateau[ligne, colonne] != ' ')
+    {
+        Console.WriteLine("Case déjà prise, recommence.");
+    }
+    else
+    {
+        plateau[ligne, colonne] = joueur;
+        nbCoups++;
+        gagne = AGagne(plateau, joueur);
+
+        if (!gagne)
+        {
+            // Changer de joueur
+            if (joueur == 'X')
+            {
+                joueur = 'O';
+            }
+            else
+            {
+                joueur = 'X';
+            }
+        }
+    }
+}
+
+AfficherPlateau(plateau);
+if (gagne)
+{
+    Console.WriteLine($"Bravo, le joueur {joueur} a gagné !");
+}
+else
+{
+    Console.WriteLine("Match nul !");
+}
+
+// Affiche le plateau de morpion
+// Entrée : le plateau 3x3 / Sortie : aucune
+void AfficherPlateau(char[,] p)
+{
+    Console.WriteLine();
+    for (int l = 0; l < p.GetLength(0); l++)
+    {
+        Console.WriteLine($" {p[l, 0]} | {p[l, 1]} | {p[l, 2]}");
+        if (l < p.GetLength(0) - 1)
+        {
+            Console.WriteLine("---+---+---");
+        }
+    }
+    Console.WriteLine();
+}
+
+// Vérifie si le joueur a 3 symboles alignés
+// Entrée : le plateau et le symbole du joueur / Sortie : true s'il a gagné
+bool AGagne(char[,] p, char j)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        if (p[i, 0] == j && p[i, 1] == j && p[i, 2] == j) return true;   // ligne i
+        if (p[0, i] == j && p[1, i] == j && p[2, i] == j) return true;   // colonne i
+    }
+    if (p[0, 0] == j && p[1, 1] == j && p[2, 2] == j) return true;       // diagonale \
+    if (p[0, 2] == j && p[1, 1] == j && p[2, 0] == j) return true;       // diagonale /
+    return false;
+}
+
+// Demande un entier compris entre min et max
+// Entrée : question, min, max / Sortie : l'entier valide
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Entre un nombre entre {min} et {max} :");
+    }
+    return nombre;
+}
+</code></pre>
+    <div class="box info">Ce programme réutilise tout le chapitre : grille <code>char[,]</code>, double boucle, <code>GetLength</code>, conversion « humain → index » avec <code>- 1</code>, et des <a href="#fonctions-pourquoi">fonctions</a> qui reçoivent la grille en paramètre.</div>
+  </section>
+
+  <section class="topic" id="tableaux-2d-exercices" data-tags="exercices tableau 2D grille entraînement solution corrigé table de multiplication">
+    <h2>Mini-exercices</h2>
+    <h3>1. Table de multiplication</h3>
+    <p>Crée un <code>int[,]</code> de 5 × 5 qui contient les tables de multiplication de 1 à 5 (case <code>[l, c]</code> = <code>(l + 1) * (c + 1)</code>) et affiche-le aligné.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[,] table = new int[5, 5];
+
+for (int l = 0; l < table.GetLength(0); l++)
+{
+    for (int c = 0; c < table.GetLength(1); c++)
+    {
+        table[l, c] = (l + 1) * (c + 1);
+    }
+}
+
+for (int l = 0; l < table.GetLength(0); l++)
+{
+    for (int c = 0; c < table.GetLength(1); c++)
+    {
+        Console.Write($"{table[l, c],4}");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25
+</code></pre>
+    </details>
+    <h3>2. Somme d'une grille</h3>
+    <p>Calcule la somme de toutes les cases de <code>int[,] g = { { 1, 2 }, { 3, 4 }, { 5, 6 } };</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[,] g = { { 1, 2 }, { 3, 4 }, { 5, 6 } };
+
+int somme = 0;
+for (int l = 0; l < g.GetLength(0); l++)
+{
+    for (int c = 0; c < g.GetLength(1); c++)
+    {
+        somme += g[l, c];
+    }
+}
+Console.WriteLine($"Somme : {somme}");
+</code></pre>
+<pre class="console"><code>
+Somme : 21
+</code></pre>
+    </details>
+    <h3>3. Chercher un caractère</h3>
+    <p>Dans <code>char[,] ordreOperateur = { { '^', '√' }, { '*', '/' }, { '-', '+' } };</code>, trouve la ligne où se trouve l'opérateur <code>'/'</code> et affiche sa priorité (ligne + 1).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+char[,] ordreOperateur = { { '^', '√' }, { '*', '/' }, { '-', '+' } };
+char operateur = '/';
+int priorite = -1;
+
+for (int i = 0; i < ordreOperateur.GetLength(0); i++)
+{
+    for (int j = 0; j < ordreOperateur.GetLength(1); j++)
+    {
+        if (ordreOperateur[i, j] == operateur)
+        {
+            priorite = i + 1;
+        }
+    }
+}
+Console.WriteLine($"Priorité de {operateur} : {priorite}");
+</code></pre>
+<pre class="console"><code>
+Priorité de / : 2
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="listes" data-group="Tableaux et fonctions" data-title="Listes : List&lt;T&gt;" data-icon="📋">
+  <p class="lead">Une liste (<code>List<T></code>), c'est comme un tableau… mais qui <strong>grandit et rétrécit</strong> tout seul. Parfait quand on ne sait pas d'avance combien d'éléments on aura (historique des essais, lettres déjà proposées…).</p>
+
+  <section class="topic" id="listes-pourquoi" data-tags="liste list List T pourquoi différence tableau taille variable dynamique array vs list collection quand utiliser">
+    <h2>Tableau ou liste : quelle différence ?</h2>
+    <table>
+      <tr><th></th><th>Tableau <code>int[]</code></th><th>Liste <code>List<int></code></th></tr>
+      <tr><td>Taille</td><td><strong>Fixe</strong> (choisie à la création)</td><td><strong>Variable</strong> (grandit avec <code>Add</code>)</td></tr>
+      <tr><td>Ajouter un élément</td><td>Impossible</td><td><code>liste.Add(5);</code></td></tr>
+      <tr><td>Supprimer un élément</td><td>Impossible</td><td><code>Remove</code>, <code>RemoveAt</code></td></tr>
+      <tr><td>Nombre d'éléments</td><td><code>tab.Length</code></td><td><code>liste.Count</code></td></tr>
+      <tr><td>Accès à une case</td><td><code>tab[i]</code></td><td><code>liste[i]</code></td></tr>
+      <tr><td>Contient une valeur ?</td><td>boucle ou <code>Array.IndexOf</code></td><td><code>liste.Contains(5)</code></td></tr>
+    </table>
+    <p><strong>Règle simple :</strong></p>
+    <ul>
+      <li>Je connais le nombre d'éléments à l'avance (5 numéros, 10 mots, 3 choix) → <strong>tableau</strong>.</li>
+      <li>Le nombre d'éléments change pendant le programme (essais, historique, panier) → <strong>liste</strong>.</li>
+    </ul>
+    <div class="box info">Le <code>T</code> de <code>List<T></code> veut dire « Type » : on le remplace par le type des éléments : <code>List<int></code>, <code>List<string></code>, <code>List<double></code>, <code>List<char></code>…</div>
+  </section>
+
+  <section class="topic" id="listes-creer" data-tags="créer une liste déclarer new List int () new() [] liste vide initialiser avec valeurs collection expression">
+    <h2>Créer une liste</h2>
+    <p>Trois écritures possibles pour une liste <strong>vide</strong> ou <strong>pré-remplie</strong> :</p>
+<pre><code class="cs">
+// 1) Écriture complète (celle de la calculatrice)
+List<double> resultat = new List<double>();
+
+// 2) Écriture courte : le type est déjà écrit à gauche
+List<char> lettresProposees = new();
+
+// 3) Avec des valeurs dès le départ (C# 12)
+List<int> nombres = [1, 2, 3];
+List<string> prenoms = ["Anne", "Marc"];
+
+// Liste vide avec les crochets
+List<int> essais = [];
+</code></pre>
+    <div class="box warn">N'oublie pas les <strong>parenthèses</strong> dans <code>new List<int>()</code>, et le <code><int></code> des deux côtés pour l'écriture complète.</div>
+    <div class="box info">Une liste créée ainsi est <strong>vide</strong> : <code>Count</code> vaut 0 et on ne peut pas encore écrire <code>liste[0] = 5;</code> (il n'y a pas de case 0 !). On ajoute avec <code>Add</code>.</div>
+  </section>
+
+  <section class="topic" id="listes-add-insert" data-tags="Add ajouter à la fin Insert insérer au début position append push ajouter élément liste">
+    <h2>Ajouter : <code>Add</code> et <code>Insert</code></h2>
+<pre><code class="cs">
+List<string> courses = new List<string>();
+
+courses.Add("Pain");          // ajoute à la FIN
+courses.Add("Lait");
+courses.Add("Pommes");
+Console.WriteLine(string.Join(", ", courses));
+
+courses.Insert(0, "Café");    // insère à l'index 0 (au début), les autres se décalent
+courses.Insert(2, "Beurre");  // insère à l'index 2
+Console.WriteLine(string.Join(", ", courses));
+</code></pre>
+<pre class="console"><code>
+Pain, Lait, Pommes
+Café, Pain, Beurre, Lait, Pommes
+</code></pre>
+    <div class="box tip"><code>string.Join</code> marche aussi avec les listes pour les afficher sur une ligne.</div>
+    <div class="box warn"><code>Insert(index, valeur)</code> : l'index vient <strong>en premier</strong>. Il doit être entre 0 et <code>Count</code>, sinon <code>ArgumentOutOfRangeException</code>.</div>
+  </section>
+
+  <section class="topic" id="listes-remove" data-tags="Remove RemoveAt Clear supprimer enlever effacer vider retirer élément liste delete">
+    <h2>Supprimer : <code>Remove</code>, <code>RemoveAt</code>, <code>Clear</code></h2>
+    <table>
+      <tr><th>Méthode</th><th>Ce qu'elle fait</th></tr>
+      <tr><td><code>liste.Remove(valeur)</code></td><td>Supprime la <strong>première</strong> case qui contient cette <strong>valeur</strong></td></tr>
+      <tr><td><code>liste.RemoveAt(index)</code></td><td>Supprime la case à cette <strong>position</strong></td></tr>
+      <tr><td><code>liste.Clear()</code></td><td>Vide toute la liste (<code>Count</code> devient 0)</td></tr>
+    </table>
+<pre><code class="cs">
+List<string> equation = new List<string>();
+equation.Add("24");
+equation.Add("+");
+equation.Add("36");
+equation.Add("-");
+equation.Add("12");
+
+equation.RemoveAt(0);          // supprime la case 0 ("24")
+Console.WriteLine(string.Join(" ", equation));
+
+equation.Remove("-");          // supprime la valeur "-"
+Console.WriteLine(string.Join(" ", equation));
+
+equation.Clear();
+Console.WriteLine($"Éléments restants : {equation.Count}");
+</code></pre>
+<pre class="console"><code>
++ 36 - 12
++ 36 12
+Éléments restants : 0
+</code></pre>
+    <div class="box warn">Après une suppression, les éléments suivants <strong>se décalent</strong> : ce qui était à l'index 1 passe à l'index 0. Attention dans les boucles !</div>
+    <div class="box warn">Avec une <code>List<int></code>, <code>Remove(3)</code> supprime la <strong>valeur</strong> 3, alors que <code>RemoveAt(3)</code> supprime la case d'<strong>index</strong> 3. Ne les confonds pas.</div>
+  </section>
+
+  <section class="topic" id="listes-count" data-tags="Count nombre d'éléments taille liste Length pas Length combien size longueur">
+    <h2><code>Count</code> (et pas <code>Length</code> !)</h2>
+<pre><code class="cs">
+List<int> notes = [5, 4, 6];
+Console.WriteLine(notes.Count);     // 3
+
+notes.Add(3);
+Console.WriteLine(notes.Count);     // 4
+</code></pre>
+<pre class="console"><code>
+3
+4
+</code></pre>
+    <div class="box exam">Le piège classique : <strong>tableau → <code>Length</code></strong>, <strong>liste → <code>Count</code></strong>. <code>notes.Length</code> sur une liste donne l'erreur « 'List&lt;int&gt;' ne contient pas de définition pour 'Length' ». Les deux s'écrivent <strong>sans parenthèses</strong>.</div>
+  </section>
+
+  <section class="topic" id="listes-acces" data-tags="accéder liste[i] lire modifier élément index liste ArgumentOutOfRangeException premier dernier Count - 1">
+    <h2>Lire et modifier : <code>liste[i]</code></h2>
+    <p>Comme un tableau : index de <strong>0</strong> à <strong><code>Count - 1</code></strong>.</p>
+<pre><code class="cs">
+List<string> prenoms = ["Anne", "Marc", "Zoé"];
+
+Console.WriteLine(prenoms[0]);                    // premier
+Console.WriteLine(prenoms[prenoms.Count - 1]);    // dernier
+
+prenoms[1] = "Luc";                               // modifier une case qui existe
+Console.WriteLine(string.Join(", ", prenoms));
+</code></pre>
+<pre class="console"><code>
+Anne
+Zoé
+Anne, Luc, Zoé
+</code></pre>
+    <div class="box warn">On ne peut modifier avec <code>liste[i] = ...</code> qu'une case qui <strong>existe déjà</strong>. Pour une nouvelle case → <code>Add</code>. Un index trop grand donne : <code>System.ArgumentOutOfRangeException: Index was out of range.</code></div>
+  </section>
+
+  <section class="topic" id="listes-parcourir" data-tags="parcourir liste for foreach boucle afficher liste i Count itérer">
+    <h2>Parcourir une liste avec <code>for</code> ou <code>foreach</code></h2>
+<pre><code class="cs">
+List<double> prix = [2.80, 7.50, 1.80];
+
+// for : avec l'index (on utilise Count)
+for (int i = 0; i < prix.Count; i++)
+{
+    Console.WriteLine($"Article {i + 1} : {prix[i]} CHF");
+}
+
+// foreach : juste les valeurs
+double total = 0;
+foreach (double p in prix)
+{
+    total += p;
+}
+Console.WriteLine($"Total : {Math.Round(total, 2)} CHF");
+</code></pre>
+<pre class="console"><code>
+Article 1 : 2,8 CHF
+Article 2 : 7,5 CHF
+Article 3 : 1,8 CHF
+Total : 12,1 CHF
+</code></pre>
+    <div class="box info">Pourquoi <code>Math.Round</code> ? Sans lui, la console afficherait <code>12,100000000000001</code> : les <code>double</code> ne stockent pas exactement certains nombres comme 2.8 ou 1.8, et de toutes petites erreurs apparaissent dans les additions. Pour l'affichage d'un prix, arrondis (<code>Math.Round(x, 2)</code>) ou formate (<code>{x:F2}</code>).</div>
+  </section>
+
+  <section class="topic" id="listes-foreach-supprimer" data-tags="supprimer dans un foreach InvalidOperationException Collection was modified collection modifiée erreur boucle à l'envers Remove pendant parcours">
+    <h2>Piège : supprimer pendant un <code>foreach</code></h2>
+    <p>On n'a <strong>pas le droit</strong> d'ajouter ou de supprimer des éléments d'une liste pendant qu'on la parcourt avec <code>foreach</code> :</p>
+<pre class="bad"><code class="cs">
+List<int> notes = [5, 3, 6, 2];
+foreach (int note in notes)
+{
+    if (note < 4)
+    {
+        notes.Remove(note);     // PLANTE au tour suivant
+    }
+}
+</code></pre>
+<pre class="console"><code>
+Unhandled exception. System.InvalidOperationException: Collection was modified; enumeration operation may not execute.
+</code></pre>
+    <p>Solution : une boucle <code>for</code> qui part de la <strong>fin</strong> (comme ça, les décalages ne gênent pas) :</p>
+<pre class="good"><code class="cs">
+List<int> notes = [5, 3, 6, 2];
+for (int i = notes.Count - 1; i >= 0; i--)
+{
+    if (notes[i] < 4)
+    {
+        notes.RemoveAt(i);
+    }
+}
+Console.WriteLine(string.Join(", ", notes));
+</code></pre>
+<pre class="console"><code>
+5, 6
+</code></pre>
+    <div class="box info">Pourquoi à l'envers ? Avec une boucle <code>for</code> normale, après <code>RemoveAt(i)</code> l'élément suivant prend la place <code>i</code>, puis <code>i++</code> le saute. En partant de la fin, ce qui se décale a déjà été vérifié.</div>
+  </section>
+
+  <section class="topic" id="listes-contains-indexof" data-tags="Contains contient existe déjà IndexOf position chercher dans une liste bool -1 trouvé">
+    <h2>Chercher : <code>Contains</code> et <code>IndexOf</code></h2>
+<pre><code class="cs">
+List<string> inscrits = ["Anne", "Marc", "Zoé"];
+
+if (inscrits.Contains("Marc"))           // true ou false
+{
+    Console.WriteLine("Marc est inscrit");
+}
+
+int position = inscrits.IndexOf("Zoé");  // index, ou -1 si absent
+Console.WriteLine($"Zoé est à l'index {position}");
+Console.WriteLine($"Paul : {inscrits.IndexOf("Paul")}");
+
+if (!inscrits.Contains("Paul"))          // ! = « ne contient PAS »
+{
+    inscrits.Add("Paul");
+}
+Console.WriteLine(string.Join(", ", inscrits));
+</code></pre>
+<pre class="console"><code>
+Marc est inscrit
+Zoé est à l'index 2
+Paul : -1
+Anne, Marc, Zoé, Paul
+</code></pre>
+    <div class="box exam"><code>if (!liste.Contains(x)) { liste.Add(x); }</code> = « ajouter seulement si pas déjà dedans ». Ce motif sert pour les lettres du pendu et les tirages sans doublon.</div>
+    <div class="box warn"><code>Contains</code> sur des <code>string</code> respecte les majuscules : <code>"anne"</code> n'est pas <code>"Anne"</code>. Pense à <code>ToUpper()</code> / <code>ToLower()</code> avant de comparer.</div>
+  </section>
+
+  <section class="topic" id="listes-historique" data-tags="historique essais nombre mystère liste des essais garder mémoriser précédents tentatives deviner">
+    <h2>Exemple : historique des essais (nombre mystère)</h2>
+    <p>Dans le corrigé du prof, les essais sont rangés dans <code>int[] mesEssais = new int[100];</code> avec un compteur. Avec une liste, plus besoin de deviner une taille maximale :</p>
+<pre><code class="cs">
+int nombreMystere = Random.Shared.Next(1, 101);   // 1 à 100
+List<int> essais = new List<int>();
+int proposition;
+
+do
+{
+    proposition = DemanderEntier("Devine le nombre (1-100) :");
+    essais.Add(proposition);                     // on garde chaque essai
+
+    if (proposition < nombreMystere)
+    {
+        Console.WriteLine("C'est plus grand !");
+    }
+    else if (proposition > nombreMystere)
+    {
+        Console.WriteLine("C'est plus petit !");
+    }
+} while (proposition != nombreMystere);
+
+Console.WriteLine($"Bravo ! Trouvé en {essais.Count} essais.");
+Console.Write("Tes essais : ");
+foreach (int essai in essais)
+{
+    Console.Write($"[{essai}] ");
+}
+Console.WriteLine();
+
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Mauvaise saisie ! " + question);
+    }
+    return nombre;
+}
+</code></pre>
+<pre class="console"><code>
+Devine le nombre (1-100) :
+50
+C'est plus petit !
+Devine le nombre (1-100) :
+25
+C'est plus grand !
+Devine le nombre (1-100) :
+37
+Bravo ! Trouvé en 3 essais.
+Tes essais : [50] [25] [37]
+</code></pre>
+    <div class="box tip">Bonus facile : avant <code>essais.Add</code>, teste <code>if (essais.Contains(proposition))</code> pour afficher « Tu as déjà essayé ce nombre ! ».</div>
+  </section>
+
+  <section class="topic" id="listes-pendu" data-tags="pendu lettres déjà proposées List char lettres jouées Contains jeu du pendu hangman lettre déjà essayée">
+    <h2>Exemple : lettres déjà proposées (pendu)</h2>
+    <p>Règle du pendu du prof : « si une lettre a déjà été proposée, le joueur ne perd pas d'essai ». Une <code>List<char></code> est parfaite pour s'en souvenir.</p>
+<pre><code class="cs">
+string motSecret = "BANANE";
+List<char> lettresProposees = new List<char>();
+int essaisRestants = 6;
+
+char[] propositions = ['A', 'Z', 'A', 'N'];   // pour l'exemple (normalement : saisie)
+
+foreach (char lettre in propositions)
+{
+    Console.WriteLine($"Proposition : {lettre}");
+
+    if (lettresProposees.Contains(lettre))
+    {
+        Console.WriteLine("Lettre déjà proposée, pas de pénalité.");
+    }
+    else
+    {
+        lettresProposees.Add(lettre);
+        if (motSecret.Contains(lettre))
+        {
+            Console.WriteLine("Bonne réponse !");
+        }
+        else
+        {
+            essaisRestants--;
+            Console.WriteLine("Mauvaise réponse !");
+        }
+    }
+    Console.WriteLine($"Lettres déjà jouées : {string.Join(" ", lettresProposees)} | Essais restants : {essaisRestants}");
+}
+</code></pre>
+<pre class="console"><code>
+Proposition : A
+Bonne réponse !
+Lettres déjà jouées : A | Essais restants : 6
+Proposition : Z
+Mauvaise réponse !
+Lettres déjà jouées : A Z | Essais restants : 5
+Proposition : A
+Lettre déjà proposée, pas de pénalité.
+Lettres déjà jouées : A Z | Essais restants : 5
+Proposition : N
+Bonne réponse !
+Lettres déjà jouées : A Z N | Essais restants : 5
+</code></pre>
+    <h3>Afficher le mot avec les tirets</h3>
+<pre><code class="cs">
+string motSecret = "BANANE";
+List<char> lettresProposees = ['A', 'N'];
+
+string affichage = "";
+foreach (char c in motSecret)
+{
+    if (lettresProposees.Contains(c))
+    {
+        affichage += c + " ";
+    }
+    else
+    {
+        affichage += "_ ";
+    }
+}
+Console.WriteLine($"Mot : {affichage}");
+</code></pre>
+<pre class="console"><code>
+Mot : _ A N A N _
+</code></pre>
+    <div class="box tip">Pour lire une lettre au clavier : <code>string saisie = Console.ReadLine().ToUpper();</code> puis <code>char lettre = saisie[0];</code> (après avoir vérifié que <code>saisie.Length == 1</code>).</div>
+  </section>
+
+  <section class="topic" id="listes-sort-toarray" data-tags="Sort trier liste ordre Reverse ToArray convertir liste en tableau tableau en liste new List int (tableau)">
+    <h2>Trier et convertir : <code>Sort</code>, <code>ToArray</code></h2>
+<pre><code class="cs">
+List<int> scores = [42, 7, 19, 3];
+
+scores.Sort();                       // croissant (modifie la liste)
+Console.WriteLine(string.Join(", ", scores));
+
+scores.Reverse();                    // inverse → décroissant
+Console.WriteLine(string.Join(", ", scores));
+
+int[] tableau = scores.ToArray();    // liste → tableau (copie)
+Console.WriteLine($"Tableau de {tableau.Length} cases");
+
+List<int> autreListe = new List<int>(tableau);   // tableau → liste (copie)
+autreListe.Add(100);
+Console.WriteLine($"Liste de {autreListe.Count} éléments");
+</code></pre>
+<pre class="console"><code>
+3, 7, 19, 42
+42, 19, 7, 3
+Tableau de 4 cases
+Liste de 5 éléments
+</code></pre>
+    <div class="box warn">Pour une liste, on écrit <code>liste.Sort()</code> (méthode de la liste), alors que pour un tableau c'est <code>Array.Sort(tableau)</code>. Dans les deux cas, rien n'est renvoyé : c'est la liste elle-même qui est modifiée. N'écris pas <code>scores = scores.Sort();</code>.</div>
+    <div class="box info"><code>ToArray()</code> sert par exemple quand une fonction attend un <code>int[]</code> (comme <code>DisplayNumbers(int[] numbers, ...)</code>) mais que tu as une <code>List<int></code>.</div>
+  </section>
+
+  <section class="topic" id="listes-exercices" data-tags="exercices liste entraînement solution corrigé List">
+    <h2>Mini-exercices</h2>
+    <h3>1. Liste de courses</h3>
+    <p>Demande des articles à l'utilisateur jusqu'à ce qu'il tape <code>fin</code>. N'ajoute pas un article déjà présent. Affiche ensuite la liste triée et le nombre d'articles.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+List<string> courses = new List<string>();
+string saisie;
+
+Console.WriteLine("Article (ou 'fin') :");
+saisie = Console.ReadLine();
+while (saisie != "fin")
+{
+    if (courses.Contains(saisie))
+    {
+        Console.WriteLine("Déjà dans la liste !");
+    }
+    else
+    {
+        courses.Add(saisie);
+    }
+    Console.WriteLine("Article (ou 'fin') :");
+    saisie = Console.ReadLine();
+}
+
+courses.Sort();
+Console.WriteLine($"{courses.Count} article(s) : {string.Join(", ", courses)}");
+</code></pre>
+    </details>
+    <h3>2. Garder les pairs</h3>
+    <p>Avec <code>List<int> nombres = [4, 7, 10, 13, 2, 9];</code>, supprime tous les nombres impairs, puis affiche la liste.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+List<int> nombres = [4, 7, 10, 13, 2, 9];
+
+for (int i = nombres.Count - 1; i >= 0; i--)   // à l'envers !
+{
+    if (nombres[i] % 2 != 0)
+    {
+        nombres.RemoveAt(i);
+    }
+}
+Console.WriteLine(string.Join(", ", nombres));
+</code></pre>
+<pre class="console"><code>
+4, 10, 2
+</code></pre>
+    </details>
+    <h3>3. Moyenne d'une liste de notes</h3>
+    <p>Demande des notes (entiers) jusqu'à ce que l'utilisateur tape <code>0</code>. Affiche combien de notes ont été entrées et leur moyenne (attention à la liste vide !).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+List<int> notes = new List<int>();
+int note;
+
+do
+{
+    Console.WriteLine("Note (0 pour terminer) :");
+    while (!int.TryParse(Console.ReadLine(), out note))
+    {
+        Console.WriteLine("Entre un nombre :");
+    }
+    if (note != 0)
+    {
+        notes.Add(note);
+    }
+} while (note != 0);
+
+if (notes.Count == 0)
+{
+    Console.WriteLine("Aucune note.");
+}
+else
+{
+    int somme = 0;
+    foreach (int n in notes)
+    {
+        somme += n;
+    }
+    double moyenne = (double)somme / notes.Count;
+    Console.WriteLine($"{notes.Count} note(s), moyenne : {Math.Round(moyenne, 2)}");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="fonctions" data-group="Tableaux et fonctions" data-title="Fonctions" data-icon="🧰">
+  <p class="lead">Une fonction, c'est un <strong>bloc de code avec un nom</strong>, qu'on écrit une fois et qu'on peut appeler autant de fois qu'on veut. Elle peut recevoir des valeurs (paramètres) et en renvoyer une (<code>return</code>). C'est la base d'un programme propre… et d'une bonne note au test.</p>
+
+  <section class="topic" id="fonctions-pourquoi" data-tags="fonction function méthode method procédure pourquoi utilité éviter répéter copier coller découper lisibilité réutiliser DRY">
+    <h2>Pourquoi utiliser des fonctions ?</h2>
+    <p>Sans fonction, on copie-colle le même code partout :</p>
+<pre class="bad"><code class="cs">
+int largeur;
+Console.WriteLine("Largeur ?");
+while (!int.TryParse(Console.ReadLine(), out largeur))
+{
+    Console.WriteLine("Mauvaise saisie ! Largeur ?");
+}
+
+int longueur;
+Console.WriteLine("Longueur ?");
+while (!int.TryParse(Console.ReadLine(), out longueur))
+{
+    Console.WriteLine("Mauvaise saisie ! Longueur ?");
+}
+// ... et encore pour la hauteur, l'âge, le choix du menu...
+</code></pre>
+    <p>Avec une fonction, on écrit la logique <strong>une seule fois</strong> :</p>
+<pre class="good"><code class="cs">
+int largeur = DemanderEntier("Largeur ?");
+int longueur = DemanderEntier("Longueur ?");
+Console.WriteLine($"Aire : {largeur * longueur}");
+
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Mauvaise saisie ! " + question);
+    }
+    return nombre;
+}
+</code></pre>
+    <ul class="checklist">
+      <li><strong>Pas de répétition</strong> : un bug à corriger ? Un seul endroit à modifier.</li>
+      <li><strong>Découper</strong> un gros problème en petites étapes simples (remplir, tirer, comparer, afficher).</li>
+      <li><strong>Lisibilité</strong> : <code>int[] grille = RemplirGrille(5);</code> se lit comme une phrase.</li>
+      <li><strong>Réutiliser</strong> : <code>DemanderEntier</code> sert dans tous les exercices.</li>
+    </ul>
+    <div class="box info">Vocabulaire : en C#, on dit souvent <strong>méthode</strong> (en anglais <em>method</em>). « Fonction », « méthode », « procédure » (fonction qui ne renvoie rien) : pour toi, c'est la même idée. <code>Console.WriteLine</code>, <code>int.TryParse</code>, <code>Math.Round</code> sont des fonctions écrites par d'autres.</div>
+    <div class="box exam">« Respect des bonnes pratiques » et « paradigme procédural » sont dans les critères du test : un programme découpé en fonctions bien nommées compte.</div>
+  </section>
+
+  <section class="topic" id="fonctions-anatomie" data-tags="anatomie structure syntaxe déclarer une fonction signature type de retour nom paramètres corps return accolades écrire définir">
+    <h2>Anatomie d'une fonction</h2>
+<pre><code class="cs">
+double CalculerTVA(double montant, double taux)
+{
+    double prixTTC = montant + montant * taux / 100;
+    return prixTTC;
+}
+</code></pre>
+    <table>
+      <tr><th>Partie</th><th>Ici</th><th>Rôle</th></tr>
+      <tr><td><strong>Type de retour</strong></td><td><code>double</code></td><td>Le type de la valeur que la fonction <strong>renvoie</strong>. <code>void</code> = ne renvoie rien.</td></tr>
+      <tr><td><strong>Nom</strong></td><td><code>CalculerTVA</code></td><td>Un verbe en PascalCase qui dit ce qu'elle fait.</td></tr>
+      <tr><td><strong>Paramètres</strong></td><td><code>(double montant, double taux)</code></td><td>Les valeurs que la fonction <strong>reçoit</strong> : type + nom, séparés par des virgules. Peut être vide : <code>()</code>.</td></tr>
+      <tr><td><strong>Corps</strong></td><td><code>{ ... }</code></td><td>Les instructions exécutées à chaque appel.</td></tr>
+      <tr><td><strong>return</strong></td><td><code>return prixTTC;</code></td><td>Renvoie le résultat à celui qui a appelé et <strong>quitte</strong> la fonction.</td></tr>
+    </table>
+    <p>Et pour l'<strong>utiliser</strong> (l'« appeler ») :</p>
+<pre><code class="cs">
+double prix = CalculerTVA(100, 8.1);   // 100 et 8.1 sont les « arguments »
+Console.WriteLine(prix);
+</code></pre>
+<pre class="console"><code>
+108,1
+</code></pre>
+    <div class="box info"><strong>Paramètre</strong> = la variable dans la déclaration (<code>montant</code>). <strong>Argument</strong> = la valeur donnée à l'appel (<code>100</code>). À l'appel, <code>montant</code> reçoit 100 et <code>taux</code> reçoit 8.1, <strong>dans l'ordre</strong>.</div>
+  </section>
+
+  <section class="topic" id="fonctions-void" data-tags="void procédure fonction qui ne retourne rien afficher AfficherEntete affichage sans return return; quitter">
+    <h2>Fonction <code>void</code> : elle fait quelque chose, sans rien renvoyer</h2>
+    <p><code>void</code> veut dire « vide » : la fonction <strong>agit</strong> (affiche, dessine, modifie un tableau…) mais ne renvoie aucune valeur.</p>
+<pre><code class="cs">
+AfficherEnteteExercice("6");
+Affichage("Terrier", "Forêt");
+
+// Fonction qui affiche l'entête d'un exercice
+// Entrée : une string contenant l'id de l'exercice
+// Sortie (valeur retournée) : aucune (void)
+void AfficherEnteteExercice(string id)
+{
+    Console.WriteLine();
+    Console.WriteLine("##################");
+    Console.WriteLine($"## Exercice {id} ##");
+    Console.WriteLine("##################");
+}
+
+// Affiche le déplacement du lapin Grobert
+void Affichage(string lieuActuel, string lieuSuivant)
+{
+    Console.WriteLine("-----------------");
+    Console.WriteLine($"Grobert se trouve actuellement :\n{lieuActuel}");
+    Console.WriteLine($"et il sautille jusqu'à :\n{lieuSuivant}");
+    Console.WriteLine("-----------------");
+}
+</code></pre>
+<pre class="console"><code>
+
+##################
+## Exercice 6 ##
+##################
+-----------------
+Grobert se trouve actuellement :
+Terrier
+et il sautille jusqu'à :
+Forêt
+-----------------
+</code></pre>
+    <div class="box tip">Dans une fonction <code>void</code>, on peut écrire <code>return;</code> (sans valeur) pour <strong>quitter tout de suite</strong> la fonction, par exemple si un paramètre n'est pas valide.</div>
+    <div class="box warn">On ne peut pas récupérer le « résultat » d'une fonction <code>void</code> : <code>string s = AfficherEnteteExercice("6");</code> ne compile pas (il n'y a rien à récupérer).</div>
+  </section>
+
+  <section class="topic" id="fonctions-retour" data-tags="return retourner renvoyer valeur de retour fonction qui retourne int double string bool résultat type de retour">
+    <h2>Fonction qui retourne une valeur</h2>
+    <p>Le type écrit avant le nom dit <strong>ce que la fonction renvoie</strong>. Le <code>return</code> doit renvoyer une valeur de ce type.</p>
+<pre><code class="cs">
+// int : renvoie un entier
+int Carre(int n)
+{
+    return n * n;
+}
+
+// double : renvoie un nombre à virgule
+double Moyenne(double a, double b, double c)
+{
+    return (a + b + c) / 3;
+}
+
+// string : renvoie un texte
+string Saluer(string prenom)
+{
+    return $"Salut {prenom} !";
+}
+
+// bool : renvoie vrai ou faux (souvent nommée Est..., A..., Peut...)
+bool EstPair(int n)
+{
+    return n % 2 == 0;
+}
+
+// char : renvoie un caractère
+char PremiereLettre(string mot)
+{
+    return mot[0];
+}
+
+Console.WriteLine(Carre(7));
+Console.WriteLine(Moyenne(4, 5, 6));
+Console.WriteLine(Saluer("Arthur"));
+Console.WriteLine(EstPair(10));
+Console.WriteLine(PremiereLettre("Banane"));
+</code></pre>
+<pre class="console"><code>
+49
+5
+Salut Arthur !
+True
+B
+</code></pre>
+    <div class="box info">Une fonction peut aussi renvoyer un tableau (<code>int[]</code>), une liste ou un tuple : voir <a href="#fonctions-retourner-tableau">retourner un tableau</a> et <a href="#fonctions-tuple">retourner plusieurs valeurs</a>.</div>
+  </section>
+
+  <section class="topic" id="fonctions-appeler" data-tags="appeler une fonction appel utiliser le résultat récupérer la valeur retournée stocker dans une variable call invoquer exécuter">
+    <h2>Appeler une fonction et utiliser son résultat</h2>
+    <p>Appeler = écrire son <strong>nom</strong> + des <strong>parenthèses</strong> avec les arguments. La valeur renvoyée « remplace » l'appel, on peut donc l'utiliser partout où on utiliserait une valeur :</p>
+<pre><code class="cs">
+// 1) La ranger dans une variable
+double prixTTC = CalculerTVA(50, 8.1);
+
+// 2) L'afficher directement
+Console.WriteLine($"Prix TTC : {CalculerTVA(50, 8.1)} CHF");
+
+// 3) L'utiliser dans une condition
+int age = 17;
+if (EstMajeur(age))
+{
+    Console.WriteLine("Majeur");
+}
+else
+{
+    Console.WriteLine("Mineur");
+}
+
+// 4) L'utiliser dans un calcul ou comme argument d'une autre fonction
+double total = CalculerTVA(50, 8.1) + CalculerTVA(20, 2.6);
+Console.WriteLine(Math.Round(total, 2));
+
+double CalculerTVA(double montant, double taux)
+{
+    return montant + montant * taux / 100;
+}
+
+bool EstMajeur(int a)
+{
+    return a >= 18;
+}
+</code></pre>
+<pre class="console"><code>
+Prix TTC : 54,05 CHF
+Mineur
+74,57
+</code></pre>
+    <div class="box info">Que se passe-t-il ? Le programme « saute » dans la fonction, exécute son corps jusqu'au <code>return</code>, puis <strong>revient</strong> à l'endroit de l'appel avec la valeur renvoyée.</div>
+    <div class="box warn">Appeler une fonction qui renvoie une valeur <strong>sans l'utiliser</strong> ne sert à rien : <code>CalculerTVA(50, 8.1);</code> seul calcule le prix… et le jette. Voir <a href="#fonctions-erreurs">erreurs fréquentes</a>.</div>
+  </section>
+
+  <section class="topic" id="fonctions-parametres" data-tags="paramètres plusieurs paramètres arguments ordre des paramètres types virgule passer des valeurs copie">
+    <h2>Les paramètres</h2>
+    <p>Une fonction peut avoir 0, 1 ou plusieurs paramètres, chacun avec <strong>son type</strong>, séparés par des virgules.</p>
+<pre><code class="cs">
+// 0 paramètre
+void AfficherLigne()
+{
+    Console.WriteLine("========================");
+}
+
+// 3 paramètres de types différents
+void AfficherArticle(string nom, int quantite, double prixUnitaire)
+{
+    Console.WriteLine($"{quantite} x {nom} à {prixUnitaire} CHF = {quantite * prixUnitaire} CHF");
+}
+
+AfficherLigne();
+AfficherArticle("Pomme", 3, 0.5);         // l'ordre compte !
+AfficherArticle("Lait", 2, 1.8);
+AfficherLigne();
+</code></pre>
+<pre class="console"><code>
+========================
+3 x Pomme à 0,5 CHF = 1,5 CHF
+2 x Lait à 1,8 CHF = 3,6 CHF
+========================
+</code></pre>
+    <ul>
+      <li>Les arguments sont donnés <strong>dans le même ordre</strong> que les paramètres, et avec le <strong>bon type</strong>.</li>
+      <li>Les noms n'ont pas besoin de correspondre : on peut appeler <code>AfficherArticle(produit, nb, prix)</code> avec des variables qui s'appellent autrement.</li>
+      <li>Un paramètre <code>int</code>, <code>double</code>, <code>string</code>, <code>bool</code> reçoit une <strong>copie</strong> de la valeur : le modifier dans la fonction ne change pas la variable de l'appelant.</li>
+    </ul>
+<pre><code class="cs">
+int score = 10;
+AjouterBonus(score);
+Console.WriteLine(score);   // toujours 10 !
+
+void AjouterBonus(int s)
+{
+    s = s + 5;              // ne modifie que la copie locale
+}
+</code></pre>
+    <div class="box tip">Pour vraiment changer <code>score</code>, la fonction doit <strong>renvoyer</strong> la nouvelle valeur : <code>score = AjouterBonus(score);</code> avec <code>int AjouterBonus(int s) { return s + 5; }</code>.</div>
+  </section>
+
+  <section class="topic" id="fonctions-parametres-tableau" data-tags="paramètre tableau passer un tableau à une fonction int[] en paramètre DisplayNumbers AfficherTableau somme modifier tableau référence liste en paramètre">
+    <h2>Passer un tableau en paramètre</h2>
+    <p>Le paramètre a simplement le type tableau (<code>int[]</code>, <code>string[]</code>, <code>char[,]</code>, <code>List<int></code>…). La fonction marche alors pour <strong>n'importe quelle taille</strong> grâce à <code>.Length</code>.</p>
+<pre><code class="cs">
+int[] grille = [7, 12, 25, 33, 41];
+int[] tirage = [12, 3, 41, 18, 7];
+
+DisplayNumbers(grille, "Grille");
+DisplayNumbers(tirage, "Tirage");
+Console.WriteLine($"Somme de la grille : {Somme(grille)}");
+
+// Affiche un tableau d'entiers sous la forme [1][2][3]
+// Entrée : le tableau et le nom de ce qu'on affiche
+// Sortie : aucune
+void DisplayNumbers(int[] numbers, string category)
+{
+    Console.WriteLine($"Affichage de : {category}");
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        Console.Write($"[{numbers[i]}]");
+    }
+    Console.WriteLine();
+}
+
+// Calcule la somme des cases d'un tableau
+// Entrée : un tableau d'entiers / Sortie : la somme
+int Somme(int[] tableau)
+{
+    int total = 0;
+    foreach (int n in tableau)
+    {
+        total += n;
+    }
+    return total;
+}
+</code></pre>
+<pre class="console"><code>
+Affichage de : Grille
+[7][12][25][33][41]
+Affichage de : Tirage
+[12][3][41][18][7]
+Somme de la grille : 118
+</code></pre>
+    <div class="box warn">Contrairement à un <code>int</code>, un tableau (ou une liste) n'est <strong>pas copié</strong> : la fonction travaille sur <strong>le même tableau</strong>. Si elle modifie une case, le tableau d'origine est modifié.</div>
+<pre><code class="cs">
+int[] notes = [3, 5, 2];
+RemplacerParQuatre(notes);
+Console.WriteLine(string.Join(", ", notes));
+
+// Remplace toutes les notes plus petites que 4 par 4
+void RemplacerParQuatre(int[] t)
+{
+    for (int i = 0; i < t.Length; i++)
+    {
+        if (t[i] < 4)
+        {
+            t[i] = 4;
+        }
+    }
+}
+</code></pre>
+<pre class="console"><code>
+4, 5, 4
+</code></pre>
+  </section>
+
+  <section class="topic" id="fonctions-retourner-tableau" data-tags="retourner un tableau return tableau int[] fonction qui renvoie un tableau RemplirGrille EffectuerTirage créer remplir">
+    <h2>Retourner un tableau</h2>
+    <p>Le type de retour est un tableau : la fonction <strong>crée</strong> le tableau, le <strong>remplit</strong>, puis le <strong>renvoie</strong>. Ce sont les fonctions du corrigé Euromillions :</p>
+<pre><code class="cs">
+int[] grille = RemplirGrille(5);       // l'utilisateur tape 5 numéros
+int[] tirages = EffectuerTirage(5);    // 5 numéros au hasard
+
+Console.WriteLine("Grille : " + string.Join(" ", grille));
+Console.WriteLine("Tirage : " + string.Join(" ", tirages));
+
+// Demande à l'utilisateur de remplir une grille
+// Entrée : la taille de la grille / Sortie : le tableau rempli
+int[] RemplirGrille(int tailleGrille)
+{
+    int[] grille = new int[tailleGrille];
+    for (int i = 0; i < grille.Length; i++)
+    {
+        grille[i] = GetNumberFromUser($"Numéro {i + 1} (1-50) :");
+    }
+    return grille;
+}
+
+// Tire des numéros au hasard entre 1 et 50
+// Entrée : combien de numéros / Sortie : le tableau des numéros tirés
+int[] EffectuerTirage(int nbTirage)
+{
+    int[] tirages = new int[nbTirage];
+    for (int i = 0; i < tirages.Length; i++)
+    {
+        tirages[i] = Random.Shared.Next(1, 51);
+    }
+    return tirages;
+}
+
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    do
+    {
+        Console.WriteLine(question);
+    } while (!int.TryParse(Console.ReadLine(), out nombre));
+    return nombre;
+}
+</code></pre>
+    <div class="box info">On renvoie le tableau entier avec <code>return grille;</code> (sans crochets). L'appelant le reçoit dans une variable du même type : <code>int[] grille = RemplirGrille(5);</code>.</div>
+    <div class="box tip">La variable <code>grille</code> de la fonction et la variable <code>grille</code> du programme principal sont deux variables différentes qui portent le même nom. C'est permis (voir <a href="#fonctions-portee">portée</a>).</div>
+  </section>
+
+  <section class="topic" id="fonctions-locales" data-tags="fonctions locales top-level statements instructions de niveau supérieur Program.cs où écrire les fonctions en bas du fichier avant après Main sans class sans static ordre">
+    <h2>Où écrire les fonctions ? (fonctions locales)</h2>
+    <p>Dans un <code>Program.cs</code> moderne (« instructions de niveau supérieur » / <em>top-level statements</em>), il n'y a pas de <code>class</code> ni de <code>static void Main</code> : on écrit le code directement, et les fonctions sont des <strong>fonctions locales</strong>.</p>
+    <p>Grande liberté : une fonction locale peut être déclarée <strong>avant ou après</strong> l'endroit où on l'utilise. Les deux organisations marchent :</p>
+    <h3>Fonctions en haut (comme la calculatrice)</h3>
+<pre><code class="cs">
+void Saluer(string prenom)
+{
+    Console.WriteLine($"Bonjour {prenom}");
+}
+
+Saluer("Anne");
+</code></pre>
+    <h3>Fonctions en bas (comme dans le programme « prix TTC »)</h3>
+<pre><code class="cs">
+// ============================================================
+// PARTIE PRINCIPALE : le code qui s'exécute
+// ============================================================
+int nombreObj = DemanderEntier("Combien d'objets ?");
+Vert($"Le nombre pris en compte est : {nombreObj}");
+
+// ============================================================
+// FONCTIONS
+// ============================================================
+
+// Affiche un texte en vert
+void Vert(string texte)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine(texte);
+    Console.ResetColor();
+}
+
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+</code></pre>
+    <div class="box tip">Choisis une organisation et garde-la. « Programme principal en haut, fonctions en bas avec un séparateur » se lit très bien : on voit d'abord <strong>ce que fait</strong> le programme, puis <strong>comment</strong>.</div>
+    <div class="box warn">Deux fonctions locales ne peuvent <strong>pas</strong> avoir le même nom, même avec des paramètres différents (erreur CS0128 « … est déjà défini dans cette portée »). C'est pour ça qu'il faut des noms distincts comme <code>DemanderEntier</code> et <code>DemanderDouble</code>.</div>
+    <div class="box warn">Pas de <code>static</code>, <code>public</code> ni <code>class</code> autour de tes fonctions : on reste en procédural simple. Et une fonction ne se déclare pas à l'intérieur d'un <code>if</code> ou d'une boucle.</div>
+    <div class="box info">Si tu vois du code avec <code>class Program { static void Main(...) { ... } }</code> et <code>static int DemanderUnEntierAuUser(...)</code> (comme le fichier d'exercices du prof), c'est l'ancienne écriture : les fonctions y sont « static » dans une classe. Ça fait la même chose ; pour le test, on écrit en top-level.</div>
+  </section>
+
+  <section class="topic" id="fonctions-portee" data-tags="portée scope variable locale visible n'existe pas dans le contexte actuel CS0103 variable globale capturer partager variables entre fonctions">
+    <h2>La portée des variables (<em>scope</em>)</h2>
+    <p>Une variable déclarée <strong>dans</strong> une fonction n'existe <strong>que dans</strong> cette fonction. Elle naît à l'appel et disparaît au <code>return</code>.</p>
+<pre class="bad"><code class="cs">
+CalculerTotal();
+Console.WriteLine(total);   // ERREUR CS0103 : Le nom 'total' n'existe pas dans le contexte actuel
+
+void CalculerTotal()
+{
+    int total = 10 + 20;    // total n'existe que dans CalculerTotal
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int resultat = CalculerTotal();   // on récupère la valeur grâce au return
+Console.WriteLine(resultat);
+
+int CalculerTotal()
+{
+    int total = 10 + 20;
+    return total;
+}
+</code></pre>
+    <h3>Et dans l'autre sens ?</h3>
+    <p>En top-level, une fonction locale <strong>peut</strong> voir les variables du programme principal :</p>
+<pre class="bad"><code class="cs">
+int essaisRestants = 6;
+PerdreUnEssai();
+Console.WriteLine(essaisRestants);   // 5 : la fonction a modifié la variable « en cachette »
+
+void PerdreUnEssai()
+{
+    essaisRestants--;    // utilise directement la variable du programme principal
+}
+</code></pre>
+    <p>Ça marche, mais c'est <strong>déconseillé</strong> : en lisant <code>PerdreUnEssai();</code>, on ne devine pas quelle variable change, et la fonction ne peut pas être réutilisée ailleurs. Mieux : <strong>passer en paramètre</strong> et <strong>retourner</strong> le résultat.</p>
+<pre class="good"><code class="cs">
+int essaisRestants = 6;
+essaisRestants = PerdreUnEssai(essaisRestants);   // on voit clairement ce qui change
+Console.WriteLine(essaisRestants);
+
+int PerdreUnEssai(int essais)
+{
+    return essais - 1;
+}
+</code></pre>
+    <div class="box exam">Bonne pratique : une fonction reçoit tout ce dont elle a besoin <strong>par ses paramètres</strong> et donne son résultat <strong>par son return</strong>. Elle ne touche pas aux variables du programme principal.</div>
+    <div class="box info">La portée vaut aussi pour les blocs <code>{ }</code> : une variable déclarée dans un <code>if</code>, un <code>for</code> ou un <code>while</code> n'existe que dans ce bloc.</div>
+  </section>
+
+  <section class="topic" id="fonctions-return-multiples" data-tags="plusieurs return un seul return sortir de la fonction return dans if quitter early return code inaccessible return true false">
+    <h2>Un seul <code>return</code> ou plusieurs ?</h2>
+    <p><code>return</code> <strong>arrête immédiatement</strong> la fonction. On peut donc en avoir plusieurs, par exemple un dans chaque branche d'un <code>if</code>.</p>
+<pre><code class="cs">
+// Version 1 : plusieurs return
+string Mention(double note)
+{
+    if (note >= 5.5)
+    {
+        return "Très bien";
+    }
+    if (note >= 4)
+    {
+        return "Suffisant";   // on n'arrive ici que si note < 5.5
+    }
+    return "Insuffisant";
+}
+
+// Version 2 : un seul return, avec une variable résultat
+string Mention2(double note)
+{
+    string mention;
+    if (note >= 5.5)
+    {
+        mention = "Très bien";
+    }
+    else if (note >= 4)
+    {
+        mention = "Suffisant";
+    }
+    else
+    {
+        mention = "Insuffisant";
+    }
+    return mention;
+}
+
+Console.WriteLine(Mention(5.8));
+Console.WriteLine(Mention2(4.5));
+Console.WriteLine(Mention(3));
+</code></pre>
+<pre class="console"><code>
+Très bien
+Suffisant
+Insuffisant
+</code></pre>
+    <p>Les deux sont correctes. La version 1 est plus courte ; la version 2 est plus facile à suivre pas à pas au débogueur.</p>
+    <h3>Raccourci pour les <code>bool</code></h3>
+<pre><code class="cs">
+// Version longue (comme recommencee() de la calculatrice)
+bool VeutRecommencer(char reponse)
+{
+    if (reponse == 'y' || reponse == 'Y')
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+// Version courte : la condition EST déjà un bool
+bool VeutRecommencer2(char reponse)
+{
+    return reponse == 'y' || reponse == 'Y';
+}
+</code></pre>
+    <div class="box warn">Le code écrit <strong>après</strong> un <code>return</code> (dans le même bloc) n'est jamais exécuté (avertissement « code inaccessible détecté »).</div>
+  </section>
+
+  <section class="topic" id="fonctions-valeur-defaut" data-tags="valeur par défaut paramètre optionnel facultatif default parameter = question par défaut">
+    <h2>Valeur par défaut d'un paramètre</h2>
+    <p>On peut donner une valeur par défaut à un paramètre : si on ne le donne pas à l'appel, c'est cette valeur qui est utilisée.</p>
+<pre><code class="cs">
+int choix1 = DemanderEntier();                      // utilise "Votre choix :"
+int choix2 = DemanderEntier("Combien de joueurs ?");  // utilise la question donnée
+
+int DemanderEntier(string question = "Votre choix :")
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Mauvaise saisie. " + question);
+    }
+    return nombre;
+}
+</code></pre>
+<pre class="console"><code>
+Votre choix :
+2
+Combien de joueurs ?
+4
+</code></pre>
+    <div class="box warn">Les paramètres avec valeur par défaut doivent être <strong>à la fin</strong> : <code>void Afficher(string texte, int repetitions = 1)</code> est OK, mais <code>void Afficher(int repetitions = 1, string texte)</code> ne compile pas.</div>
+  </section>
+
+  <section class="topic" id="fonctions-out" data-tags="out paramètre out TryParse comment ça marche renvoyer plusieurs résultats out int bonus">
+    <h2>Bonus : les paramètres <code>out</code> (comme <code>TryParse</code>)</h2>
+    <p>Tu utilises déjà <code>out</code> sans le savoir : <code>int.TryParse(texte, out nombre)</code> renvoie un <code>bool</code> (réussi ou pas) <strong>et</strong> remplit la variable <code>nombre</code>. <code>out</code> veut dire : « la fonction va <strong>écrire</strong> dans cette variable ».</p>
+<pre><code class="cs">
+bool reussi = int.TryParse("42", out int nombre);   // on peut déclarer la variable dans l'appel
+Console.WriteLine($"{reussi} {nombre}");
+</code></pre>
+<pre class="console"><code>
+True 42
+</code></pre>
+    <p>On peut écrire nos propres fonctions avec <code>out</code> :</p>
+<pre><code class="cs">
+DiviserAvecReste(17, 5, out int quotient, out int reste);
+Console.WriteLine($"17 / 5 = {quotient} reste {reste}");
+
+// Calcule le quotient et le reste d'une division entière
+// Entrée : a et b / Sortie : quotient et reste (par out)
+void DiviserAvecReste(int a, int b, out int quotient, out int reste)
+{
+    quotient = a / b;    // obligatoire : donner une valeur à chaque paramètre out
+    reste = a % b;
+}
+</code></pre>
+<pre class="console"><code>
+17 / 5 = 3 reste 2
+</code></pre>
+    <div class="box warn">Le mot <code>out</code> s'écrit <strong>des deux côtés</strong> : dans la déclaration et à l'appel. La fonction <strong>doit</strong> donner une valeur à chaque paramètre <code>out</code> avant de se terminer.</div>
+    <div class="box tip">Pour renvoyer plusieurs valeurs, un <a href="#fonctions-tuple">tuple</a> est souvent plus lisible. <code>out</code> est surtout utile pour comprendre <code>TryParse</code>.</div>
+  </section>
+
+  <section class="topic" id="fonctions-tuple" data-tags="tuple retourner plusieurs valeurs (string, int) (double, bool) Item1 Item2 déconstruire renvoyer deux valeurs">
+    <h2>Retourner plusieurs valeurs avec un tuple</h2>
+    <p>Un <strong>tuple</strong> regroupe plusieurs valeurs entre parenthèses. Le type de retour s'écrit <code>(string, int)</code> et on renvoie <code>return (valeur1, valeur2);</code>. C'est ce que fait la calculatrice avec <code>(string, int) ChercherOperateurChifre(...)</code> et <code>(double, bool) TryParse(...)</code>.</p>
+<pre><code class="cs">
+string[] joueurs = ["Anne", "Marc", "Zoé"];
+int[] scores = [12, 30, 25];
+
+// Récupérer les 2 valeurs dans 2 variables (« déconstruction »)
+(string nom, int meilleurScore) = TrouverMeilleur(joueurs, scores);
+Console.WriteLine($"Meilleur joueur : {nom} avec {meilleurScore} points");
+
+// Ou garder le tuple entier et utiliser Item1, Item2
+(string, int) resultat = TrouverMeilleur(joueurs, scores);
+Console.WriteLine($"{resultat.Item1} → {resultat.Item2}");
+
+// Trouve le joueur qui a le plus grand score
+// Entrée : les noms et les scores (tableaux parallèles)
+// Sortie : un tuple (nom, score)
+(string, int) TrouverMeilleur(string[] noms, int[] points)
+{
+    int indexMax = 0;
+    for (int i = 1; i < points.Length; i++)
+    {
+        if (points[i] > points[indexMax])
+        {
+            indexMax = i;
+        }
+    }
+    return (noms[indexMax], points[indexMax]);
+}
+</code></pre>
+<pre class="console"><code>
+Meilleur joueur : Marc avec 30 points
+Marc → 30
+</code></pre>
+    <p>On peut aussi ranger le résultat dans des variables qui existent déjà (même dans des cases de tableau) :</p>
+<pre><code class="cs">
+double nb;
+bool ok;
+(nb, ok) = Convertir("12");
+Console.WriteLine($"{ok} {nb}");      // True 12
+
+(double, bool) Convertir(string texte)
+{
+    bool reussi = double.TryParse(texte, out double valeur);
+    return (valeur, reussi);
+}
+</code></pre>
+    <div class="box info">Les parenthèses du <code>return (a, b);</code> sont obligatoires : c'est elles qui « emballent » les deux valeurs en un seul tuple.</div>
+  </section>
+
+  <section class="topic" id="fonctions-nommage" data-tags="nommage nom de fonction verbe PascalCase camelCase convention commentaire d'en-tête entrée sortie documentation bonnes pratiques">
+    <h2>Bien nommer et commenter une fonction</h2>
+    <h3>Le nom</h3>
+    <ul>
+      <li>Un <strong>verbe</strong> qui dit ce que fait la fonction : <code>DemanderEntier</code>, <code>AfficherTableau</code>, <code>CalculerTVA</code>, <code>RemplirGrille</code>, <code>EffectuerTirage</code>, <code>ChercherCorrespondances</code>.</li>
+      <li>En <strong>PascalCase</strong> : chaque mot commence par une majuscule, y compris le premier.</li>
+      <li>Pour une fonction <code>bool</code> : une question → <code>EstPair</code>, <code>EstValide</code>, <code>AGagne</code>, <code>ContientLettre</code>.</li>
+      <li>Les <strong>paramètres</strong> et variables sont en <strong>camelCase</strong> : <code>tailleGrille</code>, <code>prixUnitaire</code>.</li>
+    </ul>
+    <table>
+      <tr><th>À éviter</th><th>Mieux</th></tr>
+      <tr><td><code>recommencee()</code></td><td><code>DemanderRecommencer()</code></td></tr>
+      <tr><td><code>Fonction1()</code>, <code>Truc()</code></td><td><code>AfficherMenu()</code></td></tr>
+      <tr><td><code>WLd()</code>, <code>RC()</code></td><td><code>AfficherNombre()</code>, <code>RemettreCouleur()</code></td></tr>
+      <tr><td><code>calcul(double a, double b)</code></td><td><code>CalculerAire(double longueur, double largeur)</code></td></tr>
+    </table>
+    <h3>Le commentaire d'en-tête (style du prof)</h3>
+<pre><code class="cs">
+// Fonction qui demande une saisie au clavier et vérifie que c'est un entier
+// Entrée : une question à afficher
+// Sortie (valeur retournée) : un entier
+int DemanderUnEntierAuUser(string maQuestion)
+{
+    int nb;
+    Console.WriteLine(maQuestion);
+    while (!int.TryParse(Console.ReadLine(), out nb))
+    {
+        Console.WriteLine("Mauvaise saisie !!! " + maQuestion);
+    }
+    return nb;
+}
+</code></pre>
+    <div class="box exam">Trois lignes suffisent : <strong>ce que fait</strong> la fonction, son <strong>entrée</strong> (paramètres), sa <strong>sortie</strong> (valeur retournée ou « aucune (void) »). C'est rapide à écrire et ça montre que tu sais ce que fait ton code.</div>
+  </section>
+
+  <section class="topic" id="fonctions-decouper" data-tags="découper un programme en fonctions euromillions euromillion procédural complet corrigé RemplirGrille EffectuerTirage ChercherCorrespondances DisplayNumbers structure exemple complet">
+    <h2>Découper un programme en fonctions : Euromillions complet</h2>
+    <p>Méthode : écrire d'abord les <strong>grandes étapes</strong> en français, puis faire <strong>une fonction par étape</strong>.</p>
+    <ol>
+      <li>Le joueur remplit sa grille → <code>RemplirGrille</code></li>
+      <li>L'ordinateur tire les numéros → <code>EffectuerTirage</code></li>
+      <li>On affiche les deux → <code>DisplayNumbers</code></li>
+      <li>On compte les numéros communs → <code>ChercherCorrespondances</code></li>
+    </ol>
+    <p>Voici le corrigé procédural du prof, remis au propre et complété :</p>
+<pre><code class="cs">
+// ===== Euromillions — version procédurale =====
+
+// Variables
+int nbTirage = 5;
+
+// 1) Remplir la grille du joueur
+int[] grille = RemplirGrille(nbTirage);
+
+// 2) Effectuer le tirage
+int[] tirages = EffectuerTirage(nbTirage);
+
+// 3) Affichage
+DisplayNumbers(grille, "Grille");
+DisplayNumbers(tirages, "Tirage");
+
+// 4) Chercher les correspondances
+int correspondance = ChercherCorrespondances(grille, tirages);
+Console.WriteLine($"Il y a {correspondance} correspondance(s).");
+
+
+// ===================== FONCTIONS =====================
+
+// Demande un entier entre min et max à l'utilisateur
+// Entrée : la question, le minimum, le maximum
+// Sortie : l'entier valide saisi
+int GetNumberFromUser(string question, int min, int max)
+{
+    int nombre;
+    do
+    {
+        Console.WriteLine(question);
+    } while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max);
+    return nombre;
+}
+
+// Affiche un tableau de nombres sous la forme [1][2][3]
+// Entrée : le tableau et son nom / Sortie : aucune (void)
+void DisplayNumbers(int[] numbers, string category)
+{
+    Console.WriteLine($"Affichage de : {category}");
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        Console.Write($"[{numbers[i]}]");
+    }
+    Console.WriteLine();
+}
+
+// Demande au joueur ses numéros
+// Entrée : la taille de la grille / Sortie : la grille remplie
+int[] RemplirGrille(int tailleGrille)
+{
+    int[] grille = new int[tailleGrille];
+    for (int i = 0; i < grille.Length; i++)
+    {
+        grille[i] = GetNumberFromUser($"Numéro {i + 1} de ta grille (1-50) :", 1, 50);
+    }
+    return grille;
+}
+
+// Tire des numéros au hasard entre 1 et 50
+// Entrée : le nombre de numéros / Sortie : le tableau des numéros tirés
+int[] EffectuerTirage(int nbTirage)
+{
+    int[] tirages = new int[nbTirage];
+    for (int i = 0; i < tirages.Length; i++)
+    {
+        tirages[i] = Random.Shared.Next(1, 51);   // 1 à 50
+    }
+    return tirages;
+}
+
+// Compte combien de numéros de la grille sont dans le tirage
+// Entrée : la grille et le tirage / Sortie : le nombre de correspondances
+int ChercherCorrespondances(int[] grille, int[] tirages)
+{
+    int correspondance = 0;
+    // Parcours des chiffres de la grille
+    for (int i = 0; i < grille.Length; i++)
+    {
+        // Parcours des chiffres du tirage
+        for (int j = 0; j < tirages.Length; j++)
+        {
+            if (tirages[j] == grille[i])
+            {
+                correspondance++;
+            }
+        }
+    }
+    return correspondance;   // APRÈS les deux boucles !
+}
+</code></pre>
+<pre class="console"><code>
+Numéro 1 de ta grille (1-50) :
+7
+Numéro 2 de ta grille (1-50) :
+12
+Numéro 3 de ta grille (1-50) :
+25
+Numéro 4 de ta grille (1-50) :
+33
+Numéro 5 de ta grille (1-50) :
+41
+Affichage de : Grille
+[7][12][25][33][41]
+Affichage de : Tirage
+[12][3][41][18][9]
+Il y a 2 correspondance(s).
+</code></pre>
+    <div class="box warn">Dans <code>ChercherCorrespondances</code>, le <code>return</code> doit être <strong>après</strong> la fermeture des deux boucles. S'il est dans la boucle, la fonction s'arrête au premier tour et le résultat est faux. Compte bien tes accolades !</div>
+    <div class="box tip">Le programme principal fait 10 lignes et se lit comme le plan en français. C'est le signe d'un bon découpage.</div>
+    <div class="box info">Amélioration possible : un tirage sans doublon (voir <a href="#nombres-sans-doublon">tirer sans doublon</a>) et refuser qu'un joueur entre deux fois le même numéro.</div>
+  </section>
+
+  <section class="topic" id="fonctions-erreurs" data-tags="erreurs fréquentes fonction CS0161 tous les chemins de code ne retournent pas une valeur CS0029 CS0266 CS0428 groupe de méthodes CS7036 argument manquant oublier return parenthèses valeur ignorée compilation">
+    <h2>Erreurs fréquentes avec les fonctions</h2>
+    <h3>1. Oublier le <code>return</code> / « tous les chemins ne retournent pas de valeur »</h3>
+<pre class="bad"><code class="cs">
+string Mention(double note)
+{
+    if (note >= 4)
+    {
+        return "Réussi";
+    }
+    // et si note < 4 ? Rien n'est retourné !
+}
+</code></pre>
+    <p>Erreur <strong>CS0161</strong> : « 'Mention(double)' : les chemins du code ne retournent pas tous une valeur ». Le compilateur vérifie que <strong>chaque</strong> chemin possible se termine par un <code>return</code>. Solution : ajouter un <code>else</code> avec un <code>return</code>, ou un <code>return</code> à la fin.</p>
+    <h3>2. Type de retour incompatible</h3>
+<pre class="bad"><code class="cs">
+int Moyenne(int a, int b)
+{
+    return (a + b) / 2.0;   // CS0266 : impossible de convertir 'double' en 'int'
+}
+
+int Age()
+{
+    return "16";            // CS0029 : impossible de convertir 'string' en 'int'
+}
+</code></pre>
+    <p>Le <code>return</code> doit renvoyer le type annoncé. Ici, il faut <code>double Moyenne(...)</code> et <code>return 16;</code>.</p>
+    <h3>3. Oublier les parenthèses à l'appel</h3>
+<pre class="bad"><code class="cs">
+int choix = DemanderEntier;   // CS0428 : impossible de convertir le groupe de méthodes...
+</code></pre>
+    <p>Sans parenthèses, on ne fait que <strong>nommer</strong> la fonction sans l'exécuter. Il faut <code>DemanderEntier("Choix ?")</code>. Même sans argument : <code>AfficherMenu();</code>.</p>
+    <h3>4. Mauvais nombre ou type d'arguments</h3>
+<pre class="bad"><code class="cs">
+double prix = CalculerTVA(100);            // CS7036 : aucun argument pour le paramètre 'taux'
+double prix2 = CalculerTVA("100", 8.1);    // CS1503 : conversion impossible de 'string' en 'double'
+</code></pre>
+    <h3>5. Ne pas utiliser la valeur retournée</h3>
+<pre class="bad"><code class="cs">
+int nombre = 0;
+DemanderEntier("Ton âge ?");     // la valeur saisie est perdue !
+Console.WriteLine(nombre);       // affiche 0
+</code></pre>
+<pre class="good"><code class="cs">
+int nombre = DemanderEntier("Ton âge ?");
+</code></pre>
+    <h3>6. Retourner une valeur dans une fonction <code>void</code></h3>
+<pre class="bad"><code class="cs">
+void Doubler(int n)
+{
+    return n * 2;   // CS0127 : la fonction retourne void, return ne doit pas être suivi d'une valeur
+}
+</code></pre>
+    <p>Si la fonction doit donner un résultat, change <code>void</code> en <code>int</code>.</p>
+    <h3>7. Utiliser une variable d'une autre fonction</h3>
+    <p>Erreur <strong>CS0103</strong> « Le nom '…' n'existe pas dans le contexte actuel ». Voir <a href="#fonctions-portee">portée des variables</a>.</p>
+    <div class="box exam">Au test, lis le <strong>code d'erreur</strong> (CS0161, CS0029…) dans la Liste d'erreurs de Visual Studio et double-clique dessus : il t'emmène à la ligne fautive.</div>
+  </section>
+
+  <section class="topic" id="fonctions-exercices" data-tags="exercices fonctions entraînement solution corrigé écrire une fonction">
+    <h2>Mini-exercices</h2>
+    <h3>1. Est-ce entre ?</h3>
+    <p>Écris <code>bool EstEntre(int n, int min, int max)</code> qui renvoie <code>true</code> si <code>n</code> est compris entre <code>min</code> et <code>max</code> (inclus). Teste avec 5 entre 1 et 10, et 12 entre 1 et 10.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.WriteLine(EstEntre(5, 1, 10));
+Console.WriteLine(EstEntre(12, 1, 10));
+
+// Vérifie si n est dans l'intervalle [min ; max]
+// Entrée : n, min, max / Sortie : true ou false
+bool EstEntre(int n, int min, int max)
+{
+    return n >= min && n <= max;
+}
+</code></pre>
+<pre class="console"><code>
+True
+False
+</code></pre>
+    </details>
+    <h3>2. Moyenne d'un tableau</h3>
+    <p>Écris <code>double Moyenne(int[] notes)</code> et utilise-la sur <code>[4, 5, 6, 5]</code>, arrondi à 2 décimales.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[] mesNotes = [4, 5, 6, 5];
+Console.WriteLine($"Moyenne : {Math.Round(Moyenne(mesNotes), 2)}");
+
+// Calcule la moyenne d'un tableau de notes
+// Entrée : un tableau d'entiers / Sortie : la moyenne (double)
+double Moyenne(int[] notes)
+{
+    int somme = 0;
+    foreach (int note in notes)
+    {
+        somme += note;
+    }
+    return (double)somme / notes.Length;
+}
+</code></pre>
+<pre class="console"><code>
+Moyenne : 5
+</code></pre>
+    </details>
+    <h3>3. Compter les voyelles</h3>
+    <p>Écris <code>int CompterVoyelles(string mot)</code> (voyelles : a, e, i, o, u, y, en minuscules ou majuscules).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.WriteLine(CompterVoyelles("Ordinateur"));
+
+// Compte les voyelles d'un mot
+// Entrée : un mot / Sortie : le nombre de voyelles
+int CompterVoyelles(string mot)
+{
+    string voyelles = "aeiouy";
+    int compteur = 0;
+    foreach (char lettre in mot.ToLower())
+    {
+        if (voyelles.Contains(lettre))
+        {
+            compteur++;
+        }
+    }
+    return compteur;
+}
+</code></pre>
+<pre class="console"><code>
+5
+</code></pre>
+    </details>
+    <h3>4. Menu réutilisable</h3>
+    <p>Écris <code>int AfficherMenu(string[] options)</code> qui affiche les options numérotées à partir de 1 et renvoie le choix de l'utilisateur (entre 1 et le nombre d'options).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string[] options = ["Pierre", "Feuille", "Ciseaux"];
+int choix = AfficherMenu(options);
+Console.WriteLine($"Tu as choisi : {options[choix - 1]}");
+
+// Affiche un menu et demande un choix valide
+// Entrée : les options / Sortie : le numéro choisi (1 à options.Length)
+int AfficherMenu(string[] options)
+{
+    for (int i = 0; i < options.Length; i++)
+    {
+        Console.WriteLine($"{i + 1}. {options[i]}");
+    }
+    int choix;
+    Console.WriteLine("Votre choix :");
+    while (!int.TryParse(Console.ReadLine(), out choix) || choix < 1 || choix > options.Length)
+    {
+        Console.WriteLine($"Entre un nombre entre 1 et {options.Length} :");
+    }
+    return choix;
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="nombres" data-group="Tableaux et fonctions" data-title="Nombres : Math et Random" data-icon="🎲">
+  <p class="lead">Deux boîtes à outils pour les nombres : <code>Math</code> pour calculer (arrondir, puissance, racine, max…) et <code>Random</code> pour tirer au hasard (dés, nombre mystère, Shifumi, pendu…). <code>Random.Shared.Next()</code> est explicitement au programme du test.</p>
+
+  <section class="topic" id="nombres-math" data-tags="Math classe Math boîte à outils liste résumé fonctions mathématiques Math. maths calcul">
+    <h2>La boîte à outils <code>Math</code> (résumé)</h2>
+    <p>Toutes les fonctions s'écrivent <code>Math.Nom(...)</code>, avec un M majuscule. Pas besoin de <code>new</code>.</p>
+    <table>
+      <tr><th>Fonction</th><th>Rôle</th><th>Exemple</th><th>Résultat</th></tr>
+      <tr><td><code>Math.Round(x, n)</code></td><td>Arrondir à n décimales</td><td><code>Math.Round(3.14159, 2)</code></td><td>3,14</td></tr>
+      <tr><td><code>Math.Floor(x)</code></td><td>Arrondir vers le bas</td><td><code>Math.Floor(3.9)</code></td><td>3</td></tr>
+      <tr><td><code>Math.Ceiling(x)</code></td><td>Arrondir vers le haut</td><td><code>Math.Ceiling(3.1)</code></td><td>4</td></tr>
+      <tr><td><code>Math.Pow(x, y)</code></td><td>Puissance x<sup>y</sup></td><td><code>Math.Pow(2, 3)</code></td><td>8</td></tr>
+      <tr><td><code>Math.Sqrt(x)</code></td><td>Racine carrée</td><td><code>Math.Sqrt(16)</code></td><td>4</td></tr>
+      <tr><td><code>Math.Abs(x)</code></td><td>Valeur absolue (enlève le signe -)</td><td><code>Math.Abs(-7)</code></td><td>7</td></tr>
+      <tr><td><code>Math.Max(a, b)</code></td><td>Le plus grand des deux</td><td><code>Math.Max(4, 9)</code></td><td>9</td></tr>
+      <tr><td><code>Math.Min(a, b)</code></td><td>Le plus petit des deux</td><td><code>Math.Min(4, 9)</code></td><td>4</td></tr>
+      <tr><td><code>Math.Clamp(x, min, max)</code></td><td>Bloquer x entre min et max</td><td><code>Math.Clamp(15, 0, 10)</code></td><td>10</td></tr>
+      <tr><td><code>Math.PI</code></td><td>La constante π (sans parenthèses)</td><td><code>Math.PI</code></td><td>3,141592653589793</td></tr>
+    </table>
+    <div class="box warn"><strong>Virgule ou point ?</strong> Dans le <strong>code</strong>, un nombre à virgule s'écrit toujours avec un <strong>point</strong> : <code>double prix = 2.80;</code>. Mais sur un Windows réglé en français (Suisse), la <strong>console affiche une virgule</strong> (<code>2,8</code>) et <code>double.TryParse</code> attend une <strong>virgule</strong> : si l'utilisateur tape <code>3.5</code>, la conversion échoue ; il faut taper <code>3,5</code>. Les exemples de ce site montrent l'affichage avec virgule.</div>
+  </section>
+
+  <section class="topic" id="nombres-arrondir" data-tags="arrondir Math.Round Math.Floor Math.Ceiling arrondi décimales 2 chiffres après la virgule vers le haut vers le bas tronquer cast (int) F2 banquier 5 centimes">
+    <h2>Arrondir : <code>Math.Round</code>, <code>Math.Floor</code>, <code>Math.Ceiling</code></h2>
+<pre><code class="cs">
+double prix = 16.2153;
+
+Console.WriteLine(Math.Round(prix));        // à l'entier le plus proche
+Console.WriteLine(Math.Round(prix, 2));     // 2 décimales (centimes)
+Console.WriteLine(Math.Floor(3.9));         // vers le bas
+Console.WriteLine(Math.Ceiling(3.1));       // vers le haut
+Console.WriteLine(Math.Floor(-3.5));        // vers le bas = vers -4 !
+Console.WriteLine((int)3.9);                // le cast COUPE les décimales
+</code></pre>
+<pre class="console"><code>
+16
+16,22
+3
+4
+-4
+3
+</code></pre>
+    <h3>Exemple : combien de bus ?</h3>
+<pre><code class="cs">
+int eleves = 45;
+int placesParBus = 20;
+int nbBus = (int)Math.Ceiling(eleves / (double)placesParBus);   // 2.25 → 3
+Console.WriteLine($"Il faut {nbBus} bus");
+</code></pre>
+<pre class="console"><code>
+Il faut 3 bus
+</code></pre>
+    <h3>Arrondir aux 5 centimes (Suisse)</h3>
+<pre><code class="cs">
+double montant = 12.37;
+double arrondi = Math.Round(montant * 20) / 20;   // × 20, arrondi, ÷ 20
+Console.WriteLine($"{arrondi:F2} CHF");
+</code></pre>
+<pre class="console"><code>
+12,35 CHF
+</code></pre>
+    <div class="box warn"><code>Math.Floor</code>, <code>Math.Ceiling</code> et <code>Math.Round</code> renvoient un <code>double</code>, même si le résultat « a l'air » entier. Pour le ranger dans un <code>int</code>, il faut un cast : <code>int n = (int)Math.Ceiling(2.25);</code>.</div>
+    <div class="box info"><code>Math.Round(2.5)</code> donne <strong>2</strong> et <code>Math.Round(3.5)</code> donne <strong>4</strong> : quand on est pile au milieu, C# arrondit vers le nombre <strong>pair</strong> (« arrondi du banquier »). Pour toujours arrondir .5 vers le haut : <code>Math.Round(2.5, MidpointRounding.AwayFromZero)</code> → 3.</div>
+    <div class="box tip"><code>Math.Round(x, 2)</code> <strong>change</strong> la valeur. Pour seulement <strong>afficher</strong> 2 décimales, utilise le format : <code>$"{x:F2}"</code>.</div>
+  </section>
+
+  <section class="topic" id="nombres-puissance-racine" data-tags="puissance Math.Pow carré cube exposant racine carrée Math.Sqrt racine cubique valeur absolue Math.Abs distance différence ^ XOR aire cercle">
+    <h2>Puissance, racine, valeur absolue</h2>
+<pre><code class="cs">
+Console.WriteLine(Math.Pow(2, 10));        // 2 puissance 10
+Console.WriteLine(Math.Pow(5, 2));         // 5 au carré
+Console.WriteLine(Math.Sqrt(81));          // racine carrée de 81
+Console.WriteLine(Math.Pow(27, 1.0 / 3));  // racine cubique (comme l'opérateur 'r' de la calculatrice)
+Console.WriteLine(Math.Abs(-12));          // valeur absolue
+Console.WriteLine(Math.Abs(3 - 10));       // écart entre 3 et 10, toujours positif
+
+double rayon = 5.7;
+double aire = Math.PI * Math.Pow(rayon, 2);
+Console.WriteLine($"Aire du cercle : {aire:F2}");
+</code></pre>
+<pre class="console"><code>
+1024
+25
+9
+3
+12
+7
+Aire du cercle : 102,07
+</code></pre>
+    <div class="box warn">En C#, <code>^</code> n'est <strong>pas</strong> la puissance ! <code>2 ^ 3</code> donne <strong>1</strong> (c'est un « OU exclusif » sur les bits). Pour 2<sup>3</sup>, écris <code>Math.Pow(2, 3)</code>.</div>
+    <div class="box warn">Écris <code>1.0 / 3</code> et pas <code>1 / 3</code> : avec deux <code>int</code>, <code>1 / 3</code> vaut 0 (division entière), et <code>Math.Pow(27, 0)</code> donne 1.</div>
+    <div class="box tip"><code>Math.Abs(a - b)</code> est pratique pour un jeu « tu chauffes / tu refroidis » : si l'écart avec le nombre mystère est petit, on est proche.</div>
+  </section>
+
+  <section class="topic" id="nombres-max-min-clamp" data-tags="Math.Max Math.Min Math.Clamp Math.PI plus grand plus petit bloquer limiter borner entre min et max constante pi">
+    <h2><code>Math.Max</code>, <code>Math.Min</code>, <code>Math.Clamp</code>, <code>Math.PI</code></h2>
+<pre><code class="cs">
+int a = 12;
+int b = 30;
+Console.WriteLine(Math.Max(a, b));               // 30
+Console.WriteLine(Math.Min(a, b));               // 12
+Console.WriteLine(Math.Max(Math.Max(4, 9), 7));  // max de 3 nombres : on imbrique
+
+int vie = 120;
+vie = Math.Clamp(vie, 0, 100);                   // ne dépasse jamais 100, jamais sous 0
+Console.WriteLine(vie);
+
+Console.WriteLine(Math.PI);
+</code></pre>
+<pre class="console"><code>
+30
+12
+9
+100
+3,141592653589793
+</code></pre>
+    <div class="box info"><code>Math.Max</code> et <code>Math.Min</code> prennent <strong>exactement 2</strong> nombres. Pour le max d'un tableau, il faut une boucle (voir <a href="#tableaux-max-min">max et min d'un tableau</a>) ; on peut d'ailleurs l'écrire avec <code>max = Math.Max(max, tab[i]);</code>.</div>
+    <div class="box tip"><code>Math.Clamp(valeur, min, max)</code> remplace deux <code>if</code> : « si plus petit que min → min ; si plus grand que max → max ».</div>
+  </section>
+
+  <section class="topic" id="nombres-random" data-tags="Random new Random() rdm.Next aléatoire hasard nombre aléatoire max exclu Next(min, max) Next(max) NextDouble générer random">
+    <h2><code>Random</code> : tirer un nombre au hasard</h2>
+    <p>Méthode classique (vue en cours) : on crée <strong>un</strong> générateur avec <code>new Random()</code>, puis on lui demande des nombres.</p>
+<pre><code class="cs">
+Random rdm = new Random();          // une seule fois, au début du programme
+
+int de = rdm.Next(1, 7);            // entre 1 et 6
+int index = rdm.Next(10);           // entre 0 et 9
+double d = rdm.NextDouble();        // entre 0.0 et 0.999...
+
+Console.WriteLine($"Dé : {de}, index : {index}, décimal : {d}");
+</code></pre>
+<pre class="console"><code>
+Dé : 4, index : 7, décimal : 0,5383725930178327
+</code></pre>
+    <table>
+      <tr><th>Appel</th><th>Valeurs possibles</th></tr>
+      <tr><td><code>rdm.Next(min, max)</code></td><td>de <code>min</code> à <code>max - 1</code> (min <strong>inclus</strong>, max <strong>EXCLU</strong>)</td></tr>
+      <tr><td><code>rdm.Next(max)</code></td><td>de <code>0</code> à <code>max - 1</code></td></tr>
+      <tr><td><code>rdm.Next()</code></td><td>n'importe quel entier positif (rarement utile)</td></tr>
+      <tr><td><code>rdm.NextDouble()</code></td><td>un <code>double</code> entre 0.0 (inclus) et 1.0 (exclu)</td></tr>
+    </table>
+    <div class="box exam"><strong>Le max est EXCLU !</strong> <code>rdm.Next(1, 100)</code> donne de 1 à <strong>99</strong> : jamais 100. Pour un nombre entre 1 et 100 → <code>rdm.Next(1, 101)</code>. Pour un dé à 6 faces → <code>rdm.Next(1, 7)</code>.</div>
+    <div class="box warn">Le piège du lapin Grobert : avec 8 lieux (index 0 à 7), <code>location[rdm.Next(0, 7)]</code> ne tire que les index 0 à 6 → Grobert ne va <strong>jamais</strong> au « Lac » ! Il faut <code>rdm.Next(0, 8)</code>, ou mieux <code>rdm.Next(location.Length)</code>.</div>
+  </section>
+
+  <section class="topic" id="nombres-random-shared" data-tags="Random.Shared Random.Shared.Next(1, 4) shared partagé test prof Shifumi 1 2 3 Random.Shared.Next(mots.Length) index valide sans new">
+    <h2><code>Random.Shared.Next</code> (celui du prof au test)</h2>
+    <p><code>Random.Shared</code> est un générateur <strong>déjà créé</strong> par .NET et partagé par tout le programme. Plus besoin d'écrire <code>Random rdm = new Random();</code> : on l'utilise directement.</p>
+<pre><code class="cs">
+// Ces deux façons font la même chose :
+Random rdm = new Random();
+int a = rdm.Next(1, 4);
+
+int b = Random.Shared.Next(1, 4);   // pas de new, pas de variable
+</code></pre>
+    <h3><code>Random.Shared.Next(1, 4)</code> → 1, 2 ou 3</h3>
+    <ul>
+      <li>Le premier nombre (<code>1</code>) est le <strong>minimum, inclus</strong>.</li>
+      <li>Le deuxième (<code>4</code>) est la <strong>limite, exclue</strong> : on s'arrête juste avant.</li>
+      <li>Résultat possible : <strong>1, 2 ou 3</strong>, chacun avec la même chance (1/3). C'est exactement ce qu'il faut pour Pierre (1), Feuille (2), Ciseaux (3).</li>
+    </ul>
+    <table>
+      <tr><th>Appel</th><th>Résultats possibles</th><th>Utilisation</th></tr>
+      <tr><td><code>Random.Shared.Next(1, 4)</code></td><td>1, 2, 3</td><td>Shifumi 1 = Pierre, 2 = Feuille, 3 = Ciseaux</td></tr>
+      <tr><td><code>Random.Shared.Next(0, 3)</code></td><td>0, 1, 2</td><td>Shifumi avec index de tableau</td></tr>
+      <tr><td><code>Random.Shared.Next(3)</code></td><td>0, 1, 2</td><td>Pareil, écriture courte</td></tr>
+      <tr><td><code>Random.Shared.Next(1, 7)</code></td><td>1 à 6</td><td>Dé</td></tr>
+      <tr><td><code>Random.Shared.Next(1, 51)</code></td><td>1 à 50</td><td>Euromillions</td></tr>
+      <tr><td><code>Random.Shared.Next(1, 101)</code></td><td>1 à 100</td><td>Nombre mystère</td></tr>
+      <tr><td><code>Random.Shared.Next(mots.Length)</code></td><td>0 à <code>mots.Length - 1</code></td><td>Index valide dans un tableau</td></tr>
+    </table>
+    <h3>Exemple Shifumi</h3>
+<pre><code class="cs">
+string[] symboles = ["Pierre", "Feuille", "Ciseaux"];
+
+int choixOrdi = Random.Shared.Next(1, 4);          // 1, 2 ou 3
+Console.WriteLine($"L'ordinateur a choisi : {symboles[choixOrdi - 1]}");   // -1 pour l'index
+</code></pre>
+<pre class="console"><code>
+L'ordinateur a choisi : Ciseaux
+</code></pre>
+    <h3><code>Random.Shared.Next(mots.Length)</code> → toujours un index valide</h3>
+<pre><code class="cs">
+string[] mots = { "BANANE", "POMME", "ORDINATEUR", "CLAVIER", "SOURIS",
+                  "MAISON", "VOITURE", "CHOCOLAT", "SOLEIL", "MONTAGNE" };
+
+int index = Random.Shared.Next(mots.Length);   // mots.Length = 10 → 0 à 9
+string motSecret = mots[index];
+</code></pre>
+    <p>Comme le max est exclu, <code>Next(mots.Length)</code> va de 0 à <code>Length - 1</code> : <strong>exactement</strong> les index du tableau. Et si on ajoute un 11e mot, ça marche encore sans rien changer.</p>
+    <div class="box exam">À retenir pour le test : <code>Random.Shared.Next(min, max)</code> → de min à <strong>max - 1</strong>. <code>Random.Shared.Next(n)</code> → de 0 à <strong>n - 1</strong>. Pour un élément au hasard : <code>tab[Random.Shared.Next(tab.Length)]</code>.</div>
+  </section>
+
+  <section class="topic" id="nombres-element-hasard" data-tags="choisir un élément au hasard tableau liste mot aléatoire lieu aléatoire tab[Random.Shared.Next(tab.Length)] Count random element">
+    <h2>Choisir un élément au hasard dans un tableau ou une liste</h2>
+<pre><code class="cs">
+string[] location = ["Terrier", "Prairie", "Forêt", "Bosquet", "Pré", "Clairière", "Rivière", "Lac"];
+string lieu = location[Random.Shared.Next(location.Length)];
+Console.WriteLine($"Grobert saute jusqu'à : {lieu}");
+
+List<string> joueurs = ["Anne", "Marc", "Zoé"];
+string premier = joueurs[Random.Shared.Next(joueurs.Count)];   // liste → Count
+Console.WriteLine($"{premier} commence !");
+</code></pre>
+<pre class="console"><code>
+Grobert saute jusqu'à : Clairière
+Marc commence !
+</code></pre>
+    <div class="box tip">Recette en 2 étapes si c'est plus clair : d'abord l'index (<code>int i = Random.Shared.Next(tab.Length);</code>), puis la valeur (<code>tab[i]</code>).</div>
+  </section>
+
+  <section class="topic" id="nombres-de-pile-face" data-tags="lancer de dé dés pile ou face hasard 50% bool aléatoire double six lancer deux dés">
+    <h2>Lancer de dé, pile ou face</h2>
+<pre><code class="cs">
+// Un dé à 6 faces
+int de = Random.Shared.Next(1, 7);
+Console.WriteLine($"Dé : {de}");
+
+// Deux dés
+int de1 = Random.Shared.Next(1, 7);
+int de2 = Random.Shared.Next(1, 7);
+Console.WriteLine($"{de1} + {de2} = {de1 + de2}");
+if (de1 == de2)
+{
+    Console.WriteLine("Double !");
+}
+
+// Pile ou face : 0 ou 1
+if (Random.Shared.Next(2) == 0)
+{
+    Console.WriteLine("Pile");
+}
+else
+{
+    Console.WriteLine("Face");
+}
+</code></pre>
+<pre class="console"><code>
+Dé : 5
+3 + 3 = 6
+Double !
+Face
+</code></pre>
+    <div class="box warn">Pour la somme de deux dés, n'écris pas <code>Random.Shared.Next(2, 13)</code> : ça donne 2 à 12 avec la même chance, alors qu'avec de vrais dés le 7 sort bien plus souvent que le 2. Tire chaque dé séparément.</div>
+  </section>
+
+  <section class="topic" id="nombres-pourcentage" data-tags="pourcentage de chance probabilité 30% chance coup critique événement aléatoire Next(100) 30 NextDouble nombre à virgule aléatoire entre deux valeurs">
+    <h2>Pourcentage de chance</h2>
+    <p><code>Random.Shared.Next(100)</code> donne 0 à 99 (100 valeurs). « Plus petit que 30 » arrive pour 30 valeurs sur 100 → <strong>30 % de chance</strong>.</p>
+<pre><code class="cs">
+// 30 % de chance de trouver une carotte
+if (Random.Shared.Next(100) < 30)
+{
+    Console.WriteLine("Grobert trouve une carotte !");
+}
+else
+{
+    Console.WriteLine("Rien ici...");
+}
+
+// Même chose avec un double entre 0.0 et 1.0
+if (Random.Shared.NextDouble() < 0.3)
+{
+    Console.WriteLine("Coup critique !");
+}
+
+// Un double au hasard entre 10 et 20
+double temperature = 10 + Random.Shared.NextDouble() * (20 - 10);
+Console.WriteLine($"Température : {temperature:F1} °C");
+</code></pre>
+<pre class="console"><code>
+Rien ici...
+Coup critique !
+Température : 14,7 °C
+</code></pre>
+    <div class="box tip">Pour X % : <code>Random.Shared.Next(100) < X</code>. Avec <code><</code> et pas <code><=</code> (sinon on a X + 1 chances sur 100).</div>
+  </section>
+
+  <section class="topic" id="nombres-sans-doublon" data-tags="tirer sans doublon nombres différents uniques pas deux fois le même tirage loto euromillions Contains List while Count">
+    <h2>Tirer des nombres sans doublon</h2>
+    <p>Idée : on tire un nombre, et on ne l'ajoute que s'il n'est <strong>pas déjà</strong> dans la liste. On recommence tant qu'on n'en a pas assez.</p>
+<pre><code class="cs">
+List<int> tirage = new List<int>();
+
+while (tirage.Count < 5)
+{
+    int numero = Random.Shared.Next(1, 51);   // 1 à 50
+    if (!tirage.Contains(numero))             // seulement s'il n'est pas déjà sorti
+    {
+        tirage.Add(numero);
+    }
+}
+
+tirage.Sort();
+Console.WriteLine("Tirage : " + string.Join(" ", tirage));
+</code></pre>
+<pre class="console"><code>
+Tirage : 4 17 23 38 49
+</code></pre>
+    <p>Version avec un <strong>tableau</strong> (taille fixe) et une fonction qui vérifie :</p>
+<pre><code class="cs">
+int[] tirages = new int[5];
+int nbTires = 0;
+
+while (nbTires < tirages.Length)
+{
+    int numero = Random.Shared.Next(1, 51);
+    if (!DejaTire(tirages, nbTires, numero))
+    {
+        tirages[nbTires] = numero;
+        nbTires++;
+    }
+}
+Console.WriteLine("Tirage : " + string.Join(" ", tirages));
+
+// Vérifie si un numéro est déjà dans les premières cases remplies
+// Entrée : le tableau, le nombre de cases remplies, le numéro / Sortie : true si déjà tiré
+bool DejaTire(int[] tab, int nbRemplies, int numero)
+{
+    for (int i = 0; i < nbRemplies; i++)
+    {
+        if (tab[i] == numero)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+</code></pre>
+    <div class="box warn">Utilise <code>while</code> et pas <code>for (int i = 0; i < 5; i++)</code> : si un doublon est refusé, la boucle <code>for</code> avancerait quand même et tu aurais moins de 5 numéros.</div>
+  </section>
+
+  <section class="topic" id="nombres-melanger" data-tags="mélanger tableau shuffle Fisher-Yates ordre aléatoire cartes permuter échanger swap temp variable temporaire">
+    <h2>Mélanger un tableau (Fisher-Yates)</h2>
+    <p>Pour mélanger des cartes ou l'ordre de questions : on part de la <strong>dernière</strong> case, on l'échange avec une case au hasard parmi celles d'avant (elle comprise), puis on recule.</p>
+<pre><code class="cs">
+int[] cartes = [1, 2, 3, 4, 5, 6, 7, 8];
+
+for (int i = cartes.Length - 1; i > 0; i--)
+{
+    int j = Random.Shared.Next(i + 1);   // index au hasard entre 0 et i
+
+    // Échange des cases i et j (avec une variable temporaire)
+    int temp = cartes[i];
+    cartes[i] = cartes[j];
+    cartes[j] = temp;
+}
+
+Console.WriteLine(string.Join(" ", cartes));
+</code></pre>
+<pre class="console"><code>
+6 1 8 3 5 2 7 4
+</code></pre>
+    <div class="box info">L'<strong>échange</strong> (<em>swap</em>) avec <code>temp</code> est un classique : sans variable temporaire, <code>cartes[i] = cartes[j];</code> écraserait la valeur de <code>cartes[i]</code> avant qu'on l'ait mise ailleurs.</div>
+    <div class="box tip">Chaque nombre reste présent une seule fois : c'est donc aussi une façon de faire un tirage sans doublon (mélanger 1 à 50 et prendre les 5 premiers).</div>
+  </section>
+
+  <section class="topic" id="nombres-random-piege" data-tags="piège new Random() dans une boucle même nombre toujours pareil graine seed Random(42) répétable une seule fois">
+    <h2>Piège : <code>new Random()</code> dans une boucle</h2>
+<pre class="bad"><code class="cs">
+for (int i = 0; i < 5; i++)
+{
+    Random rdm = new Random();          // nouveau générateur à CHAQUE tour
+    Console.Write(rdm.Next(1, 7) + " ");
+}
+</code></pre>
+    <p>Dans l'ancien .NET Framework, chaque <code>new Random()</code> était initialisé avec l'heure : créés trop vite, tous les générateurs avaient la même « graine » et donnaient <strong>le même nombre</strong> (ex. <code>4 4 4 4 4</code>). Les versions récentes de .NET n'ont plus ce problème, mais c'est inutile et mal vu.</p>
+<pre class="good"><code class="cs">
+Random rdm = new Random();              // créé UNE seule fois, avant la boucle
+for (int i = 0; i < 5; i++)
+{
+    Console.Write(rdm.Next(1, 7) + " ");
+}
+Console.WriteLine();
+
+// Ou encore plus simple :
+for (int i = 0; i < 5; i++)
+{
+    Console.Write(Random.Shared.Next(1, 7) + " ");
+}
+Console.WriteLine();
+</code></pre>
+    <div class="box info">Avec une graine fixe, <code>new Random(42)</code> donne <strong>toujours la même suite</strong> de nombres. Pratique pour tester un programme (ex. toujours le même mot secret), à retirer ensuite.</div>
+  </section>
+
+  <section class="topic" id="nombres-exercices" data-tags="exercices Math Random aléatoire entraînement solution corrigé dés pile ou face shifumi">
+    <h2>Mini-exercices</h2>
+    <h3>1. 10 lancers de deux dés</h3>
+    <p>Lance deux dés 10 fois, affiche chaque lancer et compte les doubles.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nbDoubles = 0;
+
+for (int i = 1; i <= 10; i++)
+{
+    int de1 = Random.Shared.Next(1, 7);
+    int de2 = Random.Shared.Next(1, 7);
+    Console.WriteLine($"Lancer {i} : {de1} et {de2}");
+    if (de1 == de2)
+    {
+        nbDoubles++;
+    }
+}
+Console.WriteLine($"Nombre de doubles : {nbDoubles}");
+</code></pre>
+    </details>
+    <h3>2. Shifumi : choix de l'ordinateur</h3>
+    <p>Avec <code>Random.Shared.Next(1, 4)</code> et un <code>switch</code>, affiche « L'ordinateur a choisi : … » (1 = Pierre, 2 = Feuille, 3 = Ciseaux).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int choixOrdi = Random.Shared.Next(1, 4);   // 1, 2 ou 3
+string nomChoix;
+
+switch (choixOrdi)
+{
+    case 1:
+        nomChoix = "Pierre";
+        break;
+    case 2:
+        nomChoix = "Feuille";
+        break;
+    default:
+        nomChoix = "Ciseaux";
+        break;
+}
+Console.WriteLine($"L'ordinateur a choisi : {nomChoix}");
+</code></pre>
+    </details>
+    <h3>3. Euromillions complet sans doublon</h3>
+    <p>Écris une fonction <code>List<int> TirerSansDoublon(int combien, int min, int max)</code>. Utilise-la pour 5 numéros (1 à 50) et 2 étoiles (1 à 12), triés.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+List<int> numeros = TirerSansDoublon(5, 1, 50);
+List<int> etoiles = TirerSansDoublon(2, 1, 12);
+Console.WriteLine($"Numéros : {string.Join(" ", numeros)}");
+Console.WriteLine($"Étoiles : {string.Join(" ", etoiles)}");
+
+// Tire des nombres différents entre min et max (inclus), triés
+// Entrée : combien de nombres, min, max / Sortie : la liste triée
+List<int> TirerSansDoublon(int combien, int min, int max)
+{
+    List<int> resultat = new List<int>();
+    while (resultat.Count < combien)
+    {
+        int n = Random.Shared.Next(min, max + 1);   // + 1 car max est exclu
+        if (!resultat.Contains(n))
+        {
+            resultat.Add(n);
+        }
+    }
+    resultat.Sort();
+    return resultat;
+}
+</code></pre>
+<pre class="console"><code>
+Numéros : 3 18 27 40 44
+Étoiles : 5 11
+</code></pre>
+    </details>
+    <h3>4. Calculs avec Math</h3>
+    <p>Demande le rayon d'un cercle (double) et affiche son aire et son périmètre arrondis à 2 décimales.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+double rayon;
+Console.WriteLine("Rayon du cercle :");
+while (!double.TryParse(Console.ReadLine(), out rayon) || rayon < 0)
+{
+    Console.WriteLine("Entre un nombre positif :");
+}
+
+double aire = Math.PI * Math.Pow(rayon, 2);
+double perimetre = 2 * Math.PI * rayon;
+
+Console.WriteLine($"Aire : {Math.Round(aire, 2)}");
+Console.WriteLine($"Périmètre : {Math.Round(perimetre, 2)}");
+</code></pre>
+<pre class="console"><code>
+Rayon du cercle :
+3
+Aire : 28,27
+Périmètre : 18,85
+</code></pre>
+    </details>
+  </section>
+</article>

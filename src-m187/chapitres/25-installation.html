@@ -1,0 +1,351 @@
+<!-- =====================================================================
+     INSTALLATION DU SYSTÈME D'EXPLOITATION
+     Source : SdC CIE 187 - Jour 3 (chapitre 6 du cours)
+     ===================================================================== -->
+
+<article class="chapter" id="installation-os" data-group="Installation" data-title="Installation du système d'exploitation">
+  <p class="lead">Installer un OS, c'est rendre un poste utilisable en y mettant un environnement logiciel complet. Cette étape vient après la vérification de la compatibilité, la configuration du firmware et la préparation du stockage. Ce chapitre suit une installation de Windows du début à la fin : support bootable, démarrage, installateur, disque, premier démarrage, pilotes, mises à jour et validation du poste.</p>
+
+  <section class="topic" id="installation-os-vue-globale" data-tags="vue globale installation étapes chaîne préparation compatibilité firmware stockage pourquoi installation mal réalisée">
+    <h2>Vue globale de l'installation</h2>
+    <p>L'installation est le résultat de tout ce qui précède dans ce module :</p>
+<pre class="console"><code>
+Compatibilité  →  Firmware   →  Stockage      →  INSTALLATION  →  Configuration
+(matériel OK)     (UEFI, boot)  (MBR/GPT)        de l'OS          et maintien
+</code></pre>
+    <p>Elle se déroule en quatre grandes étapes <strong>dépendantes</strong> :</p>
+    <ol>
+      <li><strong>Démarrer</strong> sur un support d'installation ;</li>
+      <li><strong>Préparer ou sélectionner</strong> le disque ;</li>
+      <li><strong>Installer</strong> les fichiers système ;</li>
+      <li><strong>Configurer</strong> le système.</li>
+    </ol>
+    <p>Chaque étape dépend de la précédente : une erreur bloque la suite. Une installation mal réalisée donne un système <strong>instable ou lent</strong>, du <strong>matériel non reconnu</strong>, des <strong>failles de sécurité</strong> et des pertes de temps en support.</p>
+    <div class="box warn">Exemple du cours : si le <strong>mauvais disque</strong> est sélectionné pendant l'installation, toutes ses données peuvent être supprimées définitivement. Autre exemple : un poste livré <strong>sans pilote réseau</strong> → impossible de finir la configuration → nouvelle intervention nécessaire. <strong>Vérifier chaque étape avant de valider.</strong></div>
+  </section>
+
+  <section class="topic" id="installation-os-preparation" data-tags="préparation avant installation check-list compatibilité mode de démarrage partitionnement pilotes critiques sauvegarde clé usb pilotes">
+    <h2>La préparation avant installation</h2>
+    <p>Avant de commencer, le technicien vérifie :</p>
+    <ol class="checklist">
+      <li><strong>Compatibilité matérielle</strong> : CPU, RAM, stockage (voir <a href="#compatibilite">Compatibilité et prérequis</a>).</li>
+      <li><strong>Mode de démarrage</strong> : UEFI ou BIOS Legacy (CSM) (voir <a href="#firmware-modes">Modes de démarrage</a>).</li>
+      <li><strong>Partitionnement adapté</strong> : GPT en UEFI, MBR en Legacy (voir <a href="#partitionnement-lien-firmware">le lien firmware / partitionnement</a>).</li>
+      <li><strong>Pilotes critiques disponibles</strong> : réseau, stockage, chipset.</li>
+      <li><strong>Sauvegarde</strong> des données existantes si le PC en contient.</li>
+      <li><strong>Licence</strong> / clé de produit disponible si nécessaire.</li>
+    </ol>
+    <div class="box tip">Bonne pratique du cours : préparer une <strong>clé USB avec les pilotes essentiels</strong> (surtout la carte réseau) en plus de la clé d'installation.</div>
+  </section>
+
+  <section class="topic" id="installation-os-supports" data-tags="supports d'installation clé usb bootable image iso dvd déploiement réseau pxe wds sccm intune autopilot entreprise">
+    <h2>Les supports d'installation</h2>
+    <p>Un OS s'installe à partir d'un <strong>support bootable</strong> (démarrable), c'est-à-dire capable de lancer l'ordinateur sans OS installé.</p>
+    <table>
+      <thead><tr><th>Support</th><th>Description</th><th>Quand l'utiliser</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Image ISO</strong></td><td>Un seul fichier (<code>.iso</code>) qui contient tout le contenu d'un disque d'installation</td><td>Sert à <strong>créer</strong> la clé USB, ou à installer directement une machine virtuelle</td></tr>
+        <tr><td><strong>Clé USB bootable</strong></td><td>Clé préparée à partir de l'ISO</td><td>La méthode <strong>standard</strong>, rapide, utilisée en pratique</td></tr>
+        <tr><td>DVD</td><td>ISO gravée sur un disque optique</td><td>Ancien, de plus en plus rare</td></tr>
+        <tr><td><strong>Déploiement réseau (PXE)</strong></td><td>Le PC démarre depuis le réseau et télécharge l'installation depuis un serveur</td><td>En <strong>entreprise</strong>, pour installer de nombreux postes automatiquement</td></tr>
+      </tbody>
+    </table>
+    <div class="box info">ISO vient de la norme ISO 9660 des CD-ROM. Une ISO de Windows 11 pèse environ 5 à 7 Go : il faut une clé d'au moins <strong>8 Go</strong>, dont tout le contenu sera effacé.</div>
+  </section>
+
+  <section class="topic" id="installation-os-cle-bootable" data-tags="créer clé usb bootable rufus media creation tool outil de création de support iso officielle fat32 ntfs gpt mbr schéma de partition système de destination uefi install.wim 4 go">
+    <h2>Créer une clé USB bootable</h2>
+    <ol>
+      <li><strong>Télécharger une image ISO officielle</strong> (site de Microsoft, site officiel de la distribution Linux). Jamais une ISO trouvée sur un site douteux : elle peut contenir un malware.</li>
+      <li><strong>Utiliser un outil</strong> de création :
+        <ul>
+          <li><strong>Media Creation Tool</strong> (outil de création de support de Microsoft) : télécharge Windows et prépare la clé tout seul ;</li>
+          <li><strong>Rufus</strong> : à partir d'une ISO (Windows ou Linux), avec choix du schéma de partition.</li>
+        </ul>
+      </li>
+      <li><strong>Rendre la clé bootable</strong> : l'outil crée la bonne structure de démarrage et copie les fichiers.</li>
+    </ol>
+    <div class="box warn"><strong>Copier simplement le fichier ISO sur la clé ne fonctionne pas !</strong> La clé contiendrait juste un fichier <code>.iso</code>, que le firmware ne sait pas ouvrir. Il faut un outil qui <strong>extrait</strong> le contenu de l'ISO et rend la clé démarrable.</div>
+    <h3>Les réglages importants dans Rufus</h3>
+    <table>
+      <thead><tr><th>Réglage Rufus</th><th>PC cible en UEFI (cas normal)</th><th>PC cible en Legacy (ancien)</th></tr></thead>
+      <tbody>
+        <tr><td>Schéma de partition</td><td><strong>GPT</strong></td><td><strong>MBR</strong></td></tr>
+        <tr><td>Système de destination</td><td>UEFI (non CSM)</td><td>BIOS (ou UEFI-CSM)</td></tr>
+        <tr><td>Système de fichiers</td><td>FAT32 conseillé (NTFS possible avec Rufus)</td><td>NTFS ou FAT32</td></tr>
+      </tbody>
+    </table>
+    <div class="box info"><strong>Pourquoi FAT32 est recommandé en UEFI, et pourquoi NTFS existe quand même.</strong> Tous les firmwares UEFI savent lire FAT32. Mais FAT32 limite chaque fichier à 4 Go, et le gros fichier de Windows (<code>sources\install.wim</code>) peut dépasser cette taille. Le Media Creation Tool contourne le problème en le compressant (<code>install.esd</code>) ; Rufus, lui, utilise NTFS et ajoute une petite partition FAT32 de démarrage (« UEFI:NTFS »). C'est ce que veut dire le support par « NTFS peut fonctionner avec certains outils (ex. Rufus) ».</div>
+    <p>Tu as relié ces réglages aux pannes de démarrage sur clé dans l'<strong>exercice 8</strong> (clé non reconnue, détectée mais non bootable, recréer la clé avec Rufus).</p>
+  </section>
+
+  <section class="topic" id="installation-os-demarrer" data-tags="démarrer sur la clé usb boot menu f12 ordre de démarrage clé non reconnue autre port usb press any key to boot from cd or dvd">
+    <h2>Démarrer sur le support d'installation</h2>
+    <p>Deux méthodes :</p>
+    <ul>
+      <li>entrer dans le BIOS/UEFI et <strong>mettre la clé en premier</strong> dans l'ordre de démarrage ;</li>
+      <li>ou utiliser le <strong>menu de démarrage rapide</strong> (<em>boot menu</em>, souvent <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F8</kbd>) et choisir la clé pour ce démarrage uniquement (voir <a href="#firmware-ordre-boot">L'ordre de démarrage</a>).</li>
+    </ul>
+    <p>Dans le boot menu, une même clé apparaît parfois deux fois : <strong>« UEFI: SanDisk… »</strong> et <strong>« SanDisk… »</strong> (sans UEFI). Choisir l'entrée <strong>UEFI</strong> pour une installation moderne : c'est ce choix qui détermine le mode dans lequel Windows sera installé.</p>
+    <div class="box tip"><strong>Clé non reconnue ?</strong> Vérifier son format et le mode de boot (une clé MBR/Legacy n'apparaît pas si le CSM est désactivé) ; <strong>tester un autre port USB</strong> (de préférence à l'arrière, sur la carte mère) ; s'assurer que la clé a été correctement créée.</div>
+    <div class="box info">Avec un DVD ou une ISO en machine virtuelle, Windows affiche <em>« Press any key to boot from CD or DVD… »</em> pendant quelques secondes : il faut appuyer sur une touche, sinon le PC démarre sur le disque.</div>
+  </section>
+
+  <section class="topic" id="installation-os-installateur" data-tags="lancement de l'installateur setup rôle préparer le disque copier les fichiers écran noir iso corrompue message d'erreur">
+    <h2>Le lancement de l'installateur</h2>
+    <p>Une fois le bon support choisi, l'<strong>installateur</strong> (programme d'installation, <em>setup</em>) démarre automatiquement et guide les étapes. Son rôle : <strong>préparer le disque</strong>, <strong>copier les fichiers système</strong>, <strong>configurer le système</strong>.</p>
+    <table>
+      <thead><tr><th>Problème</th><th>Cause probable</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Écran noir</td><td>Problème de boot (mode UEFI/Legacy) ou clé défectueuse</td><td>Vérifier le mode, recréer la clé, essayer une autre clé</td></tr>
+        <tr><td>Message d'erreur pendant la copie (fichiers manquants, code d'erreur)</td><td>Fichier ISO corrompu (téléchargement incomplet)</td><td>Retélécharger l'ISO officielle et recréer la clé</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Vérifier le <strong>support d'installation</strong> avant de recommencer toute la procédure : c'est souvent lui le coupable, pas le PC. Tu as diagnostiqué ce type de situation dans l'<strong>exercice 8</strong>.</div>
+  </section>
+
+  <section class="topic" id="installation-os-etapes" data-tags="étapes installation windows 11 pas à pas procédure installer maintenant clé de produit édition licence personnalisée où souhaitez-vous installer windows">
+    <h2>Les écrans de l'installation de Windows, pas à pas</h2>
+    <ol>
+      <li><strong>Langue, format régional, clavier</strong> (voir <a href="#installation-os-parametres-initiaux">Paramètres initiaux</a>).</li>
+      <li><strong>Installer Windows</strong> (ou « Installer maintenant »). Les options « Réparer l'ordinateur » mènent aux outils de récupération.</li>
+      <li><strong>Clé de produit</strong> : la saisir, ou « Je n'ai pas de clé de produit » (si le PC avait déjà Windows activé, la licence est souvent liée au matériel et l'activation se fera automatiquement).</li>
+      <li><strong>Choix de l'édition</strong> (Famille, Professionnel…) : doit correspondre à la licence.</li>
+      <li><strong>Acceptation de la licence</strong>.</li>
+      <li><strong>Type d'installation</strong> : mise à niveau ou installation personnalisée (propre).</li>
+      <li><strong>Sélection du disque</strong> : « Où souhaitez-vous installer Windows ? » (créer, supprimer, formater des partitions, ou charger un pilote).</li>
+      <li><strong>Copie des fichiers</strong>, puis <strong>redémarrages automatiques</strong>.</li>
+      <li><strong>Configuration du premier démarrage</strong> (OOBE) : région, clavier, réseau, nom du PC, compte, confidentialité.</li>
+    </ol>
+    <div class="box info">L'apparence de ces écrans change selon la version de Windows (l'installateur de Windows 11 24H2 a été redessiné), mais les étapes et les choix restent les mêmes. Tu as réalisé une installation complète dans les <strong>exercices 9 et 10</strong>.</div>
+  </section>
+
+  <section class="topic" id="installation-os-parametres-initiaux" data-tags="paramètres initiaux langue format régional disposition clavier suisse romande français (suisse) mot de passe incorrect">
+    <h2>Paramètres initiaux : langue, région, clavier</h2>
+    <p>Premier écran : <strong>langue du système</strong>, <strong>format régional</strong> (dates, heures, monnaie) et <strong>disposition du clavier</strong>.</p>
+    <ul>
+      <li>Mauvais <strong>clavier</strong> → l'utilisateur tape un mot de passe différent de celui qu'il croit : <strong>« mot de passe incorrect »</strong> à la connexion.</li>
+      <li>Mauvaise <strong>langue</strong> → mauvaise expérience pour l'utilisateur.</li>
+    </ul>
+    <div class="box tip">En Suisse romande : langue <strong>Français</strong>, format <strong>Français (Suisse)</strong>, clavier <strong>Suisse romand</strong> (« Français (Suisse) »). Le clavier « Français » de France est AZERTY : choisi par erreur, le <kbd>z</kbd> et le <kbd>y</kbd>, les chiffres et les accents ne sont plus au bon endroit. Bonne pratique : adapter ces paramètres à l'<strong>utilisateur final</strong>.</div>
+  </section>
+
+  <section class="topic" id="installation-os-licence" data-tags="licence contrat cluf eula acceptation conditions d'utilisation légal entreprise non licencié risque juridique clé de produit">
+    <h2>L'acceptation de la licence</h2>
+    <p>L'installation demande d'accepter le <strong>contrat de licence</strong> (CLUF, contrat de licence utilisateur final ; en anglais EULA, <em>End User License Agreement</em>). Cela engage à respecter les <strong>conditions d'utilisation</strong> et, en entreprise, les <strong>règles légales</strong>.</p>
+    <div class="box warn">Utiliser un OS <strong>non licencié</strong> fait courir un <strong>risque juridique</strong> à l'entreprise (amendes lors d'un audit). Les types de licences (OEM, commerciale, open source…) et l'activation sont traités dans le chapitre <a href="#configuration-os">Configuration et maintien de l'OS</a>.</div>
+  </section>
+
+  <section class="topic" id="installation-os-type" data-tags="type d'installation mise à niveau upgrade installation propre clean install personnalisée garder fichiers entreprise">
+    <h2>Le choix du type d'installation</h2>
+    <table>
+      <thead><tr><th></th><th>Mise à niveau (<em>upgrade</em>)</th><th>Installation propre (personnalisée, <em>clean install</em>)</th></tr></thead>
+      <tbody>
+        <tr><td>Principe</td><td>Remplace l'ancien Windows en <strong>gardant</strong> fichiers, applications et paramètres</td><td>Installe un système <strong>neuf</strong> ; les données de la partition choisie sont supprimées</td></tr>
+        <tr><td>Condition</td><td>Un OS compatible doit déjà être présent</td><td>Aucune</td></tr>
+        <tr><td>Avantage</td><td>Rapide pour l'utilisateur, rien à réinstaller</td><td><strong>Stabilité et performance</strong> : pas de vieux problèmes hérités</td></tr>
+        <tr><td>Usage</td><td>Particuliers</td><td><strong>Privilégiée en entreprise</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="box info">La mise à niveau se lance <strong>depuis le Windows existant</strong> (en ouvrant <code>setup.exe</code> de la clé ou de l'ISO). Si on démarre le PC <strong>sur la clé</strong>, l'option « Mise à niveau » est refusée : il ne reste que l'installation personnalisée.</div>
+  </section>
+
+  <section class="topic" id="installation-os-disque" data-tags="sélection du disque partitionnement installateur où installer windows espace non alloué supprimer partition nouveau formater charger un pilote aucun disque intel rst vmd mauvais disque">
+    <h2>La sélection du disque</h2>
+    <p>L'installateur affiche les disques et partitions (« Lecteur 0 Partition 1 », « Lecteur 1 Espace non alloué »…). Actions possibles : <strong>choisir</strong> une partition existante, <strong>créer</strong> (Nouveau), <strong>supprimer</strong>, <strong>formater</strong>, ou <strong>charger un pilote</strong>.</p>
+    <div class="box tip"><strong>Méthode la plus simple pour une installation propre sur un disque :</strong> supprimer toutes les partitions <strong>de ce disque</strong> pour obtenir un seul « Espace non alloué », le sélectionner et cliquer sur Suivant. Windows crée automatiquement les partitions EFI, MSR, Windows et Récupération (voir <a href="#partitionnement-windows-defaut">le découpage par défaut</a>).</div>
+    <div class="box warn"><strong>Erreur critique : se tromper de disque → perte totale des données.</strong> Repère le disque par sa <strong>taille</strong> (un SSD de 476 Go et un HDD de 931 Go se distinguent facilement). Dans l'exercice 9, il fallait installer sur le SSD vide de 512 Go sans toucher au HDD de 1 To contenant des données importantes. Le plus sûr : <strong>débrancher physiquement</strong> les disques de données pendant l'installation.</div>
+    <div class="box info"><strong>Aucun disque n'apparaît ?</strong> Le contrôleur de stockage a besoin d'un pilote (fréquent sur les portables Intel récents avec la technologie VMD / Intel RST). Cliquer sur <strong>Charger un pilote</strong> et indiquer le dossier du pilote « Intel Rapid Storage Technology » copié sur une clé USB, ou désactiver VMD/RAID dans le firmware avant l'installation.</div>
+  </section>
+
+  <section class="topic" id="installation-os-partitions-grisees" data-tags="impossible de modifier les partitions options grisées supprimer formater conflit mbr gpt ancienne installation disque verrouillé mal initialisé">
+    <h2>Situation : impossible de modifier les partitions</h2>
+    <p>Pendant l'installation, certaines options peuvent être <strong>grisées</strong> : impossible de supprimer une partition ou de formater le disque, ou un message refuse le disque. Causes possibles :</p>
+    <ul>
+      <li><strong>Conflit de partitionnement MBR / GPT</strong> : par exemple clé démarrée en UEFI et disque en MBR (message « Sur les systèmes EFI, Windows ne peut être installé que sur des disques GPT ») ;</li>
+      <li><strong>Ancienne installation mal supprimée</strong> (partitions d'un autre OS, partitions OEM du fabricant) ;</li>
+      <li><strong>Disque verrouillé ou mal initialisé</strong> (disque dynamique, ancien RAID, disque en lecture seule).</li>
+    </ul>
+    <p>Conséquence : l'installation ne peut pas continuer tant que le disque n'est pas correctement préparé. La solution courante est DiskPart (section suivante).</p>
+  </section>
+
+  <section class="topic" id="installation-os-diskpart" data-tags="maj+f10 shift+f10 invite de commandes pendant installation cli diskpart list disk select disk clean convert gpt débloquer installation procédure">
+    <h2>Débloquer l'installation avec Maj + F10 et DiskPart</h2>
+    <p>Pendant l'installation de Windows, le raccourci <kbd>Maj</kbd> + <kbd>F10</kbd> (<kbd>Shift</kbd> + <kbd>F10</kbd>) ouvre une <strong>invite de commandes</strong> (mode CLI, <em>Command Line Interface</em>). On y lance DiskPart :</p>
+<pre class="console"><code>
+X:\Sources> diskpart
+
+DISKPART> list disk
+
+  N° disque  Statut         Taille   Libre    Dyn  GPT
+  ---------  -------------  -------  -------  ---  ---
+  Disque 0    En ligne        476 G octets      0 octets
+  Disque 1    En ligne        931 G octets      0 octets
+
+DISKPART> select disk 0
+
+Le disque 0 est maintenant le disque sélectionné.
+
+DISKPART> detail disk
+
+Samsung SSD 970 EVO Plus 500GB
+Type : NVMe
+...
+
+DISKPART> clean
+
+DiskPart a réussi à nettoyer le disque.
+
+DISKPART> convert gpt
+
+DiskPart a correctement converti le disque sélectionné au format GPT.
+
+DISKPART> exit
+</code></pre>
+    <ol>
+      <li><code>diskpart</code> : lance l'outil.</li>
+      <li><code>list disk</code> : liste les disques (repérer le bon par sa <strong>taille</strong>).</li>
+      <li><code>select disk 0</code> : sélectionne le disque cible.</li>
+      <li><code>detail disk</code> : <strong>vérifie</strong> le modèle avant de détruire quoi que ce soit.</li>
+      <li><code>clean</code> : supprime toutes les partitions, le disque est réinitialisé.</li>
+      <li><code>convert gpt</code> : (pour une installation UEFI) met le disque en GPT.</li>
+      <li><code>exit</code>, fermer l'invite, cliquer sur <strong>Actualiser</strong> dans l'installateur, sélectionner l'espace non alloué → Suivant.</li>
+    </ol>
+    <div class="box warn"><strong>Toutes les données du disque sélectionné sont perdues.</strong> DiskPart ne demande aucune confirmation. Toujours vérifier le bon disque avant <code>clean</code>. Le support résume la commande en « list disk → select disk X → clean » : ajoute <code>convert gpt</code> si le problème venait d'un disque MBR en mode UEFI.</div>
+    <p>Cette manipulation est courante en support pour débloquer une installation. Tu as rédigé cette procédure dans l'<strong>exercice 9</strong>. Détail de toutes les commandes : <a href="#partitionnement-diskpart">DiskPart</a>.</p>
+  </section>
+
+  <section class="topic" id="installation-os-copie" data-tags="copie des fichiers redémarrage retirer la clé boucle d'installation mauvais ordre de boot">
+    <h2>Copie des fichiers et redémarrage</h2>
+    <p>L'installateur <strong>copie les fichiers système</strong>, <strong>configure les éléments de démarrage</strong> (partition EFI, entrée « Windows Boot Manager » dans l'UEFI) puis <strong>redémarre automatiquement</strong>, souvent plusieurs fois.</p>
+    <div class="box warn"><strong>Boucle d'installation :</strong> si la clé est toujours en premier dans l'ordre de boot, le PC redémarre sur la clé et l'installation recommence au début. Il faut <strong>retirer la clé</strong> au premier redémarrage (ou avoir utilisé le boot menu au lieu de changer l'ordre permanent), et <strong>ne pas redémarrer sur la clé</strong>.</div>
+  </section>
+
+  <section class="topic" id="installation-os-oobe" data-tags="configuration du système premier démarrage oobe out-of-box experience nom du poste nom de l'ordinateur convention de nommage compte utilisateur mot de passe compte local compte microsoft active directory ad entra id azure ad">
+    <h2>Configuration du système au premier démarrage</h2>
+    <p>Après le redémarrage, Windows lance l'<strong>OOBE</strong> (<em>Out-Of-Box Experience</em>, l'assistant de premier démarrage) :</p>
+    <ul>
+      <li><strong>Nom du poste</strong> : il identifie l'ordinateur sur le réseau. En entreprise, il suit une <strong>convention de nommage</strong> interne (ex. <code>GE-COMPTA-PC012</code> : site, service, numéro). Mauvais nom → gestion difficile dans le parc. Maximum 15 caractères, sans espace.</li>
+      <li><strong>Compte utilisateur</strong> et <strong>mot de passe</strong> : un mot de passe faible est un problème de sécurité.</li>
+    </ul>
+    <h3>Types de comptes</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Où est-il géré ?</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Compte local</strong></td><td>Uniquement sur ce PC</td><td>Postes isolés, PC de test, machines virtuelles</td></tr>
+        <tr><td>Compte Microsoft</td><td>En ligne (adresse e-mail Microsoft)</td><td>Particuliers (synchronisation, OneDrive)</td></tr>
+        <tr><td><strong>Compte d'entreprise</strong> (AD / Azure AD)</td><td>Sur un serveur central : <strong>Active Directory</strong> (AD) ou <strong>Microsoft Entra ID</strong> (nouveau nom d'Azure AD)</td><td>Entreprises : un seul compte pour tous les postes, gestion centralisée</td></tr>
+      </tbody>
+    </table>
+    <p>En entreprise, les comptes sont généralement <strong>centralisés</strong>.</p>
+    <div class="box info">Windows 11 Famille exige une connexion Internet et un compte Microsoft pendant l'OOBE ; l'édition Professionnel permet de joindre un domaine d'entreprise. Encore une raison d'avoir le pilote réseau prêt.</div>
+  </section>
+
+  <section class="topic" id="installation-os-parametres-base" data-tags="paramètres de base réseau confidentialité télémétrie sécurité pare-feu antivirus defender trop ouverts">
+    <h2>Les paramètres de base du système</h2>
+    <p>Configuration minimale après l'installation :</p>
+    <ul>
+      <li><strong>Connexion réseau</strong> : pour accéder aux mises à jour et aux ressources de l'entreprise ;</li>
+      <li><strong>Paramètres de confidentialité</strong> : quelles données sont envoyées à Microsoft (localisation, diagnostics, publicité) ;</li>
+      <li><strong>Sécurité de base</strong> : vérifier que le <strong>pare-feu</strong> et l'antivirus (Microsoft Defender) sont actifs.</li>
+    </ul>
+    <p>Paramètres mal configurés → perte de fonctionnalités ; paramètres trop ouverts → exposition à des risques de sécurité. La suite (licence, énergie, mises à jour) est dans le chapitre <a href="#configuration-os">Configuration et maintien de l'OS</a>.</p>
+  </section>
+
+  <section class="topic" id="installation-os-pilotes" data-tags="installation des pilotes drivers réseau chipset graphique gestionnaire de périphériques devmgmt.msc triangle jaune périphérique inconnu code 28 carte graphique de base microsoft résolution faible pas de réseau">
+    <h2>L'installation des pilotes</h2>
+    <p>Un <strong>pilote</strong> permet au système d'exploitation de <strong>communiquer avec le matériel</strong>. Windows en installe beaucoup tout seul, mais certains manquent souvent après l'installation :</p>
+    <table>
+      <thead><tr><th>Pilote</th><th>Pourquoi il est essentiel</th><th>Symptôme s'il manque</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Réseau</strong> (Ethernet, Wi-Fi)</td><td>Accès Internet, donc mises à jour et autres pilotes</td><td>Pas de réseau, icône globe barré</td></tr>
+        <tr><td><strong>Chipset</strong></td><td>Stabilité, gestion de l'énergie, USB</td><td>Périphériques inconnus, instabilité</td></tr>
+        <tr><td><strong>Graphique</strong></td><td>Affichage correct, accélération</td><td><strong>Résolution faible</strong>, « Carte graphique de base Microsoft »</td></tr>
+      </tbody>
+    </table>
+    <h3>Comment détecter un problème</h3>
+    <ul>
+      <li><strong>Gestionnaire de périphériques</strong> (clic droit sur Démarrer, ou <code>devmgmt.msc</code>) : un <strong>triangle jaune avec un point d'exclamation</strong> signale un périphérique sans pilote ou en erreur (souvent « Périphérique inconnu », code 28 : « Les pilotes de ce périphérique ne sont pas installés ») ;</li>
+      <li><strong>résolution d'écran faible</strong> et impossible à augmenter ;</li>
+      <li><strong>absence de réseau</strong>.</li>
+    </ul>
+    <div class="box tip"><strong>Ordre conseillé :</strong> 1) pilote <strong>réseau</strong> (depuis la clé USB préparée, si Windows ne l'a pas) ; 2) <strong>Windows Update</strong>, qui installe beaucoup de pilotes automatiquement (voir aussi <em>Options avancées &gt; Mises à jour facultatives &gt; Mises à jour de pilotes</em>) ; 3) <strong>chipset</strong> puis <strong>carte graphique</strong> depuis le site du fabricant. Bonne pratique : installer les pilotes <strong>immédiatement après l'OS</strong>.</div>
+    <p>C'est exactement le scénario de l'<strong>exercice 10</strong> : résolution faible, aucune connexion, périphérique inconnu, système pas à jour.</p>
+  </section>
+
+  <section class="topic" id="installation-os-mises-a-jour" data-tags="mise à jour du système windows update première mise à jour failles de sécurité stabilité pilotes automatiques redémarrage">
+    <h2>La première mise à jour du système</h2>
+    <p>L'ISO date souvent de plusieurs mois : le système installé n'a pas les derniers correctifs. Une première mise à jour (<strong>Paramètres &gt; Windows Update &gt; Rechercher des mises à jour</strong>, raccourci <kbd>Win</kbd> + <kbd>I</kbd> pour ouvrir les Paramètres) permet :</p>
+    <ul>
+      <li>de <strong>corriger les failles de sécurité</strong> ;</li>
+      <li>d'<strong>améliorer la stabilité</strong> ;</li>
+      <li>de <strong>finaliser l'installation de certains composants</strong> (certains pilotes arrivent automatiquement par Windows Update).</li>
+    </ul>
+    <p>Recommencer la recherche jusqu'à ce qu'il n'y ait plus rien à installer (plusieurs redémarrages peuvent être nécessaires). Les différents types de mises à jour sont détaillés dans <a href="#configuration-os">Configuration et maintien de l'OS</a>.</p>
+  </section>
+
+  <section class="topic" id="installation-os-validation" data-tags="validation de l'installation vérifier poste prêt démarre réseau périphériques reconnus performances check-list livraison recette">
+    <h2>Valider l'installation</h2>
+    <p>Avant de livrer le poste, le technicien vérifie :</p>
+    <ol class="checklist">
+      <li>Le système <strong>démarre correctement</strong> (sans la clé, sans message d'erreur).</li>
+      <li>Le <strong>réseau fonctionne</strong> (Internet et ressources de l'entreprise).</li>
+      <li><strong>Tous les périphériques sont reconnus</strong> : aucun triangle jaune dans le Gestionnaire de périphériques.</li>
+      <li>Les <strong>performances sont normales</strong> (résolution recommandée, pas de lenteur anormale).</li>
+      <li>Les <strong>mises à jour</strong> sont installées.</li>
+      <li>L'utilisateur peut <strong>se connecter</strong> et lancer ses applications.</li>
+    </ol>
+    <p>Objectif : s'assurer que le poste est <strong>prêt à être utilisé</strong>. Vérifications rapides en ligne de commande :</p>
+<pre class="console"><code>
+C:\> winver
+(fenêtre : Windows 11 Professionnel, Version 24H2)
+
+C:\> ping 8.8.8.8
+
+Envoi d'une requête 'Ping'  8.8.8.8 avec 32 octets de données :
+Réponse de 8.8.8.8 : octets=32 temps=12 ms TTL=117
+Réponse de 8.8.8.8 : octets=32 temps=11 ms TTL=117
+</code></pre>
+    <p>Lecture : <code>winver</code> confirme l'édition et la version installées ; des « Réponse de » au <code>ping</code> prouvent que le réseau et Internet fonctionnent (le diagnostic réseau complet est dans le chapitre <a href="#reseau-securite">Réseau et sécurité</a>).</p>
+  </section>
+
+  <section class="topic" id="installation-os-depannage" data-tags="dépannage installation situations problèmes clé usb pas détectée ne démarre pas pas de réseau résolution faible périphérique non reconnu boucle tableau mise en situation">
+    <h2>Mises en situation et dépannage</h2>
+    <table>
+      <thead><tr><th>Situation</th><th>Causes possibles</th><th>À faire</th></tr></thead>
+      <tbody>
+        <tr><td>La clé USB n'est pas détectée ou ne démarre pas</td><td>Clé non bootable (ISO copiée), mauvais format UEFI/Legacy, ordre de boot incorrect, port défectueux</td><td>Vérifier le mode de démarrage, tester un autre port USB, recréer la clé (Rufus / Media Creation Tool)</td></tr>
+        <tr><td>Écran noir au démarrage de la clé</td><td>Problème de boot ou clé défectueuse</td><td>Recréer la clé, vérifier le mode</td></tr>
+        <tr><td>Aucun disque proposé</td><td>Pilote de contrôleur manquant (RAID/VMD), disque non détecté</td><td>Charger un pilote, vérifier le firmware</td></tr>
+        <tr><td>Partitions grisées / « Windows ne peut être installé que sur des disques GPT »</td><td>Conflit MBR/GPT, ancienne installation</td><td>Maj+F10, DiskPart : clean, convert gpt</td></tr>
+        <tr><td>L'installation recommence en boucle</td><td>Le PC redémarre sur la clé</td><td>Retirer la clé, corriger l'ordre de boot</td></tr>
+        <tr><td>Pas de connexion réseau après l'installation</td><td>Pilote réseau manquant</td><td>Installer le pilote depuis une clé USB préparée sur un autre PC</td></tr>
+        <tr><td>Résolution d'écran faible</td><td>Pilote graphique manquant</td><td>Installer le pilote du fabricant (ou via Windows Update)</td></tr>
+        <tr><td>Un périphérique non reconnu</td><td>Pilote manquant (souvent chipset)</td><td>Gestionnaire de périphériques, ID du matériel, site du fabricant</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Mise en situation du cours : « Un poste est installé mais n'a <strong>pas de réseau</strong>, une <strong>résolution faible</strong> et un <strong>périphérique non reconnu</strong>. » Réponse attendue : il manque des <strong>pilotes</strong> ; priorité au <strong>pilote réseau</strong> (sans lui, impossible de récupérer le reste), puis Windows Update, puis pilotes graphique et chipset ; vérifier enfin dans le Gestionnaire de périphériques qu'il n'y a plus d'erreur.</div>
+  </section>
+
+  <section class="topic" id="installation-os-questions" data-tags="questions révision quiz test examen installation os windows entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Quelles sont les quatre grandes étapes d'une installation d'OS ?
+        <details><summary>Réponse</summary>1) Démarrer sur un support d'installation ; 2) préparer ou sélectionner le disque ; 3) installer (copier) les fichiers système ; 4) configurer le système.</details></li>
+      <li>Pourquoi ne suffit-il pas de copier le fichier ISO sur une clé USB ?
+        <details><summary>Réponse</summary>Le firmware ne sait pas ouvrir un fichier .iso. Il faut un outil (Rufus, Media Creation Tool) qui extrait son contenu et crée la structure de démarrage pour rendre la clé bootable.</details></li>
+      <li>Dans Rufus, quel schéma de partition choisir pour un PC récent en UEFI ? Et quel système de fichiers est recommandé ?
+        <details><summary>Réponse</summary>GPT, système de destination UEFI. FAT32 est recommandé car tous les UEFI le lisent (NTFS fonctionne avec Rufus grâce à sa petite partition UEFI:NTFS, utile si un fichier dépasse 4 Go).</details></li>
+      <li>Différence entre mise à niveau et installation propre ? Laquelle est privilégiée en entreprise ?
+        <details><summary>Réponse</summary>La mise à niveau garde fichiers, applications et paramètres, mais exige un OS compatible déjà présent. L'installation propre installe un système neuf en supprimant les données de la partition. En entreprise on privilégie l'installation propre pour la stabilité et les performances.</details></li>
+      <li>À quoi sert Maj + F10 pendant l'installation ? Donne la suite de commandes pour réinitialiser un disque.
+        <details><summary>Réponse</summary>Ouvrir une invite de commandes. diskpart → list disk → select disk X → (detail disk pour vérifier) → clean → (convert gpt pour une installation UEFI) → exit.</details></li>
+      <li>Pourquoi l'installation peut-elle recommencer en boucle, et comment l'éviter ?
+        <details><summary>Réponse</summary>Parce que le PC redémarre sur la clé, toujours en premier dans l'ordre de boot. Retirer la clé au premier redémarrage, ou utiliser le boot menu plutôt que de modifier l'ordre permanent.</details></li>
+      <li>Quels sont les trois pilotes essentiels après l'installation, et lequel installer en premier ?
+        <details><summary>Réponse</summary>Réseau, chipset, graphique. Le réseau en premier : sans lui, pas de mises à jour ni de téléchargement des autres pilotes.</details></li>
+      <li>Cite quatre points de la validation d'un poste avant livraison.
+        <details><summary>Réponse</summary>Le système démarre correctement ; le réseau fonctionne ; tous les périphériques sont reconnus (aucun triangle jaune) ; les performances sont normales (bonne résolution) ; les mises à jour sont faites ; l'utilisateur peut se connecter et utiliser ses applications.</details></li>
+    </ol>
+  </section>
+</article>

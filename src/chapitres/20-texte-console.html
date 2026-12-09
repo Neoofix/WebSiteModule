@@ -1,0 +1,2124 @@
+<!-- ===================================================================== -->
+<!--  Chapitre : Afficher et lire : la Console                              -->
+<!-- ===================================================================== -->
+<article class="chapter" id="console" data-group="Texte et console" data-title="Afficher et lire : la Console" data-icon="🖥️">
+  <p class="lead">La console, c'est la fenêtre noire où ton programme écrit du texte et où l'utilisateur tape ses réponses. Au test, <strong>tout passe par elle</strong> : afficher (<code>Console.WriteLine</code>), lire (<code>Console.ReadLine</code>), effacer, attendre, mettre en couleur…</p>
+
+  <section class="topic" id="console-writeline" data-tags="writeline write line afficher ecrire print printf echo sortie output console.writeline console writeline cw texte message">
+    <h2>Afficher du texte : Console.WriteLine</h2>
+    <p><code>Console.WriteLine("...")</code> affiche le texte entre guillemets, <strong>puis passe à la ligne suivante</strong> (comme si on appuyait sur Entrée après).</p>
+    <ul>
+      <li><code>Console</code> = la fenêtre noire.</li>
+      <li><code>Write</code> = écrire, <code>Line</code> = ligne → « écrire une ligne ».</li>
+      <li>Le texte est entre <strong>guillemets doubles</strong> <code>" "</code>, et l'instruction finit par un <strong>point-virgule</strong> <code>;</code>.</li>
+    </ul>
+<pre><code class="cs">
+Console.WriteLine("Bonjour !");
+Console.WriteLine("Bienvenue dans le jeu du pendu.");
+Console.WriteLine("Bonne chance");
+</code></pre>
+<pre class="console"><code>
+Bonjour !
+Bienvenue dans le jeu du pendu.
+Bonne chance
+</code></pre>
+    <p>Chaque <code>WriteLine</code> écrit sur sa propre ligne : le programme exécute les lignes <strong>dans l'ordre, de haut en bas</strong>.</p>
+    <div class="box warn">C# fait la différence entre majuscules et minuscules : <code>console.writeline("...")</code> ou <code>Console.Writeline("...")</code> ne compilent pas. C'est <code>Console.WriteLine</code> avec <strong>C</strong>, <strong>W</strong> et <strong>L</strong> majuscules.</div>
+    <div class="box tip">Dans Visual Studio, tape <kbd>c</kbd><kbd>w</kbd> puis appuie deux fois sur <kbd>Tab</kbd> : il écrit <code>Console.WriteLine();</code> tout seul. Ça fait gagner beaucoup de temps au test !</div>
+  </section>
+
+  <section class="topic" id="console-ligne-vide" data-tags="ligne vide sauter une ligne saut de ligne retour a la ligne espace vide writeline() blank line newline aerer">
+    <h2>Sauter une ligne : WriteLine() sans rien</h2>
+    <p>Si tu appelles <code>Console.WriteLine()</code> <strong>sans rien entre les parenthèses</strong>, il affiche une ligne vide. Pratique pour aérer l'affichage.</p>
+<pre><code class="cs">
+Console.WriteLine("=== MENU ===");
+Console.WriteLine();               // ligne vide
+Console.WriteLine("1. Jouer");
+Console.WriteLine("2. Quitter");
+</code></pre>
+<pre class="console"><code>
+=== MENU ===
+
+1. Jouer
+2. Quitter
+</code></pre>
+    <div class="box info">Écrire <code>Console.WriteLine(" ");</code> (avec un espace) marche aussi, mais ça affiche un espace inutile. La version propre est <code>Console.WriteLine();</code>. On peut aussi sauter une ligne avec <code>\n</code> dans le texte (voir <a href="#strings-retour-ligne">retour à la ligne avec \n</a>).</div>
+  </section>
+
+  <section class="topic" id="console-write" data-tags="write sans retour a la ligne meme ligne console.write afficher sur une ligne question curseur reste">
+    <h2>Rester sur la même ligne : Console.Write</h2>
+    <p><code>Console.Write("...")</code> affiche le texte <strong>mais ne passe pas à la ligne</strong>. Le prochain affichage se colle juste après.</p>
+<pre><code class="cs">
+Console.Write("Bonjour ");
+Console.Write("Arthur");
+Console.WriteLine(" !");     // WriteLine : on termine la ligne
+Console.WriteLine("Fin");
+</code></pre>
+<pre class="console"><code>
+Bonjour Arthur !
+Fin
+</code></pre>
+    <h3>Utile n°1 : poser une question</h3>
+    <p>Avec <code>Write</code>, l'utilisateur tape sa réponse <strong>sur la même ligne</strong> que la question, c'est plus joli :</p>
+<pre><code class="cs">
+Console.Write("Ton prénom : ");
+string prenom = Console.ReadLine();
+</code></pre>
+<pre class="console"><code>
+Ton prénom : Arthur
+</code></pre>
+    <h3>Utile n°2 : afficher un tableau sur une seule ligne</h3>
+    <p>C'est exactement ce que fait le prof dans l'Euromillions (<code>DisplayNumbers</code>) :</p>
+<pre><code class="cs">
+int[] numeros = { 4, 18, 23, 37, 50 };
+for (int i = 0; i < numeros.Length; i++)
+{
+    Console.Write($"[{numeros[i]}] ");
+}
+Console.WriteLine();   // pour finir la ligne
+</code></pre>
+<pre class="console"><code>
+[4] [18] [23] [37] [50]
+</code></pre>
+    <div class="box warn">Après une boucle de <code>Console.Write</code>, n'oublie pas un <code>Console.WriteLine();</code> à la fin, sinon le texte suivant se colle à la fin de ta ligne.</div>
+  </section>
+
+  <section class="topic" id="console-afficher-variables" data-tags="afficher variable afficher nombre int double bool char string writeline variable valeur true false virgule">
+    <h2>Afficher des variables (int, double, bool, char…)</h2>
+    <p><code>Console.WriteLine</code> accepte <strong>n'importe quel type</strong> : il transforme la valeur en texte tout seul.</p>
+<pre><code class="cs">
+int age = 16;
+double prix = 12.5;
+bool estMajeur = false;
+char lettre = 'A';
+string prenom = "Arthur";
+
+Console.WriteLine(age);
+Console.WriteLine(prix);
+Console.WriteLine(estMajeur);
+Console.WriteLine(lettre);
+Console.WriteLine(prenom);
+</code></pre>
+<pre class="console"><code>
+16
+12,5
+False
+A
+Arthur
+</code></pre>
+    <ul>
+      <li>Un <code>bool</code> s'affiche <code>True</code> ou <code>False</code> (avec une majuscule).</li>
+      <li>Un <code>double</code> s'affiche avec une <strong>virgule</strong> sur un PC réglé en français (Suisse) : <code>12,5</code>. Dans le code, on écrit toujours un <strong>point</strong> : <code>12.5</code>.</li>
+    </ul>
+    <p>Pour mélanger du texte et des variables dans la même phrase, on utilise <code>+</code> ou <code>$"..."</code> :</p>
+<pre><code class="cs">
+int age = 16;
+string prenom = "Arthur";
+Console.WriteLine("Je m'appelle " + prenom + " et j'ai " + age + " ans.");
+Console.WriteLine($"Je m'appelle {prenom} et j'ai {age} ans.");
+</code></pre>
+<pre class="console"><code>
+Je m'appelle Arthur et j'ai 16 ans.
+Je m'appelle Arthur et j'ai 16 ans.
+</code></pre>
+    <p>Tout est expliqué dans le chapitre <a href="#strings">Mise en forme des string</a>.</p>
+    <div class="box warn">Un calcul avec des <code>double</code> peut donner un résultat bizarre : <code>2.8 + 7.5 + 3.3 + 1.9</code> affiche <code>15,500000000000002</code>. Pour afficher 2 chiffres après la virgule : <code>{total:F2}</code> (voir <a href="#strings-formats">formater les nombres</a>).</div>
+  </section>
+
+  <section class="topic" id="console-readline" data-tags="readline lire saisie entree clavier input scanf demander utilisateur taper console.readline reponse attendre entree null">
+    <h2>Lire ce que tape l'utilisateur : Console.ReadLine</h2>
+    <p><code>Console.ReadLine()</code> fait <strong>deux choses</strong> :</p>
+    <ol>
+      <li>Le programme <strong>s'arrête et attend</strong> que l'utilisateur tape quelque chose et appuie sur <kbd>Entrée</kbd>.</li>
+      <li>Il <strong>renvoie</strong> tout ce qui a été tapé, sous forme de <code>string</code> (texte).</li>
+    </ol>
+    <p>Il faut <strong>ranger</strong> ce qui est renvoyé dans une variable, sinon la réponse est perdue :</p>
+<pre><code class="cs">
+Console.WriteLine("Comment t'appelles-tu ?");
+string prenom = Console.ReadLine();   // on stocke la réponse
+Console.WriteLine($"Salut {prenom} !");
+</code></pre>
+<pre class="console"><code>
+Comment t'appelles-tu ?
+Arthur
+Salut Arthur !
+</code></pre>
+    <div class="box exam"><code>Console.ReadLine()</code> renvoie <strong>toujours un string</strong>, même si l'utilisateur tape <code>42</code> : tu obtiens le <em>texte</em> <code>"42"</code>, pas le nombre 42. Pour avoir un nombre, il faut le convertir avec <code>int.TryParse</code> (voir <a href="#console-demander-nombre">demander un nombre</a>).</div>
+    <h3>Et le « null » ?</h3>
+    <p>Dans un cas très rare (l'entrée est fermée, par exemple avec <kbd>Ctrl</kbd>+<kbd>Z</kbd> puis <kbd>Entrée</kbd>), <code>ReadLine</code> renvoie <code>null</code> (= « rien du tout »). C'est pour ça que Visual Studio souligne parfois <code>string prenom = Console.ReadLine();</code> en vert avec un message « Conversion de littéral ayant une valeur null… en type non-nullable » (CS8600).</p>
+    <ul>
+      <li>C'est un <strong>avertissement</strong>, pas une erreur : le programme compile et marche.</li>
+      <li>Pour le faire disparaître, tu peux écrire <code>string? prenom = Console.ReadLine();</code> ou <code>string prenom = Console.ReadLine() ?? "";</code> (si c'est null, on prend une chaîne vide).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="console-question-reponse" data-tags="question reponse stocker saisie oui non choix menu lire une seule fois readline deux fois variable reponse">
+    <h2>Poser une question et utiliser la réponse</h2>
+    <p>Le schéma de base, à connaître par cœur : <strong>1)</strong> afficher la question, <strong>2)</strong> lire la réponse dans une variable, <strong>3)</strong> utiliser la variable.</p>
+<pre><code class="cs">
+Console.Write("Veux-tu rejouer ? (oui/non) : ");
+string reponse = Console.ReadLine();
+
+if (reponse == "oui")
+{
+    Console.WriteLine("C'est reparti !");
+}
+else
+{
+    Console.WriteLine("Au revoir.");
+}
+</code></pre>
+<pre class="console"><code>
+Veux-tu rejouer ? (oui/non) : oui
+C'est reparti !
+</code></pre>
+    <div class="box warn">Chaque appel à <code>Console.ReadLine()</code> <strong>attend une nouvelle saisie</strong>. Ne l'appelle pas plusieurs fois dans les <code>if</code> : lis <strong>une seule fois</strong> et garde la réponse dans une variable.</div>
+<pre class="bad"><code class="cs">
+// FAUX : l'utilisateur doit taper 2 fois pour arriver au "else if"
+if (Console.ReadLine() == "1")
+{
+    Console.WriteLine("Addition");
+}
+else if (Console.ReadLine() == "2")
+{
+    Console.WriteLine("Multiplication");
+}
+</code></pre>
+<pre class="good"><code class="cs">
+string choix = Console.ReadLine();   // on lit une seule fois
+if (choix == "1")
+{
+    Console.WriteLine("Addition");
+}
+else if (choix == "2")
+{
+    Console.WriteLine("Multiplication");
+}
+</code></pre>
+    <div class="box tip">Si l'utilisateur tape <code>OUI</code> ou <code>Oui</code>, la comparaison <code>== "oui"</code> est fausse. Astuce : <code>reponse.ToLower() == "oui"</code> (voir <a href="#strings-comparer">comparer deux string</a>).</div>
+  </section>
+
+  <section class="topic" id="console-demander-nombre" data-tags="demander un nombre lire un entier saisir nombre getnumberfromuser tryparse int.tryparse convertir saisie verifier nombre valide boucle while erreur">
+    <h2>Demander un nombre à l'utilisateur</h2>
+    <p><code>ReadLine</code> donne du texte. Pour obtenir un <code>int</code>, on utilise <code>int.TryParse</code> : il essaie de convertir le texte et renvoie <code>true</code> si ça a marché, <code>false</code> sinon (détails dans le chapitre <a href="#conversions">conversions</a>).</p>
+    <p>On met ça dans une <strong>fonction</strong> qui repose la question tant que la saisie n'est pas un nombre. C'est la fonction que tu utilises dans presque tous tes exercices :</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int number;
+
+    Console.WriteLine(question);
+
+    // tant que la conversion échoue, on redemande
+    while (!int.TryParse(Console.ReadLine(), out number))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+        Console.ResetColor();
+    }
+
+    return number;
+}
+
+int age = GetNumberFromUser("Quel âge as-tu ?");
+Console.WriteLine($"Dans 10 ans, tu auras {age + 10} ans.");
+</code></pre>
+<pre class="console"><code>
+Quel âge as-tu ?
+seize
+Erreur : Ce n'est pas un nombre valide. Réessayez :
+16
+Dans 10 ans, tu auras 26 ans.
+</code></pre>
+    <h3>Version avec des limites (min et max)</h3>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.Write($"Mauvaise saisie ! Entre un nombre entre {min} et {max} : ");
+    }
+    return nombre;
+}
+
+int choix = DemanderEntierEntre("Votre choix (1-3) : ", 1, 3);
+</code></pre>
+    <div class="box exam">Cette fonction tombe dans <strong>tous</strong> les tests (Shifumi, Euromillions, juste prix…). Entraîne-toi à l'écrire de mémoire, sans regarder. Pour un nombre à virgule, remplace <code>int</code> par <code>double</code> partout (<code>double number;</code> et <code>double.TryParse</code>).</div>
+  </section>
+
+  <section class="topic" id="console-readkey" data-tags="readkey lire une touche touche clavier keychar key consolekey enter entree escape echap fleche readkey(true) sans entree consolekeyinfo getch">
+    <h2>Lire une seule touche : Console.ReadKey</h2>
+    <p><code>Console.ReadKey()</code> attend que l'utilisateur appuie sur <strong>une seule touche</strong>, <strong>sans</strong> devoir appuyer sur <kbd>Entrée</kbd>. Il renvoie une info sur la touche (type <code>ConsoleKeyInfo</code>).</p>
+<pre><code class="cs">
+Console.Write("Continuer ? (o/n) ");
+ConsoleKeyInfo touche = Console.ReadKey();
+Console.WriteLine();   // ReadKey ne passe pas à la ligne tout seul
+
+if (touche.KeyChar == 'o')
+{
+    Console.WriteLine("On continue !");
+}
+</code></pre>
+<pre class="console"><code>
+Continuer ? (o/n) o
+On continue !
+</code></pre>
+    <h3>Ce qu'on peut savoir sur la touche</h3>
+    <ul>
+      <li><code>touche.KeyChar</code> : le <strong>caractère</strong> tapé (<code>char</code>), par ex. <code>'o'</code>, <code>'5'</code>, <code>'A'</code>.</li>
+      <li><code>touche.Key</code> : la <strong>touche</strong> du clavier, à comparer avec <code>ConsoleKey.…</code> → utile pour les touches qui ne sont pas des lettres (Entrée, Échap, flèches).</li>
+    </ul>
+<pre><code class="cs">
+Console.WriteLine("Appuie sur Entrée pour jouer, Échap pour quitter.");
+ConsoleKeyInfo touche = Console.ReadKey(true);
+
+if (touche.Key == ConsoleKey.Enter)
+{
+    Console.WriteLine("La partie commence !");
+}
+else if (touche.Key == ConsoleKey.Escape)
+{
+    Console.WriteLine("Au revoir.");
+}
+</code></pre>
+    <h3>ReadKey(true) : ne pas afficher la touche</h3>
+    <p>Avec <code>Console.ReadKey(true)</code>, la touche tapée <strong>n'apparaît pas</strong> à l'écran (on dit qu'elle est « interceptée »). Idéal pour « appuyez sur une touche » ou pour un jeu.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Touche</th><th>À comparer avec</th></tr>
+      <tr><td>Entrée</td><td><code>ConsoleKey.Enter</code></td></tr>
+      <tr><td>Échap</td><td><code>ConsoleKey.Escape</code></td></tr>
+      <tr><td>Espace</td><td><code>ConsoleKey.Spacebar</code></td></tr>
+      <tr><td>Flèches</td><td><code>ConsoleKey.UpArrow</code>, <code>DownArrow</code>, <code>LeftArrow</code>, <code>RightArrow</code></td></tr>
+      <tr><td>Lettre A</td><td><code>ConsoleKey.A</code></td></tr>
+      <tr><td>Chiffre 1 (rangée du haut / pavé numérique)</td><td><code>ConsoleKey.D1</code> / <code>ConsoleKey.NumPad1</code></td></tr>
+    </table></div>
+    <div class="box tip">Pour accepter <code>o</code> et <code>O</code> : <code>char.ToUpper(touche.KeyChar) == 'O'</code>.</div>
+  </section>
+
+  <section class="topic" id="console-appuyez-touche" data-tags="appuyez sur une touche pour continuer pause attendre touche readkey fin du programme fenetre se ferme press any key">
+    <h2>« Appuyez sur une touche pour continuer… »</h2>
+    <p>Pour faire une pause jusqu'à ce que l'utilisateur appuie sur une touche (on ne garde même pas la touche) :</p>
+<pre><code class="cs">
+Console.WriteLine("Appuyez sur une touche pour continuer...");
+Console.ReadKey(true);
+</code></pre>
+    <p>On l'utilise : entre deux écrans (avant un <code>Console.Clear()</code>), après un résultat, ou à la fin du programme pour que la fenêtre ne se ferme pas tout de suite. Le mieux est d'en faire une petite fonction :</p>
+<pre><code class="cs">
+void Pause()
+{
+    Console.WriteLine();
+    Console.WriteLine("Appuyez sur une touche pour continuer...");
+    Console.ReadKey(true);
+}
+
+Console.WriteLine("Vous avez gagné !");
+Pause();
+Console.Clear();
+</code></pre>
+    <div class="box info">Variante « Appuyez sur Entrée » : <code>Console.ReadLine();</code> sans stocker le résultat. Là, il faut forcément <kbd>Entrée</kbd>.</div>
+  </section>
+
+  <section class="topic" id="console-clear" data-tags="clear effacer ecran nettoyer vider console cls console.clear rafraichir nouvel ecran menu">
+    <h2>Effacer l'écran : Console.Clear</h2>
+    <p><code>Console.Clear()</code> efface <strong>tout</strong> le texte de la console et remet le curseur en haut à gauche. Parfait pour un menu ou un jeu qui se redessine à chaque tour (le pendu !).</p>
+<pre><code class="cs">
+int essais = 6;
+while (essais > 0)
+{
+    Console.Clear();   // on repart d'un écran propre à chaque tour
+    Console.WriteLine("=== JEU DU PENDU ===");
+    Console.WriteLine($"Essais restants : {essais}");
+    Console.Write("Proposez une lettre : ");
+    string lettre = Console.ReadLine();
+    essais--;
+}
+</code></pre>
+    <div class="box warn">Si tu affiches un message puis fais <code>Console.Clear()</code> juste après, l'utilisateur n'a <strong>pas le temps de le lire</strong> ! Mets une pause avant : <code>Thread.Sleep(1500);</code> ou « Appuyez sur une touche » (<code>Console.ReadKey(true);</code>).</div>
+<pre><code class="cs">
+Console.WriteLine("Mauvaise réponse !");
+Thread.Sleep(1500);   // 1,5 seconde pour lire
+Console.Clear();
+</code></pre>
+  </section>
+
+  <section class="topic" id="console-sleep" data-tags="thread.sleep sleep pause attendre attente delai millisecondes secondes temporiser wait delay compte a rebours timer">
+    <h2>Faire une pause : Thread.Sleep</h2>
+    <p><code>Thread.Sleep(durée)</code> met le programme <strong>en pause</strong> pendant une durée en <strong>millisecondes</strong> (ms). 1000 ms = 1 seconde.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Durée</th></tr>
+      <tr><td><code>Thread.Sleep(100);</code></td><td>un dixième de seconde</td></tr>
+      <tr><td><code>Thread.Sleep(500);</code></td><td>une demi-seconde</td></tr>
+      <tr><td><code>Thread.Sleep(1000);</code></td><td>1 seconde</td></tr>
+      <tr><td><code>Thread.Sleep(2000);</code></td><td>2 secondes</td></tr>
+    </table></div>
+<pre><code class="cs">
+// compte à rebours
+for (int i = 3; i >= 1; i--)
+{
+    Console.WriteLine(i);
+    Thread.Sleep(1000);   // attendre 1 seconde
+}
+Console.WriteLine("GO !");
+</code></pre>
+<pre class="console"><code>
+3
+2
+1
+GO !
+</code></pre>
+    <div class="box warn"><code>Thread.Sleep(2)</code> = 2 <strong>millisecondes</strong>, pas 2 secondes ! Pour 2 secondes : <code>Thread.Sleep(2000)</code>.</div>
+    <div class="box info">Pas besoin d'écrire <code>using System.Threading;</code> en haut : dans un projet .NET récent, il est déjà inclus automatiquement. Pendant la pause, le programme est complètement figé.</div>
+  </section>
+
+  <section class="topic" id="console-chargement" data-tags="chargement loading points animation barre de progression patienter suspense effet ... trois points sleep write">
+    <h2>Effet « Chargement… » avec des points</h2>
+    <p>En combinant <code>Console.Write</code> (pour rester sur la même ligne) et <code>Thread.Sleep</code> (pour attendre), on fait apparaître les points un par un :</p>
+<pre><code class="cs">
+Console.Write("Chargement");
+for (int i = 0; i < 3; i++)
+{
+    Thread.Sleep(500);
+    Console.Write(".");
+}
+Console.WriteLine();   // finir la ligne
+Console.WriteLine("Terminé !");
+</code></pre>
+<pre class="console"><code>
+Chargement...
+Terminé !
+</code></pre>
+    <h3>Barre de progression</h3>
+<pre><code class="cs">
+Console.Write("[");
+for (int i = 0; i < 20; i++)
+{
+    Console.Write("#");
+    Thread.Sleep(100);
+}
+Console.WriteLine("] 100%");
+</code></pre>
+<pre class="console"><code>
+[####################] 100%
+</code></pre>
+    <div class="box tip">Comme dans ta calculatrice (« Nous calculons votre problème… » puis <code>Thread.Sleep(2000)</code>), ce petit effet rend le programme plus vivant. Mais ne mets pas des pauses trop longues au test : tu perds du temps à chaque essai !</div>
+  </section>
+
+  <section class="topic" id="console-couleurs" data-tags="couleur texte couleur fond foregroundcolor backgroundcolor resetcolor consolecolor colorer rouge vert color colour changer couleur">
+    <h2>Changer la couleur : ForegroundColor, BackgroundColor, ResetColor</h2>
+    <ul>
+      <li><code>Console.ForegroundColor = ConsoleColor.Red;</code> → couleur du <strong>texte</strong>.</li>
+      <li><code>Console.BackgroundColor = ConsoleColor.Blue;</code> → couleur du <strong>fond</strong> derrière le texte.</li>
+      <li><code>Console.ResetColor();</code> → revenir aux couleurs normales.</li>
+    </ul>
+    <p>La couleur reste active <strong>pour tout ce qui est affiché ensuite</strong>, jusqu'à ce qu'on la change ou qu'on la remette à zéro.</p>
+<pre><code class="cs">
+Console.ForegroundColor = ConsoleColor.Red;
+Console.WriteLine("Erreur : ce n'est pas un nombre !");
+Console.ResetColor();
+
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine("Nombre pris en compte");
+Console.ResetColor();
+
+Console.WriteLine("Texte normal");
+</code></pre>
+<pre class="console"><code>
+Erreur : ce n'est pas un nombre !   (en rouge)
+Nombre pris en compte               (en vert)
+Texte normal
+</code></pre>
+    <h3>Couleur qui dépend d'une condition</h3>
+<pre><code class="cs">
+int resultat = 120;
+if (resultat > 100)
+{
+    Console.ForegroundColor = ConsoleColor.DarkRed;
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Blue;
+}
+Console.WriteLine($"Résultat : {resultat}");
+Console.ResetColor();
+</code></pre>
+    <h3>Colorer tout l'écran</h3>
+    <p>Pour que <strong>tout le fond</strong> change de couleur : on choisit <code>BackgroundColor</code> puis on fait <code>Console.Clear()</code>.</p>
+<pre><code class="cs">
+Console.BackgroundColor = ConsoleColor.DarkBlue;
+Console.Clear();   // tout l'écran devient bleu foncé
+Console.WriteLine("Bienvenue !");
+</code></pre>
+    <div class="box warn">Oublier <code>Console.ResetColor();</code> = tout le reste du programme s'affiche en rouge. Prends l'habitude : <strong>couleur → WriteLine → ResetColor</strong>.</div>
+  </section>
+
+  <section class="topic" id="console-liste-couleurs" data-tags="liste couleurs consolecolor red green blue yellow cyan magenta white black gray darkgray darkred darkgreen darkblue darkyellow darkcyan darkmagenta">
+    <h2>La liste des 16 couleurs (ConsoleColor)</h2>
+    <p>On ne peut pas choisir n'importe quelle couleur : il y en a 16, toujours écrites <code>ConsoleColor.Nom</code>. Visual Studio te les propose quand tu tapes <code>ConsoleColor.</code></p>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Couleur</th><th>Code</th><th>Couleur</th></tr>
+      <tr><td><code>Black</code></td><td>noir</td><td><code>DarkGray</code></td><td>gris foncé</td></tr>
+      <tr><td><code>DarkBlue</code></td><td>bleu foncé</td><td><code>Blue</code></td><td>bleu</td></tr>
+      <tr><td><code>DarkGreen</code></td><td>vert foncé</td><td><code>Green</code></td><td>vert</td></tr>
+      <tr><td><code>DarkCyan</code></td><td>bleu-vert foncé</td><td><code>Cyan</code></td><td>bleu clair (cyan)</td></tr>
+      <tr><td><code>DarkRed</code></td><td>rouge foncé</td><td><code>Red</code></td><td>rouge</td></tr>
+      <tr><td><code>DarkMagenta</code></td><td>violet foncé</td><td><code>Magenta</code></td><td>rose / violet</td></tr>
+      <tr><td><code>DarkYellow</code></td><td>jaune foncé (ocre)</td><td><code>Yellow</code></td><td>jaune</td></tr>
+      <tr><td><code>Gray</code></td><td>gris clair (couleur normale du texte)</td><td><code>White</code></td><td>blanc</td></tr>
+    </table></div>
+    <div class="box tip">Code couleur classique et lisible : <strong>rouge</strong> = erreur / perdu, <strong>vert</strong> = OK / gagné, <strong>jaune</strong> = question ou attention, <strong>cyan</strong> = titres.</div>
+  </section>
+
+  <section class="topic" id="console-fonctions-couleur" data-tags="fonction couleur red() green() ecrire en couleur texte en couleur wl rc ecrireencouleur afficher couleur fonction locale">
+    <h2>Écrire en couleur avec des fonctions (Red, Green…)</h2>
+    <p>Écrire 3 lignes à chaque fois (couleur, WriteLine, ResetColor), c'est long. Comme dans ton exercice de la TVA, on range ça dans des <strong>fonctions</strong> :</p>
+<pre><code class="cs">
+// Affiche un texte en rouge puis remet la couleur normale
+void Red(string text)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine(text);
+    Console.ResetColor();
+}
+
+// Affiche un texte en vert
+void Green(string text)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine(text);
+    Console.ResetColor();
+}
+
+Red("Erreur : Ce n'est pas un nombre valide.");
+Green("Nombre pris en compte !");
+</code></pre>
+    <h3>Une seule fonction pour toutes les couleurs</h3>
+    <p>Encore mieux : on passe la couleur en <strong>paramètre</strong>.</p>
+<pre><code class="cs">
+void EcrireEnCouleur(string texte, ConsoleColor couleur)
+{
+    Console.ForegroundColor = couleur;
+    Console.WriteLine(texte);
+    Console.ResetColor();
+}
+
+EcrireEnCouleur("Bravo ! Vous avez gagné !", ConsoleColor.Green);
+EcrireEnCouleur("Perdu...", ConsoleColor.Red);
+</code></pre>
+    <h3>Plusieurs couleurs sur la même ligne</h3>
+    <p>On utilise <code>Console.Write</code> pour chaque morceau :</p>
+<pre><code class="cs">
+int score = 42;
+Console.Write("Ton score : ");
+Console.ForegroundColor = ConsoleColor.Yellow;
+Console.Write(score);
+Console.ResetColor();
+Console.WriteLine(" points");
+</code></pre>
+<pre class="console"><code>
+Ton score : 42 points      (42 en jaune)
+</code></pre>
+  </section>
+
+  <section class="topic" id="console-autres-reglages" data-tags="beep bip son sonore title titre fenetre cursorvisible cacher curseur console.beep console.title">
+    <h2>Bip, titre de la fenêtre, curseur caché</h2>
+    <p>Quelques réglages en plus, pour faire joli (pas indispensables) :</p>
+<pre><code class="cs">
+Console.Title = "Jeu du pendu";   // texte en haut de la fenêtre
+Console.Beep();                    // un petit "bip"
+Console.Beep(440, 300);            // un bip à 440 Hz (note La) pendant 300 ms (Windows)
+
+Console.CursorVisible = false;     // cache le curseur qui clignote (joli pour une animation)
+Console.Write("Chargement");
+for (int i = 0; i < 3; i++)
+{
+    Thread.Sleep(400);
+    Console.Write(".");
+}
+Console.WriteLine();
+Console.CursorVisible = true;      // on le remet avant de demander quelque chose
+</code></pre>
+    <div class="box info"><code>Console.Beep(fréquence, durée)</code> ne marche que sous Windows. Visual Studio peut afficher un avertissement à ce sujet : ce n'est pas grave, ça compile.</div>
+  </section>
+
+  <section class="topic" id="console-curseur" data-tags="setcursorposition curseur position deplacer ecrire a un endroit colonne ligne cursorleft cursortop coordonnees x y">
+    <h2>Écrire à un endroit précis : SetCursorPosition</h2>
+    <p><code>Console.SetCursorPosition(colonne, ligne)</code> déplace le curseur. Le prochain <code>Write</code> écrira à cet endroit. Les deux comptent <strong>à partir de 0</strong> (0, 0 = en haut à gauche).</p>
+<pre><code class="cs">
+Console.Clear();
+Console.SetCursorPosition(10, 2);   // colonne 10, ligne 2
+Console.Write("X");
+
+// compte à rebours qui s'écrit toujours au même endroit
+for (int i = 5; i >= 0; i--)
+{
+    Console.SetCursorPosition(0, 4);
+    Console.Write($"Départ dans {i} s ");
+    Thread.Sleep(1000);
+}
+Console.WriteLine();
+</code></pre>
+    <div class="box warn">Si la position est en dehors de la fenêtre (par ex. colonne 500), le programme plante (<code>ArgumentOutOfRangeException</code>). On s'en sert rarement au test : <code>Console.Clear()</code> suffit en général.</div>
+  </section>
+
+  <section class="topic" id="console-cadre" data-tags="cadre banniere titre entete ascii art dessin bordure encadrer ligne de egal ===== new string separateur header">
+    <h2>Dessiner un titre, un cadre, une bannière</h2>
+    <p>Un titre bien encadré rend le programme plus clair. Le plus simple, comme dans l'exemple du Shifumi :</p>
+<pre><code class="cs">
+Console.WriteLine("================================");
+Console.WriteLine("         JEU DU SHIFUMI");
+Console.WriteLine("================================");
+</code></pre>
+<pre class="console"><code>
+================================
+         JEU DU SHIFUMI
+================================
+</code></pre>
+    <h3>Une fonction qui encadre n'importe quel titre</h3>
+    <p><code>new string('=', 10)</code> fabrique un texte de 10 signes <code>=</code> (voir <a href="#string-methodes-new-string">new string</a>). Le cadre s'adapte à la longueur du titre :</p>
+<pre><code class="cs">
+void AfficherTitre(string titre)
+{
+    string bord = "+" + new string('-', titre.Length + 2) + "+";
+    Console.WriteLine(bord);
+    Console.WriteLine("| " + titre + " |");
+    Console.WriteLine(bord);
+}
+
+AfficherTitre("JEU DU PENDU");
+AfficherTitre("Exercice 1");
+</code></pre>
+<pre class="console"><code>
++--------------+
+| JEU DU PENDU |
++--------------+
++------------+
+| Exercice 1 |
++------------+
+</code></pre>
+    <h3>Un dessin sur plusieurs lignes (ASCII art)</h3>
+    <p>Avec un string <code>@"..."</code> (verbatim), on peut écrire le dessin tel quel, sur plusieurs lignes, et les <code>\</code> ne posent pas de problème (voir <a href="#strings-verbatim">le @ verbatim</a>) :</p>
+<pre><code class="cs">
+Console.ForegroundColor = ConsoleColor.Cyan;
+Console.WriteLine(@"
+   ________________
+  /                \
+ |    C'EST OK !    |
+ |      ( ^_^ )     |
+  \________________/
+");
+Console.ResetColor();
+</code></pre>
+<pre class="console"><code>
+   ________________
+  /                \
+ |    C'EST OK !    |
+ |      ( ^_^ )     |
+  \________________/
+</code></pre>
+  </section>
+
+  <section class="topic" id="console-colonnes" data-tags="aligner colonnes alignement tableau padright padleft tabulation \t {x,-20} {x,10} alignement interpolation mise en page tableau console">
+    <h2>Aligner des colonnes (PadRight, \t, {x,-20})</h2>
+    <p>Problème : les noms n'ont pas tous la même longueur, alors les prix ne sont pas alignés :</p>
+<pre class="console"><code>
+Pomme CHF 2,80
+Viande hachée CHF 7,50
+Lait CHF 3,30
+</code></pre>
+    <h3>Solution 1 : la tabulation \t (fragile)</h3>
+    <p><code>\t</code> saute jusqu'à la prochaine « colonne de tabulation » (tous les 8 caractères). Ça marche si les textes ont à peu près la même longueur, mais dès qu'un nom est plus long, ça se décale. C'est pour ça que le corrigé Migros met un nombre différent de <code>\t</code> à chaque ligne.</p>
+    <h3>Solution 2 : PadRight (recommandé)</h3>
+    <p><code>texte.PadRight(20)</code> ajoute des espaces <strong>à droite</strong> jusqu'à ce que le texte fasse 20 caractères. Tous les textes font la même largeur → tout est aligné.</p>
+<pre><code class="cs">
+Console.WriteLine("Pomme".PadRight(15) + "CHF 2,80");
+Console.WriteLine("Viande hachée".PadRight(15) + "CHF 7,50");
+Console.WriteLine("Lait".PadRight(15) + "CHF 3,30");
+</code></pre>
+<pre class="console"><code>
+Pomme          CHF 2,80
+Viande hachée  CHF 7,50
+Lait           CHF 3,30
+</code></pre>
+    <h3>Solution 3 : l'alignement dans $"..." avec {x,largeur}</h3>
+    <p>Dans une interpolation, on peut écrire <code>{variable,largeur}</code> :</p>
+    <ul>
+      <li><code>{nom,-15}</code> : largeur 15, aligné <strong>à gauche</strong> (nombre <strong>négatif</strong>) → pour le texte.</li>
+      <li><code>{prix,8}</code> : largeur 8, aligné <strong>à droite</strong> (nombre <strong>positif</strong>) → pour les nombres.</li>
+      <li><code>{prix,8:F2}</code> : largeur 8 <strong>et</strong> 2 chiffres après la virgule.</li>
+    </ul>
+<pre><code class="cs">
+string[] noms = { "Pomme", "Viande hachée", "Lait" };
+double[] prix = { 2.8, 7.5, 3.3 };
+
+for (int i = 0; i < noms.Length; i++)
+{
+    Console.WriteLine($"{noms[i],-15}CHF {prix[i],6:F2}");
+}
+</code></pre>
+<pre class="console"><code>
+Pomme          CHF   2,80
+Viande hachée  CHF   7,50
+Lait           CHF   3,30
+</code></pre>
+    <div class="box info">Si le texte est <strong>plus long</strong> que la largeur demandée, il n'est pas coupé : il dépasse simplement et décale la ligne. Choisis une largeur plus grande que ton texte le plus long.</div>
+  </section>
+
+  <section class="topic" id="console-ticket-migros" data-tags="ticket migros exemple complet caisse facture tableau prix total aligner colonnes tva exercice migros recu">
+    <h2>Exemple complet : le ticket Migros</h2>
+    <p>On reprend l'exercice Migros, en version propre : tableaux, boucle, colonnes alignées, prix à 2 décimales.</p>
+<pre><code class="cs">
+string[] articles = { "Pommes - Gala", "Viande hachée - mélangée", "Lait entier", "Farine fleur" };
+double[] prix = { 2.8, 7.5, 3.3, 1.9 };
+string ligne = new string('=', 40);
+double total = 0;
+
+Console.WriteLine(ligne);
+Console.WriteLine("= MIGROS");
+Console.WriteLine(ligne);
+
+for (int i = 0; i < articles.Length; i++)
+{
+    Console.WriteLine($"{articles[i],-28}CHF {prix[i],8:F2}");
+    total = total + prix[i];
+}
+
+Console.WriteLine(ligne);
+Console.WriteLine($"{"TOTAL",-28}CHF {total,8:F2}");
+Console.WriteLine(ligne);
+</code></pre>
+<pre class="console"><code>
+========================================
+= MIGROS
+========================================
+Pommes - Gala               CHF     2,80
+Viande hachée - mélangée    CHF     7,50
+Lait entier                 CHF     3,30
+Farine fleur                CHF     1,90
+========================================
+TOTAL                       CHF    15,50
+========================================
+</code></pre>
+    <div class="box exam">Un affichage <strong>clair et bien aligné</strong> fait partie des critères du prof (« Les messages affichés dans la console sont clairs et compréhensibles »). Retiens : <code>new string('=', 40)</code> pour les lignes, <code>{texte,-28}</code> pour aligner, <code>{prix:F2}</code> pour les centimes.</div>
+  </section>
+
+  <section class="topic" id="console-exercices" data-tags="exercices console entrainement pratique solution corrige writeline readline clear sleep couleur">
+    <h2>Mini-exercices : la console</h2>
+    <h3>Exercice 1 – Présentation en couleur</h3>
+    <p>Demande le prénom puis la ville de l'utilisateur (sur la même ligne que la question), puis affiche en vert : <code>Salut Arthur de Genève !</code></p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.Write("Ton prénom : ");
+string prenom = Console.ReadLine();
+Console.Write("Ta ville : ");
+string ville = Console.ReadLine();
+
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine($"Salut {prenom} de {ville} !");
+Console.ResetColor();
+</code></pre>
+    </details>
+    <h3>Exercice 2 – Compte à rebours</h3>
+    <p>Affiche 5, 4, 3, 2, 1 (une seconde entre chaque, l'écran est effacé à chaque fois), puis <code>DÉCOLLAGE !</code> en rouge.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+for (int i = 5; i >= 1; i--)
+{
+    Console.Clear();
+    Console.WriteLine(i);
+    Thread.Sleep(1000);
+}
+Console.Clear();
+Console.ForegroundColor = ConsoleColor.Red;
+Console.WriteLine("DÉCOLLAGE !");
+Console.ResetColor();
+</code></pre>
+    </details>
+    <h3>Exercice 3 – Écran d'accueil</h3>
+    <p>Affiche un titre encadré <code>QUIZ</code>, puis « Appuyez sur Entrée pour commencer ». Tant que la touche n'est pas <kbd>Entrée</kbd>, on attend. Ensuite, efface l'écran et affiche « Question 1 ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.WriteLine("+------+");
+Console.WriteLine("| QUIZ |");
+Console.WriteLine("+------+");
+Console.WriteLine("Appuyez sur Entrée pour commencer");
+
+ConsoleKeyInfo touche = Console.ReadKey(true);
+while (touche.Key != ConsoleKey.Enter)
+{
+    touche = Console.ReadKey(true);
+}
+
+Console.Clear();
+Console.WriteLine("Question 1");
+</code></pre>
+    </details>
+    <h3>Exercice 4 – Bulletin de notes aligné</h3>
+    <p>Avec <code>string[] branches = { "Maths", "Français", "Informatique" };</code> et <code>double[] notes = { 4.5, 5, 5.75 };</code>, affiche un tableau aligné (branche à gauche sur 15 caractères, note à droite avec 1 décimale), puis la moyenne.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string[] branches = { "Maths", "Français", "Informatique" };
+double[] notes = { 4.5, 5, 5.75 };
+double somme = 0;
+
+for (int i = 0; i < branches.Length; i++)
+{
+    Console.WriteLine($"{branches[i],-15}{notes[i],5:F1}");
+    somme = somme + notes[i];
+}
+Console.WriteLine(new string('-', 20));
+Console.WriteLine($"{"Moyenne",-15}{somme / notes.Length,5:F1}");
+</code></pre>
+<pre class="console"><code>
+Maths            4,5
+Français         5,0
+Informatique     5,8
+--------------------
+Moyenne          5,1
+</code></pre>
+    </details>
+  </section>
+</article>
+
+
+<!-- ===================================================================== -->
+<!--  Chapitre : Mise en forme des string                                  -->
+<!-- ===================================================================== -->
+<article class="chapter" id="strings" data-group="Texte et console" data-title="Mise en forme des string" data-icon="✍️">
+  <p class="lead">Un programme console, c'est surtout du texte. Ce chapitre montre toutes les façons de <strong>construire et mettre en forme</strong> un string : <code>"bla" + "bla"</code>, <code>$"var : {maVar}"</code>, <code>"ligne 1\nligne 2"</code>… exactement ce que le prof annonce pour le test.</p>
+
+  <section class="topic" id="strings-cest-quoi" data-tags="string c'est quoi chaine de caracteres texte guillemets type string definition chaine">
+    <h2>C'est quoi un string ?</h2>
+    <p>Un <code>string</code> (« chaîne de caractères ») est un <strong>texte</strong> : une suite de caractères (lettres, chiffres, espaces, symboles). On l'écrit entre <strong>guillemets doubles</strong>.</p>
+<pre><code class="cs">
+string prenom = "Arthur";
+string phrase = "Il fait beau à Genève.";
+string code = "1234";        // c'est du TEXTE, pas un nombre !
+string vide = "";            // un texte vide (0 caractère)
+</code></pre>
+    <ul>
+      <li><code>"1234"</code> est un texte : on ne peut pas faire de calcul avec (il faut le convertir, voir <a href="#conversions">conversions</a>).</li>
+      <li>Un string peut contenir des espaces, des accents, des signes de ponctuation…</li>
+      <li>Un seul caractère s'écrit entre apostrophes et c'est un autre type : <code>char lettre = 'A';</code> (voir <a href="#string-methodes-char">le type char</a>).</li>
+    </ul>
+    <div class="box warn">Les guillemets doivent être des guillemets droits <code>"</code>. Les guillemets « » ou “ ” (copiés depuis Word ou un PDF) donnent une erreur de compilation.</div>
+  </section>
+
+  <section class="topic" id="strings-concatenation" data-tags="concatenation concatener coller assembler + plus joindre texte bla bla ajouter texte +=">
+    <h2>Coller des textes avec + (concaténation)</h2>
+    <p>Le signe <code>+</code> entre deux string les <strong>colle</strong> l'un après l'autre. On appelle ça la <strong>concaténation</strong>.</p>
+<pre><code class="cs">
+string prenom = "Arthur";
+string nom = "Dupont";
+
+string complet = prenom + " " + nom;   // ne pas oublier l'espace !
+Console.WriteLine(complet);
+Console.WriteLine("Bonjour " + prenom + " !");
+</code></pre>
+<pre class="console"><code>
+Arthur Dupont
+Bonjour Arthur !
+</code></pre>
+    <p>Pour <strong>ajouter</strong> du texte à la fin d'une variable, on peut écrire <code>texte = texte + "...";</code> ou en plus court <code>texte += "...";</code> :</p>
+<pre><code class="cs">
+string message = "Bonjour";
+message = message + " Arthur";
+message += " !";
+Console.WriteLine(message);
+</code></pre>
+<pre class="console"><code>
+Bonjour Arthur !
+</code></pre>
+    <div class="box warn">Erreur classique : oublier les espaces. <code>"Bonjour" + prenom</code> donne <code>BonjourArthur</code>.</div>
+  </section>
+
+  <section class="topic" id="strings-texte-nombres" data-tags="texte et nombre melanger concatener nombre string + int champignons conversion automatique 23 au lieu de 5 parentheses piege addition">
+    <h2>Mélanger texte et nombres avec +</h2>
+    <p>Quand on fait <code>"texte" + nombre</code>, C# transforme automatiquement le nombre en texte. C'est l'exemple des champignons du prof :</p>
+<pre><code class="cs">
+int note = 6;
+string nomVariable1 = "champignon";
+string nomVariable2 = "forêt";
+
+string phrase = "Il y a " + note + " " + nomVariable1 + " dans la " + nomVariable2;
+Console.WriteLine(phrase);
+Console.WriteLine("Distance = " + 16.06 + " km");
+</code></pre>
+<pre class="console"><code>
+Il y a 6 champignon dans la forêt
+Distance = 16,06 km
+</code></pre>
+    <h3>Le piège : + additionne OU colle</h3>
+    <p>C# lit de <strong>gauche à droite</strong>. Tant qu'il n'a vu que des nombres, <code>+</code> <strong>additionne</strong>. Dès qu'il y a un texte, <code>+</code> <strong>colle</strong>.</p>
+<pre><code class="cs">
+Console.WriteLine("Total : " + 2 + 3);     // texte d'abord → colle "2" puis "3"
+Console.WriteLine("Total : " + (2 + 3));   // les parenthèses calculent d'abord
+Console.WriteLine(2 + 3 + " pommes");      // nombres d'abord → 5, puis colle
+</code></pre>
+<pre class="console"><code>
+Total : 23
+Total : 5
+5 pommes
+</code></pre>
+    <div class="box exam">Si tu affiches un calcul avec <code>+</code>, mets-le <strong>entre parenthèses</strong> : <code>"Somme : " + (a + b)</code>. Ou utilise l'interpolation <code>$"Somme : {a + b}"</code>, qui n'a pas ce problème.</div>
+  </section>
+
+  <section class="topic" id="strings-interpolation" data-tags="interpolation $ dollar accolades {variable} $&quot; string interpolee inserer variable dans texte format moderne">
+    <h2>L'interpolation : $"... {variable} ..."</h2>
+    <p>C'est la façon la plus pratique de mettre des variables dans un texte : on met un <code>$</code> <strong>juste avant</strong> les guillemets, puis chaque variable entre <strong>accolades</strong> <code>{ }</code>.</p>
+<pre><code class="cs">
+int note = 6;
+string nomVariable1 = "champignon";
+string nomVariable2 = "forêt";
+
+Console.WriteLine($"Il y a {note} {nomVariable1} dans la {nomVariable2}");
+Console.WriteLine($"J'ai eu une super note en C# : {note}");
+</code></pre>
+<pre class="console"><code>
+Il y a 6 champignon dans la forêt
+J'ai eu une super note en C# : 6
+</code></pre>
+    <p>Comparaison des deux façons pour la même phrase :</p>
+<pre><code class="cs">
+string prenom = "Arthur";
+int age = 16;
+Console.WriteLine("Je m'appelle " + prenom + " et j'ai " + age + " ans.");   // concaténation
+Console.WriteLine($"Je m'appelle {prenom} et j'ai {age} ans.");              // interpolation
+</code></pre>
+    <div class="box warn">Sans le <code>$</code>, les accolades sont affichées telles quelles : <code>"Bonjour {prenom}"</code> affiche <code>Bonjour {prenom}</code>. Si tu vois des accolades dans ta console, il manque le <code>$</code> !</div>
+    <div class="box tip">L'interpolation est plus lisible, avec moins de risques d'oublier un espace ou un <code>+</code>. C'est elle qu'on utilise le plus.</div>
+  </section>
+
+  <section class="topic" id="strings-interpolation-expressions" data-tags="interpolation calcul expression dans accolades {a + b} {tab[i]} {i + 1} methode dans interpolation">
+    <h2>Des calculs dans les accolades</h2>
+    <p>Entre les <code>{ }</code>, on peut mettre <strong>n'importe quelle expression</strong> : un calcul, une case de tableau, un appel de méthode…</p>
+<pre><code class="cs">
+int a = 24;
+int b = 36;
+string[] listeChoix = { "pierre", "feuille", "ciseaux" };
+string prenom = "arthur";
+
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"Moyenne : {(a + b) / 2.0}");
+Console.WriteLine($"Vous avez choisi : {listeChoix[1]}");
+Console.WriteLine($"Prénom en majuscules : {prenom.ToUpper()}");
+
+for (int i = 0; i < listeChoix.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {listeChoix[i]}");   // menu numéroté à partir de 1
+}
+</code></pre>
+<pre class="console"><code>
+24 + 36 = 60
+Moyenne : 30
+Vous avez choisi : feuille
+Prénom en majuscules : ARTHUR
+1. pierre
+2. feuille
+3. ciseaux
+</code></pre>
+  </section>
+
+  <section class="topic" id="strings-formats" data-tags="format nombre f2 0.00 n0 p c decimales chiffres apres la virgule arrondir affichage {prix:F2} {x:0.00} pourcentage monnaie milliers d3 zeros devant math.round">
+    <h2>Formater les nombres : F2, 0.00, N0, P, C</h2>
+    <p>Dans une interpolation, on ajoute <code>:format</code> après la variable : <code>{prix:F2}</code>. Ça change seulement l'<strong>affichage</strong>, pas la valeur de la variable.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Format</th><th>Signification</th><th>Exemple</th><th>Affiche</th></tr>
+      <tr><td><code>F2</code></td><td>2 chiffres après la virgule (F1, F3, F4…)</td><td><code>{12.5:F2}</code></td><td><code>12,50</code></td></tr>
+      <tr><td><code>0.00</code></td><td>pareil : 2 décimales</td><td><code>{3.14159:0.00}</code></td><td><code>3,14</code></td></tr>
+      <tr><td><code>N0</code></td><td>séparateur des milliers, 0 décimale</td><td><code>{1234567:N0}</code></td><td><code>1 234 567</code></td></tr>
+      <tr><td><code>P</code></td><td>pourcentage (multiplie par 100)</td><td><code>{0.155:P}</code></td><td><code>15,50%</code></td></tr>
+      <tr><td><code>C</code></td><td>monnaie du PC</td><td><code>{12.5:C}</code></td><td><code>12.50 CHF</code></td></tr>
+      <tr><td><code>D3</code></td><td>entier sur 3 chiffres (zéros devant)</td><td><code>{7:D3}</code></td><td><code>007</code></td></tr>
+    </table></div>
+<pre><code class="cs">
+double rayon = 5.7;
+double aire = Math.PI * rayon * rayon;
+
+Console.WriteLine($"Aire : {aire}");
+Console.WriteLine($"Aire : {aire:F4}");
+Console.WriteLine($"Aire : {aire:F2}");
+Console.WriteLine($"Aire : {aire:0.0}");
+</code></pre>
+<pre class="console"><code>
+Aire : 102,07034531513239
+Aire : 102,0703
+Aire : 102,07
+Aire : 102,1
+</code></pre>
+    <p>Le format <strong>arrondit</strong> l'affichage (102,07 → 102,1). Autre solution vue en cours : <code>Math.Round(total, 2)</code>, qui arrondit vraiment la valeur (mais n'ajoute pas de zéro : <code>2.5</code> reste <code>2,5</code>, alors que <code>F2</code> affiche <code>2,50</code>).</p>
+    <div class="box info">L'affichage dépend des réglages de langue du PC. Sur un PC réglé en français (Suisse), on voit une <strong>virgule</strong> (<code>12,50</code>) ; sur un PC en anglais, un point (<code>12.50</code>). Les deux sont normaux.</div>
+    <div class="box exam"><code>{prix:F2}</code> est le format à retenir : parfait pour les prix (CHF) et pour cacher les <code>15,500000000000002</code>.</div>
+  </section>
+
+  <section class="topic" id="strings-format" data-tags="string.format format {0} {1} indices emplacement ancien format composite">
+    <h2>string.Format (l'ancienne façon)</h2>
+    <p>Avant l'interpolation, on utilisait <code>string.Format</code> : on met des <strong>numéros</strong> <code>{0}</code>, <code>{1}</code>… dans le texte, et les valeurs après, dans l'ordre. Tu peux le croiser dans des exemples sur Internet.</p>
+<pre><code class="cs">
+string nom = "champignon";
+int nombre = 6;
+double prix = 2.8;
+
+string phrase = string.Format("Il y a {0} {1}s à {2:F2} CHF", nombre, nom, prix);
+Console.WriteLine(phrase);
+
+// WriteLine sait le faire directement :
+Console.WriteLine("{0} + {1} = {2}", 2, 3, 2 + 3);
+</code></pre>
+<pre class="console"><code>
+Il y a 6 champignons à 2,80 CHF
+2 + 3 = 5
+</code></pre>
+    <div class="box tip"><code>{0}</code> = première valeur après le texte, <code>{1}</code> = la deuxième, etc. Le résultat est le même qu'avec <code>$"..."</code> ; l'interpolation est simplement plus facile à lire.</div>
+  </section>
+
+  <section class="topic" id="strings-echappement" data-tags="caracteres d'echappement escape backslash \n \t \&quot; \\ \' antislash guillemet dans un string tabulation caractere special">
+    <h2>Les caractères spéciaux : \n \t \" \\ \'</h2>
+    <p>Dans un string, le <strong>backslash</strong> <code>\</code> (barre oblique inversée, <kbd>AltGr</kbd>+<kbd>&lt;</kbd> sur un clavier suisse) annonce un caractère spécial. C'est un « caractère d'échappement ».</p>
+    <div class="table-wrap"><table>
+      <tr><th>Écriture</th><th>Donne</th><th>Exemple</th></tr>
+      <tr><td><code>\n</code></td><td>retour à la ligne (new line)</td><td><code>"Ligne 1\nLigne 2"</code></td></tr>
+      <tr><td><code>\t</code></td><td>tabulation (grand espace)</td><td><code>"Nom\tPrix"</code></td></tr>
+      <tr><td><code>\"</code></td><td>un guillemet dans le texte</td><td><code>"Il a dit \"salut\""</code></td></tr>
+      <tr><td><code>\\</code></td><td>un backslash</td><td><code>"C:\\Users\\arthur"</code></td></tr>
+      <tr><td><code>\'</code></td><td>une apostrophe (utile dans un <code>char</code>)</td><td><code>char c = '\'';</code></td></tr>
+    </table></div>
+<pre><code class="cs">
+Console.WriteLine("Il a dit \"bonjour\" !");
+Console.WriteLine("Dossier : C:\\Users\\arthur");
+Console.WriteLine("Nom\tPrix");
+Console.WriteLine("Pomme\t2.80");
+Console.WriteLine("Ligne 1\nLigne 2");
+</code></pre>
+<pre class="console"><code>
+Il a dit "bonjour" !
+Dossier : C:\Users\arthur
+Nom     Prix
+Pomme   2.80
+Ligne 1
+Ligne 2
+</code></pre>
+    <div class="box info">Dans un <strong>string</strong>, l'apostrophe n'a pas besoin de <code>\</code> : <code>"l'école"</code> marche très bien. Le <code>\'</code> sert seulement pour un <code>char</code> : <code>'\''</code>.</div>
+    <div class="box warn">Un <code>\</code> tout seul suivi d'une lettre inconnue donne une erreur (« Séquence d'échappement non reconnue »), par exemple <code>"C:\Users"</code>. Écris <code>"C:\\Users"</code> ou <code>@"C:\Users"</code>.</div>
+  </section>
+
+  <section class="topic" id="strings-retour-ligne" data-tags="retour a la ligne saut de ligne \n nouvelle ligne plusieurs lignes un seul writeline environment.newline multi-lignes multiligne menu en une ligne">
+    <h2>Plusieurs lignes dans un seul WriteLine (\n)</h2>
+    <p>Chaque <code>\n</code> dans le texte crée un <strong>retour à la ligne</strong>. On peut donc afficher tout un menu avec un seul <code>WriteLine</code>, comme dans ton exercice « choix multiple » :</p>
+<pre><code class="cs">
+Console.WriteLine("Vous venez de vous lever, comment allez-vous à l'école ?\nChoix 1 : À pied\nChoix 2 : En véhicule\nChoix 3 : En TPG");
+</code></pre>
+<pre class="console"><code>
+Vous venez de vous lever, comment allez-vous à l'école ?
+Choix 1 : À pied
+Choix 2 : En véhicule
+Choix 3 : En TPG
+</code></pre>
+    <p>Ça marche aussi dans une interpolation : <code>$"Grobert se trouve à :\n{lieu}"</code>. Et <code>"\n"</code> au début = une ligne vide avant le texte :</p>
+<pre><code class="cs">
+int nb = 3;
+Console.WriteLine($"\nVous avez {nb} vies.\n");
+</code></pre>
+    <h3>Environment.NewLine</h3>
+    <p><code>Environment.NewLine</code> est un string qui contient « le retour à la ligne du système ». Il fait la même chose que <code>\n</code> dans la console, en plus long à écrire :</p>
+<pre><code class="cs">
+string texte = "Ligne 1" + Environment.NewLine + "Ligne 2";
+Console.WriteLine(texte);
+</code></pre>
+    <div class="box tip">Un long string peut être coupé en plusieurs morceaux avec <code>+</code> pour rester lisible dans le code :</div>
+<pre><code class="cs">
+string menu = "=== MENU ===\n" +
+              "1. Jouer\n" +
+              "2. Règles\n" +
+              "3. Quitter";
+Console.WriteLine(menu);
+</code></pre>
+<pre class="console"><code>
+=== MENU ===
+1. Jouer
+2. Règles
+3. Quitter
+</code></pre>
+  </section>
+
+  <section class="topic" id="strings-verbatim" data-tags="verbatim @ arobase @&quot; chemin fichier backslash multi-lignes ascii art string brut sans echappement">
+    <h2>Le string verbatim @"..."</h2>
+    <p>Avec un <code>@</code> devant les guillemets, le texte est pris <strong>tel quel</strong> (« verbatim » = mot pour mot) :</p>
+    <ul>
+      <li>les <code>\</code> sont de simples caractères (pas d'échappement) → parfait pour les chemins de fichiers ;</li>
+      <li>on peut écrire sur <strong>plusieurs lignes</strong> directement → parfait pour un dessin ASCII.</li>
+    </ul>
+<pre><code class="cs">
+string chemin = @"C:\Users\arthur\Documents";
+Console.WriteLine(chemin);
+
+Console.WriteLine(@"Ligne 1
+Ligne 2
+Ligne 3");
+</code></pre>
+<pre class="console"><code>
+C:\Users\arthur\Documents
+Ligne 1
+Ligne 2
+Ligne 3
+</code></pre>
+    <div class="box info">Dans un <code>@"..."</code>, <code>\n</code> n'est <strong>plus</strong> un retour à la ligne (il s'affiche tel quel), et pour écrire un guillemet il faut le doubler : <code>@"Il a dit ""salut"""</code>. On peut combiner avec l'interpolation : <code>$@"C:\Users\{nom}"</code>.</div>
+  </section>
+
+  <section class="topic" id="strings-vide" data-tags="chaine vide string vide &quot;&quot; string.empty null rien texte vide initialiser string longueur 0">
+    <h2>La chaîne vide "" (et string.Empty, null)</h2>
+    <p><code>""</code> est un string qui ne contient <strong>aucun caractère</strong> (longueur 0). C'est le point de départ quand on construit un texte petit à petit :</p>
+<pre><code class="cs">
+string resultat = "";            // vide au départ
+for (int i = 1; i <= 5; i++)
+{
+    resultat = resultat + i + " ";
+}
+Console.WriteLine(resultat);
+</code></pre>
+<pre class="console"><code>
+1 2 3 4 5
+</code></pre>
+    <ul>
+      <li><code>string.Empty</code> est <strong>exactement</strong> la même chose que <code>""</code>, juste écrit autrement.</li>
+      <li><code>" "</code> (un espace) n'est <strong>pas</strong> vide : il contient 1 caractère.</li>
+      <li><code>null</code> veut dire « pas de string du tout » (même pas vide). Appeler une méthode dessus (<code>texte.Length</code>) fait planter le programme.</li>
+    </ul>
+<pre><code class="cs">
+string saisie = Console.ReadLine();
+if (saisie == "")
+{
+    Console.WriteLine("Tu n'as rien écrit !");
+}
+</code></pre>
+    <div class="box tip">Pour tester « vide ou seulement des espaces » d'un coup : <code>string.IsNullOrWhiteSpace(saisie)</code> (voir <a href="#string-methodes-isnullorempty">IsNullOrEmpty</a>).</div>
+  </section>
+
+  <section class="topic" id="strings-accolades" data-tags="accolades litterales afficher { } dans interpolation {{ }} double accolade echapper accolade">
+    <h2>Afficher des accolades { } dans un $"..."</h2>
+    <p>Dans une interpolation, <code>{</code> et <code>}</code> servent à insérer une variable. Pour afficher une vraie accolade, on la <strong>double</strong> : <code>{{</code> et <code>}}</code>.</p>
+<pre><code class="cs">
+int x = 5;
+Console.WriteLine($"Ensemble : {{ {x} }}");
+Console.WriteLine($"En C#, on écrit {{x}} pour afficher x qui vaut {x}");
+</code></pre>
+<pre class="console"><code>
+Ensemble : { 5 }
+En C#, on écrit {x} pour afficher x qui vaut 5
+</code></pre>
+    <div class="box info">Sans <code>$</code> devant, pas besoin de doubler : <code>"{ }"</code> s'affiche normalement.</div>
+  </section>
+
+  <section class="topic" id="strings-comparer" data-tags="comparer deux string egalite == equals majuscules minuscules ignorer la casse tolower toupper oui non comparaison texte string.compare ordre alphabetique">
+    <h2>Comparer deux string</h2>
+    <p>En C#, <code>==</code> compare le <strong>contenu</strong> de deux string. <code>.Equals()</code> fait pareil.</p>
+<pre><code class="cs">
+string reponse = "oui";
+Console.WriteLine(reponse == "oui");        // True
+Console.WriteLine(reponse.Equals("oui"));   // True
+Console.WriteLine(reponse != "non");        // True
+Console.WriteLine(reponse == "Oui");        // False : le O majuscule est différent !
+</code></pre>
+    <h3>Ignorer les majuscules (la casse)</h3>
+    <p>L'utilisateur peut taper <code>oui</code>, <code>Oui</code> ou <code>OUI</code>. On met tout en minuscules avant de comparer :</p>
+<pre><code class="cs">
+Console.Write("Voulez-vous recommencer ? (oui/non) : ");
+string reponse = Console.ReadLine();
+
+if (reponse.ToLower() == "oui")
+{
+    Console.WriteLine("On recommence !");
+}
+</code></pre>
+    <p>Autre façon, sans transformer le texte :</p>
+<pre><code class="cs">
+string reponse = "OUI";
+if (string.Equals(reponse, "oui", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("C'est oui !");
+}
+</code></pre>
+    <div class="box tip">Pour être encore plus tolérant (espaces avant/après) : <code>reponse.Trim().ToLower() == "oui"</code>.</div>
+    <div class="box info">On ne peut pas écrire <code>"abc" &lt; "abd"</code> avec des string. Pour l'ordre alphabétique : <code>string.Compare(a, b)</code> renvoie un nombre négatif si <code>a</code> vient avant <code>b</code>, 0 s'ils sont égaux, positif sinon.</div>
+  </section>
+
+  <section class="topic" id="strings-accents" data-tags="accents encodage encoding utf8 utf-8 caracteres bizarres point d'interrogation ? é è à mal affiche outputencoding symbole emoji console accent">
+    <h2>Les accents s'affichent mal (é → ?)</h2>
+    <p>Sur certains PC, la console affiche des <code>?</code> ou des signes bizarres à la place de certains caractères (<code>é</code>, <code>·</code>, <code>√</code>, <code>€</code>, emojis, ou même l'espace des milliers de <code>N0</code>). C'est un problème d'<strong>encodage</strong> : la console ne « parle » pas la même langue de caractères que ton programme.</p>
+    <p>La solution : mettre cette ligne <strong>tout en haut</strong> de <code>Program.cs</code> :</p>
+<pre><code class="cs">
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+Console.WriteLine("Élève, café, à bientôt ! Prix : 3 €");
+</code></pre>
+<pre class="console"><code>
+Élève, café, à bientôt ! Prix : 3 €
+</code></pre>
+    <div class="box tip">Si ça ne suffit pas : dans Visual Studio, vérifie que le fichier est enregistré en UTF-8 (Fichier → Enregistrer sous → flèche à côté de « Enregistrer » → « Enregistrer avec encodage »). Au test, si un accent pose problème, ne perds pas de temps : écris sans accent (<code>"eleve"</code>), ce n'est pas grave.</div>
+  </section>
+
+  <section class="topic" id="strings-exercices" data-tags="exercices string mise en forme entrainement solution corrige interpolation concatenation format">
+    <h2>Mini-exercices : mise en forme des string</h2>
+    <h3>Exercice 1 – Les champignons (deux façons)</h3>
+    <p>Avec <code>int nb = 6;</code>, <code>string chose = "champignons";</code> et <code>string lieu = "forêt";</code>, affiche <code>Il y a 6 champignons dans la forêt</code> une fois avec <code>+</code> et une fois avec <code>$"..."</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nb = 6;
+string chose = "champignons";
+string lieu = "forêt";
+
+Console.WriteLine("Il y a " + nb + " " + chose + " dans la " + lieu);
+Console.WriteLine($"Il y a {nb} {chose} dans la {lieu}");
+</code></pre>
+    </details>
+    <h3>Exercice 2 – Prix TTC</h3>
+    <p>Un objet coûte <code>49.9</code> CHF hors taxe. Calcule le prix TTC (TVA 8,1 %) et affiche : <code>Prix TTC : 53,94 CHF</code> (2 décimales).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+double prixHT = 49.9;
+double tva = 8.1;
+double prixTTC = prixHT + prixHT * tva / 100;
+Console.WriteLine($"Prix TTC : {prixTTC:F2} CHF");
+</code></pre>
+<pre class="console"><code>
+Prix TTC : 53,94 CHF
+</code></pre>
+    </details>
+    <h3>Exercice 3 – Fiche en un seul WriteLine</h3>
+    <p>Avec un <strong>seul</strong> <code>Console.WriteLine</code>, affiche sur 3 lignes : le nom, l'âge et la classe d'un élève, avec une tabulation entre l'étiquette et la valeur.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string nom = "Arthur";
+int age = 16;
+string classe = "Info 1A";
+Console.WriteLine($"Nom :\t{nom}\nÂge :\t{age}\nClasse :\t{classe}");
+</code></pre>
+<pre class="console"><code>
+Nom :   Arthur
+Âge :   16
+Classe :        Info 1A
+</code></pre>
+    <p>On voit que <code>\t</code> aligne mal quand l'étiquette est plus longue : avec <code>{"Classe :",-10}</code> ce serait parfait.</p>
+    </details>
+    <h3>Exercice 4 – Oui / non tolérant</h3>
+    <p>Demande « Continuer ? (o/n) ». Accepte <code>o</code>, <code>O</code>, <code>oui</code>, <code>OUI</code> (même avec des espaces autour) et affiche « On continue » ; sinon « Stop ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.Write("Continuer ? (o/n) : ");
+string reponse = Console.ReadLine().Trim().ToLower();
+
+if (reponse == "o" || reponse == "oui")
+{
+    Console.WriteLine("On continue");
+}
+else
+{
+    Console.WriteLine("Stop");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+
+<!-- ===================================================================== -->
+<!--  Chapitre : Méthodes des string et des char                           -->
+<!-- ===================================================================== -->
+<article class="chapter" id="string-methodes" data-group="Texte et console" data-title="Méthodes des string et des char" data-icon="🔤">
+  <p class="lead">Un string sait faire plein de choses : donner sa longueur, se mettre en majuscules, chercher un mot, se découper… On écrit <code>texte.Methode()</code>. Ce chapitre les présente une par une, avec le type <code>char</code> (un seul caractère).</p>
+
+  <section class="topic" id="string-methodes-length" data-tags="length longueur taille nombre de caracteres combien de lettres size count len">
+    <h2>La longueur : .Length</h2>
+    <p><code>texte.Length</code> donne le <strong>nombre de caractères</strong> du string (espaces compris). Attention : pas de parenthèses, c'est une <strong>propriété</strong>.</p>
+<pre><code class="cs">
+string mot = "BANANE";
+string phrase = "Il fait beau";
+
+Console.WriteLine(mot.Length);
+Console.WriteLine(phrase.Length);   // les espaces comptent
+Console.WriteLine("".Length);
+</code></pre>
+<pre class="console"><code>
+6
+12
+0
+</code></pre>
+<pre><code class="cs">
+Console.Write("Choisis un mot de passe : ");
+string motDePasse = Console.ReadLine();
+if (motDePasse.Length < 8)
+{
+    Console.WriteLine("Trop court ! Au moins 8 caractères.");
+}
+</code></pre>
+    <div class="box warn"><code>mot.Length()</code> avec parenthèses → erreur. C'est <code>mot.Length</code>. (Pour une <code>List</code>, c'est <code>.Count</code> ; pour un tableau et un string, <code>.Length</code>.)</div>
+  </section>
+
+  <section class="topic" id="string-methodes-index" data-tags="acceder caractere texte[i] index indice position crochets premier caractere dernier caractere length-1 commence a 0 indexoutofrange">
+    <h2>Accéder à un caractère : texte[i]</h2>
+    <p>Un string est comme un <strong>tableau de caractères</strong>. <code>texte[i]</code> donne le caractère à la position <code>i</code>, sous forme de <code>char</code>.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Position (index)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><th>Caractère</th><td>B</td><td>A</td><td>N</td><td>A</td><td>N</td><td>E</td></tr>
+    </table></div>
+<pre><code class="cs">
+string mot = "BANANE";
+char premier = mot[0];               // 'B'
+char troisieme = mot[2];             // 'N'
+char dernier = mot[mot.Length - 1];  // 'E'
+
+Console.WriteLine($"Premier : {premier}, troisième : {troisieme}, dernier : {dernier}");
+</code></pre>
+<pre class="console"><code>
+Premier : B, troisième : N, dernier : E
+</code></pre>
+    <div class="box exam">L'index commence à <strong>0</strong>. Le dernier caractère est à <code>Length - 1</code> (ici 5 pour 6 lettres). <code>mot[mot.Length]</code> → plantage <code>IndexOutOfRangeException</code> (« Index was outside the bounds of the array »).</div>
+    <div class="box warn">On peut <strong>lire</strong> <code>mot[0]</code>, mais pas le <strong>modifier</strong> : <code>mot[0] = 'X';</code> ne compile pas (voir <a href="#string-methodes-immuable">les string sont immuables</a>).</div>
+  </section>
+
+  <section class="topic" id="string-methodes-parcourir" data-tags="parcourir string boucle for foreach chaque lettre caractere par caractere compter lettres voyelles iterer">
+    <h2>Parcourir un string (for / foreach)</h2>
+    <p>Pour traiter <strong>chaque lettre</strong> d'un mot, on fait une boucle, exactement comme avec un tableau.</p>
+    <h3>Avec for (on connaît la position i)</h3>
+<pre><code class="cs">
+string mot = "SOLEIL";
+for (int i = 0; i < mot.Length; i++)
+{
+    Console.WriteLine($"Lettre {i} : {mot[i]}");
+}
+</code></pre>
+<pre class="console"><code>
+Lettre 0 : S
+Lettre 1 : O
+Lettre 2 : L
+Lettre 3 : E
+Lettre 4 : I
+Lettre 5 : L
+</code></pre>
+    <h3>Avec foreach (plus simple si on n'a pas besoin de la position)</h3>
+<pre><code class="cs">
+string mot = "BANANE";
+char lettreCherchee = 'A';
+int compteur = 0;
+
+foreach (char lettre in mot)
+{
+    if (lettre == lettreCherchee)
+    {
+        compteur++;
+    }
+}
+Console.WriteLine($"Il y a {compteur} fois la lettre {lettreCherchee} dans {mot}.");
+</code></pre>
+<pre class="console"><code>
+Il y a 2 fois la lettre A dans BANANE.
+</code></pre>
+    <div class="box tip">Utilise <code>for</code> quand tu as besoin de l'index (pour le pendu : savoir <em>où</em> est la lettre), <code>foreach</code> sinon.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-majuscules" data-tags="toupper tolower majuscules minuscules mettre en majuscule casse uppercase lowercase capitale">
+    <h2>Majuscules / minuscules : ToUpper, ToLower</h2>
+    <p><code>texte.ToUpper()</code> renvoie le texte en MAJUSCULES, <code>texte.ToLower()</code> en minuscules.</p>
+<pre><code class="cs">
+string prenom = "Arthur";
+Console.WriteLine(prenom.ToUpper());
+Console.WriteLine(prenom.ToLower());
+</code></pre>
+<pre class="console"><code>
+ARTHUR
+arthur
+</code></pre>
+    <p>Très utile pour le pendu : les mots sont en majuscules (<code>"BANANE"</code>) mais le joueur tape <code>a</code> en minuscule :</p>
+<pre><code class="cs">
+string motSecret = "BANANE";
+Console.Write("Proposez une lettre : ");
+string saisie = Console.ReadLine().ToUpper();   // "a" devient "A"
+
+if (motSecret.Contains(saisie))
+{
+    Console.WriteLine("Bonne réponse !");
+}
+</code></pre>
+    <div class="box warn"><code>prenom.ToUpper();</code> tout seul ne change <strong>pas</strong> <code>prenom</code> ! Il faut récupérer le résultat : <code>prenom = prenom.ToUpper();</code> (voir <a href="#string-methodes-immuable">immuables</a>).</div>
+    <p>Mettre seulement la première lettre en majuscule :</p>
+<pre><code class="cs">
+string nom = "arthur";
+string joli = nom.Substring(0, 1).ToUpper() + nom.Substring(1).ToLower();
+Console.WriteLine(joli);   // Arthur
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-trim" data-tags="trim trimstart trimend enlever espaces supprimer espaces debut fin nettoyer saisie espaces inutiles">
+    <h2>Enlever les espaces : Trim, TrimStart, TrimEnd</h2>
+    <ul>
+      <li><code>Trim()</code> enlève les espaces <strong>au début et à la fin</strong> (pas au milieu).</li>
+      <li><code>TrimStart()</code> seulement au début, <code>TrimEnd()</code> seulement à la fin.</li>
+    </ul>
+<pre><code class="cs">
+string saisie = "   Arthur Dupont   ";
+Console.WriteLine($"[{saisie}]");
+Console.WriteLine($"[{saisie.Trim()}]");
+Console.WriteLine($"[{saisie.TrimStart()}]");
+Console.WriteLine($"[{saisie.TrimEnd()}]");
+</code></pre>
+<pre class="console"><code>
+[   Arthur Dupont   ]
+[Arthur Dupont]
+[Arthur Dupont   ]
+[   Arthur Dupont]
+</code></pre>
+    <p>On peut aussi enlever d'autres caractères : <code>"...Fin!!!".Trim('.', '!')</code> donne <code>Fin</code>.</p>
+    <div class="box tip">L'utilisateur tape souvent un espace sans le voir. <code>Console.ReadLine().Trim()</code> évite que <code>"oui "</code> soit différent de <code>"oui"</code>.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-contains" data-tags="contains contient startswith endswith commence par finit par termine par chercher mot dans texte inclut verifier presence">
+    <h2>Chercher : Contains, StartsWith, EndsWith</h2>
+    <p>Ces méthodes répondent par <code>true</code> ou <code>false</code> :</p>
+    <ul>
+      <li><code>texte.Contains("...")</code> : le texte <strong>contient</strong>-il ce morceau (ou ce <code>char</code>) ?</li>
+      <li><code>texte.StartsWith("...")</code> : <strong>commence</strong>-t-il par… ?</li>
+      <li><code>texte.EndsWith("...")</code> : <strong>finit</strong>-il par… ?</li>
+    </ul>
+<pre><code class="cs">
+string phrase = "Bonjour tout le monde";
+string fichier = "rapport.pdf";
+string mot = "BANANE";
+
+Console.WriteLine(phrase.Contains("tout"));     // True
+Console.WriteLine(phrase.Contains("salut"));    // False
+Console.WriteLine(mot.Contains('N'));           // True (avec un char)
+Console.WriteLine(phrase.StartsWith("Bon"));    // True
+Console.WriteLine(fichier.EndsWith(".pdf"));    // True
+</code></pre>
+    <div class="box warn">Ces méthodes font la différence entre majuscules et minuscules : <code>"Bonjour".Contains("bon")</code> → <code>False</code>. Solution : <code>"Bonjour".ToLower().Contains("bon")</code> → <code>True</code>.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-indexof" data-tags="indexof lastindexof position trouver ou est chercher index -1 introuvable absent premiere occurrence derniere occurrence">
+    <h2>Trouver la position : IndexOf, LastIndexOf</h2>
+    <p><code>texte.IndexOf(...)</code> renvoie la <strong>position</strong> (l'index) de la <strong>première</strong> fois où on trouve le caractère ou le morceau. <code>LastIndexOf</code> renvoie la <strong>dernière</strong>. Si on ne trouve rien : <strong><code>-1</code></strong>.</p>
+<pre><code class="cs">
+string mot = "BANANE";
+Console.WriteLine(mot.IndexOf('A'));       // 1  (première fois)
+Console.WriteLine(mot.LastIndexOf('A'));   // 3  (dernière fois)
+Console.WriteLine(mot.IndexOf("NA"));      // 2
+Console.WriteLine(mot.IndexOf('Z'));       // -1 (pas trouvé)
+</code></pre>
+<pre class="console"><code>
+1
+3
+2
+-1
+</code></pre>
+<pre><code class="cs">
+string email = "arthur@exemple.ch";
+int positionArobase = email.IndexOf('@');
+if (positionArobase == -1)
+{
+    Console.WriteLine("Adresse invalide : pas de @");
+}
+else
+{
+    Console.WriteLine($"Le @ est à la position {positionArobase}");
+}
+</code></pre>
+    <div class="box exam">Retiens : <strong>-1 = pas trouvé</strong>. On teste souvent <code>if (texte.IndexOf(x) == -1)</code> ou <code>!= -1</code>. Pour juste savoir si c'est présent, <code>Contains</code> est plus simple.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-substring" data-tags="substring sous-chaine extraire morceau couper partie de texte debut longueur argumentoutofrangeexception decouper prenom nom">
+    <h2>Extraire un morceau : Substring</h2>
+    <ul>
+      <li><code>texte.Substring(debut)</code> : tout le texte <strong>à partir</strong> de la position <code>debut</code>.</li>
+      <li><code>texte.Substring(debut, longueur)</code> : <code>longueur</code> caractères à partir de <code>debut</code>.</li>
+    </ul>
+<pre><code class="cs">
+string phrase = "Bonjour tout le monde";
+//               0123456789...
+
+Console.WriteLine(phrase.Substring(8));      // à partir de la position 8
+Console.WriteLine(phrase.Substring(0, 7));   // 7 caractères depuis le début
+Console.WriteLine(phrase.Substring(8, 4));   // 4 caractères depuis la position 8
+</code></pre>
+<pre class="console"><code>
+tout le monde
+Bonjour
+tout
+</code></pre>
+    <h3>Avec IndexOf : séparer prénom et nom</h3>
+<pre><code class="cs">
+string complet = "Arthur Dupont";
+int espace = complet.IndexOf(' ');               // 6
+string prenom = complet.Substring(0, espace);    // "Arthur"
+string nom = complet.Substring(espace + 1);      // "Dupont"
+Console.WriteLine($"Prénom : {prenom} / Nom : {nom}");
+</code></pre>
+<pre class="console"><code>
+Prénom : Arthur / Nom : Dupont
+</code></pre>
+    <div class="box warn">Le 2e nombre est une <strong>longueur</strong>, pas une position de fin ! Et si on dépasse la fin du texte, le programme plante :</div>
+<pre class="bad"><code class="cs">
+string mot = "Bonjour";
+string morceau = mot.Substring(3, 10);   // 3 + 10 = 13 > 7 caractères → plantage
+</code></pre>
+<pre class="console"><code>
+Unhandled exception. System.ArgumentOutOfRangeException: Index and length must refer to a location within the string. (Parameter 'length')
+</code></pre>
+    <div class="box tip">Règle : il faut toujours <code>debut + longueur &lt;= texte.Length</code>. En cas de doute, vérifie avec un <code>if</code> avant.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-replace" data-tags="replace remplacer changer mot supprimer caractere enlever espaces remplacer lettre">
+    <h2>Remplacer : Replace</h2>
+    <p><code>texte.Replace(ancien, nouveau)</code> renvoie un nouveau texte où <strong>toutes</strong> les apparitions de <code>ancien</code> sont remplacées.</p>
+<pre><code class="cs">
+string phrase = "J'aime les chats. Les chats sont mignons.";
+Console.WriteLine(phrase.Replace("chats", "chiens"));
+Console.WriteLine("Bonjour".Replace('o', '0'));
+Console.WriteLine("1 000 000".Replace(" ", ""));   // remplacer par "" = supprimer
+Console.WriteLine("3,5".Replace(',', '.'));
+</code></pre>
+<pre class="console"><code>
+J'aime les chiens. Les chiens sont mignons.
+B0nj0ur
+1000000
+3.5
+</code></pre>
+    <div class="box info">On remplace un <code>string</code> par un <code>string</code> (<code>"o"</code>, <code>"0"</code>) ou un <code>char</code> par un <code>char</code> (<code>'o'</code>, <code>'0'</code>), mais on ne mélange pas les deux dans le même appel.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-split" data-tags="split decouper separer couper en morceaux tableau de string espace virgule calculatrice 24 + 36 removeemptyentries parser decomposer">
+    <h2>Découper : Split</h2>
+    <p><code>texte.Split(' ')</code> coupe le texte à chaque espace et renvoie un <strong>tableau de string</strong> (<code>string[]</code>) avec les morceaux.</p>
+<pre><code class="cs">
+string calcul = "24 + 36";
+string[] morceaux = calcul.Split(' ');
+
+Console.WriteLine(morceaux.Length);   // 3 morceaux
+Console.WriteLine(morceaux[0]);       // "24"
+Console.WriteLine(morceaux[1]);       // "+"
+Console.WriteLine(morceaux[2]);       // "36"
+</code></pre>
+<pre class="console"><code>
+3
+24
++
+36
+</code></pre>
+    <h3>Une mini-calculatrice avec Split</h3>
+    <p>Dans ta calculatrice, tu cherchais les espaces à la main avec des boucles et <code>Substring</code>. Avec <code>Split</code>, c'est beaucoup plus court :</p>
+<pre><code class="cs">
+Console.Write("Calcul (ex : 24 + 36) : ");
+string calcul = Console.ReadLine();
+string[] morceaux = calcul.Split(' ');
+
+if (morceaux.Length == 3
+    && double.TryParse(morceaux[0], out double nb1)
+    && double.TryParse(morceaux[2], out double nb2))
+{
+    string operateur = morceaux[1];
+    if (operateur == "+")
+    {
+        Console.WriteLine($"{nb1} + {nb2} = {nb1 + nb2}");
+    }
+    else if (operateur == "*")
+    {
+        Console.WriteLine($"{nb1} * {nb2} = {nb1 * nb2}");
+    }
+    else
+    {
+        Console.WriteLine($"Opérateur '{operateur}' non reconnu !");
+    }
+}
+else
+{
+    Console.WriteLine("Format attendu : nombre espace opérateur espace nombre");
+}
+</code></pre>
+<pre class="console"><code>
+Calcul (ex : 24 + 36) : 24 + 36
+24 + 36 = 60
+</code></pre>
+    <h3>Autres séparateurs, et les espaces en trop</h3>
+<pre><code class="cs">
+string fruits = "pomme,poire,kiwi";
+string[] liste = fruits.Split(',');
+foreach (string fruit in liste)
+{
+    Console.WriteLine(fruit);
+}
+
+// "24   +  36" avec plusieurs espaces → morceaux vides
+string[] avecVides = "24   +  36".Split(' ');
+string[] sansVides = "24   +  36".Split(' ', StringSplitOptions.RemoveEmptyEntries);
+Console.WriteLine($"{avecVides.Length} morceaux / {sansVides.Length} morceaux");
+</code></pre>
+<pre class="console"><code>
+pomme
+poire
+kiwi
+6 morceaux / 3 morceaux
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-join" data-tags="string.join joindre assembler tableau en texte afficher tableau separateur virgule coller elements">
+    <h2>Assembler : string.Join</h2>
+    <p><code>string.Join(separateur, tableau)</code> fait l'inverse de <code>Split</code> : il colle tous les éléments d'un tableau (ou d'une liste) en un seul texte, avec le séparateur entre chaque.</p>
+<pre><code class="cs">
+int[] monTableauDEntier = { 4, 8, 15, 16, 23 };
+string[] mots = { "pierre", "feuille", "ciseaux" };
+char[] lettres = { 'B', '_', 'N', '_', 'N', '_' };
+
+Console.WriteLine(string.Join(", ", monTableauDEntier));
+Console.WriteLine(string.Join(" / ", mots));
+Console.WriteLine(string.Join(" ", lettres));
+</code></pre>
+<pre class="console"><code>
+4, 8, 15, 16, 23
+pierre / feuille / ciseaux
+B _ N _ N _
+</code></pre>
+    <div class="box tip">C'est le moyen le plus rapide d'afficher un tableau (le prof l'utilise dans ses exercices). <code>Console.WriteLine(monTableau);</code> tout seul affiche juste <code>System.Int32[]</code>, pas le contenu !</div>
+  </section>
+
+  <section class="topic" id="string-methodes-insert-remove" data-tags="insert remove inserer supprimer ajouter texte au milieu enlever caracteres position">
+    <h2>Insérer / supprimer : Insert, Remove</h2>
+    <ul>
+      <li><code>texte.Insert(position, "morceau")</code> : insère un morceau à la position donnée.</li>
+      <li><code>texte.Remove(position)</code> : supprime tout <strong>à partir</strong> de la position.</li>
+      <li><code>texte.Remove(position, nombre)</code> : supprime <code>nombre</code> caractères à partir de la position.</li>
+    </ul>
+<pre><code class="cs">
+string phrase = "Bonjour monde";
+Console.WriteLine(phrase.Insert(8, "tout le "));
+
+string longue = "Bonjour tout le monde";
+Console.WriteLine(longue.Remove(7));
+Console.WriteLine(longue.Remove(8, 8));
+
+string mot = "chats";
+Console.WriteLine(mot.Remove(mot.Length - 1));   // enlever la dernière lettre
+</code></pre>
+<pre class="console"><code>
+Bonjour tout le monde
+Bonjour
+Bonjour monde
+chat
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-pad" data-tags="padleft padright remplir completer espaces zeros devant largeur fixe aligner colonnes 007 points de suite">
+    <h2>Compléter à une largeur : PadLeft, PadRight</h2>
+    <ul>
+      <li><code>texte.PadRight(10)</code> : ajoute des espaces <strong>à droite</strong> jusqu'à 10 caractères (texte aligné à gauche).</li>
+      <li><code>texte.PadLeft(10)</code> : ajoute des espaces <strong>à gauche</strong> (texte aligné à droite).</li>
+      <li>On peut choisir le caractère de remplissage : <code>PadLeft(5, '0')</code>, <code>PadRight(20, '.')</code>.</li>
+    </ul>
+<pre><code class="cs">
+Console.WriteLine("[" + "Pomme".PadRight(10) + "]");
+Console.WriteLine("[" + "Pomme".PadLeft(10) + "]");
+Console.WriteLine("42".PadLeft(5, '0'));
+Console.WriteLine("Chapitre 1".PadRight(20, '.') + " page 3");
+Console.WriteLine("Chapitre 12".PadRight(20, '.') + " page 47");
+</code></pre>
+<pre class="console"><code>
+[Pomme     ]
+[     Pomme]
+00042
+Chapitre 1.......... page 3
+Chapitre 12......... page 47
+</code></pre>
+    <p>Voir aussi <a href="#console-colonnes">aligner des colonnes</a> pour faire un beau tableau.</p>
+    <div class="box info"><code>PadLeft</code> / <code>PadRight</code> ne s'appliquent qu'à un <strong>string</strong>. Pour un nombre : <code>prix.ToString("F2").PadLeft(8)</code>, ou plus simple <code>$"{prix,8:F2}"</code>.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-isnullorempty" data-tags="isnullorempty isnullorwhitespace vide null saisie vide verifier texte vide rien tape espaces seulement validation">
+    <h2>Tester si c'est vide : IsNullOrEmpty, IsNullOrWhiteSpace</h2>
+    <ul>
+      <li><code>string.IsNullOrEmpty(texte)</code> : <code>true</code> si le texte est <code>null</code> ou <code>""</code>.</li>
+      <li><code>string.IsNullOrWhiteSpace(texte)</code> : <code>true</code> si <code>null</code>, <code>""</code> <strong>ou seulement des espaces</strong> <code>"   "</code>.</li>
+    </ul>
+    <p>On écrit <code>string.</code> devant, et le texte entre les parenthèses.</p>
+<pre><code class="cs">
+Console.WriteLine(string.IsNullOrEmpty(""));          // True
+Console.WriteLine(string.IsNullOrEmpty("   "));       // False (des espaces, ce n'est pas vide)
+Console.WriteLine(string.IsNullOrWhiteSpace("   "));  // True
+Console.WriteLine(string.IsNullOrWhiteSpace("Léa"));  // False
+</code></pre>
+    <h3>Redemander tant que c'est vide</h3>
+<pre><code class="cs">
+string prenom;
+do
+{
+    Console.Write("Ton prénom : ");
+    prenom = Console.ReadLine();
+} while (string.IsNullOrWhiteSpace(prenom));
+
+Console.WriteLine($"Merci {prenom} !");
+</code></pre>
+<pre class="console"><code>
+Ton prénom :
+Ton prénom :
+Ton prénom : Léa
+Merci Léa !
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-immuable" data-tags="immuable immutable ne change pas toupper ne marche pas reassigner reaffecter modifier string texte[0] = lecture seule piege">
+    <h2>Les string sont immuables (il faut réassigner)</h2>
+    <p>Un string ne peut <strong>jamais être modifié</strong>. Les méthodes comme <code>ToUpper</code>, <code>Trim</code>, <code>Replace</code>… <strong>renvoient un nouveau string</strong>, et l'ancien reste identique.</p>
+<pre class="bad"><code class="cs">
+string prenom = "arthur";
+prenom.ToUpper();            // le résultat est perdu !
+Console.WriteLine(prenom);   // affiche toujours "arthur"
+</code></pre>
+<pre class="good"><code class="cs">
+string prenom = "arthur";
+prenom = prenom.ToUpper();   // on range le résultat dans la variable
+Console.WriteLine(prenom);   // affiche "ARTHUR"
+</code></pre>
+    <p>Pour la même raison, on ne peut pas changer une seule lettre avec les crochets :</p>
+<pre class="bad"><code class="cs">
+string mot = "chat";
+mot[0] = 'C';   // ERREUR de compilation : texte[i] est en lecture seule
+</code></pre>
+    <p>Solutions : reconstruire le string (<code>"C" + mot.Substring(1)</code>) ou passer par un tableau de <code>char</code> (voir <a href="#string-methodes-chararray">ToCharArray</a>).</p>
+    <div class="box exam">Piège très fréquent : écrire <code>reponse.ToLower();</code> seul sur sa ligne et croire que <code>reponse</code> a changé. Toujours <code>reponse = reponse.ToLower();</code> ou utiliser directement le résultat : <code>if (reponse.ToLower() == "oui")</code>.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-inverser" data-tags="inverser string retourner mot a l'envers reverse palindrome boucle a l'envers array.reverse">
+    <h2>Inverser un string</h2>
+    <p>On parcourt le mot <strong>de la fin vers le début</strong> et on ajoute chaque lettre au résultat :</p>
+<pre><code class="cs">
+string mot = "Bonjour";
+string inverse = "";
+
+for (int i = mot.Length - 1; i >= 0; i--)
+{
+    inverse = inverse + mot[i];
+}
+Console.WriteLine(inverse);
+</code></pre>
+<pre class="console"><code>
+ruojnoB
+</code></pre>
+    <h3>Autre façon : avec un tableau de char</h3>
+<pre><code class="cs">
+string mot = "Bonjour";
+char[] lettres = mot.ToCharArray();
+Array.Reverse(lettres);
+string inverse = new string(lettres);
+Console.WriteLine(inverse);   // ruojnoB
+</code></pre>
+    <h3>Application : est-ce un palindrome ?</h3>
+<pre><code class="cs">
+string mot = "kayak";
+string inverse = "";
+for (int i = mot.Length - 1; i >= 0; i--)
+{
+    inverse = inverse + mot[i];
+}
+
+if (mot == inverse)
+{
+    Console.WriteLine($"{mot} est un palindrome !");
+}
+</code></pre>
+<pre class="console"><code>
+kayak est un palindrome !
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-construire" data-tags="construire string boucle pendu tirets _ _ _ masquer mot lettres trouvees affichage mot cache += concatener dans une boucle">
+    <h2>Construire un string dans une boucle (le pendu)</h2>
+    <p>Méthode : on part d'un string vide <code>""</code> et on <strong>ajoute</strong> un morceau à chaque tour de boucle. Exemple du pendu : afficher le mot avec des <code>_</code> pour les lettres pas encore trouvées.</p>
+<pre><code class="cs">
+string motSecret = "BANANE";
+string lettresTrouvees = "AN";   // les lettres déjà devinées par le joueur
+string affichage = "";
+
+for (int i = 0; i < motSecret.Length; i++)
+{
+    if (lettresTrouvees.Contains(motSecret[i]))
+    {
+        affichage = affichage + motSecret[i] + " ";   // lettre trouvée : on la montre
+    }
+    else
+    {
+        affichage = affichage + "_ ";                 // pas trouvée : un tiret bas
+    }
+}
+
+Console.WriteLine("Mot : " + affichage);
+</code></pre>
+<pre class="console"><code>
+Mot : _ A N A N _
+</code></pre>
+    <h3>Version avec un tableau de char</h3>
+    <p>Autre façon : un <code>char[]</code> rempli de <code>'_'</code>, où on dévoile les lettres trouvées, puis <code>string.Join(" ", ...)</code> pour l'afficher avec des espaces.</p>
+<pre><code class="cs">
+string motSecret = "BANANE";
+char[] decouvert = new char[motSecret.Length];
+for (int i = 0; i < decouvert.Length; i++)
+{
+    decouvert[i] = '_';
+}
+
+char lettre = 'A';   // le joueur propose A
+for (int i = 0; i < motSecret.Length; i++)
+{
+    if (motSecret[i] == lettre)
+    {
+        decouvert[i] = lettre;   // on dévoile toutes les positions
+    }
+}
+
+Console.WriteLine("Mot : " + string.Join(" ", decouvert));
+
+// Le joueur a gagné quand il n'y a plus de '_'
+bool gagne = !new string(decouvert).Contains('_');
+Console.WriteLine($"Gagné : {gagne}");
+</code></pre>
+<pre class="console"><code>
+Mot : _ A _ A _ _
+Gagné : False
+</code></pre>
+    <div class="box exam">Le pendu est l'exercice récent du prof : savoir construire cet affichage (string vide + boucle + <code>Contains</code> ou <code>char[]</code> + <code>string.Join</code>) est très utile pour le test.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-char" data-tags="char caractere 'a' vs &quot;a&quot; apostrophe guillemets un seul caractere type char difference char string code ascii (int)">
+    <h2>Le type char : 'a' n'est pas "a"</h2>
+    <p>Un <code>char</code> contient <strong>un seul caractère</strong>. Il s'écrit entre <strong>apostrophes</strong> <code>' '</code>. Un <code>string</code> s'écrit entre <strong>guillemets</strong> <code>" "</code>.</p>
+<pre><code class="cs">
+char lettre = 'A';        // un char : apostrophes, 1 seul caractère
+string texte = "A";       // un string : guillemets (même avec 1 seul caractère)
+char espace = ' ';
+char chiffre = '7';       // le CARACTÈRE 7, pas le nombre 7
+</code></pre>
+<pre class="bad"><code class="cs">
+char c1 = "A";     // ERREUR : "A" est un string
+char c2 = 'AB';    // ERREUR : un char = un seul caractère
+string s = 'A';    // ERREUR : 'A' est un char
+</code></pre>
+    <h3>Comparer et convertir</h3>
+<pre><code class="cs">
+string mot = "BANANE";
+char lettre = 'A';
+
+if (mot[1] == 'A')                 // mot[i] est un char → on compare avec 'A'
+{
+    Console.WriteLine("La 2e lettre est un A");
+}
+
+string enTexte = lettre.ToString();   // char → string
+string aussi = "" + lettre;           // autre façon
+Console.WriteLine(enTexte + aussi);
+</code></pre>
+<pre class="console"><code>
+La 2e lettre est un A
+AA
+</code></pre>
+    <div class="box warn"><code>mot[1] == "A"</code> ne compile pas (on compare un <code>char</code> avec un <code>string</code>). Écris <code>mot[1] == 'A'</code>.</div>
+    <div class="box info">Un char est en fait un <strong>numéro</strong> (code du caractère). <code>(int)'A'</code> vaut <code>65</code>. D'où un piège : <code>'a' + 'b'</code> donne <code>195</code> (une addition de nombres), pas <code>"ab"</code>. Pour coller deux char : <code>"" + 'a' + 'b'</code>.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-char-methodes" data-tags="char.isdigit char.isletter char.isupper char.islower char.toupper char.tolower char.iswhitespace isletterordigit chiffre lettre majuscule verifier caractere">
+    <h2>Les méthodes de char : IsDigit, IsLetter, ToUpper…</h2>
+    <p>Pour tester ou transformer un caractère, on écrit <code>char.</code> + la méthode, avec le caractère entre parenthèses.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Méthode</th><th>Question / action</th><th>Exemple</th></tr>
+      <tr><td><code>char.IsDigit(c)</code></td><td>est-ce un chiffre 0-9 ?</td><td><code>char.IsDigit('7')</code> → True</td></tr>
+      <tr><td><code>char.IsLetter(c)</code></td><td>est-ce une lettre ?</td><td><code>char.IsLetter('é')</code> → True</td></tr>
+      <tr><td><code>char.IsLetterOrDigit(c)</code></td><td>lettre ou chiffre ?</td><td><code>char.IsLetterOrDigit('!')</code> → False</td></tr>
+      <tr><td><code>char.IsUpper(c)</code> / <code>IsLower</code></td><td>majuscule ? / minuscule ?</td><td><code>char.IsUpper('B')</code> → True</td></tr>
+      <tr><td><code>char.IsWhiteSpace(c)</code></td><td>espace (ou tabulation) ?</td><td><code>char.IsWhiteSpace(' ')</code> → True</td></tr>
+      <tr><td><code>char.ToUpper(c)</code> / <code>ToLower</code></td><td>mettre en majuscule / minuscule</td><td><code>char.ToUpper('a')</code> → 'A'</td></tr>
+    </table></div>
+<pre><code class="cs">
+string motDePasse = "Secret42";
+int nbChiffres = 0;
+int nbMajuscules = 0;
+
+foreach (char c in motDePasse)
+{
+    if (char.IsDigit(c))
+    {
+        nbChiffres++;
+    }
+    if (char.IsUpper(c))
+    {
+        nbMajuscules++;
+    }
+}
+Console.WriteLine($"{nbChiffres} chiffre(s), {nbMajuscules} majuscule(s)");
+</code></pre>
+<pre class="console"><code>
+2 chiffre(s), 1 majuscule(s)
+</code></pre>
+    <div class="box tip">Pour le pendu : <code>char.IsLetter(lettre)</code> vérifie que le joueur a bien tapé une lettre, et <code>char.ToUpper(lettre)</code> la met en majuscule comme les mots du tableau.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-string-vers-char" data-tags="convertir string en char texte[0] saisie[0] lire un caractere demander une lettre char.tryparse string vide plantage indexoutofrangeexception getcharfromuser">
+    <h2>Convertir un string en char (et le piège du vide)</h2>
+    <p><code>Console.ReadLine()</code> renvoie un string. Pour obtenir <strong>un char</strong>, on prend le premier caractère : <code>saisie[0]</code>. C'est ce que fait ta fonction <code>GetCharFromUser</code> de la calculatrice.</p>
+<pre><code class="cs">
+Console.Write("Voulez-vous recommencer ? (y/n) : ");
+string saisie = Console.ReadLine();
+char reponse = saisie[0];   // premier caractère
+</code></pre>
+    <div class="box warn">Si l'utilisateur appuie directement sur <kbd>Entrée</kbd>, <code>saisie</code> vaut <code>""</code> : il n'y a <strong>pas</strong> de caractère 0 → plantage <code>IndexOutOfRangeException</code>. Il faut vérifier la longueur avant !</div>
+    <h3>Version sûre : demander une lettre</h3>
+<pre><code class="cs">
+char DemanderLettre(string question)
+{
+    string saisie;
+    do
+    {
+        Console.Write(question);
+        saisie = Console.ReadLine();
+    } while (saisie == null || saisie.Length != 1 || !char.IsLetter(saisie[0]));
+
+    return char.ToUpper(saisie[0]);
+}
+
+char lettre = DemanderLettre("Proposez une lettre : ");
+Console.WriteLine($"Vous avez proposé {lettre}");
+</code></pre>
+<pre class="console"><code>
+Proposez une lettre :
+Proposez une lettre : ab
+Proposez une lettre : 3
+Proposez une lettre : e
+Vous avez proposé E
+</code></pre>
+    <h3>Avec char.TryParse</h3>
+    <p>Comme <code>int.TryParse</code>, <code>char.TryParse</code> réussit seulement si le texte contient <strong>exactement 1 caractère</strong> :</p>
+<pre><code class="cs">
+char choix;
+Console.Write("Votre choix (y/n) : ");
+while (!char.TryParse(Console.ReadLine(), out choix))
+{
+    Console.Write("Un seul caractère svp : ");
+}
+Console.WriteLine($"Choix : {choix}");
+</code></pre>
+  </section>
+
+  <section class="topic" id="string-methodes-chararray" data-tags="tochararray new string(tableau) tableau de char char[] convertir string en tableau modifier une lettre reconstruire string">
+    <h2>ToCharArray et new string(tableau)</h2>
+    <ul>
+      <li><code>texte.ToCharArray()</code> : transforme le string en <strong>tableau de char</strong> (<code>char[]</code>). Un tableau, lui, <strong>peut être modifié</strong>.</li>
+      <li><code>new string(tableauDeChar)</code> : fait l'inverse, reconstruit un string à partir du tableau.</li>
+    </ul>
+<pre><code class="cs">
+string mot = "chat";
+char[] lettres = mot.ToCharArray();   // { 'c', 'h', 'a', 't' }
+
+lettres[0] = 'C';                     // ici on PEUT modifier
+lettres[3] = 'T';
+
+string nouveau = new string(lettres);
+Console.WriteLine(nouveau);
+</code></pre>
+<pre class="console"><code>
+ChaT
+</code></pre>
+    <div class="box tip">C'est la technique pour « modifier une lettre » d'un string, puisque <code>mot[0] = 'C';</code> est interdit (voir <a href="#string-methodes-immuable">immuables</a>).</div>
+  </section>
+
+  <section class="topic" id="string-methodes-new-string" data-tags="new string('=', 40) repeter caractere ligne de separation dessiner ligne tirets egal etoiles repeat">
+    <h2>Répéter un caractère : new string('=', 40)</h2>
+    <p><code>new string(caractere, nombre)</code> crée un texte où le caractère est répété <code>nombre</code> fois. Idéal pour dessiner des lignes de séparation.</p>
+<pre><code class="cs">
+Console.WriteLine(new string('=', 30));
+Console.WriteLine("        MON PROGRAMME");
+Console.WriteLine(new string('=', 30));
+
+string etoiles = new string('*', 5);
+Console.WriteLine(etoiles);
+</code></pre>
+<pre class="console"><code>
+==============================
+        MON PROGRAMME
+==============================
+*****
+</code></pre>
+    <h3>Un petit triangle</h3>
+<pre><code class="cs">
+for (int i = 1; i <= 4; i++)
+{
+    Console.WriteLine(new string('*', i));
+}
+</code></pre>
+<pre class="console"><code>
+*
+**
+***
+****
+</code></pre>
+    <div class="box warn">Le premier paramètre est un <strong>char</strong> (apostrophes) : <code>new string('=', 30)</code>. Avec des guillemets <code>new string("=", 30)</code>, ça ne compile pas.</div>
+  </section>
+
+  <section class="topic" id="string-methodes-recap" data-tags="recapitulatif resume liste methodes string aide-memoire antiseche cheat sheet tableau toutes les methodes">
+    <h2>Aide-mémoire des méthodes</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Écriture</th><th>Ce que ça fait</th><th>Exemple → résultat</th></tr>
+      <tr><td><code>s.Length</code></td><td>nombre de caractères</td><td><code>"chat".Length</code> → 4</td></tr>
+      <tr><td><code>s[i]</code></td><td>caractère à la position i (char)</td><td><code>"chat"[0]</code> → 'c'</td></tr>
+      <tr><td><code>s.ToUpper()</code> / <code>ToLower()</code></td><td>majuscules / minuscules</td><td><code>"chat".ToUpper()</code> → "CHAT"</td></tr>
+      <tr><td><code>s.Trim()</code></td><td>enlève les espaces autour</td><td><code>" a ".Trim()</code> → "a"</td></tr>
+      <tr><td><code>s.Contains(x)</code></td><td>contient x ? (bool)</td><td><code>"chat".Contains("ha")</code> → True</td></tr>
+      <tr><td><code>s.StartsWith(x)</code> / <code>EndsWith(x)</code></td><td>commence / finit par x ?</td><td><code>"chat".EndsWith("t")</code> → True</td></tr>
+      <tr><td><code>s.IndexOf(x)</code></td><td>position de x, -1 si absent</td><td><code>"chat".IndexOf('a')</code> → 2</td></tr>
+      <tr><td><code>s.Substring(d, n)</code></td><td>n caractères depuis d</td><td><code>"chaton".Substring(0, 4)</code> → "chat"</td></tr>
+      <tr><td><code>s.Replace(a, b)</code></td><td>remplace a par b</td><td><code>"chat".Replace("c", "k")</code> → "khat"</td></tr>
+      <tr><td><code>s.Split(' ')</code></td><td>découpe en tableau</td><td><code>"a b".Split(' ')</code> → {"a", "b"}</td></tr>
+      <tr><td><code>string.Join(", ", t)</code></td><td>colle un tableau</td><td>{1, 2} → "1, 2"</td></tr>
+      <tr><td><code>s.Insert(i, x)</code> / <code>Remove(i, n)</code></td><td>insère / supprime</td><td><code>"chat".Remove(3)</code> → "cha"</td></tr>
+      <tr><td><code>s.PadLeft(n)</code> / <code>PadRight(n)</code></td><td>complète à n caractères</td><td><code>"7".PadLeft(3, '0')</code> → "007"</td></tr>
+      <tr><td><code>string.IsNullOrWhiteSpace(s)</code></td><td>vide ou que des espaces ?</td><td><code>"  "</code> → True</td></tr>
+      <tr><td><code>s.ToCharArray()</code></td><td>string → char[]</td><td><code>"ab"</code> → {'a', 'b'}</td></tr>
+      <tr><td><code>new string(t)</code></td><td>char[] → string</td><td>{'a', 'b'} → "ab"</td></tr>
+      <tr><td><code>new string(c, n)</code></td><td>répète c n fois</td><td><code>new string('-', 3)</code> → "---"</td></tr>
+    </table></div>
+    <div class="box exam">Toutes les méthodes qui « transforment » renvoient un <strong>nouveau</strong> string : pense à <strong>récupérer le résultat</strong> (<code>s = s.Trim();</code>).</div>
+  </section>
+
+  <section class="topic" id="string-methodes-exercices" data-tags="exercices methodes string char entrainement solution corrige voyelles palindrome pendu split">
+    <h2>Mini-exercices : méthodes des string et des char</h2>
+    <h3>Exercice 1 – Compter les voyelles</h3>
+    <p>Demande un mot et affiche combien il contient de voyelles (a, e, i, o, u, y), majuscules comprises.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.Write("Un mot : ");
+string mot = Console.ReadLine().ToLower();
+string voyelles = "aeiouy";
+int compteur = 0;
+
+foreach (char c in mot)
+{
+    if (voyelles.Contains(c))
+    {
+        compteur++;
+    }
+}
+Console.WriteLine($"{mot} contient {compteur} voyelle(s).");
+</code></pre>
+<pre class="console"><code>
+Un mot : Ordinateur
+ordinateur contient 5 voyelle(s).
+</code></pre>
+    </details>
+    <h3>Exercice 2 – Initiales</h3>
+    <p>Demande le prénom et le nom (ex. <code>arthur dupont</code>) dans une seule saisie, et affiche les initiales en majuscules : <code>A.D.</code></p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.Write("Prénom et nom : ");
+string[] parties = Console.ReadLine().Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+if (parties.Length >= 2)
+{
+    char initialePrenom = char.ToUpper(parties[0][0]);
+    char initialeNom = char.ToUpper(parties[1][0]);
+    Console.WriteLine($"{initialePrenom}.{initialeNom}.");
+}
+else
+{
+    Console.WriteLine("Il faut un prénom ET un nom.");
+}
+</code></pre>
+<pre class="console"><code>
+Prénom et nom : arthur dupont
+A.D.
+</code></pre>
+    </details>
+    <h3>Exercice 3 – Un tour de pendu</h3>
+    <p>Avec <code>string motSecret = "CHOCOLAT";</code> et <code>string lettresProposees = "";</code> : demande une lettre, ajoute-la à <code>lettresProposees</code> (en majuscule), dis si elle est dans le mot, puis affiche le mot avec des <code>_</code> pour les lettres non trouvées.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string motSecret = "CHOCOLAT";
+string lettresProposees = "";
+
+Console.Write("Proposez une lettre : ");
+string saisie = Console.ReadLine().Trim().ToUpper();
+
+if (saisie.Length == 1)
+{
+    char lettre = saisie[0];
+    lettresProposees = lettresProposees + lettre;
+
+    if (motSecret.Contains(lettre))
+    {
+        Console.WriteLine("Bonne réponse !");
+    }
+    else
+    {
+        Console.WriteLine("Mauvaise réponse !");
+    }
+}
+
+string affichage = "";
+foreach (char c in motSecret)
+{
+    if (lettresProposees.Contains(c))
+    {
+        affichage += c + " ";
+    }
+    else
+    {
+        affichage += "_ ";
+    }
+}
+Console.WriteLine("Mot : " + affichage);
+</code></pre>
+<pre class="console"><code>
+Proposez une lettre : o
+Bonne réponse !
+Mot : _ _ O _ O _ _ _
+</code></pre>
+    <div class="box warn">Ici <code>affichage += c + " ";</code> marche parce que <code>c + " "</code> est un char + un string = un string. Mais <code>c + ' '</code> (deux char) donnerait un <strong>nombre</strong> !</div>
+    </details>
+    <h3>Exercice 4 – Mot de passe valide</h3>
+    <p>Redemande un mot de passe tant qu'il n'a pas au moins 8 caractères, au moins un chiffre et au moins une majuscule. Indique ce qui manque.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+bool valide = false;
+while (!valide)
+{
+    Console.Write("Mot de passe : ");
+    string mdp = Console.ReadLine();
+
+    bool aUnChiffre = false;
+    bool aUneMajuscule = false;
+    foreach (char c in mdp)
+    {
+        if (char.IsDigit(c))
+        {
+            aUnChiffre = true;
+        }
+        if (char.IsUpper(c))
+        {
+            aUneMajuscule = true;
+        }
+    }
+
+    if (mdp.Length < 8)
+    {
+        Console.WriteLine("Au moins 8 caractères !");
+    }
+    else if (!aUnChiffre)
+    {
+        Console.WriteLine("Il manque un chiffre !");
+    }
+    else if (!aUneMajuscule)
+    {
+        Console.WriteLine("Il manque une majuscule !");
+    }
+    else
+    {
+        valide = true;
+        Console.WriteLine("Mot de passe accepté.");
+    }
+}
+</code></pre>
+    </details>
+  </section>
+</article>

@@ -1,0 +1,2061 @@
+<!-- =====================================================================
+     LES BASES : structure, variables, opérateurs, conversions
+     ===================================================================== -->
+
+<!-- ===================== STRUCTURE D'UN PROGRAMME ===================== -->
+<article class="chapter" id="structure" data-group="Les bases" data-title="Structure d'un programme C#" data-icon="🧱">
+  <p class="lead">Avant d'écrire la moindre ligne, il faut comprendre comment un programme C# est construit : un fichier <code>Program.cs</code>, des instructions qui se terminent par <code>;</code>, des blocs entre accolades <code>{ }</code>, et un ordinateur qui lit tout de haut en bas.</p>
+
+  <section class="topic" id="structure-programme" data-tags="programme définition code source compilateur ordinateur instructions algorithme c'est quoi un programme exe executable">
+    <h2>C'est quoi un programme ?</h2>
+    <p>Un <strong>programme</strong>, c'est une <strong>liste d'instructions</strong> que l'ordinateur exécute <strong>dans l'ordre</strong>, une après l'autre. Comme une recette de cuisine : « casser les œufs », puis « ajouter la farine », puis « mélanger ».</p>
+    <p>On écrit ces instructions dans un langage que l'humain peut lire : le <strong>C#</strong> (prononcé « C sharp »). Le texte qu'on écrit s'appelle le <strong>code source</strong>.</p>
+    <p>L'ordinateur, lui, ne comprend pas le C# directement. Un outil appelé <strong>compilateur</strong> traduit le code source en un programme exécutable. Si le code contient une faute de « grammaire », le compilateur refuse de le traduire : c'est une <strong>erreur de compilation</strong>.</p>
+<pre><code class="cs">
+// Un tout petit programme : 3 instructions exécutées dans l'ordre
+Console.WriteLine("Bonjour !");
+Console.WriteLine("Je m'appelle Grobert.");
+Console.WriteLine("Au revoir !");
+</code></pre>
+<pre class="console"><code>
+Bonjour !
+Je m'appelle Grobert.
+Au revoir !
+</code></pre>
+    <div class="box info">Au module M319, on fait des <strong>applications console</strong> : une fenêtre noire où le programme affiche du texte et où l'utilisateur tape au clavier. Pas de boutons, pas de fenêtres graphiques.</div>
+  </section>
+
+  <section class="topic" id="structure-creer-projet" data-tags="visual studio nouveau projet créer projet application console console app new project fichier solution sln csproj .net 8 framework">
+    <h2>Créer un projet Console dans Visual Studio</h2>
+    <p>Au test, tu commenceras par créer un projet vide. Voici les étapes dans <strong>Visual Studio</strong> :</p>
+    <ol>
+      <li>Menu <strong>Fichier &gt; Nouveau &gt; Projet…</strong> (ou « Créer un projet » sur l'écran d'accueil).</li>
+      <li>Choisis le modèle <strong>Application console</strong> avec l'étiquette <strong>C#</strong> (attention : pas « Visual Basic », pas « .NET Framework »).</li>
+      <li>Donne un <strong>nom de projet</strong> clair (ex. <code>TestM319</code>) et choisis l'<strong>emplacement</strong> (le dossier où il sera enregistré).</li>
+      <li>Choisis le <strong>framework</strong> (ex. <strong>.NET 8</strong>).</li>
+      <li><strong>Laisse décochée</strong> la case « Ne pas utiliser d'instructions de niveau supérieur ».</li>
+      <li>Clique sur <strong>Créer</strong>.</li>
+    </ol>
+    <p>Visual Studio crée un dossier avec plusieurs fichiers : la <strong>solution</strong> (<code>.sln</code>), le <strong>projet</strong> (<code>.csproj</code>) et surtout <code>Program.cs</code>, le fichier où tu écris ton code.</p>
+    <div class="box warn">Si tu coches « Ne pas utiliser d'instructions de niveau supérieur », Visual Studio génère l'ancienne forme avec <code>namespace</code>, <code>class Program</code> et <code>static void Main</code>. Ça marche aussi, mais ce n'est pas le style vu en cours. Laisse la case décochée.</div>
+    <div class="box tip">Retiens bien <strong>où</strong> tu enregistres ton projet (ex. sur le Bureau ou dans <code>Documents</code>), pour pouvoir le rendre à la fin du test.</div>
+  </section>
+
+  <section class="topic" id="structure-program-cs" data-tags="program.cs fichier principal point d'entrée main entry point using implicites usings">
+    <h2>Le fichier Program.cs</h2>
+    <p><code>Program.cs</code> est le fichier principal : c'est là que le programme <strong>démarre</strong>. Quand tu crées le projet, il contient seulement ceci :</p>
+<pre><code class="cs">
+// See https://aka.ms/new-console-template for more information
+Console.WriteLine("Hello, World!");
+</code></pre>
+    <p>La première ligne est un <strong>commentaire</strong> (ignoré par l'ordinateur). La deuxième affiche un texte. Tu peux effacer les deux et écrire ton propre code.</p>
+    <div class="box info">Pas besoin d'écrire <code>using System;</code> en haut : les projets .NET modernes ajoutent automatiquement les <code>using</code> les plus courants (<em>usings implicites</em>). <code>Console</code>, <code>Math</code>, <code>Random</code>, <code>List</code>, <code>Thread</code> sont donc disponibles directement. Si tu ajoutes quand même un <code>using</code>, il doit être tout en haut du fichier.</div>
+    <div class="box info">Dans certains vieux exercices (comme le fichier du prof), tu verras <code>namespace</code>, <code>class Program</code> et <code>static void Main(string[] args)</code>. C'est l'ancienne façon d'écrire exactement la même chose. Le contenu de <code>Main</code> correspond à ce qu'on écrit directement dans <code>Program.cs</code>.</div>
+  </section>
+
+  <section class="topic" id="structure-hello-world" data-tags="hello world premier programme bonjour le monde afficher console.writeline first program">
+    <h2>Le premier programme : Hello World</h2>
+    <p>Le tout premier programme qu'on écrit dans n'importe quel langage affiche « Hello World » (« Bonjour le monde »). C'est une façon de vérifier que tout fonctionne.</p>
+<pre><code class="cs">
+Console.WriteLine("Hello, World!");
+</code></pre>
+<pre class="console"><code>
+Hello, World!
+</code></pre>
+    <p>Décortiquons cette ligne :</p>
+    <ul>
+      <li><code>Console</code> : la fenêtre noire (la console).</li>
+      <li><code>.WriteLine</code> : « écris une ligne », c'est-à-dire affiche le texte puis passe à la ligne.</li>
+      <li><code>( … )</code> : entre les parenthèses, on met ce qu'on veut afficher.</li>
+      <li><code>"Hello, World!"</code> : le texte, toujours entre <strong>guillemets doubles</strong>.</li>
+      <li><code>;</code> : le point-virgule termine l'instruction.</li>
+    </ul>
+    <p>Tous les détails sur l'affichage et la lecture du clavier (<code>Console.Write</code>, <code>Console.ReadLine</code>, couleurs, <code>\n</code>…) sont dans le chapitre <a href="#console">Console</a>.</p>
+  </section>
+
+  <section class="topic" id="structure-top-level" data-tags="instructions de niveau supérieur top-level statements haut en bas ordre d'exécution séquence séquentiel ordre des lignes">
+    <h2>Instructions de niveau supérieur : le code s'exécute de haut en bas</h2>
+    <p>Dans un <code>Program.cs</code> moderne, on écrit le code <strong>directement</strong> dans le fichier, sans <code>class</code> ni <code>Main</code>. C'est ce qu'on appelle les <strong>instructions de niveau supérieur</strong> (en anglais <em>top-level statements</em>).</p>
+    <p>Règle d'or : l'ordinateur lit le fichier <strong>de haut en bas</strong>, une instruction après l'autre. C'est la <strong>séquence</strong>, le premier « formant algorithmique ».</p>
+<pre><code class="cs">
+Console.WriteLine("1. Je me lève");
+Console.WriteLine("2. Je prends le petit-déjeuner");
+Console.WriteLine("3. Je prends le TPG");
+</code></pre>
+<pre class="console"><code>
+1. Je me lève
+2. Je prends le petit-déjeuner
+3. Je prends le TPG
+</code></pre>
+    <p>Conséquence importante : on ne peut pas utiliser une variable <strong>avant</strong> la ligne où elle est créée.</p>
+<pre class="bad"><code class="cs">
+Console.WriteLine(age);  // ERREUR : age n'existe pas encore ici
+int age = 16;
+</code></pre>
+<pre class="good"><code class="cs">
+int age = 16;            // d'abord on crée la variable
+Console.WriteLine(age);  // ensuite on l'utilise
+</code></pre>
+    <div class="box info">Exception : les <strong>fonctions locales</strong> (comme <code>int GetNumberFromUser(string question) { … }</code>) peuvent être écrites n'importe où dans le fichier, même après l'endroit où on les appelle. Le code à l'intérieur d'une fonction ne s'exécute que quand on l'appelle.</div>
+  </section>
+
+  <section class="topic" id="structure-instruction-point-virgule" data-tags="instruction point-virgule point virgule ; semicolon fin de ligne CS1002 ; attendu oubli">
+    <h2>Une instruction se termine par un point-virgule</h2>
+    <p>Une <strong>instruction</strong>, c'est un ordre donné à l'ordinateur : créer une variable, afficher un texte, faire un calcul… En C#, chaque instruction se termine par un <strong>point-virgule</strong> <code>;</code>. C'est comme le point à la fin d'une phrase.</p>
+<pre><code class="cs">
+int score = 0;                  // instruction 1
+score = score + 10;             // instruction 2
+Console.WriteLine(score);       // instruction 3
+</code></pre>
+    <p>Si tu oublies le point-virgule, le compilateur affiche l'erreur <strong>CS1002 : ; attendu</strong>.</p>
+<pre class="bad"><code class="cs">
+int score = 0       // ; oublié → erreur CS1002
+Console.WriteLine(score);
+</code></pre>
+    <div class="box warn">On ne met <strong>pas</strong> de point-virgule après une ligne qui ouvre un bloc : <code>if (…)</code>, <code>while (…)</code>, <code>for (…)</code>, ou l'en-tête d'une fonction. <code>if (age &gt; 18);</code> avec un <code>;</code> termine le <code>if</code> tout de suite et le bloc en dessous s'exécute <strong>toujours</strong> !</div>
+<pre class="bad"><code class="cs">
+int age = 12;
+if (age > 18);              // ce ; vide le if !
+{
+    Console.WriteLine("Majeur");   // s'affiche quand même
+}
+</code></pre>
+    <div class="box tip">On peut écrire une instruction sur plusieurs lignes : c'est le <code>;</code> qui marque la fin, pas le retour à la ligne.</div>
+  </section>
+
+  <section class="topic" id="structure-blocs-accolades" data-tags="bloc accolades { } accolade ouvrante fermante braces curly CS1513 } attendue regrouper">
+    <h2>Les blocs et les accolades { }</h2>
+    <p>Les <strong>accolades</strong> <code>{</code> et <code>}</code> servent à <strong>regrouper plusieurs instructions</strong> en un seul <strong>bloc</strong>. On les utilise après un <code>if</code>, un <code>else</code>, une boucle ou une fonction.</p>
+<pre><code class="cs">
+int note = 5;
+
+if (note >= 4)
+{                                       // début du bloc
+    Console.WriteLine("Bravo !");
+    Console.WriteLine("Tu as réussi.");
+}                                       // fin du bloc
+</code></pre>
+<pre class="console"><code>
+Bravo !
+Tu as réussi.
+</code></pre>
+    <ul>
+      <li>Chaque <code>{</code> doit avoir son <code>}</code> correspondant. Sinon : erreur <strong>CS1513 : } attendue</strong>.</li>
+      <li>Visual Studio affiche une petite ligne verticale qui relie l'accolade ouvrante et la fermante : utilise-la pour vérifier.</li>
+      <li>Si tu cliques à côté d'une accolade, Visual Studio surligne sa partenaire.</li>
+    </ul>
+    <div class="box warn">Sans accolades, un <code>if</code> ou une boucle ne contrôle que <strong>la première instruction</strong> qui suit. Mets <strong>toujours</strong> les accolades, même pour une seule ligne : c'est une bonne pratique demandée au test.</div>
+<pre class="bad"><code class="cs">
+int note = 3;
+if (note >= 4)
+    Console.WriteLine("Bravo !");
+    Console.WriteLine("Tu as réussi.");   // PAS dans le if : s'affiche toujours !
+</code></pre>
+    <div class="box info">Une variable créée à l'intérieur d'un bloc n'existe que dans ce bloc. Voir <a href="#variables-portee">Portée d'une variable</a>.</div>
+  </section>
+
+  <section class="topic" id="structure-indentation" data-tags="indentation indenter tabulation espaces alignement mise en forme ctrl+k ctrl+d formater le document bonnes pratiques lisibilité">
+    <h2>L'indentation (décaler le code)</h2>
+    <p><strong>Indenter</strong>, c'est décaler vers la droite le code qui se trouve à l'intérieur d'un bloc <code>{ }</code> (en général de 4 espaces ou une tabulation). L'ordinateur s'en moque, mais pour l'humain c'est indispensable : on voit tout de suite ce qui est « dans » le <code>if</code> ou « dans » la boucle.</p>
+<pre class="bad"><code class="cs">
+for (int i = 0; i < 3; i++)
+{
+if (i % 2 == 0)
+{
+Console.WriteLine($"{i} est pair");
+}
+}
+</code></pre>
+<pre class="good"><code class="cs">
+for (int i = 0; i < 3; i++)
+{
+    if (i % 2 == 0)
+    {
+        Console.WriteLine($"{i} est pair");
+    }
+}
+</code></pre>
+    <div class="box tip">Dans Visual Studio, <kbd>Ctrl</kbd>+<kbd>K</kbd> puis <kbd>Ctrl</kbd>+<kbd>D</kbd> (« Mettre en forme le document ») ré-indente tout le fichier automatiquement. Fais-le avant de rendre ton test !</div>
+    <div class="box exam">Le prof note le <strong>respect des bonnes pratiques</strong> : un code bien indenté avec des noms de variables explicites fait partie des critères de réussite.</div>
+  </section>
+
+  <section class="topic" id="structure-commentaires" data-tags="commentaire commentaires // /* */ comment commenter décommenter ctrl+k ctrl+c ctrl+k ctrl+u expliquer le code">
+    <h2>Les commentaires // et /* */</h2>
+    <p>Un <strong>commentaire</strong> est un texte que l'ordinateur <strong>ignore</strong>. Il sert à expliquer le code aux humains (toi dans 2 semaines, ou le prof qui corrige).</p>
+    <h3>Commentaire sur une ligne : //</h3>
+    <p>Tout ce qui suit <code>//</code> jusqu'à la fin de la ligne est ignoré.</p>
+<pre><code class="cs">
+// Calcul du prix TTC
+double prix = 100;          // prix hors taxe en CHF
+double prixTTC = prix * 1.081;
+</code></pre>
+    <h3>Commentaire sur plusieurs lignes : /* … */</h3>
+    <p>Tout ce qui est entre <code>/*</code> et <code>*/</code> est ignoré, même sur plusieurs lignes.</p>
+<pre><code class="cs">
+/*
+   Exercice : jeu du Shifumi
+   Auteur : Arthur
+   Le joueur affronte l'ordinateur.
+*/
+Console.WriteLine("Pierre, feuille, ciseaux");
+</code></pre>
+    <div class="box tip">Pour « désactiver » un morceau de code sans l'effacer, commente-le. Raccourcis Visual Studio : sélectionne les lignes puis <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd> pour commenter et <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd> pour décommenter. C'est ce que tu fais dans ton <code>Program.cs</code> pour garder tes anciens exercices.</div>
+    <div class="box exam">Au test, mets quelques commentaires courts pour découper ton programme (<code>// Fonctions</code>, <code>// Variables</code>, <code>// Affichage</code>…), comme dans les corrigés du prof. Pas besoin d'en mettre sur chaque ligne.</div>
+  </section>
+
+  <section class="topic" id="structure-casse" data-tags="majuscules minuscules casse sensible à la casse case sensitive console Console writeline WriteLine CS0103 CS0117">
+    <h2>C# fait la différence entre majuscules et minuscules</h2>
+    <p>C# est <strong>sensible à la casse</strong> : <code>Console</code> et <code>console</code> sont deux noms <strong>différents</strong>. Il faut écrire chaque mot exactement comme il est défini.</p>
+<pre class="bad"><code class="cs">
+console.WriteLine("Salut");   // CS0103 : Le nom 'console' n'existe pas dans le contexte actuel
+Console.Writeline("Salut");   // CS0117 : 'Console' ne contient pas de définition pour 'Writeline'
+</code></pre>
+<pre class="good"><code class="cs">
+Console.WriteLine("Salut");
+</code></pre>
+    <p>C'est pareil pour tes variables : <code>age</code>, <code>Age</code> et <code>AGE</code> sont trois variables différentes.</p>
+    <div class="box tip">Utilise l'<strong>auto-complétion</strong> (IntelliSense) : tape <code>Con</code> puis <kbd>Tab</kbd> ou <kbd>Entrée</kbd>, Visual Studio écrit le nom correct avec les bonnes majuscules. Raccourci pratique : tape <code>cw</code> puis <kbd>Tab</kbd> <kbd>Tab</kbd> pour obtenir <code>Console.WriteLine();</code>.</div>
+  </section>
+
+  <section class="topic" id="structure-lancer" data-tags="lancer exécuter démarrer run f5 ctrl+f5 débogage debug sans débogage play bouton vert compiler build générer">
+    <h2>Lancer le programme : F5 et Ctrl+F5</h2>
+    <p>Pour tester ton programme, il faut le <strong>compiler</strong> (le traduire) puis l'<strong>exécuter</strong>. Visual Studio fait les deux d'un coup :</p>
+    <table>
+      <tr><th>Touche</th><th>Nom dans le menu</th><th>Ce que ça fait</th></tr>
+      <tr><td><kbd>F5</kbd> (ou le bouton ▶ vert)</td><td>Démarrer le débogage</td><td>Lance le programme avec le <strong>débogueur</strong> : il s'arrête sur les points d'arrêt et montre l'endroit d'un crash.</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>F5</kbd></td><td>Exécuter sans débogage</td><td>Lance le programme normalement, un peu plus vite. La console reste ouverte à la fin (« Appuyez sur une touche pour fermer… »).</td></tr>
+      <tr><td><kbd>Maj</kbd>+<kbd>F5</kbd></td><td>Arrêter le débogage</td><td>Arrête le programme en cours (utile si tu es coincé dans une boucle infinie).</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>B</kbd></td><td>Générer la solution</td><td>Compile seulement, sans lancer. Pratique pour vérifier qu'il n'y a pas d'erreurs.</td></tr>
+    </table>
+    <div class="box tip">Lance ton programme <strong>souvent</strong> pendant le test (toutes les 5-10 lignes). Si une erreur apparaît, tu sais qu'elle vient des dernières lignes écrites. Écrire 100 lignes sans tester, c'est risquer 20 erreurs d'un coup.</div>
+    <div class="box info">Une boucle infinie ? La console continue d'afficher sans fin ou attend. Ferme la fenêtre de la console ou appuie sur <kbd>Maj</kbd>+<kbd>F5</kbd> dans Visual Studio.</div>
+  </section>
+
+  <section class="topic" id="structure-erreurs-compilation" data-tags="erreur de compilation souligné rouge vague rouge liste d'erreurs error list CS0103 CS1002 CS0029 CS0165 CS1513 compile error ne compile pas avertissement warning vert">
+    <h2>Les erreurs de compilation (soulignés rouges)</h2>
+    <p>Une <strong>erreur de compilation</strong>, c'est une faute de « grammaire » dans le code : le compilateur ne comprend pas et <strong>refuse de lancer</strong> le programme. Visual Studio les montre de deux façons :</p>
+    <ul>
+      <li>Une <strong>vague rouge</strong> sous le code fautif. Passe la souris dessus pour lire le message.</li>
+      <li>La fenêtre <strong>Liste d'erreurs</strong> (menu <strong>Affichage &gt; Liste d'erreurs</strong>) avec le code de l'erreur (ex. <code>CS1002</code>), le message et le numéro de ligne. Double-clique sur une erreur pour aller à la ligne.</li>
+    </ul>
+    <h3>Les erreurs les plus fréquentes</h3>
+    <table>
+      <tr><th>Code</th><th>Message</th><th>Cause probable</th></tr>
+      <tr><td>CS1002</td><td>; attendu</td><td>Point-virgule oublié en fin de ligne.</td></tr>
+      <tr><td>CS1513</td><td>} attendue</td><td>Une accolade fermante manque.</td></tr>
+      <tr><td>CS0103</td><td>Le nom 'x' n'existe pas dans le contexte actuel</td><td>Faute de frappe, mauvaise majuscule, ou variable utilisée en dehors de son bloc.</td></tr>
+      <tr><td>CS0029</td><td>Impossible de convertir implicitement le type 'string' en 'int'</td><td>Tu mets du texte dans une variable <code>int</code> (souvent <code>Console.ReadLine()</code> sans <code>TryParse</code>).</td></tr>
+      <tr><td>CS0266</td><td>Impossible de convertir implicitement le type 'double' en 'int'…</td><td>Tu mets un nombre à virgule dans un <code>int</code> : il faut un cast <code>(int)</code>.</td></tr>
+      <tr><td>CS0165</td><td>Utilisation d'une variable locale non assignée 'x'</td><td>La variable a été déclarée mais n'a jamais reçu de valeur.</td></tr>
+      <tr><td>CS0128</td><td>Une variable … nommée 'x' est déjà définie dans cette portée</td><td>Tu as écrit deux fois <code>int x = …</code>. La 2<sup>e</sup> fois, écris juste <code>x = …</code>.</td></tr>
+      <tr><td>CS0019</td><td>Impossible d'appliquer l'opérateur '||' aux opérandes de type 'bool' et 'int'</td><td>Condition mal écrite, ex. <code>choix == 1 || 2</code>.</td></tr>
+    </table>
+    <div class="box tip">Corrige toujours la <strong>première</strong> erreur de la liste d'abord : une seule faute (un <code>;</code> ou une <code>}</code> oubliés) peut provoquer plein d'erreurs en cascade qui disparaissent d'un coup.</div>
+    <div class="box info">Les vagues <strong>vertes</strong> sont des <strong>avertissements</strong> (warnings), pas des erreurs : le programme se lance quand même. Exemple courant : <code>string saisie = Console.ReadLine();</code> donne l'avertissement CS8600 (« possible valeur null »). Tu peux l'ignorer au test.</div>
+  </section>
+
+  <section class="topic" id="structure-erreurs-execution" data-tags="erreur à l'exécution exception crash plantage runtime error bug FormatException DivideByZeroException IndexOutOfRangeException différence compilation exécution logique">
+    <h2>Erreur de compilation ou erreur à l'exécution ?</h2>
+    <p>Il existe trois sortes de problèmes :</p>
+    <table>
+      <tr><th>Type</th><th>Quand ?</th><th>Exemple</th></tr>
+      <tr><td><strong>Erreur de compilation</strong></td><td>Avant de lancer. Le programme ne démarre <strong>pas</strong>.</td><td><code>;</code> oublié, <code>int x = "abc";</code></td></tr>
+      <tr><td><strong>Erreur à l'exécution</strong> (exception, « crash »)</td><td>Pendant que le programme tourne. Il <strong>s'arrête brutalement</strong>.</td><td><code>int.Parse("abc")</code>, division d'un <code>int</code> par zéro, case de tableau qui n'existe pas.</td></tr>
+      <tr><td><strong>Erreur de logique</strong> (bug)</td><td>Le programme tourne mais donne un <strong>mauvais résultat</strong>.</td><td><code>compteur =+ 1;</code> au lieu de <code>+= 1</code>, moyenne avec division entière.</td></tr>
+    </table>
+<pre><code class="cs">
+// Ce code COMPILE (pas d'erreur rouge)…
+Console.WriteLine("Ton âge ?");
+int age = int.Parse(Console.ReadLine());   // … mais si on tape "seize" → CRASH
+Console.WriteLine($"Tu as {age} ans");
+</code></pre>
+<pre class="console"><code>
+Ton âge ?
+seize
+Unhandled exception. System.FormatException: The input string 'seize' was not in a correct format.
+</code></pre>
+    <p>Avec <kbd>F5</kbd>, Visual Studio s'arrête sur la ligne qui a planté et affiche une fenêtre avec le nom de l'exception (ici <code>FormatException</code> = « format incorrect »). Les messages sont souvent en anglais.</p>
+    <div class="box exam">Un programme qui <strong>crash</strong> quand l'utilisateur tape une lettre au lieu d'un nombre, c'est un point perdu au test. La solution : <code>int.TryParse</code> dans une boucle <code>while</code>. Voir <a href="#conversions-tryparse-while">Redemander tant que la saisie est fausse</a>.</div>
+  </section>
+
+  <section class="topic" id="structure-squelette" data-tags="squelette modèle structure type plan d'un programme organisation ordre fonctions variables programme principal template test examen">
+    <h2>Squelette type d'un programme pour le test</h2>
+    <p>Pour garder un code clair, organise ton <code>Program.cs</code> toujours de la même façon, comme dans les corrigés du prof :</p>
+<pre><code class="cs">
+// =============================================
+// Jeu du Shifumi - Test M319
+// =============================================
+
+// ---------- Fonctions ----------
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur : ce n'est pas un nombre. Réessaie :");
+    }
+    return nombre;
+}
+
+// ---------- Variables ----------
+string[] listeChoix = ["pierre", "feuille", "ciseaux"];
+int choixUser;
+int choixCPU;
+
+// ---------- Programme principal ----------
+Console.WriteLine("Pierre, feuille, ciseaux");
+choixUser = DemanderEntier("Ton choix (0, 1 ou 2) ?");
+choixCPU = Random.Shared.Next(0, 3);
+
+// ---------- Affichage ----------
+Console.WriteLine($"Tu as choisi : {listeChoix[choixUser]}");
+Console.WriteLine($"L'ordinateur a choisi : {listeChoix[choixCPU]}");
+</code></pre>
+    <div class="box tip">Les fonctions peuvent être placées en haut (comme ici) ou tout en bas du fichier : les deux fonctionnent. Choisis une façon et garde-la.</div>
+  </section>
+
+  <section class="topic" id="structure-exercices" data-tags="exercices mini-exercices pratique entraînement solution corrigé structure">
+    <h2>Mini-exercices : structure</h2>
+    <h3>Exercice 1 : trouver les erreurs</h3>
+    <p>Ce code contient 4 erreurs de compilation. Trouve-les.</p>
+<pre class="bad"><code class="cs">
+console.WriteLine("Bienvenue")
+int nombre = 5;
+if (nombre > 3)
+{
+    Console.WriteLine("Grand nombre");
+Console.Writeline(nombre);
+</code></pre>
+    <details><summary>Voir la solution</summary>
+      <ol>
+        <li><code>console</code> → <code>Console</code> (majuscule).</li>
+        <li><code>;</code> manquant après <code>("Bienvenue")</code>.</li>
+        <li>L'accolade <code>}</code> du <code>if</code> manque.</li>
+        <li><code>Writeline</code> → <code>WriteLine</code> (L majuscule).</li>
+      </ol>
+<pre class="good"><code class="cs">
+Console.WriteLine("Bienvenue");
+int nombre = 5;
+if (nombre > 3)
+{
+    Console.WriteLine("Grand nombre");
+}
+Console.WriteLine(nombre);
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : ma carte de visite</h3>
+    <p>Écris un programme qui affiche sur 3 lignes ton prénom, ton école et ton module, avec un commentaire en haut qui dit à quoi sert le programme.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+// Affiche une petite carte de visite
+Console.WriteLine("Prénom : Arthur");
+Console.WriteLine("École : CFPT Genève");
+Console.WriteLine("Module : M319");
+</code></pre>
+<pre class="console"><code>
+Prénom : Arthur
+École : CFPT Genève
+Module : M319
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : compilation ou exécution ?</h3>
+    <p>Pour chaque ligne, dis si c'est une erreur de compilation, une erreur à l'exécution ou pas d'erreur.</p>
+    <ol>
+      <li><code>int a = "12";</code></li>
+      <li><code>int b = int.Parse("12");</code></li>
+      <li><code>int c = int.Parse("douze");</code></li>
+      <li><code>Console.WriteLine("Salut")</code></li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+      <ol>
+        <li>Erreur de <strong>compilation</strong> (CS0029) : on ne met pas du texte dans un <code>int</code>.</li>
+        <li><strong>Pas d'erreur</strong> : <code>b</code> vaut 12.</li>
+        <li>Erreur à l'<strong>exécution</strong> : ça compile, mais crash <code>FormatException</code> au lancement.</li>
+        <li>Erreur de <strong>compilation</strong> (CS1002) : point-virgule manquant.</li>
+      </ol>
+    </details>
+  </section>
+</article>
+
+
+<!-- ===================== VARIABLES ET TYPES ===================== -->
+<article class="chapter" id="variables" data-group="Les bases" data-title="Variables et types" data-icon="📦">
+  <p class="lead">Une variable, c'est une boîte qui garde une valeur en mémoire pour l'utiliser plus tard. Chaque boîte a un <strong>nom</strong>, un <strong>type</strong> (ce qu'on peut y ranger) et une <strong>valeur</strong>.</p>
+
+  <section class="topic" id="variables-cest-quoi" data-tags="variable définition boîte mémoire nom type valeur c'est quoi une variable stocker garder">
+    <h2>C'est quoi une variable ?</h2>
+    <p>Imagine une <strong>boîte</strong> avec une étiquette collée dessus :</p>
+    <ul>
+      <li>L'<strong>étiquette</strong>, c'est le <strong>nom</strong> de la variable (ex. <code>age</code>).</li>
+      <li>La <strong>forme de la boîte</strong>, c'est le <strong>type</strong> : une boîte pour nombres entiers (<code>int</code>) ne peut pas contenir du texte.</li>
+      <li>Ce qu'il y a <strong>dedans</strong>, c'est la <strong>valeur</strong> (ex. <code>16</code>). Elle peut changer pendant le programme (d'où le nom « variable »).</li>
+    </ul>
+<pre><code class="cs">
+int age = 16;
+// type : int   |   nom : age   |   valeur : 16
+
+Console.WriteLine(age);   // on lit ce qu'il y a dans la boîte
+age = 17;                 // on remplace le contenu
+Console.WriteLine(age);
+</code></pre>
+<pre class="console"><code>
+16
+17
+</code></pre>
+    <div class="box info">On utilise des variables pour <strong>retenir</strong> une information : ce que l'utilisateur a tapé, un score, un nombre d'essais, le résultat d'un calcul…</div>
+  </section>
+
+  <section class="topic" id="variables-declarer" data-tags="déclarer déclaration assigner assignation affectation initialiser initialisation créer une variable = signe égal declare assign">
+    <h2>Déclarer et assigner une variable</h2>
+    <h3>1. Déclaration : créer la boîte</h3>
+    <p>On écrit le <strong>type</strong> puis le <strong>nom</strong>, puis <code>;</code>. La boîte existe, mais elle est vide.</p>
+<pre><code class="cs">
+int nombreEssais;
+string prenom;
+</code></pre>
+    <h3>2. Assignation : mettre une valeur dedans</h3>
+    <p>On écrit le nom, le signe <code>=</code>, puis la valeur. Le <code>=</code> veut dire « <strong>reçoit</strong> » (pas « est égal à » comme en maths).</p>
+<pre><code class="cs">
+nombreEssais = 0;
+prenom = "Arthur";
+</code></pre>
+    <h3>3. Les deux en même temps (le plus courant)</h3>
+<pre><code class="cs">
+int nombreEssais = 0;
+string prenom = "Arthur";
+double prix = 2.80;
+</code></pre>
+    <div class="box info">Le <code>=</code> se lit de <strong>droite à gauche</strong> : on calcule ce qui est à droite, puis on le range dans la variable de gauche. <code>total = prix * 2;</code> → « total reçoit prix fois 2 ».</div>
+    <div class="box warn">On n'écrit le type (<code>int</code>, <code>string</code>…) <strong>qu'une seule fois</strong>, à la création. Ensuite on utilise juste le nom. Réécrire <code>int age = 17;</code> une 2<sup>e</sup> fois donne l'erreur CS0128 (« déjà définie »).</div>
+  </section>
+
+  <section class="topic" id="variables-plusieurs" data-tags="plusieurs variables une ligne virgule déclarer plusieurs int a = 0, b = 1 multiple declaration">
+    <h2>Déclarer plusieurs variables sur une ligne</h2>
+    <p>Si plusieurs variables ont le <strong>même type</strong>, on peut les déclarer sur une seule ligne en les séparant par des <strong>virgules</strong>.</p>
+<pre><code class="cs">
+int a = 0, b = 1;
+int pierre = 0, feuille = 1, ciseaux = 2;   // vu dans le corrigé Shifumi
+double v1, v2, v3;                          // trois double non assignés
+</code></pre>
+    <div class="box warn">Le type est écrit <strong>une seule fois</strong> au début. <code>int a = 0, int b = 1;</code> est faux. Et toutes les variables de la ligne ont le même type : pour un <code>int</code> et un <code>string</code>, il faut deux lignes.</div>
+    <div class="box tip">Une variable par ligne, c'est souvent plus lisible, surtout si tu ajoutes un commentaire à côté de chacune.</div>
+  </section>
+
+  <section class="topic" id="variables-types" data-tags="types de base types primitifs int double string char bool float decimal long tableau récapitulatif taille octets valeurs min max">
+    <h2>Les types de base (tableau récapitulatif)</h2>
+    <p>Le <strong>type</strong> dit quel genre de valeur la variable peut contenir. Les 5 types à connaître absolument :</p>
+    <table>
+      <tr><th>Type</th><th>Sert à stocker</th><th>Exemple</th><th>Taille</th><th>Valeurs possibles</th></tr>
+      <tr><td><code>int</code></td><td>un nombre <strong>entier</strong></td><td><code>int age = 16;</code></td><td>4 octets</td><td>de -2 147 483 648 à 2 147 483 647</td></tr>
+      <tr><td><code>double</code></td><td>un nombre <strong>à virgule</strong></td><td><code>double prix = 2.80;</code></td><td>8 octets</td><td>environ 15-16 chiffres significatifs</td></tr>
+      <tr><td><code>string</code></td><td>du <strong>texte</strong> (0, 1 ou plusieurs caractères)</td><td><code>string nom = "Grobert";</code></td><td>variable</td><td>n'importe quel texte entre <code>" "</code></td></tr>
+      <tr><td><code>char</code></td><td><strong>un seul</strong> caractère</td><td><code>char lettre = 'A';</code></td><td>2 octets</td><td>une lettre, un chiffre, un symbole entre <code>' '</code></td></tr>
+      <tr><td><code>bool</code></td><td><strong>vrai ou faux</strong></td><td><code>bool gagne = false;</code></td><td>1 octet</td><td><code>true</code> ou <code>false</code></td></tr>
+    </table>
+    <p>Et trois autres types que tu peux croiser :</p>
+    <table>
+      <tr><th>Type</th><th>Sert à stocker</th><th>Exemple</th><th>Taille</th></tr>
+      <tr><td><code>long</code></td><td>un très grand entier</td><td><code>long population = 8000000000;</code></td><td>8 octets (jusqu'à environ 9,2 × 10<sup>18</sup>)</td></tr>
+      <tr><td><code>float</code></td><td>un nombre à virgule moins précis</td><td><code>float taille = 1.75f;</code></td><td>4 octets (environ 7 chiffres)</td></tr>
+      <tr><td><code>decimal</code></td><td>de l'argent (très précis)</td><td><code>decimal solde = 19.99m;</code></td><td>16 octets (28-29 chiffres)</td></tr>
+    </table>
+    <div class="box tip">Au M319, utilise <code>int</code> pour compter (essais, scores, choix de menu, indices) et <code>double</code> pour tout ce qui peut avoir des décimales (prix, moyennes, distances). <code>float</code> et <code>decimal</code> ne sont pas nécessaires au test.</div>
+  </section>
+
+  <section class="topic" id="variables-int-double" data-tags="int double entier décimal nombre à virgule flottant integer floating point virgule affichage 3,5 nombres">
+    <h2>Les nombres : int et double</h2>
+    <h3>int : les nombres entiers</h3>
+    <p>Pas de virgule : <code>0</code>, <code>42</code>, <code>-7</code>. Parfait pour compter.</p>
+<pre><code class="cs">
+int nombreEssais = 0;
+int choixMenu = 2;
+int temperature = -5;
+</code></pre>
+    <h3>double : les nombres à virgule</h3>
+    <p>Pour les nombres qui peuvent avoir une partie décimale : prix, moyennes, distances…</p>
+<pre><code class="cs">
+double distance = 16.06;   // en km
+double rayon = 5.7;
+double moyenne = 4.5;
+double prix = 25;          // un entier dans un double, c'est permis : vaut 25.0
+
+Console.WriteLine(rayon);
+</code></pre>
+<pre class="console"><code>
+5,7
+</code></pre>
+    <div class="box warn">Dans le <strong>code</strong>, on écrit toujours un <strong>point</strong> : <code>5.7</code>. Mais sur un PC réglé en français suisse, la <strong>console affiche une virgule</strong> : <code>5,7</code>. C'est normal ! Et quand l'utilisateur tape un nombre au clavier, il doit souvent taper une virgule. Voir <a href="#conversions-virgule-point">Virgule ou point</a>.</div>
+    <div class="box info">Un <code>double</code> n'est pas toujours exact : <code>0.1 + 0.2</code> donne <code>0,30000000000000004</code>. Pour un affichage propre, arrondis : <code>Math.Round(total, 2)</code> ou <code>{total:F2}</code>.</div>
+  </section>
+
+  <section class="topic" id="variables-string-char" data-tags="string char texte caractère chaîne de caractères guillemets apostrophes simple double quote lettre CS1012 trop de caractères">
+    <h2>Le texte : string et char</h2>
+    <h3>string : une chaîne de caractères</h3>
+    <p>Du texte, entre <strong>guillemets doubles</strong> <code>" "</code>. Peut être vide (<code>""</code>), contenir un mot, une phrase, des chiffres…</p>
+<pre><code class="cs">
+string prenom = "Arthur";
+string message = "Bravo, tu as gagné !";
+string vide = "";
+string code = "1234";        // c'est du TEXTE, pas un nombre !
+</code></pre>
+    <h3>char : un seul caractère</h3>
+    <p>Exactement <strong>un</strong> caractère, entre <strong>apostrophes</strong> <code>' '</code>. Très utile pour le jeu du pendu (une lettre proposée).</p>
+<pre><code class="cs">
+char lettre = 'A';
+char tiret = '_';
+char chiffre = '7';          // le caractère 7, pas le nombre 7
+</code></pre>
+    <table>
+      <tr><th></th><th><code>string</code></th><th><code>char</code></th></tr>
+      <tr><td>Guillemets</td><td><code>"A"</code> (doubles)</td><td><code>'A'</code> (simples)</td></tr>
+      <tr><td>Longueur</td><td>0, 1 ou plusieurs caractères</td><td>exactement 1</td></tr>
+    </table>
+<pre class="bad"><code class="cs">
+char lettre = "A";      // CS0029 : impossible de convertir 'string' en 'char'
+char mot = 'AB';        // CS1012 : Trop de caractères dans le littéral de caractère
+string texte = 'Salut'; // erreur aussi : le texte va entre " "
+</code></pre>
+    <div class="box tip">On peut récupérer un <code>char</code> dans un <code>string</code> avec les crochets : <code>"BANANE"[0]</code> vaut <code>'B'</code>.</div>
+  </section>
+
+  <section class="topic" id="variables-bool" data-tags="bool booléen boolean true false vrai faux drapeau flag condition oui non">
+    <h2>Le type bool : vrai ou faux</h2>
+    <p>Un <code>bool</code> (booléen) ne peut valoir que <code>true</code> (vrai) ou <code>false</code> (faux). On s'en sert comme <strong>interrupteur</strong> ou « drapeau » : la partie est-elle finie ? le joueur a-t-il gagné ? veut-il rejouer ?</p>
+<pre><code class="cs">
+bool partieFinie = false;
+bool aGagne = true;
+bool estMajeur = 16 >= 18;    // le résultat d'une comparaison est un bool
+
+Console.WriteLine(estMajeur);
+</code></pre>
+<pre class="console"><code>
+False
+</code></pre>
+    <p>Exemple tiré de ton code (« Voulez-vous refaire un calcul ? ») :</p>
+<pre><code class="cs">
+bool restart = false;
+do
+{
+    Console.WriteLine("Calcul en cours...");
+    Console.WriteLine("Voulez-vous refaire un calcul ? (y/n)");
+    string reponse = Console.ReadLine();
+    restart = reponse == "y";    // true si la réponse est "y", sinon false
+} while (restart);
+</code></pre>
+    <div class="box warn"><code>true</code> et <code>false</code> s'écrivent en <strong>minuscules</strong> et <strong>sans guillemets</strong>. <code>"true"</code> est un <code>string</code>, pas un <code>bool</code>. Et C# n'accepte pas <code>1</code> ou <code>0</code> à la place : <code>bool ok = 1;</code> est une erreur.</div>
+    <div class="box info">La console affiche <code>True</code> / <code>False</code> avec une majuscule, mais dans le code on écrit <code>true</code> / <code>false</code>.</div>
+  </section>
+
+  <section class="topic" id="variables-litteraux" data-tags="littéral littéraux valeur écrite en dur 5 5.7 texte 'a' true suffixe f m point décimal virgule séparateur literal">
+    <h2>Les littéraux : écrire une valeur dans le code</h2>
+    <p>Un <strong>littéral</strong>, c'est une valeur écrite « en dur » dans le code. Sa forme dit à C# quel est son type :</p>
+    <table>
+      <tr><th>Littéral</th><th>Type</th><th>Remarque</th></tr>
+      <tr><td><code>5</code>, <code>-12</code>, <code>0</code></td><td><code>int</code></td><td>pas de point = entier</td></tr>
+      <tr><td><code>5.7</code>, <code>2.0</code>, <code>-0.5</code></td><td><code>double</code></td><td>avec un <strong>point</strong> = double</td></tr>
+      <tr><td><code>1.75f</code></td><td><code>float</code></td><td>suffixe <code>f</code></td></tr>
+      <tr><td><code>19.99m</code></td><td><code>decimal</code></td><td>suffixe <code>m</code></td></tr>
+      <tr><td><code>"texte"</code></td><td><code>string</code></td><td>guillemets doubles</td></tr>
+      <tr><td><code>'a'</code></td><td><code>char</code></td><td>apostrophes, un seul caractère</td></tr>
+      <tr><td><code>true</code>, <code>false</code></td><td><code>bool</code></td><td>minuscules, sans guillemets</td></tr>
+    </table>
+    <div class="box exam">Dans le code, le séparateur décimal est <strong>toujours le point</strong> : <code>5.7</code>. Écrire <code>5,7</code> ne marche pas (la virgule sépare deux valeurs). La TVA suisse s'écrit <code>8.1</code>.</div>
+<pre class="bad"><code class="cs">
+double tva = 8,1;     // ERREUR : la virgule n'est pas un séparateur décimal en C#
+</code></pre>
+<pre class="good"><code class="cs">
+double tva = 8.1;
+</code></pre>
+    <div class="box tip">Pour forcer un calcul décimal avec un nombre entier, ajoute <code>.0</code> : <code>2.0</code> au lieu de <code>2</code>. Voir <a href="#operateurs-division-entiere">Division entière</a>.</div>
+  </section>
+
+  <section class="topic" id="variables-const" data-tags="const constante valeur fixe ne change pas TVA PI immuable constant CS0131 majuscules">
+    <h2>Les constantes : const</h2>
+    <p>Une <strong>constante</strong> est une variable dont la valeur <strong>ne peut jamais changer</strong>. On ajoute le mot <code>const</code> devant le type, et on <strong>doit</strong> lui donner sa valeur tout de suite.</p>
+<pre><code class="cs">
+const double TVA = 8.1;          // taux de TVA suisse en %
+const int NOMBRE_ESSAIS_MAX = 6; // pour le jeu du pendu
+
+double prixHT = 100;
+double prixTTC = prixHT + prixHT * TVA / 100;
+Console.WriteLine($"Prix TTC : {prixTTC} CHF");
+</code></pre>
+<pre class="console"><code>
+Prix TTC : 108,1 CHF
+</code></pre>
+    <p>Si on essaie de la modifier, le compilateur refuse :</p>
+<pre class="bad"><code class="cs">
+const double TVA = 8.1;
+TVA = 7.7;   // CS0131 : La partie gauche d'une assignation doit être une variable…
+</code></pre>
+    <div class="box tip">Utilise une constante pour les valeurs fixes du programme (taux, nombre d'essais, taille de grille…). Si la valeur change un jour, tu la modifies à <strong>un seul endroit</strong>. On les écrit souvent en MAJUSCULES pour les repérer (la convention officielle C# est <code>TauxTva</code>, mais les deux se voient).</div>
+    <div class="box info">Pour π, pas besoin de constante : <code>Math.PI</code> existe déjà (3,141592653589793).</div>
+  </section>
+
+  <section class="topic" id="variables-var" data-tags="var type implicite inférence de type type automatique deviner le type implicit typing">
+    <h2>Le mot-clé var</h2>
+    <p>Avec <code>var</code>, C# <strong>devine le type</strong> tout seul à partir de la valeur à droite du <code>=</code>.</p>
+<pre><code class="cs">
+var age = 16;          // C# comprend : int
+var prix = 2.80;       // double
+var nom = "Grobert";   // string
+var fini = false;      // bool
+</code></pre>
+    <p>La variable a quand même un type fixe : <code>age</code> reste un <code>int</code> pour toujours. <code>var</code> n'est pas un type « fourre-tout ».</p>
+<pre class="bad"><code class="cs">
+var age = 16;
+age = "seize";   // ERREUR : age est un int
+var x;           // ERREUR : impossible de deviner le type sans valeur
+</code></pre>
+    <div class="box tip">Au M319, <strong>préfère écrire le type</strong> (<code>int</code>, <code>double</code>, <code>string</code>…). C'est plus lisible pour toi et pour le prof : on voit tout de suite ce que contient la variable. Le piège typique : <code>var total = 0;</code> crée un <code>int</code>, alors que tu voulais peut-être un <code>double</code>.</div>
+  </section>
+
+  <section class="topic" id="variables-non-assignee" data-tags="variable non assignée non initialisée valeur par défaut CS0165 utilisation d'une variable locale non assignée default 0 null tableau vide">
+    <h2>Variable non assignée et valeurs par défaut</h2>
+    <p>Une variable déclarée dans ton programme (variable « locale ») n'a <strong>pas</strong> de valeur automatique. Si tu essaies de la lire avant de lui donner une valeur, le compilateur refuse :</p>
+<pre class="bad"><code class="cs">
+int total;
+Console.WriteLine(total);   // CS0165 : Utilisation d'une variable locale non assignée 'total'
+</code></pre>
+<pre class="good"><code class="cs">
+int total = 0;              // on l'initialise
+Console.WriteLine(total);
+</code></pre>
+    <p>Piège fréquent : la variable n'est assignée que dans un <code>if</code>. Le compilateur se dit « et si on n'entre pas dans le <code>if</code> ? ».</p>
+<pre class="bad"><code class="cs">
+int note = 5;
+string message;
+if (note >= 4)
+{
+    message = "Réussi";
+}
+Console.WriteLine(message);   // CS0165 : et si note < 4 ?
+</code></pre>
+<pre class="good"><code class="cs">
+int note = 5;
+string message = "Échoué";    // valeur de départ
+if (note >= 4)
+{
+    message = "Réussi";
+}
+Console.WriteLine(message);
+</code></pre>
+    <h3>Les valeurs par défaut (dans les tableaux)</h3>
+    <p>Les cases d'un <strong>tableau</strong> créé avec <code>new</code>, elles, reçoivent automatiquement une valeur par défaut :</p>
+    <table>
+      <tr><th>Type</th><th>Valeur par défaut</th></tr>
+      <tr><td><code>int</code>, <code>double</code></td><td><code>0</code></td></tr>
+      <tr><td><code>bool</code></td><td><code>false</code></td></tr>
+      <tr><td><code>char</code></td><td>le caractère nul <code>'\0'</code> (invisible)</td></tr>
+      <tr><td><code>string</code></td><td><code>null</code> (rien du tout, pas même <code>""</code>)</td></tr>
+    </table>
+<pre><code class="cs">
+int[] grille = new int[5];
+Console.WriteLine(grille[0]);   // 0
+</code></pre>
+    <div class="box tip">Bonne habitude : initialise <strong>toujours</strong> tes compteurs et tes totaux à <code>0</code> au moment de la déclaration : <code>int correspondance = 0;</code>.</div>
+  </section>
+
+  <section class="topic" id="variables-nommage" data-tags="nommage nommer noms de variables conventions règles camelCase PascalCase mots réservés mots-clés accents chiffre underscore identifiant naming bonnes pratiques explicite">
+    <h2>Règles et conventions de nommage</h2>
+    <h3>Les règles (sinon : erreur de compilation)</h3>
+    <ul>
+      <li>Le nom commence par une <strong>lettre</strong> ou un <code>_</code>, <strong>jamais par un chiffre</strong> : <code>2emeNombre</code> est interdit, <code>nombre2</code> est permis.</li>
+      <li>Pas d'<strong>espace</strong> ni de tiret : <code>prix total</code> et <code>prix-total</code> sont interdits.</li>
+      <li>Pas de <strong>mot réservé</strong> du C# : <code>int</code>, <code>string</code>, <code>if</code>, <code>for</code>, <code>while</code>, <code>class</code>, <code>new</code>, <code>return</code>, <code>true</code>, <code>false</code>, <code>out</code>, <code>const</code>, <code>void</code>…</li>
+      <li>Majuscules et minuscules comptent : <code>score</code> ≠ <code>Score</code>.</li>
+    </ul>
+    <h3>Les conventions (bonnes pratiques)</h3>
+    <ul>
+      <li><strong>camelCase</strong> pour les variables : première lettre minuscule, puis une majuscule à chaque nouveau mot. Ex. <code>nombreEssais</code>, <code>prixTotal</code>, <code>motSecret</code>, <code>choixUser</code>.</li>
+      <li><strong>PascalCase</strong> pour les fonctions : majuscule à chaque mot. Ex. <code>GetNumberFromUser</code>, <code>DemanderEntier</code>, <code>AfficherGrille</code>.</li>
+      <li>Des noms <strong>explicites</strong> : on doit comprendre ce que contient la variable. <code>nbEssaisRestants</code> plutôt que <code>n</code> ou <code>x</code>. (Exception acceptée : <code>i</code>, <code>j</code> pour les compteurs de boucle <code>for</code>.)</li>
+      <li><strong>Évite les accents</strong> (<code>prenom</code> plutôt que <code>prénom</code>) : C# les accepte, mais c'est une source de fautes de frappe.</li>
+      <li>Une seule langue si possible (tout en français ou tout en anglais).</li>
+    </ul>
+<pre class="bad"><code class="cs">
+int a = 6;
+string s = "BANANE";
+int Corespendance = 0;   // majuscule + faute d'orthographe
+</code></pre>
+<pre class="good"><code class="cs">
+int essaisRestants = 6;
+string motSecret = "BANANE";
+int correspondance = 0;
+</code></pre>
+    <div class="box exam">Critère de réussite écrit par le prof : « les variables portent des noms explicites ». Prends 2 secondes pour choisir un bon nom, ça rapporte des points.</div>
+  </section>
+
+  <section class="topic" id="variables-portee" data-tags="portée scope visibilité bloc accolades variable locale CS0103 n'existe pas dans le contexte actuel boucle for i variable dans boucle réinitialisée remise à zéro">
+    <h2>La portée d'une variable (où elle existe)</h2>
+    <p>Une variable n'existe que <strong>dans le bloc <code>{ }</code> où elle a été déclarée</strong> (et dans les blocs à l'intérieur de celui-ci). C'est sa <strong>portée</strong>. En dehors, elle est inconnue : erreur <strong>CS0103</strong> « Le nom … n'existe pas dans le contexte actuel ».</p>
+<pre class="bad"><code class="cs">
+int note = 5;
+if (note >= 4)
+{
+    string message = "Réussi";    // message est né dans ce bloc…
+}
+Console.WriteLine(message);       // … et il est mort à la } : CS0103
+</code></pre>
+<pre class="good"><code class="cs">
+int note = 5;
+string message = "Échoué";        // déclaré AVANT, en dehors du if
+if (note >= 4)
+{
+    message = "Réussi";           // on change juste sa valeur
+}
+Console.WriteLine(message);       // OK
+</code></pre>
+    <h3>Les variables des boucles</h3>
+    <p>Le <code>i</code> d'une boucle <code>for</code> n'existe que dans la boucle. C'est pour ça qu'on peut réutiliser <code>i</code> dans la boucle suivante.</p>
+<pre><code class="cs">
+for (int i = 0; i < 3; i++)
+{
+    Console.Write(i + " ");
+}
+// Console.WriteLine(i);   // ERREUR : i n'existe plus ici
+
+for (int i = 0; i < 2; i++)   // OK : nouveau i
+{
+    Console.Write("*");
+}
+</code></pre>
+    <div class="box warn">Une variable déclarée <strong>à l'intérieur</strong> d'une boucle est <strong>recréée à chaque tour</strong>. Un compteur ou un total doit donc être déclaré <strong>avant</strong> la boucle, sinon il repart de 0 à chaque tour.</div>
+<pre class="bad"><code class="cs">
+for (int i = 1; i <= 3; i++)
+{
+    int total = 0;          // remis à 0 à chaque tour !
+    total = total + i;
+    Console.WriteLine(total);   // affiche 1, 2, 3 au lieu de 1, 3, 6
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int total = 0;              // créé UNE fois, avant la boucle
+for (int i = 1; i <= 3; i++)
+{
+    total = total + i;
+}
+Console.WriteLine(total);   // 6
+</code></pre>
+    <div class="box info">Les variables du programme principal sont aussi visibles dans les fonctions locales. Mais c'est plus propre de passer les valeurs en <strong>paramètres</strong> à la fonction : elle devient indépendante et réutilisable.</div>
+  </section>
+
+  <section class="topic" id="variables-reassigner" data-tags="réassigner modifier changer la valeur écraser mettre à jour réaffecter nouvelle valeur score = score + 1">
+    <h2>Changer la valeur d'une variable</h2>
+    <p>Une variable peut recevoir une <strong>nouvelle valeur</strong> autant de fois qu'on veut. L'ancienne valeur est <strong>écrasée</strong> (perdue).</p>
+<pre><code class="cs">
+int score = 10;
+Console.WriteLine(score);   // 10
+
+score = 25;                 // l'ancienne valeur 10 est perdue
+Console.WriteLine(score);   // 25
+
+score = score + 5;          // on lit 25, on ajoute 5, on range 30
+Console.WriteLine(score);   // 30
+</code></pre>
+<pre class="console"><code>
+10
+25
+30
+</code></pre>
+    <p><code>score = score + 5;</code> paraît bizarre en maths, mais en C# ça veut dire : « calcule <code>score + 5</code> avec l'ancienne valeur, puis range le résultat dans <code>score</code> ». Version courte : <code>score += 5;</code> (voir <a href="#operateurs-affectation-composee">+=, -=…</a>).</p>
+    <p>Exemple du lapin Grobert : la destination devient la nouvelle origine à chaque tour.</p>
+<pre><code class="cs">
+string[] lieux = ["Terrier", "Prairie", "Forêt", "Lac"];
+string origine = lieux[0];
+
+for (int i = 0; i < 3; i++)
+{
+    string destination = lieux[Random.Shared.Next(0, lieux.Length)];
+    Console.WriteLine($"{origine} -> {destination}");
+    origine = destination;    // on réassigne origine
+}
+</code></pre>
+    <div class="box warn">On ne peut mettre dans une variable qu'une valeur de <strong>son type</strong>. <code>int score = 10;</code> puis <code>score = "dix";</code> → erreur CS0029.</div>
+  </section>
+
+  <section class="topic" id="variables-swap" data-tags="échanger deux variables swap permuter inverser temp temporaire variable tampon tuple">
+    <h2>Échanger deux variables (swap)</h2>
+    <p>On veut que <code>a</code> prenne la valeur de <code>b</code> et <code>b</code> celle de <code>a</code>. Le piège : si on écrit <code>a = b;</code> en premier, l'ancienne valeur de <code>a</code> est perdue !</p>
+<pre class="bad"><code class="cs">
+int a = 3, b = 8;
+a = b;    // a = 8 … l'ancien 3 est perdu
+b = a;    // b = 8 aussi !
+Console.WriteLine($"a = {a}, b = {b}");   // a = 8, b = 8
+</code></pre>
+    <p>La solution : une 3<sup>e</sup> variable <strong>temporaire</strong> (comme un 3<sup>e</sup> verre pour échanger le contenu de deux verres).</p>
+<pre class="good"><code class="cs">
+int a = 3, b = 8;
+int temp = a;   // on met 3 de côté
+a = b;          // a = 8
+b = temp;       // b = 3
+Console.WriteLine($"a = {a}, b = {b}");
+</code></pre>
+<pre class="console"><code>
+a = 8, b = 3
+</code></pre>
+    <div class="box info">Bonus : en C# moderne, on peut aussi écrire <code>(a, b) = (b, a);</code> (avec un tuple). Mais connais la méthode avec <code>temp</code> : c'est celle qu'on demande pour comprendre.</div>
+  </section>
+
+  <section class="topic" id="variables-exercices" data-tags="exercices mini-exercices variables pratique solution corrigé entraînement">
+    <h2>Mini-exercices : variables</h2>
+    <h3>Exercice 1 : choisir le bon type</h3>
+    <p>Quel type utiliser pour : a) le nombre d'essais restants, b) le prix d'un article, c) une lettre proposée au pendu, d) le mot secret, e) « la partie est terminée » ?</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int essaisRestants = 6;
+double prixArticle = 2.80;
+char lettreProposee = 'A';
+string motSecret = "BANANE";
+bool partieTerminee = false;
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : trouver les erreurs</h3>
+<pre class="bad"><code class="cs">
+int 2emeNombre = 5;
+double prix = 3,50;
+string nom = 'Grobert';
+bool fini = "false";
+</code></pre>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+int deuxiemeNombre = 5;      // un nom ne commence pas par un chiffre
+double prix = 3.50;          // point décimal dans le code
+string nom = "Grobert";      // guillemets doubles pour un string
+bool fini = false;           // pas de guillemets pour un bool
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : que vaut x à la fin ?</h3>
+<pre><code class="cs">
+int x = 4;
+int y = x;
+x = x + y;
+y = 1;
+x = x - y;
+</code></pre>
+    <details><summary>Voir la solution</summary>
+      <p><code>x</code> vaut <strong>7</strong>. Détail : <code>y</code> reçoit 4 ; <code>x = 4 + 4 = 8</code> ; <code>y = 1</code> ; <code>x = 8 - 1 = 7</code>. Changer <code>y</code> après coup ne change pas <code>x</code> : <code>y = x;</code> copie la valeur, pas un lien.</p>
+    </details>
+
+    <h3>Exercice 4 : échange</h3>
+    <p>Déclare <code>string joueur1 = "Pierre";</code> et <code>string joueur2 = "Ciseaux";</code>, échange leurs valeurs puis affiche-les.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string joueur1 = "Pierre";
+string joueur2 = "Ciseaux";
+
+string temp = joueur1;
+joueur1 = joueur2;
+joueur2 = temp;
+
+Console.WriteLine($"Joueur 1 : {joueur1}");
+Console.WriteLine($"Joueur 2 : {joueur2}");
+</code></pre>
+<pre class="console"><code>
+Joueur 1 : Ciseaux
+Joueur 2 : Pierre
+</code></pre>
+    </details>
+  </section>
+</article>
+
+
+<!-- ===================== OPÉRATEURS ET CALCULS ===================== -->
+<article class="chapter" id="operateurs" data-group="Les bases" data-title="Opérateurs et calculs" data-icon="➗">
+  <p class="lead">Les opérateurs permettent de calculer (<code>+ - * / %</code>), de comparer (<code>== != &lt; &gt;</code>) et de combiner des conditions (<code>&amp;&amp; || !</code>). Attention à deux pièges qui tombent souvent : la <strong>division entière</strong> et <code>=</code> contre <code>==</code>.</p>
+
+  <section class="topic" id="operateurs-arithmetiques" data-tags="opérateurs arithmétiques addition soustraction multiplication division modulo plus moins fois divisé + - * / % calcul calculer math">
+    <h2>Les opérateurs de calcul : + - * / %</h2>
+    <table>
+      <tr><th>Opérateur</th><th>Nom</th><th>Exemple</th><th>Résultat</th></tr>
+      <tr><td><code>+</code></td><td>addition</td><td><code>7 + 2</code></td><td>9</td></tr>
+      <tr><td><code>-</code></td><td>soustraction</td><td><code>7 - 2</code></td><td>5</td></tr>
+      <tr><td><code>*</code></td><td>multiplication</td><td><code>7 * 2</code></td><td>14</td></tr>
+      <tr><td><code>/</code></td><td>division</td><td><code>7 / 2</code></td><td><strong>3</strong> (entiers !)</td></tr>
+      <tr><td><code>%</code></td><td>modulo (reste de la division)</td><td><code>7 % 2</code></td><td>1</td></tr>
+    </table>
+<pre><code class="cs">
+int longueur = 8;
+int largeur = 5;
+int aireRectangle = longueur * largeur;
+Console.WriteLine($"L'aire vaut : {aireRectangle}");
+
+double rayon = 5.7;
+double aireCercle = Math.PI * rayon * rayon;
+Console.WriteLine($"Aire du cercle : {aireCercle}");
+Console.WriteLine($"Arrondie : {aireCercle:F2}");
+</code></pre>
+<pre class="console"><code>
+L'aire vaut : 40
+Aire du cercle : 102,07034531513239
+Arrondie : 102,07
+</code></pre>
+    <div class="box info">La multiplication s'écrit <strong>toujours</strong> avec <code>*</code>. En maths on écrit « 2r », en C# il faut <code>2 * r</code>. Il n'y a pas d'opérateur « puissance » : pour r² on écrit <code>r * r</code> ou <code>Math.Pow(r, 2)</code>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-division-entiere" data-tags="division entière division décimale 7/2 = 3 7/2.0 = 3.5 int double tronquer moyenne fausse piège division par zéro DivideByZeroException infini integer division">
+    <h2>Division entière vs division décimale (PIÈGE !)</h2>
+    <p>Règle : si les <strong>deux</strong> nombres de la division sont des <code>int</code>, le résultat est un <code>int</code>. La partie après la virgule est <strong>coupée</strong> (pas arrondie !).</p>
+<pre><code class="cs">
+Console.WriteLine(7 / 2);       // int / int       → 3
+Console.WriteLine(7 / 2.0);     // int / double    → 3,5
+Console.WriteLine(7.0 / 2);     // double / int    → 3,5
+Console.WriteLine(9 / 10);      // int / int       → 0  (0,9 coupé)
+Console.WriteLine(1 / 3 * 3.0); // (1/3)=0, puis 0*3.0 → 0
+</code></pre>
+<pre class="console"><code>
+3
+3,5
+3,5
+0
+0
+</code></pre>
+    <h3>Le piège de la moyenne</h3>
+    <p>Stocker le résultat dans un <code>double</code> <strong>ne suffit pas</strong> : la division est déjà faite en entiers <strong>avant</strong> d'être rangée.</p>
+<pre class="bad"><code class="cs">
+int note1 = 4, note2 = 5;
+double moyenne = (note1 + note2) / 2;   // 9 / 2 = 4 (entier), puis rangé → 4
+Console.WriteLine(moyenne);             // 4  au lieu de 4,5 !
+</code></pre>
+<pre class="good"><code class="cs">
+int note1 = 4, note2 = 5;
+double moyenne = (note1 + note2) / 2.0;          // solution 1 : 2.0
+double moyenne2 = (double)(note1 + note2) / 2;   // solution 2 : cast
+Console.WriteLine(moyenne);                      // 4,5
+</code></pre>
+    <div class="box info">Si tes variables sont déjà des <code>double</code> (comme <code>double v1, v2, v3;</code> dans ton exercice de moyenne), alors <code>(v1 + v2 + v3) / 3</code> est correct : un des deux côtés est un <code>double</code>.</div>
+    <h3>Division par zéro</h3>
+    <ul>
+      <li>Entre <code>int</code> : <code>5 / 0</code> avec une variable qui vaut 0 → <strong>crash</strong> <code>DivideByZeroException</code>.</li>
+      <li>Avec un <code>double</code> : <code>5.0 / 0</code> → pas de crash, le résultat est l'infini (la console affiche <code>∞</code>).</li>
+    </ul>
+    <div class="box exam">Au test, chaque fois que tu calcules une <strong>moyenne</strong>, un <strong>pourcentage</strong> ou un <strong>prix</strong>, vérifie que la division contient au moins un <code>double</code>. C'est l'erreur de calcul la plus fréquente.</div>
+  </section>
+
+  <section class="topic" id="operateurs-modulo" data-tags="modulo % reste division pair impair chiffre des unités tous les n tours divisible multiple heures minutes remainder">
+    <h2>Le modulo % (le reste de la division)</h2>
+    <p><code>a % b</code> donne le <strong>reste</strong> de la division entière de <code>a</code> par <code>b</code>. Comme à l'école primaire : 17 divisé par 5 = 3, <strong>reste 2</strong>.</p>
+<pre><code class="cs">
+Console.WriteLine(17 / 5);   // 3  (combien de fois 5 dans 17)
+Console.WriteLine(17 % 5);   // 2  (ce qui reste)
+Console.WriteLine(10 % 2);   // 0  (10 est divisible par 2)
+Console.WriteLine(7 % 2);    // 1
+</code></pre>
+    <h3>Utilisation 1 : pair ou impair</h3>
+    <p>Un nombre est <strong>pair</strong> si le reste de sa division par 2 vaut 0.</p>
+<pre><code class="cs">
+int nombre = 14;
+if (nombre % 2 == 0)
+{
+    Console.WriteLine($"{nombre} est pair");
+}
+else
+{
+    Console.WriteLine($"{nombre} est impair");
+}
+</code></pre>
+<pre class="console"><code>
+14 est pair
+</code></pre>
+    <h3>Utilisation 2 : le chiffre des unités</h3>
+<pre><code class="cs">
+int n = 1234;
+Console.WriteLine(n % 10);   // 4   : le dernier chiffre
+Console.WriteLine(n / 10);   // 123 : on enlève le dernier chiffre
+</code></pre>
+    <h3>Utilisation 3 : faire quelque chose tous les N tours</h3>
+<pre><code class="cs">
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 3 == 0)
+    {
+        Console.WriteLine($"Tour {i} : bonus !");   // tours 3, 6, 9
+    }
+}
+</code></pre>
+    <h3>Utilisation 4 : convertir des minutes en heures + minutes</h3>
+<pre><code class="cs">
+int totalMinutes = 135;
+int heures = totalMinutes / 60;    // 2
+int minutes = totalMinutes % 60;   // 15
+Console.WriteLine($"{heures} h {minutes} min");
+</code></pre>
+<pre class="console"><code>
+2 h 15 min
+</code></pre>
+    <div class="box tip">Pour savoir si <code>a</code> est un multiple de <code>b</code> (ou « divisible par »), teste <code>a % b == 0</code>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-priorite" data-tags="priorité des opérateurs ordre des opérations parenthèses précédence multiplication avant addition operator precedence calcul faux">
+    <h2>Priorité des opérateurs et parenthèses</h2>
+    <p>Comme en maths, <code>*</code>, <code>/</code> et <code>%</code> sont calculés <strong>avant</strong> <code>+</code> et <code>-</code>. À priorité égale, on calcule de <strong>gauche à droite</strong>. Les <strong>parenthèses</strong> passent avant tout.</p>
+<pre><code class="cs">
+Console.WriteLine(2 + 3 * 4);     // 3*4 d'abord → 14
+Console.WriteLine((2 + 3) * 4);   // parenthèses d'abord → 20
+Console.WriteLine(10 - 4 - 3);    // gauche à droite : (10-4)-3 → 3
+</code></pre>
+    <table>
+      <tr><th>Priorité</th><th>Opérateurs</th></tr>
+      <tr><td>1 (la plus forte)</td><td><code>( )</code>, <code>!</code>, <code>++</code>, <code>--</code>, cast <code>(int)</code></td></tr>
+      <tr><td>2</td><td><code>*</code> <code>/</code> <code>%</code></td></tr>
+      <tr><td>3</td><td><code>+</code> <code>-</code></td></tr>
+      <tr><td>4</td><td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td></tr>
+      <tr><td>5</td><td><code>==</code> <code>!=</code></td></tr>
+      <tr><td>6</td><td><code>&amp;&amp;</code></td></tr>
+      <tr><td>7</td><td><code>||</code></td></tr>
+      <tr><td>8 (la plus faible)</td><td><code>=</code> <code>+=</code> <code>-=</code>…</td></tr>
+    </table>
+    <h3>Exemple : la moyenne</h3>
+<pre class="bad"><code class="cs">
+double v1 = 4, v2 = 5, v3 = 6;
+double moyenne = v1 + v2 + v3 / 3;     // = 4 + 5 + 2 = 11 !
+</code></pre>
+<pre class="good"><code class="cs">
+double v1 = 4, v2 = 5, v3 = 6;
+double moyenne = (v1 + v2 + v3) / 3;   // = 15 / 3 = 5
+</code></pre>
+    <h3>Exemple : le prix TTC (tiré de ton exercice)</h3>
+<pre><code class="cs">
+double prix = 100;
+double tauxTva = 8.1;
+double prixTTC = (prix * (tauxTva / 100)) + prix;
+Console.WriteLine(prixTTC);
+</code></pre>
+<pre class="console"><code>
+108,1
+</code></pre>
+    <div class="box tip">En cas de doute, <strong>mets des parenthèses</strong>. Elles ne coûtent rien et rendent le calcul plus lisible.</div>
+  </section>
+
+  <section class="topic" id="operateurs-increment" data-tags="incrémentation décrémentation ++ -- i++ ++i i-- ajouter 1 enlever 1 compteur increment decrement">
+    <h2>Incrémenter et décrémenter : ++ et --</h2>
+    <p><code>++</code> ajoute 1 à une variable, <code>--</code> enlève 1. C'est le moyen le plus court de faire avancer un compteur.</p>
+<pre><code class="cs">
+int compteur = 0;
+compteur++;          // compteur = compteur + 1  → 1
+compteur++;          // → 2
+compteur--;          // compteur = compteur - 1  → 1
+Console.WriteLine(compteur);
+
+int essaisRestants = 6;
+essaisRestants--;    // mauvaise lettre au pendu → 5
+</code></pre>
+<pre class="console"><code>
+1
+</code></pre>
+    <p>On le voit surtout dans les boucles <code>for</code> : <code>for (int i = 0; i &lt; 10; i++)</code>, et pour compter des correspondances : <code>correspondance++;</code>.</p>
+    <h3>i++ ou ++i ?</h3>
+    <p>Seul, sur sa ligne, c'est <strong>exactement pareil</strong>. La différence n'apparaît que si on utilise la valeur dans la même instruction :</p>
+<pre><code class="cs">
+int a = 5;
+int b = a++;   // b reçoit l'ANCIENNE valeur (5), puis a devient 6
+int c = ++a;   // a devient 7 D'ABORD, puis c reçoit 7
+Console.WriteLine($"a = {a}, b = {b}, c = {c}");
+</code></pre>
+<pre class="console"><code>
+a = 7, b = 5, c = 7
+</code></pre>
+    <div class="box tip">Pour rester simple : écris <code>i++;</code> seul sur sa ligne, et évite de le mélanger avec d'autres calculs.</div>
+  </section>
+
+  <section class="topic" id="operateurs-affectation-composee" data-tags="affectation composée += -= *= /= %= raccourci ajouter à une variable total += prix concaténer compound assignment">
+    <h2>Les raccourcis += -= *= /=</h2>
+    <p>Quand on modifie une variable <strong>à partir de sa propre valeur</strong>, on peut raccourcir :</p>
+    <table>
+      <tr><th>Raccourci</th><th>Équivaut à</th><th>Si <code>x</code> vaut 10, après :</th></tr>
+      <tr><td><code>x += 3;</code></td><td><code>x = x + 3;</code></td><td>13</td></tr>
+      <tr><td><code>x -= 3;</code></td><td><code>x = x - 3;</code></td><td>7</td></tr>
+      <tr><td><code>x *= 3;</code></td><td><code>x = x * 3;</code></td><td>30</td></tr>
+      <tr><td><code>x /= 3;</code></td><td><code>x = x / 3;</code></td><td>3 (division entière !)</td></tr>
+      <tr><td><code>x %= 3;</code></td><td><code>x = x % 3;</code></td><td>1</td></tr>
+    </table>
+    <p>Exemple : additionner les prix d'un ticket Migros.</p>
+<pre><code class="cs">
+double[] prix = [2.80, 7.5, 3.3, 1.9];
+double total = 0;
+for (int i = 0; i < prix.Length; i++)
+{
+    total += prix[i];     // total = total + prix[i]
+}
+Console.WriteLine($"Total : {Math.Round(total, 2)} CHF");
+</code></pre>
+<pre class="console"><code>
+Total : 15,5 CHF
+</code></pre>
+    <p><code>+=</code> marche aussi avec les <code>string</code> : il ajoute du texte à la fin.</p>
+<pre><code class="cs">
+string affichage = "";
+affichage += "_ ";
+affichage += "A ";
+affichage += "_ ";
+Console.WriteLine(affichage);
+</code></pre>
+<pre class="console"><code>
+_ A _
+</code></pre>
+  </section>
+
+  <section class="topic" id="operateurs-piege-egal-plus" data-tags="=+ += piège erreur euromillions correspondance =+ 1 inversé faute de frappe bug compteur reste à 1 Corespendance">
+    <h2>Le piège =+ au lieu de += (vu dans ton Euromillions !)</h2>
+    <p>Dans ton exercice Euromillions, tu avais écrit :</p>
+<pre class="bad"><code class="cs">
+int Corespendance = 0;
+
+if (nb1 == nombreMystere1)
+{
+    Corespendance =+ 1;    // ⚠ =+ au lieu de +=
+}
+if (nb2 == nombreMystere2)
+{
+    Corespendance =+ 1;
+}
+</code></pre>
+    <p>Ce code <strong>compile sans erreur</strong>, mais il est faux ! C# le lit comme ceci :</p>
+<pre><code class="cs">
+Corespendance = +1;     // « Corespendance reçoit plus un », c'est-à-dire 1
+</code></pre>
+    <p>Le <code>+</code> collé au <code>1</code> est juste le signe du nombre (comme <code>-1</code>). Donc à chaque correspondance, la variable est <strong>remise à 1</strong> au lieu d'augmenter de 1. Avec 3 numéros justes, le programme affiche 1 correspondance au lieu de 3.</p>
+<pre class="good"><code class="cs">
+// (nb1, nb2, nombreMystere1… sont créés plus haut dans le programme)
+int correspondance = 0;
+
+if (nb1 == nombreMystere1)
+{
+    correspondance += 1;   // ou correspondance++;
+}
+if (nb2 == nombreMystere2)
+{
+    correspondance++;      // encore plus court
+}
+</code></pre>
+    <div class="box exam">Moyen mnémotechnique : <strong>l'opération d'abord, le égal ensuite</strong> : <code>+=</code>, <code>-=</code>, <code>*=</code>. Comme on le dit : « plus égal ». Pour ajouter 1, le plus sûr est <code>compteur++;</code>.</div>
+    <div class="box warn">Même piège avec <code>=-</code> : <code>vies =- 1;</code> met <code>vies</code> à <strong>-1</strong> au lieu d'enlever une vie. Écris <code>vies -= 1;</code> ou <code>vies--;</code>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-comparaison" data-tags="opérateurs de comparaison == != < > <= >= égal différent plus petit plus grand inférieur supérieur comparer comparison bool résultat">
+    <h2>Les opérateurs de comparaison</h2>
+    <p>Une comparaison pose une <strong>question</strong> dont la réponse est <code>true</code> (vrai) ou <code>false</code> (faux). Le résultat est un <code>bool</code>. On les utilise dans les <code>if</code> et les boucles.</p>
+    <table>
+      <tr><th>Opérateur</th><th>Signification</th><th>Exemple (<code>age</code> = 16)</th><th>Résultat</th></tr>
+      <tr><td><code>==</code></td><td>est égal à</td><td><code>age == 16</code></td><td><code>true</code></td></tr>
+      <tr><td><code>!=</code></td><td>est différent de</td><td><code>age != 16</code></td><td><code>false</code></td></tr>
+      <tr><td><code>&lt;</code></td><td>est plus petit que</td><td><code>age &lt; 18</code></td><td><code>true</code></td></tr>
+      <tr><td><code>&gt;</code></td><td>est plus grand que</td><td><code>age &gt; 18</code></td><td><code>false</code></td></tr>
+      <tr><td><code>&lt;=</code></td><td>plus petit <strong>ou égal</strong></td><td><code>age &lt;= 16</code></td><td><code>true</code></td></tr>
+      <tr><td><code>&gt;=</code></td><td>plus grand <strong>ou égal</strong></td><td><code>age &gt;= 18</code></td><td><code>false</code></td></tr>
+    </table>
+<pre><code class="cs">
+int nombreMystere = 42;
+int nbUser = 30;
+
+if (nbUser < nombreMystere)
+{
+    Console.WriteLine("Le nombre mystère est plus grand");
+}
+else if (nbUser > nombreMystere)
+{
+    Console.WriteLine("Le nombre mystère est plus petit");
+}
+else
+{
+    Console.WriteLine("Bravo !");
+}
+</code></pre>
+<pre class="console"><code>
+Le nombre mystère est plus grand
+</code></pre>
+    <ul>
+      <li><code>&lt;=</code> et <code>&gt;=</code> s'écrivent avec le signe <code>=</code> <strong>en second</strong> (<code>=&lt;</code> n'existe pas).</li>
+      <li>On peut comparer des <code>string</code> avec <code>==</code> et <code>!=</code> : <code>reponse == "oui"</code>. Mais <strong>pas</strong> avec <code>&lt;</code> ou <code>&gt;</code> (erreur CS0019).</li>
+      <li>La comparaison de texte est sensible à la casse : <code>"oui" == "OUI"</code> vaut <code>false</code>.</li>
+      <li>Les <code>char</code> se comparent avec des apostrophes : <code>lettre == 'A'</code>.</li>
+    </ul>
+    <div class="box warn">Attention à <code>&lt;</code> ou <code>&lt;=</code> dans les bornes : « entre 1 et 3 compris », c'est <code>choix &gt;= 1 &amp;&amp; choix &lt;= 3</code>. Avec <code>&lt; 3</code>, le 3 serait refusé.</div>
+  </section>
+
+  <section class="topic" id="operateurs-egal-vs-double-egal" data-tags="= vs == assignation comparaison égal double égal confusion if (a = 5) CS0029 impossible de convertir int en bool piège">
+    <h2>= (assignation) ou == (comparaison) ?</h2>
+    <table>
+      <tr><th>Symbole</th><th>Nom</th><th>Signification</th><th>Exemple</th></tr>
+      <tr><td><code>=</code></td><td>assignation</td><td>« <strong>reçoit</strong> » : range une valeur dans la variable</td><td><code>score = 10;</code></td></tr>
+      <tr><td><code>==</code></td><td>comparaison</td><td>« <strong>est-il égal à ?</strong> » : pose une question, répond true/false</td><td><code>if (score == 10)</code></td></tr>
+    </table>
+<pre class="bad"><code class="cs">
+int choix = 2;
+if (choix = 1)       // CS0029 : Impossible de convertir implicitement le type 'int' en 'bool'
+{
+    Console.WriteLine("Pierre");
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int choix = 2;
+if (choix == 1)      // on COMPARE
+{
+    Console.WriteLine("Pierre");
+}
+</code></pre>
+    <p>Heureusement, avec des <code>int</code> ou des <code>string</code>, le compilateur détecte l'erreur (le <code>if</code> veut un <code>bool</code>, pas un nombre).</p>
+    <div class="box warn">Avec un <code>bool</code>, l'erreur passe <strong>sans message</strong> ! <code>if (partieFinie = true)</code> <strong>met</strong> <code>partieFinie</code> à <code>true</code> et la condition est toujours vraie. Écris plutôt <code>if (partieFinie)</code> ou <code>if (partieFinie == true)</code>.</div>
+    <div class="box exam">Dans les <code>if</code>, les <code>while</code> et les <code>for</code>, c'est <strong>presque toujours</strong> <code>==</code>. Un seul <code>=</code> dans une condition doit te faire tilt.</div>
+  </section>
+
+  <section class="topic" id="operateurs-logiques" data-tags="opérateurs logiques && || ! et ou non and or not table de vérité combiner conditions intervalle entre deux valeurs court-circuit">
+    <h2>Les opérateurs logiques && || ! (et, ou, non)</h2>
+    <p>Ils servent à <strong>combiner</strong> plusieurs conditions.</p>
+    <h3>&amp;&amp; (ET) : les deux doivent être vraies</h3>
+    <table>
+      <tr><th>A</th><th>B</th><th><code>A &amp;&amp; B</code></th></tr>
+      <tr><td>true</td><td>true</td><td><strong>true</strong></td></tr>
+      <tr><td>true</td><td>false</td><td>false</td></tr>
+      <tr><td>false</td><td>true</td><td>false</td></tr>
+      <tr><td>false</td><td>false</td><td>false</td></tr>
+    </table>
+<pre><code class="cs">
+int choix = 2;
+if (choix >= 1 && choix <= 3)     // entre 1 ET 3
+{
+    Console.WriteLine("Choix valide");
+}
+</code></pre>
+    <h3>|| (OU) : au moins une doit être vraie</h3>
+    <table>
+      <tr><th>A</th><th>B</th><th><code>A || B</code></th></tr>
+      <tr><td>true</td><td>true</td><td>true</td></tr>
+      <tr><td>true</td><td>false</td><td>true</td></tr>
+      <tr><td>false</td><td>true</td><td>true</td></tr>
+      <tr><td>false</td><td>false</td><td><strong>false</strong></td></tr>
+    </table>
+<pre><code class="cs">
+string promo = "OUI";
+if (promo == "oui" || promo == "OUI")    // l'un OU l'autre
+{
+    Console.WriteLine("Code promo accepté");
+}
+</code></pre>
+    <p>Le <code>||</code> se tape avec <kbd>AltGr</kbd>+<kbd>7</kbd> sur un clavier suisse (deux fois).</p>
+    <h3>! (NON) : inverse la valeur</h3>
+    <table>
+      <tr><th>A</th><th><code>!A</code></th></tr>
+      <tr><td>true</td><td>false</td></tr>
+      <tr><td>false</td><td>true</td></tr>
+    </table>
+<pre><code class="cs">
+bool partieFinie = false;
+while (!partieFinie)        // « tant que la partie n'est PAS finie »
+{
+    Console.WriteLine("On joue un tour");
+    partieFinie = true;
+}
+</code></pre>
+    <p>C'est le <code>!</code> qu'on met devant <code>int.TryParse</code> : <code>while (!int.TryParse(…))</code> = « tant que la conversion n'a <strong>pas</strong> réussi ». Voir <a href="#conversions-tryparse-while">TryParse en boucle</a>.</p>
+    <h3>Exemple complet : le Shifumi (corrigé du prof)</h3>
+<pre><code class="cs">
+int pierre = 0, feuille = 1, ciseaux = 2;
+int choixUser = 0;
+int choixCPU = 2;
+
+if (choixUser == choixCPU)
+{
+    Console.WriteLine("Egalité !");
+}
+else if ((choixUser == pierre && choixCPU == ciseaux)
+      || (choixUser == feuille && choixCPU == pierre)
+      || (choixUser == ciseaux && choixCPU == feuille))
+{
+    Console.WriteLine("Joueur gagne !");
+}
+else
+{
+    Console.WriteLine("Ordinateur gagne !");
+}
+</code></pre>
+<pre class="console"><code>
+Joueur gagne !
+</code></pre>
+    <h3>Erreurs fréquentes</h3>
+<pre class="bad"><code class="cs">
+int choix = 2, note = 5;
+if (choix == 1 || 2)        // CS0019 : il faut répéter la variable
+{
+    Console.WriteLine("Pierre ou feuille");
+}
+if (1 <= note <= 6)         // CS0019 : pas d'intervalle « à la maths »
+{
+    Console.WriteLine("Note valide");
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int choix = 2, note = 5;
+if (choix == 1 || choix == 2)
+{
+    Console.WriteLine("Pierre ou feuille");
+}
+if (note >= 1 && note <= 6)
+{
+    Console.WriteLine("Note valide");
+}
+</code></pre>
+    <div class="box info"><strong>Court-circuit</strong> : avec <code>&amp;&amp;</code>, si la 1<sup>re</sup> condition est fausse, C# ne regarde même pas la 2<sup>e</sup> (le résultat sera faux de toute façon). Avec <code>||</code>, si la 1<sup>re</sup> est vraie, il s'arrête. C'est pour ça qu'on met le <code>TryParse</code> en premier dans <code>!int.TryParse(…) || choix &lt; 1</code>.</div>
+    <div class="box tip">« Entre 1 et 3 » = <code>&amp;&amp;</code>. « En dehors de 1 à 3 » = <code>choix &lt; 1 || choix &gt; 3</code>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-concatenation" data-tags="concaténation + string coller du texte assembler chaîne interpolation $ concat texte et nombre Total : 23 piège">
+    <h2>Le + sur les textes : la concaténation</h2>
+    <p>Avec des <code>string</code>, le <code>+</code> ne calcule pas : il <strong>colle</strong> les textes bout à bout. C'est la <strong>concaténation</strong>.</p>
+<pre><code class="cs">
+string prenom = "Grobert";
+string phrase = "Bonjour " + prenom + " !";
+Console.WriteLine(phrase);
+
+int note = 6;
+Console.WriteLine("Je vais avoir une super note en C# " + note);   // le nombre est converti en texte
+</code></pre>
+<pre class="console"><code>
+Bonjour Grobert !
+Je vais avoir une super note en C# 6
+</code></pre>
+    <h3>Piège : texte + nombre + nombre</h3>
+    <p>C# lit de gauche à droite. Dès qu'il y a un texte, tout ce qui suit est collé comme du texte :</p>
+<pre><code class="cs">
+Console.WriteLine("Total : " + 2 + 3);     // "Total : 2" puis "3" collé
+Console.WriteLine("Total : " + (2 + 3));   // parenthèses : on calcule d'abord
+Console.WriteLine(2 + 3 + " points");      // 2+3 = 5 d'abord, puis le texte
+</code></pre>
+<pre class="console"><code>
+Total : 23
+Total : 5
+5 points
+</code></pre>
+    <div class="box tip">L'<strong>interpolation</strong> <code>$"Total : {2 + 3}"</code> évite ce piège et est plus lisible : <code>$"Il y a {note} {nomVariable1} dans la {nomVariable2}"</code>. Tous les détails dans le chapitre <a href="#console">Console</a>.</div>
+    <div class="box warn"><code>"5" + "3"</code> donne <code>"53"</code>, pas 8 ! Si tes nombres viennent de <code>Console.ReadLine()</code>, il faut d'abord les convertir. Voir <a href="#conversions-pourquoi">Conversions</a>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-debordement" data-tags="débordement overflow int max valeur maximale 2147483647 int.MaxValue nombre négatif bizarre long CS0220 trop grand">
+    <h2>Le débordement (nombre trop grand pour un int)</h2>
+    <p>Un <code>int</code> ne peut pas dépasser <strong>2 147 483 647</strong> (<code>int.MaxValue</code>). Si un calcul dépasse, le nombre « fait le tour » et devient négatif, <strong>sans message d'erreur</strong> :</p>
+<pre><code class="cs">
+int grand = int.MaxValue;
+Console.WriteLine(grand);
+grand++;
+Console.WriteLine(grand);
+</code></pre>
+<pre class="console"><code>
+2147483647
+-2147483648
+</code></pre>
+    <p>Si le calcul est écrit directement avec des nombres (ex. <code>int x = 2147483647 + 1;</code>), le compilateur le voit et donne l'erreur <strong>CS0220</strong>.</p>
+    <div class="box tip">Si tes nombres peuvent devenir très grands (factorielles, population mondiale, millisecondes…), utilise <code>long</code> à la place de <code>int</code>.</div>
+  </section>
+
+  <section class="topic" id="operateurs-exercices" data-tags="exercices mini-exercices opérateurs calculs pratique solution corrigé">
+    <h2>Mini-exercices : opérateurs</h2>
+    <h3>Exercice 1 : prédire le résultat</h3>
+    <p>Que vaut chaque expression ? a) <code>17 / 5</code> b) <code>17 % 5</code> c) <code>17 / 5.0</code> d) <code>2 + 6 / 2</code> e) <code>(2 + 6) / 2</code> f) <code>"1" + 2 + 3</code></p>
+    <details><summary>Voir la solution</summary>
+      <p>a) <code>3</code> (division entière) b) <code>2</code> (reste) c) <code>3,4</code> d) <code>5</code> (6/2 d'abord) e) <code>4</code> f) <code>"123"</code> (concaténation)</p>
+    </details>
+
+    <h3>Exercice 2 : pair ou impair, et multiple de 5</h3>
+    <p>Pour <code>int nombre = 35;</code>, affiche s'il est pair ou impair, puis s'il est un multiple de 5.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nombre = 35;
+
+if (nombre % 2 == 0)
+{
+    Console.WriteLine($"{nombre} est pair");
+}
+else
+{
+    Console.WriteLine($"{nombre} est impair");
+}
+
+if (nombre % 5 == 0)
+{
+    Console.WriteLine($"{nombre} est un multiple de 5");
+}
+</code></pre>
+<pre class="console"><code>
+35 est impair
+35 est un multiple de 5
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : corriger la moyenne</h3>
+    <p>Ce code affiche 4 au lieu de 4,67. Corrige-le.</p>
+<pre class="bad"><code class="cs">
+int note1 = 4, note2 = 5, note3 = 5;
+double moyenne = note1 + note2 + note3 / 3;
+Console.WriteLine(moyenne);
+</code></pre>
+    <details><summary>Voir la solution</summary>
+      <p>Deux erreurs : il manque les <strong>parenthèses</strong> (sinon seul <code>note3</code> est divisé, ce qui donne 4 + 5 + 1 = 10), et la division est <strong>entière</strong> (14 / 3 = 4).</p>
+<pre class="good"><code class="cs">
+int note1 = 4, note2 = 5, note3 = 5;
+double moyenne = (note1 + note2 + note3) / 3.0;
+Console.WriteLine($"{moyenne:F2}");
+</code></pre>
+<pre class="console"><code>
+4,67
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : la condition du menu</h3>
+    <p>Écris la condition qui est vraie quand <code>choix</code> n'est <strong>pas</strong> entre 1 et 3 (compris), pour afficher « Choix invalide ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int choix = 5;
+if (choix < 1 || choix > 3)
+{
+    Console.WriteLine("Choix invalide");
+}
+</code></pre>
+      <p>Autre écriture équivalente : <code>if (!(choix &gt;= 1 &amp;&amp; choix &lt;= 3))</code>.</p>
+    </details>
+  </section>
+</article>
+
+
+<!-- ===================== CONVERSIONS ===================== -->
+<article class="chapter" id="conversions" data-group="Les bases" data-title="Conversions : Parse, TryParse, cast" data-icon="🔄">
+  <p class="lead">Tout ce que l'utilisateur tape au clavier arrive sous forme de <strong>texte</strong>. Pour calculer avec, il faut le <strong>convertir</strong> en nombre. Le grand classique du test : <code>int.TryParse</code> dans une boucle <code>while</code>.</p>
+
+  <section class="topic" id="conversions-pourquoi" data-tags="pourquoi convertir Console.ReadLine renvoie string texte saisie utilisateur clavier conversion CS0029 impossible de convertir string en int lire un nombre">
+    <h2>Pourquoi convertir ? ReadLine renvoie toujours du texte</h2>
+    <p><code>Console.ReadLine()</code> lit ce que l'utilisateur tape jusqu'à <kbd>Entrée</kbd> et le renvoie <strong>toujours</strong> sous forme de <code>string</code>, même s'il a tapé des chiffres. Pour l'ordinateur, <code>"12"</code> (texte) et <code>12</code> (nombre) sont deux choses totalement différentes.</p>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Ton âge ?");
+int age = Console.ReadLine();   // CS0029 : Impossible de convertir implicitement le type 'string' en 'int'
+</code></pre>
+    <p>Et si on garde le texte, les calculs ne marchent pas :</p>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Premier nombre ?");
+string a = Console.ReadLine();       // l'utilisateur tape 5
+Console.WriteLine("Deuxième nombre ?");
+string b = Console.ReadLine();       // l'utilisateur tape 3
+Console.WriteLine(a + b);            // concaténation de textes !
+</code></pre>
+<pre class="console"><code>
+Premier nombre ?
+5
+Deuxième nombre ?
+3
+53
+</code></pre>
+    <p>Il faut donc <strong>convertir</strong> le texte en nombre. Il existe plusieurs outils :</p>
+    <table>
+      <tr><th>Outil</th><th>Exemple</th><th>Si le texte n'est pas un nombre</th></tr>
+      <tr><td><code>int.Parse</code></td><td><code>int.Parse("12")</code></td><td>💥 crash</td></tr>
+      <tr><td><code>int.TryParse</code></td><td><code>int.TryParse("12", out nombre)</code></td><td>✅ renvoie <code>false</code>, pas de crash</td></tr>
+      <tr><td><code>Convert.ToInt32</code></td><td><code>Convert.ToInt32("12")</code></td><td>💥 crash</td></tr>
+    </table>
+    <div class="box exam">Pour une saisie de l'utilisateur, utilise <strong>toujours <code>TryParse</code></strong>. C'est explicitement listé dans les consignes du test : « Utilisation de fonctions spécifiques : <code>int.TryParse()</code>… ».</div>
+  </section>
+
+  <section class="topic" id="conversions-parse" data-tags="int.Parse double.Parse parse convertir texte en nombre string to int conversion simple">
+    <h2>int.Parse et double.Parse</h2>
+    <p><code>int.Parse(texte)</code> transforme un texte en <code>int</code>. <code>double.Parse(texte)</code> transforme un texte en <code>double</code>.</p>
+<pre><code class="cs">
+string texte = "42";
+int nombre = int.Parse(texte);
+Console.WriteLine(nombre + 8);       // maintenant on peut calculer
+
+Console.WriteLine("Rentrez un nombre de champignons !");
+string saisie = Console.ReadLine();
+int nbChampignons = int.Parse(saisie);
+Console.WriteLine($"Il y a {nbChampignons} champignons dans la forêt");
+</code></pre>
+<pre class="console"><code>
+50
+Rentrez un nombre de champignons !
+7
+Il y a 7 champignons dans la forêt
+</code></pre>
+    <p>On peut aussi tout écrire en une ligne : <code>int nb = int.Parse(Console.ReadLine());</code></p>
+    <div class="box warn"><code>Parse</code> fonctionne seulement si le texte est <strong>vraiment</strong> un nombre valide. Sinon le programme <strong>plante</strong>. Voir la section suivante.</div>
+  </section>
+
+  <section class="topic" id="conversions-parse-crash" data-tags="FormatException crash plantage exception parse erreur format incorrect the input string was not in a correct format OverflowException abc lettre au lieu de chiffre">
+    <h2>Le crash de Parse : FormatException</h2>
+    <p>Si l'utilisateur tape <code>abc</code>, <code>douze</code>, <code>4.5</code> (pour un <code>int</code>) ou rien du tout, <code>int.Parse</code> ne sait pas quoi faire et le programme <strong>s'arrête brutalement</strong> :</p>
+<pre><code class="cs">
+Console.WriteLine("Combien de champignons ?");
+int nb = int.Parse(Console.ReadLine());   // l'utilisateur tape : abc
+Console.WriteLine("Cette ligne n'est jamais atteinte");
+</code></pre>
+<pre class="console"><code>
+Combien de champignons ?
+abc
+Unhandled exception. System.FormatException: The input string 'abc' was not in a correct format.
+</code></pre>
+    <p><code>FormatException</code> = « le texte n'a pas le bon format ». Si le nombre est trop grand pour un <code>int</code> (ex. <code>99999999999</code>), c'est une <code>OverflowException</code>.</p>
+    <div class="box exam">On ne peut jamais faire confiance à l'utilisateur : il peut se tromper de touche. Un programme qui plante sur une faute de frappe n'est pas acceptable. D'où <code>TryParse</code> 👇</div>
+  </section>
+
+  <section class="topic" id="conversions-tryparse" data-tags="int.TryParse TryParse try parse expliqué out bool true false essayer de convertir conversion sécurisée sans crash résultat variable remplie">
+    <h2>int.TryParse expliqué pas à pas</h2>
+    <p><code>TryParse</code> veut dire « <strong>essaie</strong> de convertir ». Contrairement à <code>Parse</code>, il ne plante <strong>jamais</strong>. Il fait deux choses à la fois :</p>
+    <ol>
+      <li>Il <strong>renvoie un <code>bool</code></strong> : <code>true</code> si la conversion a réussi, <code>false</code> sinon.</li>
+      <li>Il <strong>remplit une variable</strong> avec le nombre converti (ou avec <code>0</code> si ça a raté).</li>
+    </ol>
+    <h3>Comment se lit la ligne</h3>
+<pre><code class="cs">
+string saisie = "42";
+int nombre;
+bool reussi = int.TryParse(saisie, out nombre);
+//    ↑               ↑          ↑
+//    true/false   le texte   la variable qui reçoit le nombre
+
+Console.WriteLine(reussi);   // True
+Console.WriteLine(nombre);   // 42
+</code></pre>
+<pre class="console"><code>
+True
+42
+</code></pre>
+    <h3>C'est quoi ce out ?</h3>
+    <p>Normalement, une fonction ne peut renvoyer qu'<strong>une seule</strong> valeur. <code>TryParse</code> en a deux à donner : le <code>bool</code> (réussi ou pas) <strong>et</strong> le nombre. Le mot <code>out</code> (« sortie ») veut dire : « je te donne ma variable, <strong>écris le résultat dedans</strong> ». Après l'appel, la variable contient le nombre.</p>
+    <ul>
+      <li>Le mot <code>out</code> est <strong>obligatoire</strong> devant la variable.</li>
+      <li>La variable n'a <strong>pas besoin</strong> d'avoir une valeur avant (<code>int nombre;</code> suffit) : <code>TryParse</code> la remplit toujours.</li>
+      <li>On peut aussi déclarer la variable directement dans l'appel : <code>out int nombre</code>.</li>
+    </ul>
+    <h3>Ce que donne TryParse selon ce qu'on tape</h3>
+    <table>
+      <tr><th>Texte tapé</th><th>Valeur renvoyée</th><th>Contenu de la variable</th></tr>
+      <tr><td><code>"42"</code></td><td><code>true</code></td><td>42</td></tr>
+      <tr><td><code>"-5"</code></td><td><code>true</code></td><td>-5</td></tr>
+      <tr><td><code>" 42 "</code> (avec espaces autour)</td><td><code>true</code></td><td>42</td></tr>
+      <tr><td><code>"4.5"</code> ou <code>"4,5"</code></td><td><code>false</code></td><td>0 (un <code>int</code> n'a pas de virgule)</td></tr>
+      <tr><td><code>"abc"</code></td><td><code>false</code></td><td>0</td></tr>
+      <tr><td><code>""</code> (juste Entrée)</td><td><code>false</code></td><td>0</td></tr>
+      <tr><td><code>"99999999999"</code></td><td><code>false</code></td><td>0 (trop grand pour un <code>int</code>)</td></tr>
+    </table>
+    <div class="box warn">Si la conversion rate, la variable vaut <strong>0</strong>. Si tu ne vérifies pas le <code>bool</code> renvoyé, ton programme continue avec 0 comme si l'utilisateur avait tapé 0. Il faut donc <strong>toujours</strong> utiliser <code>TryParse</code> dans un <code>if</code> ou un <code>while</code>.</div>
+  </section>
+
+  <section class="topic" id="conversions-tryparse-if" data-tags="TryParse dans un if vérifier saisie valide message d'erreur une seule fois out int condition">
+    <h2>TryParse dans un if</h2>
+    <p>Comme <code>TryParse</code> renvoie un <code>bool</code>, on peut le mettre directement comme condition d'un <code>if</code> :</p>
+<pre><code class="cs">
+Console.WriteLine("Quel âge as-tu ?");
+string saisie = Console.ReadLine();
+
+if (int.TryParse(saisie, out int age))
+{
+    // ici, la conversion a réussi : age contient le nombre
+    Console.WriteLine($"Dans 10 ans, tu auras {age + 10} ans.");
+}
+else
+{
+    // ici, la conversion a raté
+    Console.WriteLine("Ce n'est pas un nombre valide !");
+}
+</code></pre>
+<pre class="console"><code>
+Quel âge as-tu ?
+16
+Dans 10 ans, tu auras 26 ans.
+</code></pre>
+<pre class="console"><code>
+Quel âge as-tu ?
+seize
+Ce n'est pas un nombre valide !
+</code></pre>
+    <p>Exemple tiré de ton code : on garde une valeur par défaut si la saisie est fausse.</p>
+<pre><code class="cs">
+double tva = 8.1;   // valeur par défaut (Suisse)
+Console.WriteLine("Taux de TVA en % (Entrée = 8,1) :");
+if (double.TryParse(Console.ReadLine(), out double tauxSaisi))
+{
+    tva = tauxSaisi;
+    Console.WriteLine("Nombre pris en compte !");
+}
+else
+{
+    Console.WriteLine("Taux non reconnu, j'utilise 8,1 %.");
+}
+</code></pre>
+    <div class="box info">Le <code>if</code> ne pose la question qu'<strong>une seule fois</strong>. Si l'utilisateur se trompe, on ne lui redemande pas. Pour redemander jusqu'à ce que ce soit juste, il faut une boucle <code>while</code> 👇</div>
+  </section>
+
+  <section class="topic" id="conversions-tryparse-while" data-tags="TryParse while boucle redemander tant que saisie invalide !int.TryParse validation saisie grand classique test examen GetNumberFromUser vérifier entrée utilisateur">
+    <h2>TryParse dans un while : redemander tant que c'est faux (LE classique)</h2>
+    <p>C'est le morceau de code <strong>le plus important</strong> du module. Il redemande un nombre à l'utilisateur <strong>tant qu'il ne tape pas un nombre valide</strong>.</p>
+<pre><code class="cs">
+int nombre;
+
+Console.WriteLine("Donne un nombre entier :");
+while (!int.TryParse(Console.ReadLine(), out nombre))
+{
+    Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessaie :");
+}
+
+Console.WriteLine($"Merci ! Tu as tapé {nombre}.");
+</code></pre>
+<pre class="console"><code>
+Donne un nombre entier :
+abc
+Erreur : ce n'est pas un nombre valide. Réessaie :
+douze
+Erreur : ce n'est pas un nombre valide. Réessaie :
+12
+Merci ! Tu as tapé 12.
+</code></pre>
+    <h3>Lecture mot à mot</h3>
+    <p><code>while (!int.TryParse(Console.ReadLine(), out nombre))</code> se lit :</p>
+    <p>« <strong>Tant que</strong> (<code>while</code>) la conversion en entier (<code>int.TryParse</code>) de ce que l'utilisateur tape (<code>Console.ReadLine()</code>) <strong>n'a pas</strong> (<code>!</code>) réussi, mets le résultat dans <code>nombre</code> et exécute le bloc. »</p>
+    <h3>Ce qui se passe à chaque tour</h3>
+    <table>
+      <tr><th>Tour</th><th>L'utilisateur tape</th><th><code>TryParse</code> renvoie</th><th><code>!</code> donne</th><th>Résultat</th></tr>
+      <tr><td>1</td><td><code>abc</code></td><td><code>false</code></td><td><code>true</code></td><td>on entre dans la boucle → message d'erreur</td></tr>
+      <tr><td>2</td><td><code>douze</code></td><td><code>false</code></td><td><code>true</code></td><td>on entre dans la boucle → message d'erreur</td></tr>
+      <tr><td>3</td><td><code>12</code></td><td><code>true</code></td><td><code>false</code></td><td>on <strong>sort</strong> de la boucle, <code>nombre</code> vaut 12</td></tr>
+    </table>
+    <ul>
+      <li><code>Console.ReadLine()</code> est <strong>dans</strong> la condition : la saisie est relue à chaque tour.</li>
+      <li>Le bloc <code>{ }</code> ne contient que le message d'erreur.</li>
+      <li>Après la boucle, on est <strong>sûr</strong> que <code>nombre</code> contient un vrai nombre.</li>
+    </ul>
+    <h3>Version do…while (corrigé Euromillions du prof)</h3>
+    <p>Ici la question est réaffichée à chaque tour :</p>
+<pre><code class="cs">
+int nombre;
+do
+{
+    Console.WriteLine("Donne moi un chiffre d'Euromillion s'il te plait ?");
+} while (!int.TryParse(Console.ReadLine(), out nombre));
+</code></pre>
+    <div class="box warn">Déclare la variable <strong>avant</strong> la boucle (<code>int nombre;</code>). Si tu écris <code>out int nombre</code> directement dans le <code>while</code>, la variable n'existe que dans la boucle et tu ne pourras pas l'utiliser après (erreur CS0103).</div>
+    <div class="box warn">N'oublie pas le <code>!</code>. Sans lui, la boucle tourne quand la saisie est <strong>juste</strong> et s'arrête quand elle est fausse : exactement l'inverse de ce qu'on veut.</div>
+    <div class="box exam">Apprends ce bloc <strong>par cœur</strong>, tu vas l'écrire au test, c'est sûr. Le mieux : le mettre dans une fonction (section suivante) pour l'utiliser partout.</div>
+  </section>
+
+  <section class="topic" id="conversions-tryparse-fonction" data-tags="fonction GetNumberFromUser DemanderEntier DemanderUnEntierAuUser fonction de saisie réutilisable TryParse return question paramètre couleur rouge vert">
+    <h2>La fonction GetNumberFromUser (à réutiliser partout)</h2>
+    <p>Comme on demande souvent des nombres, on met la boucle <code>TryParse</code> dans une <strong>fonction</strong>. Ensuite, une seule ligne suffit pour demander un nombre sûr. Voici ta version (avec couleurs) :</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int number;
+
+    Console.WriteLine(question);
+
+    while (!int.TryParse(Console.ReadLine(), out number))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+        Console.ResetColor();
+    }
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("Nombre pris en compte");
+    Console.ResetColor();
+
+    return number;
+}
+
+// Utilisation : une ligne par question !
+int longueur = GetNumberFromUser("Rentrez une longueur");
+int largeur = GetNumberFromUser("Rentrez une largeur");
+Console.WriteLine($"L'aire vaut : {longueur * largeur}");
+</code></pre>
+<pre class="console"><code>
+Rentrez une longueur
+huit
+Erreur : Ce n'est pas un nombre valide. Réessayez :
+8
+Nombre pris en compte
+Rentrez une largeur
+5
+Nombre pris en compte
+L'aire vaut : 40
+</code></pre>
+    <h3>Version double (pour les prix, la TVA…)</h3>
+<pre><code class="cs">
+double GetDoubleFromUser(string question)
+{
+    double number;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out number))
+    {
+        Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+    }
+    return number;
+}
+
+double prix = GetDoubleFromUser("Prix de l'objet en CHF ?");
+</code></pre>
+    <div class="box tip">Au début du test, écris cette fonction <strong>en premier</strong>. Ensuite, chaque fois que tu as besoin d'un nombre, tu l'appelles.</div>
+  </section>
+
+  <section class="topic" id="conversions-tryparse-bornes" data-tags="TryParse avec bornes intervalle entre 1 et 3 valider choix menu || nombre < 0 négatif plage valeur min max court-circuit vérifier limites">
+    <h2>TryParse + vérifier que le nombre est dans les limites</h2>
+    <p>Souvent, un nombre valide ne suffit pas : pour un menu, il faut un choix <strong>entre 1 et 3</strong> ; pour un nombre de champignons, pas de <strong>négatif</strong>. On ajoute des conditions avec <code>||</code> (OU) :</p>
+<pre><code class="cs">
+int choix;
+Console.WriteLine("1. Pierre\n2. Feuille\n3. Ciseaux");
+while (!int.TryParse(Console.ReadLine(), out choix) || choix < 1 || choix > 3)
+{
+    Console.WriteLine("Choix invalide, tape 1, 2 ou 3 :");
+}
+Console.WriteLine($"Tu as choisi {choix}");
+</code></pre>
+<pre class="console"><code>
+1. Pierre
+2. Feuille
+3. Ciseaux
+salut
+Choix invalide, tape 1, 2 ou 3 :
+7
+Choix invalide, tape 1, 2 ou 3 :
+2
+Tu as choisi 2
+</code></pre>
+    <p>On redemande <strong>si</strong> : ce n'est pas un nombre, <strong>OU</strong> il est trop petit, <strong>OU</strong> il est trop grand.</p>
+    <p>Version du prof (champignons, pas de négatif) :</p>
+<pre><code class="cs">
+int nbChampignons;
+Console.WriteLine("Rentrez un nombre de champignons !!");
+while (!int.TryParse(Console.ReadLine(), out nbChampignons) || nbChampignons < 0)
+{
+    Console.WriteLine("Mauvaise saisie ... Rentrez de nouveau un nombre de champignons !!");
+}
+</code></pre>
+    <h3>Version fonction avec min et max</h3>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Erreur : tape un nombre entre {min} et {max} :");
+    }
+    return nombre;
+}
+
+int choixUser = DemanderEntierEntre("Ton choix (1-3) ?", 1, 3);
+</code></pre>
+    <div class="box info">Le <code>TryParse</code> doit être <strong>en premier</strong> dans la condition : il lit la saisie et remplit la variable. Les tests <code>&lt; 1</code> et <code>&gt; 3</code> viennent ensuite, quand la variable est remplie.</div>
+    <div class="box exam">Les consignes du Shifumi le demandent : « Vérifier que le joueur saisit un nombre compris entre 1 et 3. Dans le cas contraire, afficher un message d'erreur et lui demander de recommencer. » C'est exactement ce code.</div>
+  </section>
+
+  <section class="topic" id="conversions-double-tryparse" data-tags="double.TryParse double.Parse nombre à virgule décimal saisie prix moyenne TVA convertir en double">
+    <h2>double.TryParse : pour les nombres à virgule</h2>
+    <p>Exactement comme <code>int.TryParse</code>, mais pour un <code>double</code>. À utiliser pour les prix, les notes, les distances…</p>
+<pre><code class="cs">
+double v1, v2, v3;
+
+Console.WriteLine("Premier nombre stp");
+while (!double.TryParse(Console.ReadLine(), out v1))
+{
+    Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+}
+Console.WriteLine("Deuxième nombre stp");
+while (!double.TryParse(Console.ReadLine(), out v2))
+{
+    Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+}
+Console.WriteLine("Troisième nombre stp");
+while (!double.TryParse(Console.ReadLine(), out v3))
+{
+    Console.WriteLine("Erreur : Ce n'est pas un nombre valide. Réessayez :");
+}
+
+double moyenne = (v1 + v2 + v3) / 3;
+Console.WriteLine($"La moyenne des 3 nombres est : {moyenne}");
+</code></pre>
+<pre class="console"><code>
+Premier nombre stp
+4,5
+Deuxième nombre stp
+5
+Troisième nombre stp
+6
+La moyenne des 3 nombres est : 5,166666666666667
+</code></pre>
+    <div class="box tip">Trois fois le même bloc ? C'est le signe qu'il faut une <strong>fonction</strong> (<a href="#conversions-tryparse-fonction">GetNumberFromUser</a>) : ton programme devient 3 lignes.</div>
+    <div class="box warn">Remarque l'exemple : l'utilisateur a tapé <code>4,5</code> avec une <strong>virgule</strong>. Sur un PC réglé en français, <code>4.5</code> avec un point serait <strong>refusé</strong> ! Voir la section suivante.</div>
+  </section>
+
+  <section class="topic" id="conversions-virgule-point" data-tags="virgule point culture séparateur décimal fr-CH français suisse 3,5 3.5 double.Parse échoue refusé pavé numérique Replace régional paramètres régionaux">
+    <h2>Virgule ou point ? (la culture du PC)</h2>
+    <p>C# utilise les <strong>réglages régionaux</strong> de Windows (la « culture ») pour lire et afficher les nombres. Sur un PC réglé en <strong>français (Suisse ou France)</strong>, le séparateur décimal est la <strong>virgule</strong>.</p>
+    <table>
+      <tr><th>Où ?</th><th>Séparateur</th><th>Exemple</th></tr>
+      <tr><td>Dans le <strong>code</strong> C#</td><td>toujours le <strong>point</strong></td><td><code>double tva = 8.1;</code></td></tr>
+      <tr><td><strong>Affichage</strong> dans la console</td><td>celui de Windows → <strong>virgule</strong></td><td><code>8,1</code></td></tr>
+      <tr><td><strong>Saisie</strong> de l'utilisateur (<code>Parse</code>/<code>TryParse</code>)</td><td>celui de Windows → <strong>virgule</strong></td><td>il faut taper <code>8,1</code></td></tr>
+    </table>
+<pre><code class="cs">
+Console.WriteLine(double.TryParse("3,5", out double a));   // sur un PC en français
+Console.WriteLine(double.TryParse("3.5", out double b));
+</code></pre>
+<pre class="console"><code>
+True
+False
+</code></pre>
+    <p>Donc sur un PC en français : <code>double.Parse("3.5")</code> → <strong>crash</strong> <code>FormatException</code>, et <code>double.TryParse("3.5", …)</code> → <code>false</code> (ta boucle redemande sans fin si l'utilisateur tape toujours un point !).</p>
+    <div class="box warn">Le <strong>point du pavé numérique</strong> d'un clavier suisse tape un <code>.</code>, pas une virgule ! Si ton programme refuse <code>2.5</code>, c'est sûrement ça : tape <code>2,5</code>.</div>
+    <div class="box tip">Astuce pour accepter les deux sur un PC en français : remplacer le point par une virgule avant de convertir.</div>
+<pre><code class="cs">
+double prix;
+Console.WriteLine("Prix ?");
+while (!double.TryParse(Console.ReadLine().Replace('.', ','), out prix))
+{
+    Console.WriteLine("Prix invalide, réessaie :");
+}
+Console.WriteLine($"Prix : {prix} CHF");
+</code></pre>
+    <div class="box info">Dans ton message de saisie, indique le format attendu, par exemple : <code>"Taux de TVA (ex. 8,1) :"</code>. L'utilisateur saura qu'il faut une virgule.</div>
+  </section>
+
+  <section class="topic" id="conversions-convert" data-tags="Convert.ToInt32 Convert.ToDouble Convert.ToString Convert classe conversion arrondi null différence Parse">
+    <h2>Convert.ToInt32 et Convert.ToDouble</h2>
+    <p><code>Convert</code> est une autre façon de convertir. Pour du texte, ça marche comme <code>Parse</code> (et ça <strong>plante</strong> aussi si le texte est invalide).</p>
+<pre><code class="cs">
+int nombre = Convert.ToInt32("42");
+double prix = Convert.ToDouble("2,80");    // virgule sur un PC en français
+string texte = Convert.ToString(123);
+
+Console.WriteLine(nombre + 1);
+Console.WriteLine(prix * 2);
+</code></pre>
+<pre class="console"><code>
+43
+5,6
+</code></pre>
+    <p>Différence importante avec le cast <code>(int)</code> : <code>Convert.ToInt32</code> <strong>arrondit</strong> un <code>double</code>, alors que le cast <strong>coupe</strong>.</p>
+<pre><code class="cs">
+Console.WriteLine(Convert.ToInt32(3.7));   // 4 (arrondi)
+Console.WriteLine((int)3.7);               // 3 (coupé)
+</code></pre>
+    <div class="box info">Pour les saisies au clavier, garde <code>TryParse</code> : <code>Convert.ToInt32("abc")</code> plante exactement comme <code>int.Parse("abc")</code>.</div>
+  </section>
+
+  <section class="topic" id="conversions-cast" data-tags="cast casting (int) (double) conversion explicite implicite tronquer couper arrondir CS0266 cast est-il manquant double vers int int vers double Math.Round">
+    <h2>Le cast : (int) et (double)</h2>
+    <p>Le <strong>cast</strong> sert à convertir un <strong>nombre</strong> en un autre type de nombre. On écrit le type voulu entre parenthèses devant la valeur.</p>
+    <h3>double → int : on coupe la partie décimale</h3>
+<pre><code class="cs">
+double note = 3.9;
+int noteEntiere = (int)note;
+Console.WriteLine(noteEntiere);   // 3 : coupé, PAS arrondi !
+Console.WriteLine((int)-3.9);     // -3
+</code></pre>
+<pre class="console"><code>
+3
+-3
+</code></pre>
+    <p>Sans le cast, le compilateur refuse, parce qu'on risque de perdre la partie décimale :</p>
+<pre class="bad"><code class="cs">
+double prix = 3.5;
+int prixEntier = prix;   // CS0266 : … Une conversion explicite existe (un cast est-il manquant ?)
+</code></pre>
+    <p>Pour <strong>arrondir</strong> au lieu de couper : <code>(int)Math.Round(3.7)</code> donne 4.</p>
+    <h3>int → double : automatique</h3>
+    <p>Mettre un <code>int</code> dans un <code>double</code> ne perd rien, donc c'est <strong>automatique</strong> (conversion implicite).</p>
+<pre><code class="cs">
+int entier = 7;
+double d = entier;              // OK, d vaut 7
+double moyenne = (double)entier / 2;   // cast pour éviter la division entière
+Console.WriteLine(moyenne);     // 3,5
+</code></pre>
+    <div class="box warn"><code>(double)(7 / 2)</code> donne <code>3</code> : la division entière est faite <strong>avant</strong> le cast (à cause des parenthèses). Il faut <code>(double)7 / 2</code>.</div>
+    <div class="box info">Exemple de ton code : <code>int nombreObj = (int)GetNumberFromUser("Combien d'objets ?");</code> transforme le <code>double</code> renvoyé par la fonction en <code>int</code>.</div>
+    <div class="box warn">Le cast ne marche <strong>pas</strong> pour transformer du texte en nombre : <code>(int)"12"</code> est une erreur. Pour du texte, c'est <code>int.TryParse</code>.</div>
+  </section>
+
+  <section class="topic" id="conversions-tostring" data-tags="ToString convertir en texte nombre en string F2 format deux décimales int to string conversion texte">
+    <h2>ToString() : transformer en texte</h2>
+    <p>Chaque valeur peut être transformée en <code>string</code> avec <code>.ToString()</code>.</p>
+<pre><code class="cs">
+int age = 16;
+string texteAge = age.ToString();     // "16"
+Console.WriteLine(texteAge + "!");    // "16!"
+
+double total = 15.5;
+Console.WriteLine(total.ToString("F2"));   // 2 décimales
+</code></pre>
+<pre class="console"><code>
+16!
+15,50
+</code></pre>
+    <p>Souvent, tu n'en as pas besoin : la concaténation (<code>"Âge : " + age</code>) et l'interpolation (<code>$"Âge : {age}"</code>) convertissent automatiquement en texte.</p>
+    <div class="box tip"><code>"F2"</code> = « Fixed, 2 décimales ». Dans l'interpolation, on écrit <code>{total:F2}</code>. Pratique pour les prix en CHF.</div>
+  </section>
+
+  <section class="topic" id="conversions-char-int" data-tags="char int conversion code ASCII Unicode 'A' + 1 (char)65 lettre suivante chiffre char vers int c - '0' '7' - '0' char.IsDigit majuscule minuscule">
+    <h2>Conversions entre char et int</h2>
+    <p>Pour l'ordinateur, chaque caractère est un <strong>numéro</strong> (code Unicode/ASCII) : <code>'A'</code> = 65, <code>'B'</code> = 66, <code>'a'</code> = 97, <code>'0'</code> = 48…</p>
+<pre><code class="cs">
+Console.WriteLine((int)'A');        // 65  : le code de 'A'
+Console.WriteLine((char)65);        // A   : le caractère n° 65
+Console.WriteLine('A' + 1);         // 66  : char + int = int !
+Console.WriteLine((char)('A' + 1)); // B   : on reconvertit en char
+</code></pre>
+<pre class="console"><code>
+65
+A
+66
+B
+</code></pre>
+    <h3>Transformer un chiffre-caractère en nombre</h3>
+    <p>Le caractère <code>'7'</code> n'est pas le nombre 7 (son code est 55). Astuce : on soustrait le caractère <code>'0'</code>, car les chiffres se suivent dans la table.</p>
+<pre><code class="cs">
+char c = '7';
+int chiffre = c - '0';            // 55 - 48 = 7
+Console.WriteLine(chiffre + 1);   // 8
+
+Console.WriteLine('7' + 1);       // PIÈGE : 55 + 1 = 56
+</code></pre>
+<pre class="console"><code>
+8
+56
+</code></pre>
+    <div class="box tip">Pour vérifier qu'un <code>char</code> est un chiffre : <code>char.IsDigit(c)</code>. Pour passer en majuscule : <code>char.ToUpper(c)</code> (utile au pendu si le mot secret est en majuscules).</div>
+  </section>
+
+  <section class="topic" id="conversions-bool-parse" data-tags="bool.Parse bool.TryParse true false texte en booléen convertir oui non">
+    <h2>bool.Parse et bool.TryParse</h2>
+    <p>On peut aussi convertir du texte en <code>bool</code>. Seuls <code>"true"</code> et <code>"false"</code> sont acceptés (majuscules ou minuscules, peu importe).</p>
+<pre><code class="cs">
+bool a = bool.Parse("true");    // true
+bool b = bool.Parse("False");   // false
+Console.WriteLine(bool.TryParse("oui", out bool c));   // False : "oui" n'est pas accepté
+</code></pre>
+<pre class="console"><code>
+False
+</code></pre>
+    <div class="box info">En pratique, pour une question oui/non, on compare plutôt le texte directement : <code>bool rejouer = reponse == "o";</code>. <code>bool.Parse("oui")</code> plante avec une <code>FormatException</code>.</div>
+  </section>
+
+  <section class="topic" id="conversions-recap" data-tags="récapitulatif tableau résumé quelle conversion choisir cheat sheet aide-mémoire conversions">
+    <h2>Récap : quelle conversion choisir ?</h2>
+    <table>
+      <tr><th>Je veux…</th><th>J'utilise</th><th>Exemple</th></tr>
+      <tr><td>un <code>int</code> tapé par l'utilisateur</td><td><code>int.TryParse</code> dans un <code>while</code></td><td><code>while (!int.TryParse(Console.ReadLine(), out n))</code></td></tr>
+      <tr><td>un <code>double</code> tapé par l'utilisateur</td><td><code>double.TryParse</code> dans un <code>while</code></td><td><code>while (!double.TryParse(Console.ReadLine(), out prix))</code></td></tr>
+      <tr><td>convertir un texte <strong>sûr</strong> (que j'ai écrit moi-même)</td><td><code>int.Parse</code></td><td><code>int.Parse("42")</code></td></tr>
+      <tr><td><code>double</code> → <code>int</code> (couper)</td><td>cast</td><td><code>(int)3.9</code> → 3</td></tr>
+      <tr><td><code>double</code> → <code>int</code> (arrondir)</td><td><code>Math.Round</code> + cast</td><td><code>(int)Math.Round(3.9)</code> → 4</td></tr>
+      <tr><td><code>int</code> → <code>double</code></td><td>automatique (ou cast)</td><td><code>double d = 7;</code></td></tr>
+      <tr><td>éviter la division entière</td><td><code>2.0</code> ou cast</td><td><code>somme / 2.0</code></td></tr>
+      <tr><td>nombre → texte</td><td><code>ToString()</code> ou <code>$"{…}"</code></td><td><code>age.ToString()</code></td></tr>
+      <tr><td>chiffre <code>char</code> → <code>int</code></td><td><code>c - '0'</code></td><td><code>'7' - '0'</code> → 7</td></tr>
+      <tr><td>code → lettre</td><td>cast <code>(char)</code></td><td><code>(char)65</code> → 'A'</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="conversions-exercices" data-tags="exercices mini-exercices conversions TryParse pratique solution corrigé entraînement">
+    <h2>Mini-exercices : conversions</h2>
+    <h3>Exercice 1 : addition sécurisée</h3>
+    <p>Demande deux nombres entiers à l'utilisateur (avec redemande en cas d'erreur) et affiche leur somme sous la forme <code>5 + 3 = 8</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int DemanderEntier(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Ce n'est pas un nombre, réessaie :");
+    }
+    return nombre;
+}
+
+int premierNombre = DemanderEntier("Premier nombre ?");
+int deuxiemeNombre = DemanderEntier("Deuxième nombre ?");
+int resultat = premierNombre + deuxiemeNombre;
+Console.WriteLine($"{premierNombre} + {deuxiemeNombre} = {resultat}");
+</code></pre>
+<pre class="console"><code>
+Premier nombre ?
+5
+Deuxième nombre ?
+trois
+Ce n'est pas un nombre, réessaie :
+3
+5 + 3 = 8
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : note entre 1 et 6</h3>
+    <p>Demande une note (nombre à virgule) entre 1 et 6. Redemande tant que ce n'est pas un nombre ou qu'il est hors limites. Affiche « Réussi » si la note est au moins 4, sinon « Échoué ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+double note;
+Console.WriteLine("Ta note (entre 1 et 6, ex. 4,5) ?");
+while (!double.TryParse(Console.ReadLine(), out note) || note < 1 || note > 6)
+{
+    Console.WriteLine("Note invalide, réessaie :");
+}
+
+if (note >= 4)
+{
+    Console.WriteLine("Réussi");
+}
+else
+{
+    Console.WriteLine("Échoué");
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : que s'affiche-t-il ?</h3>
+<pre><code class="cs">
+Console.WriteLine((int)7.99);
+Console.WriteLine(int.TryParse("7.5", out int x));
+Console.WriteLine(x);
+Console.WriteLine((char)('a' + 2));
+Console.WriteLine("4" + 4);
+Console.WriteLine('4' - '0' + 4);
+</code></pre>
+    <details><summary>Voir la solution</summary>
+<pre class="console"><code>
+7
+False
+0
+c
+44
+8
+</code></pre>
+      <p><code>(int)7.99</code> coupe → 7. <code>"7.5"</code> n'est pas un entier → <code>False</code> et <code>x</code> vaut 0. <code>'a' + 2</code> = 99 → <code>'c'</code>. <code>"4" + 4</code> est une concaténation → <code>"44"</code>. <code>'4' - '0'</code> = 4, + 4 = 8.</p>
+    </details>
+
+    <h3>Exercice 4 : corriger le programme</h3>
+    <p>Ce programme plante si on tape « abc » et calcule mal la moitié. Corrige-le.</p>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Un nombre ?");
+int nombre = int.Parse(Console.ReadLine());
+double moitie = nombre / 2;
+Console.WriteLine($"La moitié de {nombre} est {moitie}");
+</code></pre>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+int nombre;
+Console.WriteLine("Un nombre ?");
+while (!int.TryParse(Console.ReadLine(), out nombre))
+{
+    Console.WriteLine("Ce n'est pas un nombre, réessaie :");
+}
+double moitie = nombre / 2.0;    // 2.0 pour une division décimale
+Console.WriteLine($"La moitié de {nombre} est {moitie}");
+</code></pre>
+<pre class="console"><code>
+Un nombre ?
+abc
+Ce n'est pas un nombre, réessaie :
+7
+La moitié de 7 est 3,5
+</code></pre>
+    </details>
+  </section>
+</article>

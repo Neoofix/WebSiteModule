@@ -1,0 +1,876 @@
+<!-- =====================================================================
+     CIE 187 — EXERCICES CORRIGÉS (les 17 exercices rendus en binôme)
+     Pour chaque exercice : Consigne / Ta réponse / Correction et remarques / Ce qu'il faut retenir
+     ===================================================================== -->
+
+<!-- ============================ EXERCICE 1 ============================ -->
+<article class="chapter" id="ex1" data-group="Exercices corrigés" data-title="Exercice 1 — Analyser l'architecture matérielle">
+  <p class="lead">Premier exercice du module : ouvrir (ou observer) un vrai poste de bureau, lister ses composants et ses connecteurs, puis dire à quoi il peut servir et comment il peut évoluer. Le poste analysé est un PC de bureau Fujitsu avec un Intel Core i5-4590 (4e génération, 2014).</p>
+
+  <section class="topic" id="ex1-consigne" data-tags="exercice 1 consigne énoncé architecture matérielle poste de travail composants interfaces analyse métier">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 1 — Analyser l'architecture matérielle d'un poste de travail ». Le PDF n'est pas dans le support ; d'après la réponse rendue, il fallait :</p>
+    <ol>
+      <li>remplir un tableau <strong>Composant / Présence / Observations / Évolution possible</strong> (carte mère, RAM, stockage, carte graphique, processeur, alimentation, lecteur optique) ;</li>
+      <li>remplir un tableau <strong>Interface / Nombre / Usage possible / Limitation / Composant destiné</strong> (slots RAM, SATA, M.2, PCIe, USB, vidéo, réseau, audio, PS/2) ;</li>
+      <li>répondre à des questions : combien d'écrans, avec quels connecteurs, combien de périphériques ;</li>
+      <li>faire une <strong>analyse métier</strong> : pour quel usage ce poste convient-il, et peut-il évoluer ?</li>
+    </ol>
+    <p><em>Consigne déduite de la réponse rendue.</em></p>
+  </section>
+
+  <section class="topic" id="ex1-reponse" data-tags="réponse rendue tableau composants i5-4590 DDR3 HDD 500 Go Fujitsu 250W SH-216">
+    <h2>Ta réponse</h2>
+    <h3>Composants</h3>
+    <table>
+      <tr><th>Composant</th><th>Présence</th><th>Observation</th><th>Évolution proposée</th></tr>
+      <tr><td>Carte mère</td><td>Oui</td><td>« Relie et fournit de l'électricité aux composants »</td><td>Carte mère de meilleure qualité</td></tr>
+      <tr><td>RAM</td><td>Oui (4 barrettes)</td><td>4 × 2 Go DDR3</td><td>2 × 4 Go à la place de 4 × 2 Go</td></tr>
+      <tr><td>Stockage</td><td>Oui (« 2 HDD »)</td><td>1 HDD de 500 Go</td><td>Passer en SSD ou plus grand</td></tr>
+      <tr><td>Carte graphique</td><td>Non</td><td>« 2x PCIe express »</td><td>Ajouter une carte graphique</td></tr>
+      <tr><td>Processeur</td><td>Oui</td><td>Intel Core i5-4590</td><td>Meilleur processeur</td></tr>
+      <tr><td>Alimentation</td><td>Oui</td><td>Fujitsu 250 W, connecteur 16 broches</td><td>Passer à 500 W</td></tr>
+      <tr><td>Lecteur DVD</td><td>Oui</td><td>SH-216, SATA, 5,25 pouces</td><td>—</td></tr>
+    </table>
+    <h3>Interfaces</h3>
+    <table>
+      <tr><th>Interface</th><th>Nombre</th><th>Usage / limitation indiqués</th></tr>
+      <tr><td>Slots RAM</td><td>4 (2 bleus, 2 noirs)</td><td>« Max 256 Go de RAM »</td></tr>
+      <tr><td>Ports SATA</td><td>6</td><td>Ajout de SSD SATA, limité en rapidité</td></tr>
+      <tr><td>M.2</td><td>Aucun</td><td>« Brancher NVMe, 7500 Mo/s »</td></tr>
+      <tr><td>PCIe</td><td>1 × x16, 1 × x4, 2 × x1</td><td>Carte graphique, son, réseau ; « pas plus de 2 grands GPU »</td></tr>
+      <tr><td>USB</td><td>6 noirs, 4 bleus</td><td>Clavier, souris… ; limite : vitesse</td></tr>
+      <tr><td>Vidéo</td><td>1 série, 1 DP, 1 VGA, 1 DVI</td><td>« Brancher 4 écrans », résolution « 800 × 600 »</td></tr>
+      <tr><td>Réseau</td><td>1 RJ45</td><td>« Max 2.5 GB/s »</td></tr>
+      <tr><td>Audio</td><td>5 jacks</td><td>Micro, casque</td></tr>
+      <tr><td>PS/2</td><td>1 paire</td><td>Clavier, souris ; pas de branchement à chaud</td></tr>
+    </table>
+    <h3>Questions et analyse métier</h3>
+    <ul>
+      <li>4 écrans possibles (DP, VGA, DVI et série) ; 10 périphériques branchables.</li>
+      <li>8 Go de RAM + 500 Go + i5-4590 : bien pour la bureautique, trop faible pour la virtualisation lourde, possible pour du « petit développement ».</li>
+      <li>Évolution : pas de barrette en plus (slots pleins) ; on peut ajouter 4 SSD SATA.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex1-correction" data-tags="correction erreurs carte mère alimentation port série RS-232 vidéo max RAM 32 Go Gigabit 1 Gb/s socket LGA1150 HD Graphics 4600">
+    <h2>Correction et remarques</h2>
+    <p>Bon travail d'observation : vous avez relevé presque tous les connecteurs, et l'analyse métier (bureautique oui, virtualisation non) est juste. Il y a quelques erreurs techniques à corriger.</p>
+    <h3>Ce qui est juste</h3>
+    <ul>
+      <li>RAM <strong>DDR3</strong>, 4 × 2 Go = 8 Go : cohérent avec un i5-4590 (Haswell, socket LGA1150).</li>
+      <li>Passer du HDD au <strong>SSD</strong> est LA meilleure évolution pour ce poste : démarrage et ouverture des programmes beaucoup plus rapides.</li>
+      <li>PS/2 : exact, il ne se branche pas « à chaud » (il faut éteindre le PC).</li>
+      <li>Bureautique OK, virtualisation lourde impossible (4 cœurs / 4 threads, 8 Go) : bonne analyse.</li>
+    </ul>
+    <h3>Ce qui est faux ou imprécis</h3>
+    <table>
+      <tr><th>Votre réponse</th><th>Correction</th></tr>
+      <tr><td>Carte mère : « relie et fournit l'électricité »</td><td>La carte mère <strong>relie</strong> les composants et <strong>distribue</strong> l'alimentation qui vient du <strong>bloc d'alimentation (PSU)</strong> ; elle ne produit pas l'électricité. Elle contient aussi le <strong>socket</strong> du CPU, le <strong>chipset</strong> et le firmware <strong>BIOS/UEFI</strong>.</td></tr>
+      <tr><td>« Carte mère de meilleure qualité »</td><td>Trop vague. Changer la carte mère oblige à changer aussi le processeur (socket) et la RAM (DDR3 → DDR4/DDR5) : c'est presque un nouveau PC.</td></tr>
+      <tr><td>RAM : 2 × 4 Go au lieu de 4 × 2 Go</td><td>On reste à <strong>8 Go</strong> : aucun gain de capacité. L'évolution utile est <strong>16 Go</strong> (2 × 8 Go ou 4 × 4 Go DDR3) voire 32 Go.</td></tr>
+      <tr><td>« Max 256 Go de RAM »</td><td>Faux : un i5-4590 gère <strong>32 Go maximum</strong> (4 × 8 Go DDR3). La limite vient du processeur et du chipset, pas du nombre de slots.</td></tr>
+      <tr><td>Stockage « 2 HDD » puis « 1 : 500 Go »</td><td>Incohérence : indiquez clairement combien de disques il y a et leur capacité. Cela change le nombre de ports SATA libres.</td></tr>
+      <tr><td>Carte graphique : Non</td><td>Il n'y a pas de carte <strong>dédiée</strong>, mais le i5-4590 a une puce graphique <strong>intégrée</strong> (Intel HD Graphics 4600). C'est elle qui pilote les sorties vidéo de la carte mère.</td></tr>
+      <tr><td>Alimentation : passer à 500 W</td><td>Utile seulement si on ajoute une grosse carte graphique. Attention : cette alimentation Fujitsu a un connecteur <strong>16 broches propriétaire</strong>, pas le 24 broches ATX standard : on ne peut pas mettre n'importe quelle alimentation.</td></tr>
+      <tr><td>M.2 : « NVMe, 7500 Mo/s »</td><td>Pas de M.2 sur ce poste. 7500 Mo/s, c'est un SSD NVMe PCIe 4.0 récent ; une carte adaptatrice PCIe permettrait d'ajouter un NVMe, mais ce PC (PCIe 3.0 au mieux, BIOS de 2014) ne pourrait souvent pas <strong>démarrer</strong> dessus.</td></tr>
+      <tr><td>« Pas plus de 2 grands GPU »</td><td>Il y a <strong>un seul</strong> slot PCIe x16 : une seule vraie carte graphique, et encore, limitée par l'alimentation de 250 W et la taille du boîtier.</td></tr>
+      <tr><td>Vidéo : « 1 série » + 4 écrans</td><td>Le port <strong>série</strong> (RS-232, DB9) n'est <strong>pas</strong> une sortie vidéo : il sert à de vieux appareils (modem, onduleur, matériel industriel). Sorties vidéo : DP, VGA, DVI. La puce intégrée gère <strong>3 écrans</strong> au maximum.</td></tr>
+      <tr><td>Résolution « 800 × 600 »</td><td>Bien trop bas : le VGA et le DVI montent facilement au Full HD (1920 × 1080), et le DisplayPort jusqu'à la 4K.</td></tr>
+      <tr><td>Réseau « max 2.5 GB/s »</td><td>Le port RJ45 de ce poste est en <strong>Gigabit Ethernet : 1 Gb/s</strong> (environ 125 Mo/s). Attention aux unités : <strong>Gb</strong> (gigabit) ≠ <strong>GB/Go</strong> (gigaoctet), 1 octet = 8 bits.</td></tr>
+      <tr><td>USB : limitation « vitesse »</td><td>Précisez : ports <strong>noirs = USB 2.0</strong> (480 Mb/s), ports <strong>bleus = USB 3.0</strong> (5 Gb/s). On branche les disques externes sur les bleus.</td></tr>
+      <tr><td>« On peut ajouter 4 SSD SATA »</td><td>Juste si 2 ports sur 6 sont utilisés (1 HDD + le DVD). Il faut aussi vérifier les câbles d'alimentation SATA disponibles et la place dans le boîtier.</td></tr>
+    </table>
+    <h3>Ce qui manque</h3>
+    <ul>
+      <li>Les caractéristiques du CPU : 4 cœurs / 4 threads, 3,3 GHz, socket LGA1150.</li>
+      <li>Pour « slots pleins » : on ne peut pas <em>ajouter</em> de barrettes, mais on peut les <em>remplacer</em> par des plus grosses (4 × 8 Go = 32 Go).</li>
+      <li>Pour le développement : 8 Go et un HDD, c'est juste ; le cours conseille 16 Go et un SSD.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex1-retenir" data-tags="à retenir résumé carte mère alimentation PSU unités Gb Go port série vidéo">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>La <strong>carte mère</strong> relie et fait communiquer les composants ; c'est le <strong>bloc d'alimentation</strong> qui transforme le 230 V en 12 V / 5 V / 3,3 V.</li>
+      <li>La RAM maximale dépend du <strong>processeur et du chipset</strong>, pas seulement du nombre de slots.</li>
+      <li>Sorties vidéo = VGA, DVI, HDMI, DisplayPort. Le port série et le PS/2 ne sont pas des sorties vidéo.</li>
+      <li>Toujours écrire la bonne unité : <strong>Gb/s</strong> pour le réseau, <strong>Mo/s</strong> pour les disques.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#materiel">Architecture matérielle</a> (composants, bus, interfaces, dimensionnement selon l'usage).</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 2 ============================ -->
+<article class="chapter" id="ex2" data-group="Exercices corrigés" data-title="Exercice 2 — Concevoir un PC selon le besoin et le budget">
+  <p class="lead">Chacun de vous a composé un PC complet avec de vraies références et de vrais prix. L'objectif : choisir des pièces <strong>compatibles entre elles</strong> et adaptées à un <strong>usage</strong> et à un <strong>budget</strong>.</p>
+
+  <section class="topic" id="ex2-consigne" data-tags="exercice 2 consigne concevoir PC besoin budget configuration devis">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 2 — Concevoir un PC adapté aux besoins et au budget ». Le PDF n'est pas dans le support : on sait seulement qu'il fallait proposer une configuration complète (composants, modèles, prix, total). L'usage visé et le budget exact ne sont pas connus. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex2-reponse" data-tags="réponse config i9-14900K RTX 4070 Z790 i5-14600KF B760 RTX 3050 DDR4 DDR5 total prix">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Composant</th><th>Config 1 (Arthur)</th><th>Prix CHF</th><th>Config 2 (Léon)</th><th>Prix CHF</th></tr>
+      <tr><td>Processeur</td><td>Intel Core i9-14900K</td><td>419.00</td><td>Intel Core i5-14600KF</td><td>206.00</td></tr>
+      <tr><td>Carte mère</td><td>ASUS TUF Gaming Z790-Plus WiFi</td><td>228.00</td><td>MSI B760 Gaming Plus WiFi DDR4</td><td>128.00</td></tr>
+      <tr><td>RAM</td><td>Kingston Fury Beast (2 barrettes)</td><td>318.00</td><td>Corsair Vengeance LPX 2 × 8 Go DDR4-3200</td><td>181.00</td></tr>
+      <tr><td>Carte graphique</td><td>Zotac RTX 4070 12 Go</td><td>656.00</td><td>ASUS Dual RTX 3050 OC</td><td>235.00</td></tr>
+      <tr><td>Stockage</td><td>Samsung 990 EVO Plus (NVMe)</td><td>289.00</td><td>Kingston NV3 (NVMe)</td><td>149.00</td></tr>
+      <tr><td>Alimentation</td><td>Corsair RM850x (850 W)</td><td>125.00</td><td>MSI MAG A650BN (650 W)</td><td>95.90</td></tr>
+      <tr><td>Refroidissement</td><td>Arctic Liquid Freezer III 360 + 5 ventilateurs P12</td><td>68.90 + 19.90</td><td>Thermalright Peerless Assassin 120 SE</td><td>32.00</td></tr>
+      <tr><td>Boîtier</td><td>(modèle non indiqué, seulement « Lien »)</td><td>63.90</td><td>Kolink Observatory HF Glass</td><td>45.90</td></tr>
+      <tr><td><strong>Total</strong></td><td></td><td><strong>2187.70</strong></td><td></td><td><strong>1073.30</strong></td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex2-correction" data-tags="correction compatibilité socket LGA1700 DDR4 DDR5 KF sans iGPU B760 overclocking licence Windows total">
+    <h2>Correction et remarques</h2>
+    <h3>Ce qui est juste</h3>
+    <ul>
+      <li>Les deux configs sont <strong>compatibles</strong> : processeurs Intel 14e génération sur socket <strong>LGA1700</strong>, avec des cartes mères Z790 et B760 qui ont ce socket.</li>
+      <li>Config 2 : carte mère <strong>DDR4</strong> + RAM <strong>DDR4</strong> : bien vu, c'est le piège classique.</li>
+      <li>Config 2 : un processeur <strong>KF</strong> n'a <strong>pas de puce graphique intégrée</strong> ; il faut donc obligatoirement une carte graphique dédiée — vous en avez mis une.</li>
+      <li>Alimentations bien dimensionnées (850 W pour un i9 + RTX 4070, 650 W pour un i5 + RTX 3050) et de bonne qualité.</li>
+      <li>Config 1 : total juste (2187.70).</li>
+    </ul>
+    <h3>À corriger ou à préciser</h3>
+    <ul>
+      <li><strong>Total config 2</strong> : 128 + 95.90 + 32 + 149 + 181 + 206 + 45.90 + 235 = <strong>1072.80</strong>, pas 1073.30. Utilisez une formule (tableur) plutôt qu'un calcul à la main.</li>
+      <li>Config 1 : la carte TUF Z790-Plus existe en version <strong>DDR4</strong> et en version <strong>DDR5</strong>, et la Kingston Fury Beast aussi. Il faut écrire la génération (DDR5) et la capacité (ex. 2 × 16 Go) dans le tableau, sinon on ne peut pas vérifier la compatibilité.</li>
+      <li>Boîtier de la config 1 : le modèle manque. Pour un watercooling 360 mm, il faut vérifier que le boîtier accepte un radiateur de 360 mm.</li>
+      <li>Config 2 : un processeur « K » est fait pour l'overclocking, mais une carte <strong>B760</strong> ne permet pas d'overclocker le CPU (il faut une Z790). Ce n'est pas une erreur, mais un i5-14600F (sans K) aurait suffi et coûté moins.</li>
+      <li>Les i9/i7 de 13e et 14e génération ont eu un défaut d'instabilité corrigé par Intel via une <strong>mise à jour du BIOS</strong> : à faire dès le montage.</li>
+      <li><strong>Il manque l'usage</strong> : pour qui est ce PC (jeu, montage vidéo, bureautique) ? Sans le besoin, on ne peut pas justifier les choix. Le cours donne des profils : bureautique (2-4 cœurs, 8 Go, SSD 256 Go, GPU intégré), développement (6-8 cœurs, 16 Go), graphisme/3D (8 cœurs et plus, 32 Go, GPU dédié haut de gamme).</li>
+      <li>Il manque aussi la <strong>licence du système d'exploitation</strong> (Windows) dans le budget.</li>
+      <li>Orthographe des titres : « Boîtier », « Processeur », « Alimentation » — un devis professionnel doit être propre.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex2-retenir" data-tags="à retenir compatibilité socket chipset génération RAM besoin métier budget">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Compatibilité à vérifier : <strong>socket</strong> CPU ↔ carte mère, <strong>génération de RAM</strong> (DDR4/DDR5) ↔ carte mère, <strong>puissance</strong> de l'alimentation, <strong>format</strong> carte mère ↔ boîtier.</li>
+      <li>On part toujours du <strong>besoin métier</strong>, puis du budget, puis on choisit les pièces.</li>
+      <li>Un CPU Intel « F » ou « KF » n'a pas de graphique intégré.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#materiel">Architecture matérielle</a> (dimensionnement selon l'usage).</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 3 ============================ -->
+<article class="chapter" id="ex3" data-group="Exercices corrigés" data-title="Exercice 3 — Vérifier la compatibilité avec Windows 10 et 11">
+  <p class="lead">Deux postes, deux systèmes cibles : il faut dire, critère par critère, si Windows 10 et Windows 11 peuvent être installés, et quoi faire sinon.</p>
+
+  <section class="topic" id="ex3-consigne" data-tags="exercice 3 consigne compatibilité matérielle OS Windows 10 Windows 11 poste A poste B">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 3 — Vérifier la compatibilité matérielle avec un OS ». D'après la réponse rendue : pour le <strong>poste A</strong> (i5-6500, 8 Go, HDD 500 Go, BIOS Legacy, pas de TPM) et le <strong>poste B</strong> (Ryzen 5 3600, 16 Go, 512 Go, UEFI, TPM 2.0), remplir un tableau de compatibilité Windows 10 / Windows 11, puis répondre : (1) compatible Windows 10 ? (2) compatible Windows 11 ? (3) quels éléments bloquent ? Conclure : quel poste recommander, quelle mise à niveau pour l'autre. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex3-reponse" data-tags="réponse tableau compatibilité i5-6500 Ryzen 5 3600 TPM BIOS Legacy UEFI">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Critère</th><th>Poste A</th><th>W10 / W11</th><th>Poste B</th><th>W10 / W11</th></tr>
+      <tr><td>Processeur</td><td>Intel Core i5-6500 (6e gén.)</td><td>Oui / <strong>Non</strong></td><td>AMD Ryzen 5 3600</td><td>Oui / Oui</td></tr>
+      <tr><td>Architecture</td><td>x64</td><td>Oui / Oui</td><td>x64</td><td>Oui / Oui</td></tr>
+      <tr><td>RAM</td><td>8 Go DDR4</td><td>Oui / Oui</td><td>16 Go DDR4</td><td>Oui / Oui</td></tr>
+      <tr><td>Stockage / libre</td><td>HDD 500 Go / 120 Go</td><td>Oui / Oui</td><td>512 Go / 300 Go</td><td>Oui / Oui</td></tr>
+      <tr><td>Graphique</td><td>Intel HD Graphics 530</td><td>Oui / Oui</td><td>NVIDIA GTX 1660</td><td>Oui / Oui</td></tr>
+      <tr><td>Firmware</td><td>BIOS Legacy</td><td>Oui / <strong>Non</strong></td><td>UEFI</td><td>Oui / Oui</td></tr>
+      <tr><td>TPM</td><td>Absent</td><td>Oui / <strong>Non</strong></td><td>TPM 2.0 activé</td><td>Oui / Oui</td></tr>
+    </table>
+    <p>Conclusion rendue : poste B recommandé ; le poste A doit changer de processeur, passer à un SSD (1 To) pour devenir compatible.</p>
+  </section>
+
+  <section class="topic" id="ex3-correction" data-tags="correction Windows 11 exigences processeur 8e génération TPM 2.0 Secure Boot UEFI socket LGA1151 fin de support Windows 10">
+    <h2>Correction et remarques</h2>
+    <h3>Ce qui est juste</h3>
+    <ul>
+      <li>Les trois blocages du poste A sont bien trouvés : <strong>CPU non supporté</strong> (Windows 11 demande en pratique un Intel de 8e génération ou plus récent), <strong>pas de TPM 2.0</strong>, <strong>BIOS Legacy</strong> (Windows 11 exige l'UEFI avec Secure Boot possible).</li>
+      <li>Les autres critères sont bien évalués : 8 Go (minimum 4 Go), 120 Go libres (minimum 64 Go), HD 530 compatible DirectX 12.</li>
+      <li>Poste B : entièrement compatible, c'est exact (le Ryzen 5 3600 est sur la liste des processeurs supportés).</li>
+    </ul>
+    <h3>À corriger ou à préciser</h3>
+    <ul>
+      <li><strong>« Changer de processeur »</strong> : impossible seul. Le i5-6500 est sur un socket <strong>LGA1151</strong> de première version ; les processeurs Intel de 8e génération utilisent une autre version du socket, incompatible avec les chipsets de cette carte mère. Il faudrait <strong>carte mère + processeur</strong> (souvent + RAM) : à ce prix, on remplace le poste.</li>
+      <li>Passer au SSD rend le poste plus rapide, mais <strong>ne le rend pas compatible</strong> Windows 11 : ce n'est pas un critère bloquant. Ne mélangez pas « bloquant » et « conseillé ».</li>
+      <li>« Le TPM doit être activé et Windows 11 ne supporte pas le BIOS Legacy » : juste, mais ici le TPM est <strong>absent</strong>, pas seulement désactivé. Distinguez bien : absent = il faut du matériel ; désactivé = on l'active dans l'UEFI (voir l'<a href="#ex4">exercice 4</a>).</li>
+      <li>Poste B, question 3 : 300 Go libres ne sont <strong>pas une limitation</strong> pour l'OS. Il fallait répondre « aucun élément bloquant ».</li>
+      <li>Windows 10 n'a plus de support standard depuis le <strong>14 octobre 2025</strong> : un poste « compatible Windows 10 seulement » n'est plus un bon choix professionnel (plus de correctifs de sécurité sans programme payant).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex3-retenir" data-tags="à retenir exigences Windows 11 TPM 2.0 UEFI Secure Boot 4 Go 64 Go">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Windows 11 : CPU 64 bits <strong>de la liste officielle</strong>, <strong>4 Go</strong> de RAM, <strong>64 Go</strong> de stockage, <strong>UEFI + Secure Boot</strong>, <strong>TPM 2.0</strong>, GPU DirectX 12.</li>
+      <li>On sépare les éléments <strong>bloquants</strong> (empêchent l'installation) des éléments <strong>recommandés</strong> (performances).</li>
+      <li>Changer un CPU = vérifier le <strong>socket et le chipset</strong> de la carte mère.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#compatibilite">Compatibilité et prérequis OS</a>, <a href="#firmware">Firmware et démarrage</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 4 ============================ -->
+<article class="chapter" id="ex4" data-group="Exercices corrigés" data-title="Exercice 4 — Préparer un poste pour Windows 11">
+  <p class="lead">Cette fois, le matériel est compatible mais le firmware est mal réglé. C'est le cas le plus fréquent en entreprise : il suffit de corriger trois réglages dans l'UEFI.</p>
+
+  <section class="topic" id="ex4-consigne" data-tags="exercice 4 consigne préparer poste installation OS Windows 11 CSM Secure Boot TPM">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 4 — Préparer un poste pour l'installation d'un OS ». Poste : i7-10700, 16 Go DDR4, SSD 1 To, carte réseau Intel I219-V, RTX 3060, firmware UEFI avec <strong>mode Legacy (CSM) activé</strong>, <strong>Secure Boot désactivé</strong>, <strong>TPM 2.0 présent mais désactivé</strong>. Remplir le tableau (état / conforme Win 11 / action), répondre aux questions (compatible ? prêt ? faut-il désactiver le Legacy ? que faut-il activer ?) et écrire une check-list. <em>Consigne déduite de la réponse.</em></p>
+  </section>
+
+  <section class="topic" id="ex4-reponse" data-tags="réponse tableau CSM Legacy Secure Boot TPM check-list">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Élément</th><th>État</th><th>Conforme W11</th><th>Action</th></tr>
+      <tr><td>CPU, RAM, SSD, réseau, GPU, firmware UEFI</td><td>i7-10700, 16 Go, 1 To, I219-V, RTX 3060</td><td>Oui</td><td>—</td></tr>
+      <tr><td>Mode de démarrage</td><td>Legacy (CSM) activé</td><td>Non</td><td>Désactiver le Legacy (on ne veut pas émuler un BIOS)</td></tr>
+      <tr><td>Secure Boot</td><td>Désactivé</td><td>Non</td><td>L'activer</td></tr>
+      <tr><td>TPM</td><td>2.0 présent, désactivé</td><td>Non</td><td>L'activer dans l'UEFI</td></tr>
+    </table>
+    <p>Réponses : matériel compatible, mais poste pas prêt à cause des réglages. Check-list : CPU, BIOS ou UEFI, RAM (4 Go min.), Legacy désactivé, Secure Boot, TPM, pilote du disque (« charger un pilote »), pilote réseau, 64 Go de stockage.</p>
+  </section>
+
+  <section class="topic" id="ex4-correction" data-tags="correction ordre réglages CSM avant Secure Boot MBR GPT PTT fTPM charger un pilote">
+    <h2>Correction et remarques</h2>
+    <p>Très bon exercice : le diagnostic est juste et la check-list est complète. Quelques précisions pour aller plus loin :</p>
+    <ul>
+      <li><strong>Ordre des réglages</strong> : sur la plupart des cartes mères, le Secure Boot n'est disponible <strong>qu'une fois le CSM désactivé</strong>. Donc : 1) désactiver CSM, 2) activer TPM (souvent appelé <strong>Intel PTT</strong> ou <strong>AMD fTPM</strong>), 3) activer Secure Boot, 4) enregistrer (souvent <kbd>F10</kbd>).</li>
+      <li><strong>Conséquence sur le disque</strong> : si un système était déjà installé en Legacy, le disque est probablement en <strong>MBR</strong>. Après le passage en UEFI pur, il ne démarrera plus : pour une installation propre, le disque doit être en <strong>GPT</strong> (voir <a href="#ex9">exercice 9</a>).</li>
+      <li>« On a besoin d'un UEFI et non pas d'un BIOS » : le poste a <em>déjà</em> un UEFI ; le CSM fait seulement <strong>semblant</strong> d'être un BIOS. Votre tableau le dit bien, la réponse à la question 3 un peu moins.</li>
+      <li>Check-list : « Vérifier si on a un BIOS ou un UEFI » et « vérifier que l'UEFI n'émule pas de BIOS » peuvent se vérifier sous Windows avec <code>msinfo32</code> (ligne « Mode BIOS » et « État du démarrage sécurisé »), et le TPM avec <code>tpm.msc</code>.</li>
+      <li>« Choisir importer driver » : le bouton s'appelle <strong>« Charger un pilote »</strong> dans l'installateur Windows. On en a besoin quand le disque n'apparaît pas (contrôleur RAID/VMD Intel par exemple).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex4-retenir" data-tags="à retenir CSM Secure Boot TPM msinfo32 tpm.msc">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Compatible ≠ prêt : le matériel peut être bon mais le <strong>firmware mal configuré</strong>.</li>
+      <li>Pour Windows 11 : <strong>CSM off → TPM on → Secure Boot on</strong>, disque en <strong>GPT</strong>.</li>
+      <li>Préparer à l'avance les pilotes <strong>stockage</strong> et <strong>réseau</strong> sur une clé USB.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#compatibilite">Compatibilité et prérequis OS</a>, <a href="#firmware">Firmware et démarrage</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 5 ============================ -->
+<article class="chapter" id="ex5" data-group="Exercices corrigés" data-title="Exercice 5 — Configurer et analyser le firmware">
+  <p class="lead">Exercice sur captures d'écran d'un firmware : trouver la touche d'accès, le mode de démarrage, l'ordre de boot et l'état du Secure Boot, puis expliquer quoi changer pour installer un OS depuis une clé USB.</p>
+
+  <section class="topic" id="ex5-consigne" data-tags="exercice 5 consigne firmware BIOS UEFI touche boot order Secure Boot">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 5 — Configurer et analyser le firmware d'un poste de travail ». Le PDF (avec les captures) n'est pas dans le support. D'après les réponses, les 9 questions portaient probablement sur : (1) la touche pour entrer dans le firmware, (2) le mode de démarrage actuel, (3) le premier périphérique de démarrage, (4) l'état du Secure Boot, (5) pourquoi démarrer sur la clé, (6) quels réglages vérifier, (7) pourquoi le PC ne démarre pas sur la clé, (8) conséquences du choix UEFI/Legacy, (9) effet du Secure Boot. Puis une explication structurée. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex5-reponse" data-tags="réponse F10 Legacy Windows Boot Manager désactivé">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Q</th><th>Réponse rendue</th></tr>
+      <tr><td>1</td><td><kbd>F10</kbd></td></tr>
+      <tr><td>2</td><td>Legacy</td></tr>
+      <tr><td>3</td><td>M.2 Windows Boot Manager</td></tr>
+      <tr><td>4</td><td>Désactivé</td></tr>
+      <tr><td>5</td><td>Il faut démarrer sur la clé bootable pour lancer l'installation.</td></tr>
+      <tr><td>6</td><td>TPM, ordre de boot, Secure Boot, mode Legacy.</td></tr>
+      <tr><td>7</td><td>L'ordre de boot met le disque en premier, pas la clé.</td></tr>
+      <tr><td>8</td><td>« Pas en UEFI → pas de vieux OS ; en Legacy → pas de nouveaux OS. »</td></tr>
+      <tr><td>9</td><td>Le Secure Boot peut empêcher le démarrage si des fichiers de démarrage sont corrompus.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex5-correction" data-tags="correction UEFI Legacy inversé signature numérique Secure Boot boot menu F12 F9">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li>Q1 à Q7 : réponses cohérentes avec les captures. Pensez au <strong>menu de démarrage rapide</strong> (boot menu, souvent <kbd>F12</kbd>, <kbd>F9</kbd> ou <kbd>Échap</kbd> selon la marque) : il permet de démarrer <strong>une fois</strong> sur la clé sans modifier l'ordre de boot.</li>
+      <li><strong>Q8 : la première moitié est inversée.</strong> Ce sont les <strong>vieux</strong> systèmes (Windows XP, Windows 7 32 bits…) qui ont besoin du mode <strong>Legacy</strong> ; en UEFI pur, ils ne démarrent pas. À l'inverse, en Legacy : pas de démarrage sur disque <strong>GPT</strong>, pas de <strong>Secure Boot</strong>, donc pas de Windows 11. Bonne formulation : « UEFI = OS modernes et GPT ; Legacy = vieux OS et MBR ».</li>
+      <li><strong>Q9 : imprécis.</strong> Le Secure Boot ne vérifie pas si un fichier est « corrompu » : il vérifie la <strong>signature numérique</strong> du chargeur de démarrage. Un bootloader non signé ou modifié (malware, certains outils ou distributions Linux) est <strong>bloqué</strong>. C'est une protection contre les logiciels malveillants qui se lancent avant l'OS.</li>
+      <li>Explication structurée : bon contenu, mais l'ordre logique est : passer en UEFI (CSM off) → activer TPM → activer Secure Boot → mettre la clé en premier (ou utiliser le boot menu) → <strong>enregistrer et quitter</strong>. Et après l'installation, remettre le disque en premier ou retirer la clé.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex5-retenir" data-tags="à retenir touches firmware Suppr F2 F10 Échap boot menu Secure Boot signature">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Touches d'accès courantes : <kbd>Suppr</kbd>, <kbd>F2</kbd>, <kbd>F10</kbd>, <kbd>Échap</kbd> (dépend du constructeur). Depuis Windows : <code>shutdown /r /fw /t 0</code> redémarre directement dans l'UEFI.</li>
+      <li>UEFI ↔ GPT ↔ Secure Boot ↔ OS récents ; Legacy (CSM) ↔ MBR ↔ vieux OS.</li>
+      <li>Secure Boot = vérification de la <strong>signature</strong> du bootloader.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#firmware">Firmware et configuration du démarrage</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 6 ============================ -->
+<article class="chapter" id="ex6" data-group="Exercices corrigés" data-title="Exercice 6 — Les partitions d'un disque Windows">
+  <p class="lead">Ouvrir la Gestion des disques sur son propre PC, relever les partitions créées par Windows et expliquer leur rôle. Exercice court, mais il contient le piège de vocabulaire le plus classique du module.</p>
+
+  <section class="topic" id="ex6-consigne" data-tags="exercice 6 consigne partition Windows gestion des disques diskmgmt">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 6 — Partition Windows ». D'après la réponse : relever dans la <strong>Gestion des disques</strong> (<code>diskmgmt.msc</code>) chaque partition, sa taille et son rôle, faire une capture, puis répondre : (1) pourquoi plusieurs partitions ? (2) pourquoi certaines ne peuvent pas être supprimées ? <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex6-reponse" data-tags="réponse EFI 100 Mo C: récupération 760 Mo">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Partition</th><th>Taille</th><th>Rôle indiqué</th></tr>
+      <tr><td>Système EFI</td><td>100 Mo</td><td>« Partition qui a le système d'exploitation »</td></tr>
+      <tr><td>C:</td><td>237,61 Go</td><td>« Démarrer, fichier d'échange, image mémoire »</td></tr>
+      <tr><td>Récupération</td><td>760 Mo</td><td>« Récupération des fichiers système cassés »</td></tr>
+    </table>
+    <p>Q1 : séparer permet de formater une partition sans toucher aux autres. Q2 : certaines partitions sont essentielles, donc Windows les bloque.</p>
+  </section>
+
+  <section class="topic" id="ex6-correction" data-tags="correction partition EFI ESP bootloader FAT32 MSR WinRE volume de démarrage partition système vocabulaire inversé">
+    <h2>Correction et remarques</h2>
+    <h3>Le rôle des partitions</h3>
+    <table>
+      <tr><th>Partition</th><th>Rôle correct</th></tr>
+      <tr><td>Partition système EFI (ESP), 100 Mo, FAT32</td><td>Contient les <strong>fichiers de démarrage</strong> : le gestionnaire de démarrage Windows (<code>\EFI\Microsoft\Boot\bootmgfw.efi</code>) et sa configuration. <strong>Pas</strong> le système d'exploitation. Sans elle, un PC en UEFI ne démarre pas.</td></tr>
+      <tr><td>MSR (réservée Microsoft), 16 Mo</td><td>Absente de votre tableau parce que la Gestion des disques ne l'affiche pas (<code>diskpart</code> → <code>list partition</code> la montre). Elle est réservée à Windows sur les disques GPT.</td></tr>
+      <tr><td>C:, NTFS</td><td>Contient <strong>Windows</strong>, les programmes et les profils utilisateurs. Les mentions « Démarrer, Fichier d'échange, Vidage sur incident » sont des étiquettes : elle contient le fichier d'échange (<code>pagefile.sys</code>) et le fichier de vidage en cas de plantage (écran bleu).</td></tr>
+      <tr><td>Récupération, 760 Mo</td><td>Contient <strong>WinRE</strong> (environnement de récupération Windows) : outils de réparation du démarrage, restauration, invite de commande, réinitialisation du PC. Ce n'est pas une copie des fichiers cassés.</td></tr>
+    </table>
+    <div class="box warn">Piège de vocabulaire Microsoft : la <strong>partition « système »</strong> est celle qui contient les fichiers de <em>démarrage</em> (l'EFI) et le <strong>volume « de démarrage »</strong> est celui qui contient <em>Windows</em> (C:). C'est l'inverse de l'intuition — c'est sans doute ce qui vous a induits en erreur.</div>
+    <h3>Les questions</h3>
+    <ul>
+      <li>Q1 : l'idée est bonne (séparer pour réparer sans tout perdre). Précision : dans une installation Windows standard, <strong>les documents sont aussi sur C:</strong> (<code>C:\Users</code>). Pour réinstaller sans perdre les données, il faut une <strong>partition de données séparée</strong> (D:) — et une sauvegarde quand même.</li>
+      <li>Q2 : juste. La Gestion des disques grise « Supprimer » pour l'EFI et la récupération parce que leur suppression empêcherait le démarrage ou la réparation. <code>diskpart</code> peut les supprimer (avec <code>delete partition override</code>) : à ne faire qu'en connaissance de cause.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex6-retenir" data-tags="à retenir partitions Windows GPT EFI MSR C: récupération">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Disque Windows en GPT/UEFI : <strong>EFI (FAT32, ~100 Mo) + MSR (16 Mo) + C: (NTFS) + Récupération (WinRE)</strong>.</li>
+      <li>EFI = démarrage ; C: = Windows ; Récupération = outils de réparation.</li>
+      <li>Partition système (Microsoft) = EFI ; volume de démarrage (Microsoft) = C:.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#partitionnement">Partitionnement et stockage</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 7 ============================ -->
+<article class="chapter" id="ex7" data-group="Exercices corrigés" data-title="Exercice 7 — Diagnostiquer le processus de démarrage">
+  <p class="lead">Sept pannes à rattacher chacune à une <strong>étape du démarrage</strong>. La méthode : trouver la dernière étape qui a réussi, la panne est juste après.</p>
+
+  <section class="topic" id="ex7-consigne" data-tags="exercice 7 consigne processus de démarrage diagnostic étapes boot">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 7 — Analyser et diagnostiquer le processus de démarrage ». Pour 7 situations (texte dans le PDF, non disponible), indiquer l'étape du démarrage en cause, la cause probable et l'action. Puis : (1) remettre les étapes dans l'ordre, (2) rôle du bootloader, (3) différence BIOS/MBR et UEFI/GPT. <em>Les situations exactes ne sont pas connues : la correction porte sur la logique.</em></p>
+  </section>
+
+  <section class="topic" id="ex7-reponse" data-tags="réponse Power ON Power Good POST MBR GPT bootloader chargement OS">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Sit.</th><th>Étape</th><th>Cause probable</th><th>Action</th></tr>
+      <tr><td>1</td><td>Power ON</td><td>Câble cassé</td><td>Changer le câble</td></tr>
+      <tr><td>2</td><td>Power Good</td><td>Alimentation cassée</td><td>Changer l'alimentation</td></tr>
+      <tr><td>3</td><td>POST</td><td>Matériel défectueux</td><td>Diagnostiquer</td></tr>
+      <tr><td>4</td><td>MBR/GPT</td><td>Fichiers de boot corrompus</td><td>Refaire la clé bootable / vérifier les paramètres</td></tr>
+      <tr><td>5</td><td>Bootloader</td><td>Démarre sur un disque où rien n'est installé</td><td>Vérifier l'installation de l'OS</td></tr>
+      <tr><td>6</td><td>Bootloader</td><td>OS endommagé</td><td>Réparer GRUB ou Windows Boot Manager</td></tr>
+      <tr><td>7</td><td>Chargement de l'OS</td><td>Mise à jour défectueuse</td><td>Aller dans le système de récupération</td></tr>
+    </table>
+    <p>Q1 : Power ON – Power Good – Firmware – POST – BIOS/UEFI – MBR/GPT – Bootloader – « Changement » de l'OS. Q2 : le bootloader « réveille et charge » l'OS. Q3 : BIOS (MBR) = ancienne méthode limitée aux petits disques ; UEFI (GPT) = version moderne.</p>
+  </section>
+
+  <section class="topic" id="ex7-correction" data-tags="correction bips POST RAM bootloader noyau WinRE bootrec réparation du démarrage MBR 2 To 4 partitions GPT 128">
+    <h2>Correction et remarques</h2>
+    <p>L'ordre des étapes est juste (attention à la faute : <strong>Chargement</strong> de l'OS, pas « changement »). Les étapes attribuées aux situations sont logiques. Il faut surtout rendre les <strong>actions plus concrètes</strong> :</p>
+    <table>
+      <tr><th>Sit.</th><th>Action plus précise</th></tr>
+      <tr><td>1</td><td>Vérifier la prise, le câble secteur, l'interrupteur à l'arrière de l'alimentation, le bouton Power (câble en façade).</td></tr>
+      <tr><td>2</td><td>Ventilateurs qui tournent mais rien à l'écran et pas de POST : tester avec une autre alimentation.</td></tr>
+      <tr><td>3</td><td>« Diagnostiquer » est trop vague : <strong>écouter les bips</strong> / lire les LED de diagnostic, chercher le code dans la doc du constructeur, remettre en place la RAM, tester avec une seule barrette, débrancher le superflu.</td></tr>
+      <tr><td>4</td><td>Si le problème est sur le <strong>disque</strong> (et pas sur une clé), refaire la clé n'aide pas : vérifier le mode (UEFI/Legacy) par rapport au schéma (GPT/MBR), vérifier que la partition EFI existe.</td></tr>
+      <tr><td>5</td><td>Message « No boot device » : vérifier dans le firmware que le disque est détecté et en tête de l'ordre de boot ; sinon installer l'OS.</td></tr>
+      <tr><td>6</td><td>Démarrer sur WinRE (ou la clé d'installation) → <strong>Réparation du démarrage</strong>, ou en invite de commande <code>bootrec /fixmbr</code>, <code>bootrec /rebuildbcd</code> (Legacy) / <code>bcdboot C:\Windows</code> (UEFI). Sous Linux : réinstaller GRUB.</td></tr>
+      <tr><td>7</td><td>Dans WinRE : <strong>désinstaller la dernière mise à jour</strong>, ou restaurer un point de restauration, ou démarrer en mode sans échec.</td></tr>
+    </table>
+    <ul>
+      <li>Q2 : le bootloader ne « réveille » rien. Il <strong>trouve le noyau</strong> de l'OS sur le disque, le <strong>charge en RAM</strong> et lui <strong>passe la main</strong>. Il peut afficher un menu pour choisir entre plusieurs OS (multiboot). Exemples : Windows Boot Manager, GRUB.</li>
+      <li>Q3 : il faut des chiffres. <strong>MBR</strong> : 4 partitions principales maximum (ou 3 + 1 étendue), disques de <strong>2 To maximum</strong>, code de démarrage dans le 1er secteur. <strong>GPT</strong> : 128 partitions sous Windows, disques bien plus grands que 2 To, copie de secours de la table, démarrage via un fichier <code>.efi</code> de la partition EFI.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex7-retenir" data-tags="à retenir ordre démarrage 8 étapes POST bootloader diagnostic">
+    <h2>Ce qu'il faut retenir</h2>
+    <ol>
+      <li>Mise sous tension → 2. Power Good → 3. Initialisation du firmware → 4. POST → 5. Configuration BIOS/UEFI (ordre de boot) → 6. Lecture MBR ou partition EFI → 7. Bootloader → 8. Chargement de l'OS.</li>
+    </ol>
+    <ul>
+      <li>Diagnostic : repérer la <strong>dernière étape réussie</strong> (bips ? logo ? message ?) pour savoir où chercher.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#demarrage">Processus de démarrage</a>, <a href="#partitionnement">Partitionnement</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 8 ============================ -->
+<article class="chapter" id="ex8" data-group="Exercices corrigés" data-title="Exercice 8 — Problèmes de démarrage sur la clé d'installation">
+  <p class="lead">La clé USB d'installation ne démarre pas : il faut savoir distinguer clé non reconnue, clé non bootable, mauvais ordre de boot, mauvais mode et ISO corrompue.</p>
+
+  <section class="topic" id="ex8-consigne" data-tags="exercice 8 consigne clé USB bootable support installation problème démarrage">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 8 — Diagnostiquer un problème de démarrage sur support d'installation ». Pour 5 situations (non disponibles), donner l'origine probable, l'explication et l'action. Puis : (1) quel support pour installer un OS ? (2) différence clé UEFI / clé Legacy ? (3) quels réglages du firmware vérifier ? Conclusion. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex8-reponse" data-tags="réponse port cassé Rufus boot order clé cassée">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Sit.</th><th>Origine</th><th>Action</th></tr>
+      <tr><td>1</td><td>Port USB cassé, clé non reconnue</td><td>Changer de port</td></tr>
+      <tr><td>2</td><td>Fichiers de boot cassés : clé détectée mais pas bootable</td><td>Refaire la clé avec Rufus</td></tr>
+      <tr><td>3</td><td>Ordre de boot : Windows avant la clé</td><td>Changer l'ordre dans le BIOS/UEFI</td></tr>
+      <tr><td>4</td><td>Clé cassée / MBR, GPT</td><td>Refaire la clé</td></tr>
+      <tr><td>5</td><td>Clé cassée</td><td>Refaire la clé</td></tr>
+    </table>
+    <p>Q2 : « clé UEFI pour PC récents, Legacy pour vieux PC ». Q3 : ordre de boot, Secure Boot, TPM, mode de démarrage. Conclusion : bien choisir « le bon système de donnée MBR ou GPT », l'ordre de boot, TPM et Secure Boot.</p>
+  </section>
+
+  <section class="topic" id="ex8-correction" data-tags="correction Rufus schéma de partition système de fichiers FAT32 NTFS ISO corrompue hash SHA-256 écran noir">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li>Situations 1 à 3 : bien. Pour la 1, essayez aussi un port <strong>à l'arrière</strong> du PC (directement sur la carte mère) et un port <strong>USB 2.0</strong> : certains vieux firmwares démarrent mal sur USB 3.0.</li>
+      <li>Situation 2 : autre cause très fréquente, l'ISO a été <strong>simplement copiée</strong> sur la clé : elle n'est alors pas bootable. Il faut un outil (Rufus, Media Creation Tool).</li>
+      <li>Situations 4 et 5 : même réponse deux fois, c'est le signe qu'il manque une cause. Le cours en donne deux autres : <strong>écran noir</strong> après le choix de la clé (clé défectueuse ou mauvais mode) et <strong>message d'erreur pendant l'installation</strong> (ISO <strong>corrompue</strong> → retélécharger l'ISO officielle, vérifier son empreinte SHA-256). Et : clé créée en mode MBR/Legacy alors que le PC est en UEFI seul → clé invisible dans le menu de boot.</li>
+      <li>Q2 : à préciser. Une clé <strong>UEFI</strong> est en <strong>GPT</strong> (ou MBR) avec une partition <strong>FAT32</strong> qui contient le fichier <code>\EFI\BOOT\BOOTX64.EFI</code>. Une clé <strong>Legacy</strong> est en <strong>MBR</strong> avec du code de démarrage dans le premier secteur. Dans Rufus : « Schéma de partition GPT, système de destination UEFI (non CSM) ».</li>
+      <li>Conclusion : MBR/GPT est un <strong>schéma de partition</strong>, pas un « système de données » ni un système de fichiers. Les <strong>systèmes de fichiers</strong> sont NTFS, FAT32, exFAT…</li>
+      <li>Le TPM ne joue <strong>aucun rôle</strong> dans le fait que la clé démarre ou non ; il est vérifié plus tard par l'installateur de Windows 11.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex8-retenir" data-tags="à retenir clé bootable Rufus ISO officielle FAT32 UEFI schéma de partition">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Clé bootable = <strong>ISO officielle + outil</strong> (Rufus, Media Creation Tool). Copier l'ISO ne suffit pas.</li>
+      <li>Le <strong>mode de la clé</strong> (UEFI/GPT ou Legacy/MBR) doit correspondre au <strong>mode du firmware</strong>.</li>
+      <li>Schéma de partition (MBR, GPT) ≠ système de fichiers (NTFS, FAT32, exFAT).</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#installation-os">Installation de l'OS</a>, <a href="#firmware">Firmware</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 9 ============================ -->
+<article class="chapter" id="ex9" data-group="Exercices corrigés" data-title="Exercice 9 — Installer un OS et résoudre un problème de disque">
+  <p class="lead">Un poste avec un SSD vide et un HDD plein de données importantes : installer Windows sur le bon disque, débloquer le partitionnement avec DiskPart, sans rien perdre.</p>
+
+  <section class="topic" id="ex9-consigne" data-tags="exercice 9 consigne installation OS DiskPart clean SSD HDD données">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 9 — Installer un OS et résoudre un problème de disque ». Situation (déduite) : disque 1 = SSD 512 Go vide, disque 2 = HDD 1 To avec des données importantes, firmware UEFI, clé bootable. Analyser les risques, répondre à 7 questions (quel disque, risques, pourquoi le partitionnement bloque, que vérifier, effet de <code>clean</code>, principal risque, précaution), écrire la procédure DiskPart, la procédure globale et une check-list. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex9-reponse" data-tags="réponse procédure diskpart Maj F10 list disk select disk clean">
+    <h2>Ta réponse</h2>
+    <ul>
+      <li>Disque cible : le <strong>SSD</strong> (vide et plus rapide). Risque principal : sélectionner le mauvais disque.</li>
+      <li>Q5 : <code>clean</code> « fait un nettoyage du disque en le formatant et bloque aussi les partitions ».</li>
+      <li>Procédure : <kbd>Maj</kbd>+<kbd>F10</kbd> → <code>diskpart</code> → <code>list disk</code> → <code>select disk N</code> → <code>clean</code> → <code>exit</code> → reprendre l'installation sur l'espace non alloué.</li>
+      <li>Check-list : sauvegarde, <strong>débrancher physiquement les disques secondaires</strong>, vérifier la clé, le mode UEFI, l'ordre de boot.</li>
+    </ul>
+    <p>Dans le tableau d'analyse : risque firmware « que l'OS veuille du BIOS », risque clé « mauvais système de fichiers (MBR/GPT) ».</p>
+  </section>
+
+  <section class="topic" id="ex9-correction" data-tags="correction clean supprime table de partitions ne formate pas non alloué convert gpt detail disk débrancher HDD">
+    <h2>Correction et remarques</h2>
+    <p>C'est l'un de vos meilleurs rendus : procédure claire, bon réflexe de sauvegarde et excellente idée de <strong>débrancher le HDD</strong> pendant l'installation (c'est ce que font les techniciens). Corrections :</p>
+    <ul>
+      <li><strong>Q5 — <code>clean</code></strong> : il ne formate pas et ne bloque rien. Il <strong>supprime la table de partitions</strong> (toutes les partitions et volumes) : le disque devient entièrement <strong>« non alloué »</strong>, sans système de fichiers. C'est l'installateur qui recréera les partitions et les formatera. (<code>clean all</code> écrit en plus des zéros sur tout le disque, très long.)</li>
+      <li><strong>Vérifier avant <code>clean</code></strong> : après <code>select disk N</code>, tapez <code>detail disk</code> pour voir le modèle et les volumes du disque sélectionné. On reconnaît le SSD à sa <strong>taille</strong> (~476 Go affichés pour 512 Go).</li>
+      <li>Après <code>clean</code>, on peut ajouter <code>convert gpt</code> pour être sûr que le disque sera en GPT (l'installateur le fait aussi tout seul en mode UEFI sur un disque vide).</li>
+      <li>Risque firmware : Windows 10/11 s'installe très bien en UEFI. Le vrai risque est le message « <em>Le disque sélectionné a un style de partition MBR</em> » quand on démarre en UEFI sur un disque MBR → <code>clean</code> + <code>convert gpt</code>.</li>
+      <li>Clé USB : MBR/GPT est un <strong>schéma de partition</strong>, pas un système de fichiers (même remarque qu'à l'<a href="#ex8">exercice 8</a>).</li>
+      <li>Q1 : « le HDD serait beaucoup trop long » → dites plutôt « le SSD est beaucoup plus rapide (temps d'accès quasi nul) et le HDD contient des données à protéger ».</li>
+    </ul>
+<pre class="console"><code>
+X:\Sources> diskpart
+DISKPART> list disk
+  N° disque  Statut   Taille   Libre    Dyn  GPT
+  Disque 0   En ligne  476 G octets  476 G octets
+  Disque 1   En ligne  931 G octets      0 octets        *
+DISKPART> select disk 0
+DISKPART> detail disk
+DISKPART> clean
+DISKPART> convert gpt
+DISKPART> exit
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex9-retenir" data-tags="à retenir diskpart clean non alloué sauvegarde mauvais disque">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li><code>clean</code> = efface la table de partitions → disque <strong>non alloué</strong>. Irréversible pour un technicien.</li>
+      <li>Avant toute action destructrice : <strong>sauvegarde</strong>, puis identifier le disque par sa <strong>taille</strong> (<code>list disk</code>, <code>detail disk</code>), idéalement débrancher les autres disques.</li>
+      <li>Ouvrir l'invite de commande pendant l'installation : <kbd>Maj</kbd>+<kbd>F10</kbd>.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#installation-os">Installation de l'OS</a>, <a href="#partitionnement">Partitionnement et stockage</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 10 ============================ -->
+<article class="chapter" id="ex10" data-group="Exercices corrigés" data-title="Exercice 10 — Installer et valider un poste">
+  <p class="lead">Windows est installé, mais : résolution faible, pas d'Internet, périphérique inconnu, système pas à jour. Il faut trouver les causes, choisir l'ordre de résolution et valider le poste.</p>
+
+  <section class="topic" id="ex10-consigne" data-tags="exercice 10 consigne installer valider poste pilotes résolution réseau périphérique inconnu">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 10 — Installer et valider un poste de travail ». C'est la « mise en situation » du cours : poste installé sans réseau, avec une résolution faible et un périphérique non reconnu. Questions : (1) quels problèmes, (2) lequel est prioritaire, (3) dans quel ordre agir, (4) comment valider, puis procédure de remise en état et conclusion. <em>Consigne déduite (en partie dans le support).</em></p>
+  </section>
+
+  <section class="topic" id="ex10-reponse" data-tags="réponse pilote graphique pilote réseau périphérique inconnu Windows Update">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Problème</th><th>Cause</th><th>Solution</th></tr>
+      <tr><td>Résolution faible</td><td>Pilote graphique pas installé</td><td>Télécharger le pilote de la carte graphique</td></tr>
+      <tr><td>Pas d'Internet</td><td>Pilote réseau pas installé</td><td>Télécharger le pilote sur un autre PC, le copier par clé USB</td></tr>
+      <tr><td>Périphérique inconnu</td><td>« Pilotes de base de Windows pas à jour »</td><td>Mises à jour facultatives de Windows</td></tr>
+      <tr><td>Système pas à jour</td><td>Mises à jour non faites</td><td><kbd>Win</kbd>+<kbd>I</kbd> → Windows Update</td></tr>
+    </table>
+    <p>Q2 (prioritaire) : « le périphérique inconnu, car on ne peut même pas utiliser l'ordinateur ». Q3 (ordre) : réseau → mises à jour → pilote graphique.</p>
+  </section>
+
+  <section class="topic" id="ex10-correction" data-tags="correction priorité réseau d'abord carte graphique de base Microsoft ID du matériel VEN DEV gestionnaire de périphériques chipset">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li><strong>Q2 et Q3 se contredisent.</strong> La bonne priorité est le <strong>réseau</strong> : sans réseau, pas de mises à jour, pas de téléchargement de pilotes, pas d'activation. Votre question 3 le dit très bien — c'est la question 2 qu'il faut corriger. Un « périphérique inconnu » n'empêche pas d'utiliser le PC (souvent c'est un composant du chipset, un lecteur de cartes…).</li>
+      <li>Résolution faible : précisez que Windows utilise alors la « <strong>Carte graphique de base Microsoft</strong> », un pilote générique qui ne propose pas la résolution native.</li>
+      <li>Périphérique inconnu : la cause est un <strong>pilote manquant</strong> (Windows n'a pas de pilote pour ce matériel), pas des pilotes « pas à jour ». Méthode : Gestionnaire de périphériques → Propriétés → Détails → <strong>ID du matériel</strong> (ex. <code>PCI\VEN_8086&DEV_A323</code> : VEN = fabricant, DEV = modèle) → chercher le pilote sur le site du constructeur. Souvent, installer le pilote <strong>chipset</strong> règle plusieurs inconnus d'un coup.</li>
+      <li>La procédure de remise en état et la conclusion sont très bonnes (test utilisateur et applications inclus).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex10-retenir" data-tags="à retenir ordre pilotes réseau chipset graphique Windows Update validation poste">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Ordre après installation : <strong>pilote réseau</strong> → <strong>Windows Update</strong> (qui installe déjà beaucoup de pilotes) → pilotes chipset / graphique / restants.</li>
+      <li>Gestionnaire de périphériques (<code>devmgmt.msc</code>) : triangle jaune = problème de pilote.</li>
+      <li>Validation : démarrage, réseau, aucun périphérique inconnu, bonne résolution, mises à jour, test avec l'utilisateur.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#installation-os">Installation de l'OS</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 11 ============================ -->
+<article class="chapter" id="ex11" data-group="Exercices corrigés" data-title="Exercice 11 — Gestion de licences">
+  <p class="lead">Comparer, pour trois besoins, une solution gratuite et une solution payante, avec le type de licence et le coût. Rendu sous forme de tableur.</p>
+
+  <section class="topic" id="ex11-consigne" data-tags="exercice 11 consigne gestion de licence logiciel gratuit payant open source commerciale">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 11 — Gestion de licence ». D'après le tableur rendu : pour chaque besoin (suite bureautique, retouche photo, lecture vidéo), trouver une option gratuite et une option payante, indiquer le <strong>type de licence</strong>, le lien, le prix unitaire et le prix total. <em>Consigne déduite ; la quantité (nombre de postes ou de mois) utilisée pour le prix total n'est pas connue.</em></p>
+  </section>
+
+  <section class="topic" id="ex11-reponse" data-tags="réponse LibreOffice GIMP VLC Office 365 Photoshop prix">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Besoin</th><th>Gratuit</th><th>Licence</th><th>Payant</th><th>Licence</th><th>Prix unitaire</th><th>Prix total</th></tr>
+      <tr><td>Suite bureautique</td><td>LibreOffice</td><td>Open source</td><td>Office 365</td><td>Commerciale / abonnement</td><td>5,67 CHF/mois</td><td>90.72</td></tr>
+      <tr><td>Retouche photo</td><td>GIMP</td><td>Open source</td><td>Adobe Photoshop</td><td>Commerciale / abonnement</td><td>19.45 CHF/mois</td><td>311</td></tr>
+      <tr><td>Lecture vidéo</td><td>VLC</td><td>Open source</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex11-correction" data-tags="correction GPL MPL copyleft formule tableur quantité Microsoft 365 plan applications de bureau">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li>Les choix sont pertinents et les types de licence sont justes dans l'ensemble. Le cours distingue <strong>open source</strong> et <strong>GPL</strong> : GIMP et VLC sont sous <strong>GPL</strong> (open source avec obligation de garder le code libre quand on le redistribue, le « copyleft »), LibreOffice sous MPL (open source). C'était l'occasion d'utiliser la catégorie GPL.</li>
+      <li><strong>Prix total</strong> : 90.72 = 16 × 5.67 et 311 ≈ 16 × 19.45 (311.20). Le facteur 16 n'apparaît nulle part : ajoutez une colonne <strong>Quantité</strong> (postes ou mois) et calculez avec une <strong>formule</strong> (<code>=G3*Quantité</code>) au lieu de taper le résultat.</li>
+      <li>Les prix sont écrits en texte (« 5,67chf/mois ») : un tableur ne peut pas calculer avec. Mettez le nombre seul dans la cellule et l'unité dans l'en-tête (« Prix CHF/mois »). Attention aussi au séparateur décimal (virgule dans une cellule, point dans l'autre).</li>
+      <li>Microsoft 365 : vérifiez que l'abonnement choisi contient les <strong>applications de bureau installables</strong> ; certains plans d'entrée de gamme ne donnent que les versions web.</li>
+      <li>Il manque une colonne <strong>conditions d'utilisation</strong> (usage commercial autorisé ? nombre de postes ?) : c'est ce qui compte en entreprise.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex11-retenir" data-tags="à retenir licence commerciale OEM open source GPL activation audit">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>4 modèles : <strong>commerciale</strong> (payante, conditions du fabricant), <strong>OEM</strong> (liée à la machine), <strong>open source</strong> (gratuite, code ouvert), <strong>GPL</strong> (libre, les modifications redistribuées restent sous GPL).</li>
+      <li>Un logiciel sans licence valide en entreprise = risque d'amende lors d'un audit.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#configuration-os">Configuration et maintien de l'OS</a> (licences et activation).</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 12 ============================ -->
+<article class="chapter" id="ex12" data-group="Exercices corrigés" data-title="Exercice 12 — Vérifier et corriger la configuration d'un poste">
+  <p class="lead">Un poste « livré » avec plusieurs mauvaises pratiques : il faut les repérer, les corriger et justifier. (Votre document est titré « Exercice 11 » par erreur, mais il correspond à l'exercice 12 du support.)</p>
+
+  <section class="topic" id="ex12-consigne" data-tags="exercice 12 consigne vérification configuration poste bonnes pratiques">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 12 — Vérification et configuration d'un poste ». D'après la réponse : lister les problèmes de configuration d'un poste (nom de machine, compte utilisateur administrateur, mises à jour désactivées, antivirus et pare-feu désactivés, aucun contrôle après installation), proposer une correction justifiée, lister les bonnes pratiques et conclure. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex12-reponse" data-tags="réponse nom machine droits admin mises à jour Defender contrôle">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Problème</th><th>Correction proposée</th></tr>
+      <tr><td>Nom de la machine</td><td>[Service]-[NomPrénom]</td></tr>
+      <tr><td>Compte utilisateur avec droits admin</td><td>Retirer les droits admin</td></tr>
+      <tr><td>Mises à jour désactivées</td><td>Activer les mises à jour automatiques</td></tr>
+      <tr><td>Antivirus / pare-feu désactivés</td><td>Activer Windows Defender</td></tr>
+      <tr><td>Aucun contrôle après installation</td><td>Contrôle après chaque mise à jour</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex12-correction" data-tags="correction nom ordinateur 15 caractères NetBIOS convention numéro inventaire UAC malware Defender pare-feu profils validation">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li><strong>Nom de la machine</strong> : un nom Windows est limité à <strong>15 caractères</strong> (sans espaces ni accents). « COMPTABILITE-DupontMarie » est trop long. De plus, un PC change d'utilisateur : on évite les noms de personnes et on préfère une convention du type <code>SITE-TYPE-NUMÉRO</code> (ex. <code>GE-PC-0123</code>, avec le numéro d'inventaire). Votre liste de bonnes pratiques propose un autre format (« initiales + service ») : une convention doit être <strong>unique</strong> et appliquée partout.</li>
+      <li><strong>Droits admin</strong> : la vraie justification n'est pas « l'image de l'entreprise » mais la <strong>sécurité</strong> : un malware lancé par un administrateur a tous les droits sur le système ; l'utilisateur pourrait aussi installer des logiciels non autorisés ou désactiver les protections. Avec un compte standard, l'<strong>UAC</strong> (contrôle de compte d'utilisateur) demande un mot de passe administrateur.</li>
+      <li><strong>Antivirus / pare-feu</strong> : précisez « Microsoft Defender Antivirus » <em>et</em> « Pare-feu Windows Defender » activé sur les 3 profils réseau (domaine, privé, public).</li>
+      <li><strong>Aucun contrôle après installation</strong> : la correction attendue est une <strong>check-list de validation à la livraison</strong> (démarrage, réseau, pilotes, activation, mises à jour, sécurité, test utilisateur). « Contrôler après chaque mise à jour » est une autre idée (utile, mais ce n'était pas le problème).</li>
+      <li>La conclusion (moins d'incidents, données protégées, maintenance facilitée) est très bonne.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex12-retenir" data-tags="à retenir bonnes pratiques compte standard mises à jour automatiques antivirus pare-feu nom machine">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Les 4 bonnes pratiques du cours : <strong>compte standard</strong>, <strong>mises à jour automatiques</strong>, <strong>seulement les logiciels nécessaires</strong>, <strong>antivirus + pare-feu actifs</strong>.</li>
+      <li>Nom d'ordinateur : 15 caractères maximum, convention de l'entreprise.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#configuration-os">Configuration et maintien de l'OS</a>, <a href="#donnees-acces">Gestion des données et accès</a> (moindre privilège).</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 13 ============================ -->
+<article class="chapter" id="ex13" data-group="Exercices corrigés" data-title="Exercice 13 — Mise en service complète d'un poste">
+  <p class="lead">Dernière étape avant livraison : licence, mises à jour, pilotes, énergie, réseau. Il faut un plan d'action, une check-list et une synthèse.</p>
+
+  <section class="topic" id="ex13-consigne" data-tags="exercice 13 consigne mise en service complète licence activation énergie pilotes">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 13 — Mise en service complète d'un poste ». Problèmes donnés (d'après la réponse) : licence non activée, mises à jour non installées, pilotes manquants, paramètres d'énergie mal configurés, poste non connecté à Internet. Établir un plan d'action (cause, solution), une check-list de vérification et une synthèse. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex13-reponse" data-tags="réponse plan d'action activation Windows Update facultatives alimentation pilote réseau">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Problème</th><th>Solution proposée</th></tr>
+      <tr><td>Licence non activée</td><td>Paramètres, « partie compte », saisir la clé</td></tr>
+      <tr><td>Mises à jour non installées</td><td><kbd>Win</kbd>+<kbd>I</kbd> → Windows Update, redémarrer, activer les MAJ automatiques</td></tr>
+      <tr><td>Pilotes manquants</td><td>Mises à jour facultatives / site du constructeur</td></tr>
+      <tr><td>Énergie mal configurée</td><td>Paramètres → Système → Alimentation, selon la politique de l'entreprise</td></tr>
+      <tr><td>Pas d'Internet</td><td>Télécharger le pilote réseau sur le site du constructeur</td></tr>
+    </table>
+    <p>Check-list : activation (Paramètres → Système → Activation), mises à jour, gestionnaire de périphériques, mode d'alimentation « équilibré », fuseau horaire, nom de machine, point de restauration.</p>
+  </section>
+
+  <section class="topic" id="ex13-correction" data-tags="correction ordre réseau d'abord activation chemin Paramètres Système Activation slmgr dépendance Internet">
+    <h2>Correction et remarques</h2>
+    <ul>
+      <li><strong>Ordre</strong> : le problème réseau est listé en dernier alors qu'il faut le régler <strong>en premier</strong>. L'activation, Windows Update et les mises à jour facultatives de pilotes ont toutes besoin d'Internet (le cours parle de « dépendance à Internet »).</li>
+      <li><strong>Chemin de l'activation</strong> : le tableau dit « partie compte », la check-list dit « Système → Activation ». C'est la check-list qui a raison : Paramètres → <strong>Système → Activation</strong> (Windows 11). En ligne de commande : <code>slmgr /xpr</code> affiche l'état d'activation.</li>
+      <li>Pas d'Internet : avant le pilote, vérifiez le simple (câble branché, Wi-Fi activé, mode avion). Le pilote se télécharge sur <strong>un autre PC</strong> et se copie par clé USB, puisque ce poste n'a pas de réseau.</li>
+      <li>Cause « la machine n'a pas été vérifiée avant distribution » répétée 3 fois : c'est vrai, mais ce n'est pas une cause <strong>technique</strong>. Ex. pour l'énergie : profil par défaut non adapté à un poste fixe (mise en veille trop rapide).</li>
+      <li>La check-list (fuseau horaire, nom conforme, point de restauration) et la synthèse sont très complètes. Ajoutez la <strong>synchronisation de l'horloge</strong> (point de contrôle du cours).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex13-retenir" data-tags="à retenir points de contrôle licence mises à jour matériel horloge énergie">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Points de contrôle du cours : <strong>licence activée, mises à jour installées, matériel reconnu, horloge synchronisée, énergie configurée</strong>.</li>
+      <li>Toujours commencer par le <strong>réseau</strong> : tout le reste en dépend.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#configuration-os">Configuration et maintien de l'OS</a>, <a href="#installation-os">Installation de l'OS</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 14 ============================ -->
+<article class="chapter" id="ex14" data-group="Exercices corrigés" data-title="Exercice 14 — Ergonomie du poste de travail">
+  <p class="lead">Observer un poste mal aménagé, identifier les erreurs ergonomiques et proposer des corrections justifiées.</p>
+
+  <section class="topic" id="ex14-consigne" data-tags="exercice 14 consigne ergonomie poste de travail écran chaise lumière bureau">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 14 — Ergonomie du poste de travail ». D'après la réponse : à partir d'une situation (image ou description du PDF), remplir un tableau <strong>Élément observé / Erreur / Correction / Justification</strong>. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex14-reponse" data-tags="réponse écran trop bas chaise lombaire lumière nuit standing desk">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Élément</th><th>Erreur</th><th>Correction</th><th>Justification</th></tr>
+      <tr><td>Écran</td><td>Trop bas</td><td>Le rehausser à hauteur des yeux</td><td>Moins de tensions cervicales</td></tr>
+      <tr><td>Chaise</td><td>Pas de soutien lombaire</td><td>Chaise ergonomique à 5 roues ou coussin lombaire</td><td>Moins de douleurs lombaires</td></tr>
+      <tr><td>Lumière</td><td>Travail de nuit sans éclairage adapté</td><td>Lumières indirectes</td><td>Moins de fatigue visuelle</td></tr>
+      <tr><td>Bureau</td><td>Non ergonomique</td><td>Bureau assis-debout</td><td>Moins de douleurs au dos</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex14-correction" data-tags="correction valeurs chiffrées 60-70 cm 72-75 cm 90 degrés 20-24 °C pauses 20-20-20 TMS reflets">
+    <h2>Correction et remarques</h2>
+    <p>Les quatre corrections sont justes. Pour obtenir tous les points, il faut <strong>des valeurs précises</strong> et ne pas oublier les autres éléments du poste :</p>
+    <ul>
+      <li>Écran : le <strong>haut de l'écran</strong> au niveau des yeux, à <strong>60-70 cm</strong> (une longueur de bras), placé <strong>perpendiculairement à la fenêtre</strong> pour éviter les reflets.</li>
+      <li>Chaise : réglable en hauteur, <strong>5 roulettes</strong>, dossier légèrement incliné, pieds à plat au sol (ou repose-pieds), avant-bras à environ <strong>90°</strong>.</li>
+      <li>Éclairage : lumière naturelle de préférence, éclairage <strong>indirect et réglable</strong>, pas de reflets.</li>
+      <li>Bureau : hauteur <strong>72 à 75 cm</strong>, surface dégagée ; le bureau réglable permet d'alterner assis/debout.</li>
+      <li>Oubliés : <strong>clavier</strong> centré, poignets droits ; <strong>souris</strong> proche du clavier ; <strong>température</strong> 20-24 °C ; <strong>bruit</strong> ; <strong>pauses</strong> de 5 min toutes les 45-60 min et règle <strong>20-20-20</strong>.</li>
+      <li>Justifications : citez les <strong>TMS</strong> (troubles musculosquelettiques), c'est le mot clé du chapitre.</li>
+      <li>La date du document (« 27s.10.2026 ») contient une faute de frappe : relisez avant de rendre.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex14-retenir" data-tags="à retenir ergonomie chiffres écran distance bureau température pauses">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Ergonomie = adapter le travail à l'humain, pas l'inverse. But : prévenir les <strong>TMS</strong> et la fatigue visuelle.</li>
+      <li>Chiffres clés : écran à <strong>60-70 cm</strong>, haut de l'écran à hauteur des yeux ; bureau <strong>72-75 cm</strong> ; <strong>20-24 °C</strong> ; pause <strong>5 min / 45-60 min</strong> ; règle <strong>20-20-20</strong>.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#ergonomie">Ergonomie</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 15 ============================ -->
+<article class="chapter" id="ex15" data-group="Exercices corrigés" data-title="Exercice 15 — Organiser les données et les droits d'accès">
+  <p class="lead">Concevoir l'arborescence d'un partage d'entreprise, créer les groupes et attribuer les permissions NTFS selon le principe du moindre privilège.</p>
+
+  <section class="topic" id="ex15-consigne" data-tags="exercice 15 consigne gestion des données accès arborescence groupes permissions NTFS">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 15 — Gestion des données et des accès ». D'après la réponse : proposer une arborescence (Commun, RH, Comptabilité, Direction), les groupes à créer, un tableau des permissions (lecture, modification, contrôle total), une check-list, l'analyse d'erreurs constatées (fichiers mélangés, tout le monde a accès à tout, comptes admin au quotidien, droits non attribués par groupes) et expliquer le moindre privilège. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex15-reponse" data-tags="réponse arborescence Commun RH Comptabilité Direction Confidentiel groupes Tous Admins-IT">
+    <h2>Ta réponse</h2>
+<pre class="console"><code>
+Entreprise
+├── Commun        (Documents_Generaux, Modeles)
+├── RH            (Dossiers_Personnel, Recrutement, Paie)
+├── Comptabilite  (Factures, Budgets, Declarations_Fiscales)
+└── Direction     (Strategie, Confidentiel)
+</code></pre>
+    <table>
+      <tr><th>Groupe</th><th>Commun</th><th>RH</th><th>Comptabilité</th><th>Direction</th><th>Direction\Confidentiel</th></tr>
+      <tr><td>Tous</td><td>Lecture</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>RH</td><td>Lecture</td><td>Modification</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Comptabilité</td><td>Lecture</td><td>—</td><td>Modification</td><td>—</td><td>—</td></tr>
+      <tr><td>Direction</td><td>Modification</td><td>Lecture</td><td>Lecture</td><td>Modification</td><td>Modification</td></tr>
+      <tr><td>Admins-IT</td><td>Contrôle total</td><td>Contrôle total</td><td>Contrôle total</td><td>Contrôle total</td><td>Contrôle total</td></tr>
+    </table>
+    <p>Plus : check-list (droits par groupe, pas de compte admin au quotidien, tests de création/modification/suppression), tableau des erreurs, définition du moindre privilège.</p>
+  </section>
+
+  <section class="topic" id="ex15-correction" data-tags="correction héritage racine Tout le monde Utilisateurs authentifiés permissions partage plus restrictive Contrôle total modifier les autorisations">
+    <h2>Correction et remarques</h2>
+    <p>Excellent travail, très structuré : arborescence claire, droits attribués <strong>à des groupes</strong>, moindre privilège bien expliqué. Points pour aller plus loin :</p>
+    <ul>
+      <li><strong>Héritage</strong> : si le groupe « Tous » reçoit la lecture sur le dossier racine <code>Entreprise</code> avec héritage, il pourra lire RH et Comptabilité ! Sur la racine, on donne seulement le droit de <strong>parcourir/lister</strong> « ce dossier seulement », puis on règle chaque sous-dossier. Pour <code>Confidentiel</code>, on <strong>désactive l'héritage</strong> pour être sûr que seuls les bons groupes y ont accès.</li>
+      <li><strong>Groupe « Tous »</strong> : créez votre propre groupe (ex. <code>GG_Employes</code>) ou utilisez « Utilisateurs authentifiés », plutôt que le groupe intégré « Tout le monde » (Everyone), plus large.</li>
+      <li><strong>Contrôle total</strong> pour Admins-IT : il permet aussi de <strong>changer les permissions</strong> et de prendre possession. C'est normal pour les administrateurs, mais pour <code>Confidentiel</code> une entreprise peut décider que l'IT n'y a pas accès (les sauvegardes passent par un compte de service dédié).</li>
+      <li><strong>Modification</strong> inclut la <strong>suppression</strong> : c'est voulu pour les membres d'un service, mais à rappeler (et à couvrir par des sauvegardes).</li>
+      <li>Il manque les <strong>permissions de partage</strong> : si le dossier est partagé sur le réseau, c'est le droit <strong>le plus restrictif</strong> entre partage et NTFS qui s'applique. Pratique courante : partage « Modifier » pour les utilisateurs authentifiés, et réglage fin en NTFS.</li>
+      <li>Les tableaux de permissions séparés (lecture / modification / contrôle total) ne disent pas la même chose pour Admins-IT : présentez un <strong>seul</strong> tableau avec le niveau de droit dans chaque case (comme ci-dessus), c'est plus lisible et sans contradiction.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex15-retenir" data-tags="à retenir moindre privilège groupes NTFS partage héritage">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li><strong>Moindre privilège</strong> : seulement les droits nécessaires au travail.</li>
+      <li>Droits sur des <strong>groupes</strong>, jamais utilisateur par utilisateur.</li>
+      <li>NTFS (local + réseau) combiné au partage (réseau seulement) → <strong>le plus restrictif gagne</strong>. L'héritage simplifie mais peut ouvrir des accès non voulus.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#donnees-acces">Gestion des données et accès</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 16 ============================ -->
+<article class="chapter" id="ex16" data-group="Exercices corrigés" data-title="Exercice 16 — Vérifier et sécuriser un poste réseau">
+  <p class="lead">Contrôler la connexion d'un poste (IP, passerelle, DNS, Internet), puis corriger ses faiblesses de sécurité (pare-feu, antivirus, mises à jour, mot de passe, logiciel douteux).</p>
+
+  <section class="topic" id="ex16-consigne" data-tags="exercice 16 consigne vérification sécurisation poste réseau IP DNS passerelle pare-feu">
+    <h2>Consigne</h2>
+    <p>Fichier du formateur : « Exercice 16 — Vérification et sécurisation d'un poste réseau ». D'après la réponse : lister les contrôles réseau et les outils, analyser 8 situations (Wi-Fi, accès Internet partiel, sites inaccessibles, pare-feu désactivé, mises à jour absentes, avertissement antivirus, mot de passe « 1234 », logiciel d'un site inconnu), proposer des mesures de sécurisation, une check-list finale et une conclusion. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex16-reponse" data-tags="réponse ipconfig ping nslookup navigateur WPA2 WPA3 proxy mot de passe 1234">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Contrôle</th><th>Outil proposé</th></tr>
+      <tr><td>Connexion réseau</td><td>Centre Réseau et partage</td></tr>
+      <tr><td>Adresse IP</td><td>PowerShell – <code>ipconfig</code></td></tr>
+      <tr><td>Accès à la passerelle</td><td><code>ping</code></td></tr>
+      <tr><td>DNS</td><td><code>nslookup</code></td></tr>
+      <tr><td>Accès Internet</td><td>Navigateur web</td></tr>
+    </table>
+    <p>Situations bien analysées (passerelle/DNS/bail DHCP, DNS ou proxy, pare-feu à réactiver, mot de passe fort, logiciel à analyser et désinstaller). Pour le DNS : « vérifier que le poste utilise le DNS de l'entreprise ou celui de Google (8.8.8.8) ».</p>
+  </section>
+
+  <section class="topic" id="ex16-correction" data-tags="correction APIPA 169.254 DHCP DNS interne 8.8.8.8 test ipconfig /all ping 8.8.8.8 ping google.com attaque par dictionnaire">
+    <h2>Correction et remarques</h2>
+    <p>Rendu très complet, les analyses sont justes. Précisions techniques :</p>
+    <ul>
+      <li><strong>DNS en entreprise</strong> : le poste doit utiliser le <strong>DNS interne</strong> de l'entreprise (il connaît les serveurs et le domaine). <code>8.8.8.8</code> ne sert que de <strong>test</strong> de diagnostic, pas de configuration normale.</li>
+      <li><code>ipconfig /all</code> plutôt que <code>ipconfig</code> : il affiche aussi les serveurs DNS, le serveur DHCP et le bail. Il marche dans l'invite de commandes comme dans PowerShell.</li>
+      <li>Ajoutez le cas <strong>APIPA</strong> : une adresse en <strong>169.254.x.x</strong> veut dire que le poste n'a pas reçu de réponse du serveur DHCP (câble, Wi-Fi, serveur DHCP en panne). Remède : <code>ipconfig /release</code> puis <code>ipconfig /renew</code>.</li>
+      <li>Accès Internet : un test rapide en deux temps permet de séparer les causes. <code>ping 8.8.8.8</code> marche mais <code>ping google.com</code> échoue → problème <strong>DNS</strong>. Les deux échouent → passerelle ou Internet.</li>
+      <li>Mot de passe « 1234 » : il est cassé instantanément par une <strong>attaque par dictionnaire</strong> (liste des mots de passe les plus courants), même pas besoin de force brute.</li>
+    </ul>
+<pre class="console"><code>
+C:\> ipconfig /all
+C:\> ping 192.168.1.1        (la passerelle)
+C:\> ping 8.8.8.8            (Internet par adresse IP)
+C:\> ping google.com         (Internet + DNS)
+C:\> nslookup google.com     (le DNS répond-il ?)
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex16-retenir" data-tags="à retenir ordre vérification réseau IP passerelle DNS Internet sécurité pare-feu antivirus mises à jour">
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Ordre de vérification : <strong>IP valide → passerelle → DNS → Internet</strong>.</li>
+      <li>Les 4 paramètres IP : adresse, masque, passerelle, DNS (fournis par le <strong>DHCP</strong> ou configurés à la main).</li>
+      <li>Poste sécurisé = <strong>pare-feu + antivirus à jour + mises à jour + mot de passe fort + compte standard</strong>.</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#reseau-securite">Réseau et sécurité</a>.</div>
+  </section>
+</article>
+
+<!-- ============================ EXERCICE 17 ============================ -->
+<article class="chapter" id="ex17" data-group="Exercices corrigés" data-title="Exercice 17 — Superviser et diagnostiquer un poste">
+  <p class="lead">Six symptômes (lenteur, application qui plante, disque plein, Wi-Fi, périphérique en erreur, redémarrages) : les classer, choisir l'outil de supervision adapté et dérouler une méthode de diagnostic.</p>
+
+  <section class="topic" id="ex17-consigne" data-tags="exercice 17 consigne supervision diagnostic outils méthode entonnoir">
+    <h2>Consigne</h2>
+    <p>Exercice du chapitre « Supervision et diagnostic » (énoncé absent du support). D'après la réponse : pour 6 situations, donner la catégorie et la cause probable, l'outil de supervision et sa justification ; analyser CPU / RAM / stockage / réseau ; décrire la méthode « en entonnoir » pour un problème Wi-Fi ; proposer les premières actions correctives et conclure. <em>Consigne déduite.</em></p>
+  </section>
+
+  <section class="topic" id="ex17-reponse" data-tags="réponse gestionnaire des tâches moniteur de ressources observateur d'événements gestionnaire de périphériques">
+    <h2>Ta réponse</h2>
+    <table>
+      <tr><th>Situation</th><th>Catégorie</th><th>Outil choisi</th></tr>
+      <tr><td>Poste lent après plusieurs heures</td><td>Système</td><td>Gestionnaire des tâches / Moniteur de ressources</td></tr>
+      <tr><td>Application qui se bloque</td><td>Application</td><td>Observateur d'événements</td></tr>
+      <tr><td>Disque système presque plein</td><td>Système</td><td>Moniteur de ressources</td></tr>
+      <tr><td>Wi-Fi qui fonctionne mal</td><td>Réseau</td><td>Gestionnaire de périphériques</td></tr>
+      <tr><td>Périphérique avec avertissement</td><td>Matériel</td><td>Gestionnaire de périphériques</td></tr>
+      <tr><td>Redémarrages sans avertissement</td><td>Matériel / Système</td><td>Observateur d'événements</td></tr>
+    </table>
+    <p>Méthode Wi-Fi : Wi-Fi activé → les autres appareils ont-ils le réseau ? → état de l'adaptateur → <code>ipconfig</code> → mise à jour du pilote → test sur un autre réseau ou en filaire → remplacement du matériel.</p>
+  </section>
+
+  <section class="topic" id="ex17-correction" data-tags="correction espace disque Paramètres Stockage nettoyage de disque cleanmgr Kernel-Power 41 6008 Application Error 1000 moniteur de fiabilité perfmon /rel netsh wlan TRIM SSD">
+    <h2>Correction et remarques</h2>
+    <p>Très bon rendu : catégories et causes justes, et la méthode en entonnoir commence exactement comme votre feuille de triche (« voir si les autres ont Internet »). Améliorations :</p>
+    <ul>
+      <li><strong>Disque plein</strong> : le Moniteur de ressources montre surtout l'<em>activité</em> du disque. Pour l'<strong>espace</strong>, on utilise l'Explorateur (Ce PC), Paramètres → Système → <strong>Stockage</strong> (et l'assistant de stockage), et le <strong>Nettoyage de disque</strong> (<code>cleanmgr</code>).</li>
+      <li><strong>Wi-Fi</strong> : le Gestionnaire de périphériques ne voit que le pilote. Ajoutez <code>ipconfig /all</code>, <code>ping</code> et <code>netsh wlan show interfaces</code> (qualité du signal en %).</li>
+      <li><strong>Observateur d'événements</strong> : dites où regarder. Plantage d'application : <em>Journaux Windows → Application</em> (événements 1000 « Application Error », 1002 « Application Hang »). Redémarrage brutal : <em>Journaux Windows → Système</em>, événement <strong>41 Kernel-Power</strong> (et 6008 « arrêt inattendu »). Le <strong>Moniteur de fiabilité</strong> (<code>perfmon /rel</code>) résume tout cela sur une frise : très pratique.</li>
+      <li>Méthode Wi-Fi : <strong>isoler avant de modifier</strong>. Tester un autre réseau ou le câble (étape 6) avant de réinstaller le pilote (étape 5) évite des manipulations inutiles.</li>
+      <li>Stockage : la <strong>défragmentation</strong> ne concerne que les HDD ; un SSD ne se défragmente pas (Windows lui envoie la commande d'optimisation <strong>TRIM</strong>). Vous l'aviez bien noté pour le disque mécanique.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex17-retenir" data-tags="à retenir outils supervision taskmgr resmon eventvwr devmgmt perfmon méthode entonnoir">
+    <h2>Ce qu'il faut retenir</h2>
+    <table>
+      <tr><th>Symptôme</th><th>Outil</th></tr>
+      <tr><td>Lenteur, CPU/RAM saturés</td><td>Gestionnaire des tâches (<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd>), Moniteur de ressources (<code>resmon</code>)</td></tr>
+      <tr><td>Plantages, redémarrages, erreurs</td><td>Observateur d'événements (<code>eventvwr.msc</code>), Moniteur de fiabilité</td></tr>
+      <tr><td>Matériel / pilotes</td><td>Gestionnaire de périphériques (<code>devmgmt.msc</code>)</td></tr>
+      <tr><td>Réseau</td><td><code>ipconfig</code>, <code>ping</code>, <code>nslookup</code></td></tr>
+    </table>
+    <ul>
+      <li>Méthode en entonnoir : du <strong>plus simple et probable</strong> au plus technique, en isolant à chaque étape (poste ou réseau ? matériel ou logiciel ?).</li>
+    </ul>
+    <div class="box info">Théorie : <a href="#supervision">Supervision et diagnostic</a>, <a href="#reseau-securite">Réseau et sécurité</a>.</div>
+  </section>
+</article>

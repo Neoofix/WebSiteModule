@@ -1,0 +1,308 @@
+<!-- =====================================================================
+     CHAPITRE 11 : SUPERVISION ET DIAGNOSTIC
+     (titre annoncé dans le sommaire du cours ; contenu tiré de l'exercice 17,
+      de la feuille de triche et des méthodes de diagnostic des chapitres précédents)
+     ===================================================================== -->
+
+<article class="chapter" id="supervision" data-group="Diagnostic" data-title="Supervision et diagnostic">
+  <p class="lead">Un poste en service finit toujours par avoir un problème : lenteur, application qui plante, Wi-Fi qui décroche, redémarrage inattendu. Ce chapitre (chapitre 11 du sommaire, « Surveiller et dépanner le système ») présente les outils de <strong>supervision</strong> de Windows (Gestionnaire des tâches, Moniteur de ressources, Observateur d'événements, Gestionnaire de périphériques) et surtout une <strong>méthode de dépannage</strong> en étapes.</p>
+
+  <section class="topic" id="supervision-intro" data-tags="supervision diagnostic définition surveiller dépanner proactif réactif monitoring troubleshooting">
+    <h2>Superviser et diagnostiquer : de quoi parle-t-on ?</h2>
+    <ul>
+      <li><strong>Superviser</strong> (<em>monitoring</em>) : <strong>surveiller</strong> l'état du système (charge du processeur, mémoire, disque, réseau, erreurs) pour repérer un problème, idéalement <strong>avant</strong> que l'utilisateur ne soit bloqué.</li>
+      <li><strong>Diagnostiquer</strong> (<em>troubleshooting</em>) : quand une panne est là, <strong>trouver sa vraie cause</strong> avec une méthode, puis la corriger.</li>
+    </ul>
+    <div class="box info">Dans les supports des 4 jours, le chapitre 11 n'apparaît que dans le sommaire (« Supervision et diagnostic : surveiller et dépanner le système ») : il n'y a pas de diapositives détaillées. Ce chapitre s'appuie donc sur ce que tu as pratiqué dans l'<a href="#ex17"><strong>exercice 17</strong></a> (analyse de pannes, outils de supervision, méthode en entonnoir), sur ta feuille de triche et sur les méthodes de diagnostic vues dans les chapitres <a href="#demarrage">processus de démarrage</a> et <a href="#reseau-securite">réseau</a>.</div>
+  </section>
+
+  <section class="topic" id="supervision-gestionnaire-taches" data-tags="gestionnaire des tâches task manager ctrl shift echap taskmgr processus performances historique des applications applications de démarrage utilisateurs détails services fin de tâche">
+    <h2>Le Gestionnaire des tâches</h2>
+    <p>C'est le premier outil à ouvrir quand un PC est lent ou qu'une application ne répond plus. Raccourci : <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd> (ou clic droit sur Démarrer, ou <code>taskmgr</code>).</p>
+    <table>
+      <thead><tr><th>Onglet</th><th>À quoi il sert</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Processus</strong></td><td>Liste des programmes en cours, avec leur consommation de CPU, mémoire, disque, réseau. Cliquer sur l'en-tête d'une colonne trie (le plus gourmand en haut). Bouton <strong>Fin de tâche</strong> pour fermer une application bloquée.</td></tr>
+        <tr><td><strong>Performances</strong></td><td>Graphiques en temps réel : processeur, mémoire, disques, Ethernet/Wi-Fi, GPU. Lien vers le Moniteur de ressources.</td></tr>
+        <tr><td><strong>Historique des applications</strong></td><td>Consommation passée des applications.</td></tr>
+        <tr><td><strong>Applications de démarrage</strong></td><td>Programmes lancés à l'ouverture de session, avec leur « impact ». On peut <strong>désactiver</strong> ceux qui sont inutiles.</td></tr>
+        <tr><td><strong>Utilisateurs</strong></td><td>Qui est connecté et ce que chaque session consomme.</td></tr>
+        <tr><td><strong>Détails</strong></td><td>Vue technique : nom exact du fichier (<code>.exe</code>), <strong>PID</strong> (numéro du processus), priorité.</td></tr>
+        <tr><td><strong>Services</strong></td><td>État des services Windows (en cours / arrêté), démarrage et arrêt rapides.</td></tr>
+      </tbody>
+    </table>
+    <h3>En ligne de commande</h3>
+<pre class="console"><code>
+C:\> tasklist /fi "memusage gt 500000"
+
+Nom de l'image                 PID Nom de la session  Numéro de s Utilisation
+========================= ======== ================ =========== ============
+chrome.exe                    8124 Console                    1   612 340 Ko
+Teams.exe                     9456 Console                    1   548 120 Ko
+
+C:\> taskkill /im notepad.exe /f
+Opération réussie : le processus "notepad.exe" de PID 4321 a été arrêté.
+</code></pre>
+    <div class="box warn">« Fin de tâche » ferme le programme <strong>sans enregistrer</strong> : le travail non sauvegardé est perdu. Et ne termine jamais un processus système que tu ne connais pas (ex. <code>csrss.exe</code>, <code>wininit.exe</code>) : Windows peut planter immédiatement.</div>
+  </section>
+
+  <section class="topic" id="supervision-performances" data-tags="performances CPU processeur RAM mémoire vive disque stockage réseau bande passante latence fuite mémoire fichier d'échange swap pagefile goulot d'étranglement lenteur 100%">
+    <h2>Lire les performances : CPU, RAM, disque, réseau</h2>
+    <p>Dans l'exercice 17, tu as listé ce qu'il faut observer pour chaque ressource. Voici comment interpréter :</p>
+    <table>
+      <thead><tr><th>Ressource</th><th>Ce qu'on regarde</th><th>Signe de problème</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Processeur</strong> (CPU, <em>Central Processing Unit</em>)</td><td>Taux d'utilisation, nombre de processus, fréquence</td><td>Bloqué près de 100 % en continu ; fréquence qui chute (possible <strong>surchauffe</strong>)</td></tr>
+        <tr><td><strong>Mémoire vive</strong> (RAM, <em>Random Access Memory</em>)</td><td>Mémoire utilisée / disponible, mémoire « validée »</td><td>Presque pleine : Windows utilise alors le <strong>fichier d'échange</strong> (<em>pagefile</em>, l'équivalent du <em>swap</em> sous Linux) sur le disque, beaucoup plus lent. Utilisation qui grimpe sans arrêt pendant des heures = <strong>fuite mémoire</strong> d'une application.</td></tr>
+        <tr><td><strong>Disque</strong></td><td>Taux d'activité, espace libre, santé</td><td>Activité à 100 % en permanence (typique d'un vieux disque dur HDD) ; disque système presque plein</td></tr>
+        <tr><td><strong>Réseau</strong></td><td>Débit utilisé, latence, pertes de paquets</td><td>Une application qui sature la connexion ; pertes au ping</td></tr>
+      </tbody>
+    </table>
+    <p>Une lenteur est souvent une <strong>combinaison</strong> : CPU très sollicité, RAM saturée, disque presque plein, trop de programmes au démarrage. Le rôle du technicien est de trouver <strong>la ressource qui bloque</strong> (le « goulot d'étranglement »).</p>
+    <div class="box warn">La <strong>défragmentation</strong> ne concerne que les disques durs mécaniques (HDD). Il ne faut <strong>pas</strong> défragmenter un SSD : l'outil « Optimiser les lecteurs » de Windows le sait et lance à la place une commande <em>TRIM</em> adaptée aux SSD.</div>
+  </section>
+
+  <section class="topic" id="supervision-moniteur-ressources" data-tags="moniteur de ressources resmon resource monitor CPU mémoire disque réseau ports d'écoute fichiers ouverts handles stockage espace libre">
+    <h2>Le Moniteur de ressources</h2>
+    <p>C'est la version <strong>détaillée</strong> de l'onglet Performances. Ouverture : <kbd>Win</kbd>+<kbd>R</kbd> → <code>resmon</code>, ou depuis le Gestionnaire des tâches &gt; Performances &gt; « Ouvrir le Moniteur de ressources ».</p>
+    <table>
+      <thead><tr><th>Onglet</th><th>Ce qu'il montre en plus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Processeur</strong></td><td>Les services et les fichiers ouverts (<em>handles</em>) par chaque processus. Utile pour savoir quel programme bloque un fichier « en cours d'utilisation ».</td></tr>
+        <tr><td><strong>Mémoire</strong></td><td>Barre de répartition : utilisée, modifiée, en attente, libre ; défauts de page (accès au fichier d'échange).</td></tr>
+        <tr><td><strong>Disque</strong></td><td><strong>Quel fichier</strong> est lu ou écrit par quel processus ; partie « Stockage » avec l'espace disponible de chaque disque.</td></tr>
+        <tr><td><strong>Réseau</strong></td><td>Quels processus communiquent, avec quelles adresses, et les <strong>ports d'écoute</strong> (avec l'état du pare-feu).</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Pour voir rapidement ce qui remplit le disque, <strong>Paramètres &gt; Système &gt; Stockage</strong> est plus simple : il classe par catégorie (applications, fichiers temporaires, documents) et propose le nettoyage.</div>
+  </section>
+
+  <section class="topic" id="supervision-observateur" data-tags="observateur d'événements event viewer eventvwr journaux logs application système sécurité installation niveaux critique erreur avertissement information ID d'événement kernel-power 41 6008 1000 1001 filtrer">
+    <h2>L'Observateur d'événements</h2>
+    <p>Windows note en permanence ce qui se passe dans des <strong>journaux</strong> (<em>logs</em>). L'<strong>Observateur d'événements</strong> permet de les lire : c'est là qu'on trouve la trace d'un plantage, même s'il a eu lieu hier soir. Ouverture : <kbd>Win</kbd>+<kbd>R</kbd> → <code>eventvwr.msc</code>.</p>
+    <h3>Les journaux Windows</h3>
+    <table>
+      <thead><tr><th>Journal</th><th>Contient</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Application</strong></td><td>Événements des programmes (plantages d'applications)</td></tr>
+        <tr><td><strong>Système</strong></td><td>Événements de Windows lui-même : pilotes, services, démarrages et arrêts</td></tr>
+        <tr><td><strong>Sécurité</strong></td><td>Ouvertures de session réussies ou échouées, accès (audit)</td></tr>
+        <tr><td><strong>Installation</strong></td><td>Installation des mises à jour et des rôles</td></tr>
+      </tbody>
+    </table>
+    <h3>Les niveaux de gravité</h3>
+    <p><strong>Critique</strong> (le plus grave) &gt; <strong>Erreur</strong> &gt; <strong>Avertissement</strong> &gt; <strong>Information</strong>. Pour gagner du temps : clic droit sur le journal &gt; <em>Filtrer le journal actuel</em> &gt; cocher Critique et Erreur, et regarder autour de l'<strong>heure</strong> où le problème est arrivé.</p>
+    <h3>Quelques ID d'événements utiles</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Source</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><strong>41</strong></td><td>Kernel-Power (Critique)</td><td>Le système a redémarré <strong>sans arrêt propre</strong> (coupure de courant, plantage, surchauffe, bouton maintenu)</td></tr>
+        <tr><td><strong>6008</strong></td><td>EventLog</td><td>L'arrêt précédent était <strong>inattendu</strong></td></tr>
+        <tr><td><strong>1001</strong></td><td>BugCheck</td><td>Le PC a redémarré après un <strong>écran bleu</strong> (BSOD), avec le code d'erreur</td></tr>
+        <tr><td><strong>1074</strong></td><td>User32</td><td>Arrêt ou redémarrage <strong>demandé</strong> par un utilisateur ou un programme (ex. Windows Update)</td></tr>
+        <tr><td><strong>1000</strong></td><td>Application Error</td><td>Une application a planté (nom du programme et du module fautif)</td></tr>
+        <tr><td><strong>4625</strong></td><td>Sécurité</td><td>Échec d'ouverture de session (mauvais mot de passe)</td></tr>
+      </tbody>
+    </table>
+<pre class="console"><code>
+PS C:\> Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008} -MaxEvents 3
+
+TimeCreated            Id LevelDisplayName Message
+-----------            -- ---------------- -------
+08.12.2026 16:42:10    41 Critique         Le système a redémarré sans s'arrêter correctement au préalable...
+08.12.2026 16:42:15  6008 Erreur           L'arrêt système précédent à 16:39:51 le 08.12.2026 n'était pas prévu.
+</code></pre>
+    <div class="box warn">Ne panique pas devant les dizaines d'erreurs et d'avertissements : un Windows parfaitement sain en a toujours. Ce qui compte, ce sont les événements qui <strong>coïncident avec l'heure du problème</strong> et qui se <strong>répètent</strong>.</div>
+    <div class="box tip">Le <strong>Moniteur de fiabilité</strong> (<code>perfmon /rel</code>, ou « Afficher l'historique de fiabilité ») présente les mêmes informations sous forme de <strong>calendrier</strong> : une croix rouge par jour de plantage, les mises à jour installées ce jour-là… Idéal pour répondre à « depuis quand ça plante ? ».</div>
+  </section>
+
+  <section class="topic" id="supervision-peripheriques" data-tags="gestionnaire de périphériques devmgmt.msc diagnostic triangle jaune pilote restaurer le pilote précédent roll back désinstaller adaptateur réseau carte wifi">
+    <h2>Le Gestionnaire de périphériques pour le diagnostic</h2>
+    <p>Déjà vu pour l'installation des pilotes (<a href="#configuration-os-pilotes">Les pilotes</a>), il sert aussi au dépannage : <code>devmgmt.msc</code>.</p>
+    <ul>
+      <li><strong>Triangle jaune</strong> : clic droit &gt; Propriétés &gt; onglet Général : l'<strong>état du périphérique</strong> donne un code d'erreur (ex. code 28 = pilote non installé, code 43 = Windows a arrêté le périphérique car il signale un problème).</li>
+      <li>Onglet <strong>Pilote</strong> : <em>Mettre à jour</em>, <strong>Restaurer le pilote</strong> (revenir à la version précédente si le problème est apparu après une mise à jour), <em>Désactiver</em>, <em>Désinstaller</em> (puis redémarrer : Windows le réinstalle).</li>
+      <li>Menu <em>Action &gt; Rechercher les modifications sur le matériel</em> : relance la détection.</li>
+    </ul>
+    <div class="box info">Dans l'exercice 17, le Gestionnaire de périphériques était l'outil choisi pour « le Wi-Fi ne fonctionne plus » (état de l'adaptateur réseau) et pour « un périphérique affiche un symbole d'avertissement ».</div>
+  </section>
+
+  <section class="topic" id="supervision-reparation" data-tags="outils de réparation sfc /scannow DISM restorehealth chkdsk nettoyage de disque cleanmgr msinfo32 informations système fichiers système corrompus">
+    <h2>Les outils de vérification et de réparation</h2>
+    <p>Ces commandes se lancent dans une invite de commandes <strong>en administrateur</strong>.</p>
+    <table>
+      <thead><tr><th>Outil</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td><code>sfc /scannow</code></td><td><strong>System File Checker</strong> : vérifie les fichiers système de Windows et remplace ceux qui sont corrompus.</td></tr>
+        <tr><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td><td><strong>DISM</strong> (<em>Deployment Image Servicing and Management</em>) : répare l'« image » de Windows qui sert de référence à <code>sfc</code>. À lancer si <code>sfc</code> n'arrive pas à tout réparer, puis relancer <code>sfc</code>.</td></tr>
+        <tr><td><code>chkdsk C: /f</code></td><td><strong>Check Disk</strong> : vérifie et corrige les erreurs du système de fichiers. Sur le disque système, s'exécute au prochain redémarrage.</td></tr>
+        <tr><td><code>cleanmgr</code></td><td>Nettoyage de disque : fichiers temporaires, anciens fichiers de mises à jour, corbeille.</td></tr>
+        <tr><td><code>msinfo32</code></td><td>Informations système : modèle, version du BIOS/UEFI, RAM, pilotes… Utile pour remplir un ticket.</td></tr>
+      </tbody>
+    </table>
+<pre class="console"><code>
+C:\Windows\system32> sfc /scannow
+
+Début de l'analyse du système. Ce processus va prendre du temps.
+Début de la phase de vérification de l'analyse du système.
+La vérification 100% est terminée.
+
+La protection des ressources Windows n'a trouvé aucune violation d'intégrité.
+
+C:\Windows\system32> chkdsk C: /f
+Le type du système de fichiers est NTFS.
+Impossible de verrouiller le lecteur actif.
+Voulez-vous que ce volume soit vérifié au prochain redémarrage du système ? (O/N) O
+</code></pre>
+  </section>
+
+  <section class="topic" id="supervision-methode" data-tags="méthode de dépannage méthodologie diagnostic étapes entonnoir du plus simple au plus complexe hypothèse isoler reproduire documenter ticket une modification à la fois">
+    <h2>La méthode de dépannage en 7 étapes</h2>
+    <p>Un bon technicien ne change pas des choses au hasard. Il suit une méthode, pour trouver la <strong>vraie cause</strong> sans perdre de temps sur des hypothèses non vérifiées.</p>
+    <ol>
+      <li><strong>Recueillir les informations</strong> : questionner l'utilisateur (voir tableau ci-dessous), lire le message d'erreur exact.</li>
+      <li><strong>Reproduire</strong> le problème : le voir de ses propres yeux.</li>
+      <li><strong>Isoler</strong> : le problème touche-t-il <strong>ce poste seulement</strong> ou <strong>plusieurs personnes</strong> ? Ce matériel, ce logiciel, ce compte ?</li>
+      <li><strong>Émettre des hypothèses, de la plus simple à la plus complexe</strong> (méthode en <strong>entonnoir</strong>) : câble débranché avant carte mère morte.</li>
+      <li><strong>Tester une hypothèse à la fois</strong> : un seul changement, puis on vérifie. Sinon on ne sait pas ce qui a réparé (ou cassé).</li>
+      <li><strong>Résoudre puis vérifier</strong> avec l'utilisateur que tout fonctionne (et que rien d'autre n'a été cassé).</li>
+      <li><strong>Documenter</strong> : symptôme, cause, solution dans le ticket ou le journal de maintenance. La prochaine fois, on ira beaucoup plus vite.</li>
+    </ol>
+    <h3>Les questions à poser à l'utilisateur</h3>
+    <table>
+      <thead><tr><th>Question</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td>Que se passe-t-il exactement ? Quel message ?</td><td>« Ça marche pas » ne suffit pas.</td></tr>
+        <tr><td><strong>Depuis quand ?</strong></td><td>Pour chercher dans les journaux à la bonne heure.</td></tr>
+        <tr><td><strong>Qu'est-ce qui a changé ?</strong> (mise à jour, nouveau logiciel, déménagement du bureau)</td><td>La cause est très souvent le dernier changement.</td></tr>
+        <tr><td><strong>Est-ce que les collègues ont le même problème ?</strong></td><td>Isoler : poste seul ou réseau/serveur.</td></tr>
+        <tr><td>Est-ce que ça arrive tout le temps ou parfois ?</td><td>Un problème intermittent oriente vers le matériel, la chaleur, le Wi-Fi.</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Au test, si on te demande « décris ta démarche », ne donne pas directement la solution : montre les <strong>étapes</strong> (questionner, isoler, du simple au complexe, tester, vérifier, documenter). C'est la méthode qui est évaluée.</div>
+  </section>
+
+  <section class="topic" id="supervision-panne-internet" data-tags="pas d'internet problème internet dépannage réseau les autres ont-ils internet collègues isoler ping passerelle 8.8.8.8 google.com DNS feuille de triche méthode">
+    <h2>Dépanner « pas d'Internet »</h2>
+    <p>Le réflexe de ta feuille de triche est le bon : <strong>d'abord regarder si les autres ont Internet</strong>. Cette seule question coupe le problème en deux.</p>
+    <h3>Étape 1 : isoler</h3>
+    <table>
+      <thead><tr><th>Constat</th><th>Conclusion</th><th>Suite</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Personne</strong> n'a Internet</td><td>Le problème est <strong>commun</strong> : box/routeur, switch, fournisseur d'accès, serveur DNS ou DHCP de l'entreprise</td><td>Vérifier les voyants de la box, la redémarrer, contacter le fournisseur ou l'équipe réseau. Inutile de toucher au PC de l'utilisateur.</td></tr>
+        <tr><td><strong>Seul ce poste</strong> n'a pas Internet</td><td>Le problème est <strong>sur ce poste</strong> (ou son câble, sa prise)</td><td>Faire les tests ci-dessous.</td></tr>
+      </tbody>
+    </table>
+    <h3>Étape 2 : tester du plus proche au plus lointain</h3>
+    <ol>
+      <li><strong>Physique</strong> : câble branché, voyant de la prise réseau allumé ? Wi-Fi activé, mode avion désactivé, bon réseau Wi-Fi ?</li>
+      <li><strong><code>ipconfig</code></strong> : y a-t-il une adresse IP ?
+        <ul>
+          <li>pas d'adresse ou <code>169.254.x.x</code> → pas de réponse du DHCP : câble, Wi-Fi, pilote ; essayer <code>ipconfig /release</code> puis <code>ipconfig /renew</code> ;</li>
+          <li>adresse fixe saisie à la main ? vérifier qu'elle est correcte.</li>
+        </ul></li>
+      <li><strong><code>ping</code> de la passerelle</strong> (adresse « Passerelle par défaut ») → échec : problème sur le réseau local.</li>
+      <li><strong><code>ping 8.8.8.8</code></strong> → échec alors que la passerelle répond : problème après la box (routeur, fournisseur, pare-feu).</li>
+      <li><strong><code>ping google.com</code></strong> ou <code>nslookup google.com</code> → échec alors que 8.8.8.8 répond : <strong>problème DNS</strong> ; <code>ipconfig /flushdns</code>, vérifier le serveur DNS.</li>
+      <li><strong>Navigateur</strong> : si tout le reste marche mais pas le web → <strong>proxy</strong>, <strong>pare-feu</strong>, extension ou antivirus qui filtre.</li>
+    </ol>
+<pre class="console"><code>
+C:\> ipconfig | findstr IPv4
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.10
+C:\> ping -n 2 192.168.1.1          → réponses : réseau local OK
+C:\> ping -n 2 8.8.8.8              → réponses : Internet OK
+C:\> ping -n 2 google.com
+La requête Ping n'a pas pu trouver l'hôte google.com. Vérifiez le nom et essayez à nouveau.
+                                    → conclusion : problème DNS
+</code></pre>
+    <div class="box tip">L'outil intégré <em>Paramètres &gt; Réseau et Internet &gt; Paramètres réseau avancés &gt; Réinitialisation du réseau</em> remet toutes les cartes réseau à zéro. C'est un dernier recours (il faut ensuite reconfigurer VPN et Wi-Fi), pas une première étape.</div>
+    <div class="box info">Les paramètres réseau (IP, masque, passerelle, DNS, DHCP) sont expliqués dans <a href="#reseau-securite">Réseau et sécurité</a>.</div>
+  </section>
+
+  <section class="topic" id="supervision-wifi" data-tags="wi-fi ne fonctionne plus wifi déconnecte méthode en entonnoir adaptateur réseau pilote signal faible autre réseau connexion filaire exercice 17">
+    <h2>Cas : le Wi-Fi ne fonctionne plus correctement</h2>
+    <p>Méthode en entonnoir pratiquée dans l'<a href="#ex17"><strong>exercice 17</strong></a>, du plus simple au plus technique :</p>
+    <ol>
+      <li>Le Wi-Fi est-il <strong>activé</strong> sur le poste (touche de fonction, mode avion) ?</li>
+      <li>Les <strong>autres appareils</strong> ont-ils accès au même Wi-Fi ? (poste ou réseau ?)</li>
+      <li>État de l'<strong>adaptateur</strong> dans le Gestionnaire de périphériques (désactivé, erreur, pilote).</li>
+      <li><strong>Configuration IP</strong> (<code>ipconfig</code>) : adresse valide, DHCP fonctionnel.</li>
+      <li><strong>Mettre à jour ou réinstaller</strong> le pilote de la carte Wi-Fi ; désactiver/réactiver l'adaptateur.</li>
+      <li>Tester <strong>un autre réseau</strong> (partage de connexion du téléphone) ou un <strong>câble</strong> : on sait alors si c'est la carte, le pilote ou le réseau Wi-Fi.</li>
+      <li>Si rien ne marche : envisager le <strong>remplacement</strong> du matériel (carte Wi-Fi, ou clé Wi-Fi USB en attendant).</li>
+    </ol>
+<pre class="console"><code>
+C:\> netsh wlan show interfaces
+
+    Nom                    : Wi-Fi
+    État                   : connecté
+    SSID                   : ENTREPRISE-WIFI
+    Authentification       : WPA2 - Entreprise
+    Signal                 : 38%
+</code></pre>
+    <p>Ici, un signal de 38 % peut expliquer des coupures : se rapprocher du point d'accès ou passer en filaire.</p>
+  </section>
+
+  <section class="topic" id="supervision-lenteur" data-tags="poste lent lenteur ralentissement après plusieurs heures processus gourmand fuite mémoire programmes au démarrage redémarrer disque plein nettoyage">
+    <h2>Cas : le poste est lent</h2>
+    <ol>
+      <li><strong>Gestionnaire des tâches &gt; Processus</strong> : trier par Processeur, puis par Mémoire, puis par Disque. Un programme en tête en permanence ?</li>
+      <li>Si la lenteur arrive <strong>après plusieurs heures</strong> : suspecter une <strong>fuite mémoire</strong> (la RAM utilisée par un programme ne fait qu'augmenter). Le fermer et le relancer, puis le mettre à jour.</li>
+      <li><strong>Applications de démarrage</strong> : désactiver ce qui est inutile (mise à jour de logiciels tiers, lanceurs de jeux…).</li>
+      <li><strong>Espace disque</strong> : nettoyer (fichiers temporaires, corbeille, anciens fichiers de mise à jour) et désinstaller les logiciels inutiles.</li>
+      <li><strong>Redémarrer</strong> : beaucoup d'utilisateurs ne font que « mettre en veille » pendant des semaines.</li>
+      <li>Analyse antivirus (un malware peut consommer beaucoup de ressources).</li>
+      <li>Si le matériel est simplement trop faible pour l'usage : proposer plus de RAM ou un SSD (voir <a href="#materiel">Architecture matérielle</a>).</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="supervision-redemarrages" data-tags="redémarrage inattendu sans avertissement écran bleu BSOD surchauffe alimentation kernel-power 41 pilote instable température ventilateur poussière">
+    <h2>Cas : le poste redémarre sans prévenir</h2>
+    <ol>
+      <li><strong>Observateur d'événements &gt; Système</strong> : chercher autour de l'heure les événements <strong>41</strong> (Kernel-Power), <strong>6008</strong> et <strong>1001</strong> (BugCheck = écran bleu). Un <strong>1074</strong> montre au contraire un redémarrage <strong>demandé</strong> (souvent Windows Update) : ce n'est alors pas une panne.</li>
+      <li>Vérifier la <strong>température</strong> : ventilateurs qui tournent, grilles d'aération non bouchées, pas de poussière.</li>
+      <li>Vérifier l'<strong>alimentation</strong> : câble, multiprise, bloc d'alimentation (un bloc défaillant provoque des coupures nettes, sans écran bleu).</li>
+      <li>Si un écran bleu cite un pilote : mettre à jour ou <strong>restaurer</strong> ce pilote.</li>
+      <li>Si la panne a commencé après une modification : <strong>point de restauration</strong> ou désinstallation de la dernière mise à jour.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="supervision-tableau-synthese" data-tags="tableau synthèse situation outil de supervision action corrective catégorie matériel système application réseau exercice 17 récapitulatif">
+    <h2>Synthèse : situation → outil → première action</h2>
+    <table>
+      <thead><tr><th>Situation</th><th>Catégorie</th><th>Outil</th><th>Première action</th></tr></thead>
+      <tbody>
+        <tr><td>Poste lent après plusieurs heures</td><td>Système</td><td>Gestionnaire des tâches, Moniteur de ressources</td><td>Identifier et fermer le processus gourmand, désactiver les programmes inutiles au démarrage, redémarrer</td></tr>
+        <tr><td>Application qui se bloque souvent</td><td>Application</td><td>Observateur d'événements (journal Application, ID 1000), Moniteur de fiabilité</td><td>Mettre à jour l'application, lire l'erreur, la réinstaller si besoin</td></tr>
+        <tr><td>Disque système presque plein</td><td>Système</td><td>Paramètres &gt; Stockage, Moniteur de ressources</td><td>Nettoyer les fichiers temporaires, vider la corbeille, désinstaller l'inutile</td></tr>
+        <tr><td>Wi-Fi instable</td><td>Réseau</td><td>Gestionnaire de périphériques, <code>ipconfig</code>, <code>netsh wlan show interfaces</code></td><td>Vérifier signal et adaptateur, mettre à jour ou réinstaller le pilote</td></tr>
+        <tr><td>Triangle jaune sur un périphérique</td><td>Matériel</td><td>Gestionnaire de périphériques</td><td>Lire le code d'erreur, installer, mettre à jour ou restaurer le pilote</td></tr>
+        <tr><td>Redémarrages inattendus</td><td>Matériel / système</td><td>Observateur d'événements (Système : 41, 6008, 1001)</td><td>Identifier la cause, vérifier température et alimentation</td></tr>
+        <tr><td>Pas d'Internet</td><td>Réseau</td><td><code>ipconfig</code>, <code>ping</code>, <code>nslookup</code>, <code>tracert</code></td><td>Les autres ont-ils Internet ? Puis tests du plus proche au plus lointain</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Ce tableau reprend le format de l'exercice 17. Au test, sache associer chaque symptôme à <strong>un outil précis</strong> et <strong>justifier</strong> ce choix (« parce qu'il affiche les processus qui consomment le plus de CPU et de RAM »).</div>
+  </section>
+
+  <section class="topic" id="supervision-revision" data-tags="questions de révision quiz entraînement supervision diagnostic dépannage outils">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Quel raccourci ouvre directement le Gestionnaire des tâches, et quel onglet utilises-tu pour accélérer le démarrage ?
+        <details><summary>Réponse</summary><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd>. Onglet « Applications de démarrage » : on désactive les programmes inutiles qui se lancent à l'ouverture de session.</details></li>
+      <li>Un poste redémarre tout seul la nuit. Quel outil ouvres-tu et que cherches-tu ?
+        <details><summary>Réponse</summary>L'Observateur d'événements (<code>eventvwr.msc</code>), journal Système, autour de l'heure du redémarrage : ID 41 (Kernel-Power, arrêt non propre), 6008 (arrêt inattendu), 1001 (écran bleu), ou 1074 (redémarrage demandé, par ex. par Windows Update, donc pas une panne).</details></li>
+      <li>Quels sont les quatre journaux Windows principaux et les niveaux de gravité ?
+        <details><summary>Réponse</summary>Application, Système, Sécurité, Installation. Niveaux : Critique, Erreur, Avertissement, Information.</details></li>
+      <li>Un utilisateur appelle : « je n'ai plus Internet ». Quelle est ta toute première question et pourquoi ?
+        <details><summary>Réponse</summary>« Est-ce que vos collègues ont Internet ? » Cela isole le problème : si personne n'a Internet, c'est le réseau commun (box, fournisseur, serveur) ; si seul ce poste est touché, on fait les tests sur le poste.</details></li>
+      <li>Donne l'ordre des tests réseau sur le poste et ce que chacun vérifie.
+        <details><summary>Réponse</summary>Connexion physique / Wi-Fi ; <code>ipconfig</code> (adresse IP valide, pas 169.254) ; ping de la passerelle (réseau local) ; ping 8.8.8.8 (accès Internet) ; ping google.com ou nslookup (DNS) ; navigateur (proxy, pare-feu).</details></li>
+      <li>Que signifie la « méthode en entonnoir » ?
+        <details><summary>Réponse</summary>Partir des causes les plus simples et les plus probables (câble, bouton Wi-Fi) pour aller progressivement vers les plus complexes et techniques (pilote, matériel défectueux).</details></li>
+      <li>Pourquoi ne faut-il changer qu'une seule chose à la fois pendant un dépannage ?
+        <details><summary>Réponse</summary>Pour savoir quelle modification a réellement résolu (ou aggravé) le problème, et pouvoir le documenter.</details></li>
+      <li>À quoi servent <code>sfc /scannow</code> et <code>DISM /Online /Cleanup-Image /RestoreHealth</code> ?
+        <details><summary>Réponse</summary><code>sfc</code> vérifie et répare les fichiers système de Windows. DISM répare l'image de référence de Windows que <code>sfc</code> utilise ; on le lance quand <code>sfc</code> ne peut pas tout réparer, puis on relance <code>sfc</code>.</details></li>
+    </ol>
+  </section>
+</article>

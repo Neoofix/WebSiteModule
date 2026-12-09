@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision — CIE 187</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="icon-btn home-btn" href="../../index.html" title="Accueil : tous les modules" aria-label="Accueil : tous les modules">⌂</a>
+  <a class="brand" href="#accueil"><span class="brand-logo">187</span><span class="brand-text">Poste de travail ICT</span></a>
+  <nav class="part-tabs" id="partTabs" aria-label="Parties du site">
+    <a class="part-tab" data-part="theorie" href="#accueil"><span>Cours</span></a>
+    <a class="part-tab" data-part="code" href="#accueil"><span>Fiches</span></a>
+    <a class="part-tab" data-part="outils" href="#accueil"><span>Entraînement</span></a>
+  </nav>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="search" type="search" placeholder="Rechercher… (ex : UEFI, GPT, NTFS, DHCP, RAID)" autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd">Ctrl K</kbd>
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Changer le thème" title="Thème clair / sombre">◐</button>
+</header>
+
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapitres"></nav>
+  <main id="content" class="content">
+
+<article class="chapter" id="accueil" data-group="Démarrer" data-title="Accueil">
+  <div class="hero">
+    <h1>CIE 187 — Mettre en service un poste de travail ICT</h1>
+    <p class="lead">Le cours des 4 jours, reformulé et expliqué depuis la base : matériel, BIOS/UEFI, partitions, démarrage, installation et configuration de l'OS, ergonomie, données et droits d'accès, réseau, sécurité et diagnostic. Avec tes exercices corrigés, des fiches de révision et un quiz.</p>
+    <div class="hero-search-hint">Utilise la <strong>barre de recherche</strong> en haut (<kbd>Ctrl</kbd>+<kbd>K</kbd> ou <kbd>/</kbd>) : <em>UEFI, GPT, MBR, NTFS, DHCP, ipconfig, RAID, pilote…</em></div>
+  </div>
+  <section class="topic" id="accueil-mode-emploi" data-tags="mode d'emploi utilisation site comment">
+    <h2>Comment utiliser ce site</h2>
+    <ul>
+      <li><strong>Cours</strong> : les chapitres du module, dans l'ordre du cours, puis tes exercices corrigés et la préparation au test.</li>
+      <li><strong>Fiches</strong> : des fiches de révision courtes (commandes, tableaux à connaître, procédures pas à pas).</li>
+      <li><strong>Entraînement</strong> : un quiz pour vérifier ce que tu as retenu, chapitre par chapitre.</li>
+      <li>Le menu à gauche liste les chapitres de la partie ouverte. En haut de chaque chapitre, les pastilles permettent d'aller directement à un sujet.</li>
+      <li>Les encadrés : <span class="pill tip">Astuce</span> <span class="pill info">Info</span> <span class="pill warn">Attention</span> <span class="pill exam">Pour le test</span></li>
+      <li>Le site marche <strong>sans internet</strong>. Le bouton ⌂ en haut à gauche ramène à l'accueil de tous les modules.</li>
+    </ul>
+  </section>
+</article>
+
+<!--CHAPITRES-->
+
+  </main>
+</div>
+<div id="toast" class="toast" hidden>Copié !</div>
+<button id="toTop" class="to-top" type="button" title="Remonter en haut" hidden>↑</button>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

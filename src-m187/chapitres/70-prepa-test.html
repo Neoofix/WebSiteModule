@@ -1,0 +1,440 @@
+<!-- =====================================================================
+     CIE 187 — PRÉPARATION AU TEST + GLOSSAIRE
+     ===================================================================== -->
+
+<!-- ============================ PRÉPARER LE TEST ============================ -->
+<article class="chapter" id="prepa-test" data-group="Préparation au test" data-title="Préparer le test">
+  <p class="lead">Tout ce qu'il faut pour réviser le CIE 187 efficacement : le programme en un coup d'œil, ce qu'il faut savoir par cœur, les procédures types, les erreurs vues dans tes exercices et la check-list du jour J.</p>
+
+  <section class="topic" id="prepa-test-programme" data-tags="programme module contenu chapitres résumé vue d'ensemble">
+    <h2>Ce que couvre le module</h2>
+    <p>Le fil rouge : <strong>du carton au poste prêt à l'emploi</strong>. Chaque chapitre est une étape de la mise en service.</p>
+    <table>
+      <tr><th>Chapitre</th><th>En une phrase</th></tr>
+      <tr><td><a href="#materiel">Architecture matérielle</a></td><td>Reconnaître les composants (carte mère, CPU, RAM, stockage, GPU, alimentation, boîtier), les bus (mémoire, PCIe, SATA) et les connecteurs, et dimensionner un poste selon l'usage.</td></tr>
+      <tr><td><a href="#compatibilite">Compatibilité et prérequis OS</a></td><td>Vérifier qu'un poste peut recevoir un OS : architecture (x64/ARM, 32/64 bits), CPU, RAM, stockage, TPM, firmware et pilotes.</td></tr>
+      <tr><td><a href="#firmware">Firmware et démarrage</a></td><td>Entrer dans le BIOS/UEFI et régler l'ordre de démarrage, le mode UEFI/Legacy (CSM), le Secure Boot et le TPM.</td></tr>
+      <tr><td><a href="#partitionnement">Partitionnement et stockage</a></td><td>Découper un disque en partitions (système, données, EFI, récupération) avec le bon schéma (MBR ou GPT) et le bon système de fichiers.</td></tr>
+      <tr><td><a href="#demarrage">Processus de démarrage</a></td><td>Connaître les 8 étapes de l'allumage jusqu'à l'OS pour savoir où un démarrage échoue.</td></tr>
+      <tr><td><a href="#installation-os">Installation de l'OS</a></td><td>Créer une clé bootable, installer Windows sur le bon disque (DiskPart si besoin), installer les pilotes et valider le poste.</td></tr>
+      <tr><td><a href="#configuration-os">Configuration et maintien de l'OS</a></td><td>Nommer le poste, activer la licence, appliquer les bonnes pratiques, régler l'énergie et tenir le système à jour.</td></tr>
+      <tr><td><a href="#ergonomie">Ergonomie</a></td><td>Aménager le poste (écran, chaise, bureau, éclairage, pauses) pour éviter fatigue et TMS.</td></tr>
+      <tr><td><a href="#donnees-acces">Gestion des données et accès</a></td><td>Organiser les dossiers, choisir le système de fichiers, gérer comptes, groupes et permissions NTFS/partage selon le moindre privilège.</td></tr>
+      <tr><td><a href="#reseau-securite">Réseau et sécurité</a></td><td>Connecter le poste (IP, masque, passerelle, DNS, DHCP), vérifier la connectivité et le protéger (pare-feu, antivirus, mises à jour).</td></tr>
+      <tr><td><a href="#supervision">Supervision et diagnostic</a></td><td>Surveiller le poste avec les outils Windows et dépanner avec une méthode structurée, du plus simple au plus complexe.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="prepa-test-methode" data-tags="méthode révision réviser comment apprendre planning">
+    <h2>Méthode de révision</h2>
+    <ol>
+      <li><strong>Relis un chapitre du cours</strong>, puis ferme-le et réexplique à voix haute (ou à ton binôme) : « à quoi ça sert, pourquoi, comment ».</li>
+      <li><strong>Refais les exercices corrigés</strong> sans regarder ta réponse, puis compare avec la correction (<a href="#ex1">exercice 1</a> à <a href="#ex17">exercice 17</a>). Les questions du test ressemblent beaucoup aux exercices.</li>
+      <li><strong>Apprends les tableaux de comparaison</strong> (BIOS/UEFI, MBR/GPT, HDD/SSD, NTFS/FAT32/exFAT, types de licences, types de comptes) : ce sont des questions faciles à poser.</li>
+      <li><strong>Récite les ordres d'étapes</strong> (démarrage, installation, diagnostic réseau) jusqu'à pouvoir les écrire sans hésiter.</li>
+      <li><strong>Fais le quiz</strong> (onglet Entraînement) et note les questions ratées ; reviens au chapitre correspondant.</li>
+      <li>La veille : uniquement cette page, le <a href="#glossaire">glossaire</a> et ta feuille de notes. Pas de nouveau contenu.</li>
+    </ol>
+    <div class="box tip">Dans une réponse de test, donne toujours <strong>le quoi + le pourquoi</strong> : « Activer le Secure Boot, <em>parce que</em> Windows 11 l'exige et qu'il bloque les chargeurs de démarrage non signés. » Une action sans justification rapporte la moitié des points.</div>
+  </section>
+
+  <section class="topic" id="prepa-test-par-coeur" data-tags="par coeur définitions comparaisons BIOS UEFI MBR GPT HDD SSD NVMe NTFS FAT32 exFAT licences comptes">
+    <h2>À savoir par cœur : comparaisons</h2>
+    <h3>BIOS ou UEFI</h3>
+    <table>
+      <tr><th></th><th>BIOS (Legacy)</th><th>UEFI</th></tr>
+      <tr><td>Âge</td><td>Ancien</td><td>Moderne</td></tr>
+      <tr><td>Interface</td><td>Texte, clavier</td><td>Graphique, souris</td></tr>
+      <tr><td>Disque de démarrage</td><td>MBR (GPT seulement pour les données)</td><td>GPT (MBR possible via CSM)</td></tr>
+      <tr><td>Secure Boot</td><td>Non</td><td>Oui</td></tr>
+      <tr><td>Windows 11</td><td>Impossible</td><td>Obligatoire</td></tr>
+    </table>
+    <p><strong>CSM</strong> (Compatibility Support Module) = mode « Legacy » d'un UEFI qui émule un BIOS.</p>
+    <h3>MBR ou GPT</h3>
+    <table>
+      <tr><th></th><th>MBR (Master Boot Record)</th><th>GPT (GUID Partition Table)</th></tr>
+      <tr><td>Partitions</td><td>4 principales (ou 3 + 1 étendue)</td><td>128 sous Windows</td></tr>
+      <tr><td>Taille de disque</td><td>2 To maximum</td><td>Bien plus de 2 To</td></tr>
+      <tr><td>Mode de démarrage</td><td>Legacy / BIOS</td><td>UEFI</td></tr>
+      <tr><td>Robustesse</td><td>Une seule table</td><td>Table + copie de secours</td></tr>
+    </table>
+    <h3>Supports de stockage</h3>
+    <table>
+      <tr><th>Type</th><th>Interface</th><th>Débit typique</th><th>Usage</th></tr>
+      <tr><td>HDD (disque mécanique)</td><td>SATA</td><td>100-200 Mo/s</td><td>Grande capacité pas chère : données, archives</td></tr>
+      <tr><td>SSD SATA</td><td>SATA III (6 Gb/s)</td><td>~550 Mo/s</td><td>Bon compromis : OS et logiciels</td></tr>
+      <tr><td>SSD NVMe</td><td>PCIe (souvent au format M.2)</td><td>Plusieurs Go/s</td><td>Performances maximales</td></tr>
+    </table>
+    <h3>Systèmes de fichiers</h3>
+    <table>
+      <tr><th>Système</th><th>Points clés</th></tr>
+      <tr><td>NTFS</td><td>Windows ; permissions (ACL), journalisation, gros fichiers. Pour le disque système.</td></tr>
+      <tr><td>FAT32</td><td>Compatible partout ; <strong>4 Go maximum par fichier</strong> ; obligatoire pour la partition EFI.</td></tr>
+      <tr><td>exFAT</td><td>Clés USB et cartes SD ; pas de limite de 4 Go ; Windows et macOS ; pas de permissions.</td></tr>
+      <tr><td>ext4 / APFS</td><td>Linux / macOS ; non lus nativement par Windows.</td></tr>
+    </table>
+    <h3>Licences, comptes, mises à jour</h3>
+    <ul>
+      <li><strong>Licences</strong> : commerciale (payante), OEM (liée à la machine), open source (gratuite, code ouvert), GPL (libre, les versions modifiées restent GPL).</li>
+      <li><strong>Activation</strong> (prouver que la licence est légale) ≠ <strong>enregistrement</strong> (s'inscrire chez le fabricant pour support et garantie).</li>
+      <li><strong>Comptes</strong> : administrateur (tous les droits), standard (droits limités, à utiliser au quotidien), invité (très restreint).</li>
+      <li><strong>Update</strong> (mise à jour régulière), <strong>patch</strong> (correctif), <strong>hotfix</strong> (correctif urgent ciblé), <strong>upgrade</strong> (version supérieure : Windows 10 → 11).</li>
+      <li><strong>NTFS vs partage</strong> : NTFS s'applique en local et en réseau, le partage seulement en réseau ; <strong>le plus restrictif l'emporte</strong>.</li>
+      <li><strong>Pilotes d'impression génériques</strong> : pilote classe Windows (dépannage), <strong>PCL / PCL6</strong> (bureautique, rapide, très compatible : le bon choix par défaut), <strong>PostScript</strong> (graphisme, PDF complexes).</li>
+    </ul>
+    <h3>Chiffres utiles</h3>
+    <ul>
+      <li>Windows 11 : CPU 64 bits de la liste officielle, <strong>4 Go</strong> RAM, <strong>64 Go</strong> stockage, <strong>UEFI + Secure Boot</strong>, <strong>TPM 2.0</strong>.</li>
+      <li>Alimentation : 230 V → 12 V / 5 V / 3,3 V ; bureautique ~400 W, gamer 650 W et plus ; certification 80 PLUS (Bronze → Titanium).</li>
+      <li>32 bits : ~4 Go de RAM adressable maximum.</li>
+      <li>Ergonomie : écran à 60-70 cm, bureau 72-75 cm, 20-24 °C, pause 5 min toutes les 45-60 min, règle 20-20-20.</li>
+      <li>Nom d'ordinateur Windows : 15 caractères maximum.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="prepa-test-etapes" data-tags="ordre étapes démarrage boot installation séquence par coeur Power Good POST bootloader">
+    <h2>À savoir par cœur : l'ordre des étapes</h2>
+    <h3>Le démarrage (8 étapes)</h3>
+    <ol>
+      <li>Mise sous tension (Power ON) : l'alimentation alimente les composants.</li>
+      <li>Signal <strong>Power Good</strong> : l'alimentation confirme des tensions stables.</li>
+      <li>Initialisation du <strong>firmware</strong> (BIOS/UEFI).</li>
+      <li><strong>POST</strong> : test du matériel (bips ou message en cas d'erreur).</li>
+      <li>Chargement de la configuration BIOS/UEFI (ordre de boot).</li>
+      <li>Lecture du <strong>MBR</strong> (BIOS) ou de la <strong>partition EFI</strong> (UEFI).</li>
+      <li>Lancement du <strong>bootloader</strong> (Windows Boot Manager, GRUB).</li>
+      <li>Chargement de l'<strong>OS</strong> (noyau, pilotes, services, ouverture de session).</li>
+    </ol>
+    <h3>L'installation (vue du cours)</h3>
+    <ol>
+      <li>Vérifier compatibilité → 2. configurer le firmware → 3. préparer le stockage → 4. démarrer sur le support → 5. langue, région, clavier → 6. licence → 7. installation <strong>personnalisée</strong> (propre) → 8. choix du disque → 9. copie et redémarrage → 10. nom du poste, compte, mot de passe → 11. réseau, confidentialité, sécurité → 12. pilotes → 13. mises à jour → 14. validation.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="prepa-test-commandes" data-tags="commandes ipconfig ping nslookup tracert diskpart msinfo32 tpm.msc devmgmt diskmgmt eventvwr resmon taskmgr perfmon slmgr shutdown raccourcis">
+    <h2>Commandes et raccourcis à connaître</h2>
+    <h3>Réseau</h3>
+<pre class="console"><code>
+ipconfig /all            configuration complète (IP, masque, passerelle, DNS, DHCP, adresse MAC)
+ipconfig /release        rendre l'adresse IP obtenue par DHCP
+ipconfig /renew          redemander une adresse au serveur DHCP
+ipconfig /flushdns       vider le cache DNS du poste
+ping 192.168.1.1         tester une machine (ici la passerelle)
+ping 8.8.8.8             tester Internet par adresse IP (sans DNS)
+ping google.com          tester Internet avec le DNS
+nslookup google.com      interroger le serveur DNS
+tracert google.com       voir le chemin (routeurs) jusqu'à la destination
+</code></pre>
+    <h3>Disques (pendant l'installation : Maj + F10)</h3>
+<pre class="console"><code>
+diskpart                 lancer l'outil
+list disk                lister les disques (taille, colonne GPT)
+select disk 0            choisir un disque (VÉRIFIER LA TAILLE !)
+detail disk              voir le disque sélectionné
+clean                    supprimer toutes les partitions (disque non alloué)
+convert gpt              passer le disque en GPT
+list volume              lister les volumes (lettres)
+exit                     quitter
+</code></pre>
+    <h3>Outils Windows (Win + R)</h3>
+    <table>
+      <tr><th>Commande</th><th>Outil</th><th>Pour…</th></tr>
+      <tr><td><code>msinfo32</code></td><td>Informations système</td><td>Mode BIOS (UEFI/hérité), état du Secure Boot, modèle, RAM</td></tr>
+      <tr><td><code>tpm.msc</code></td><td>Gestion du TPM</td><td>Voir si le TPM est présent, activé, en version 2.0</td></tr>
+      <tr><td><code>devmgmt.msc</code></td><td>Gestionnaire de périphériques</td><td>Pilotes manquants (triangle jaune)</td></tr>
+      <tr><td><code>diskmgmt.msc</code></td><td>Gestion des disques</td><td>Partitions, lettres, formatage</td></tr>
+      <tr><td><code>eventvwr.msc</code></td><td>Observateur d'événements</td><td>Erreurs, plantages, redémarrages</td></tr>
+      <tr><td><code>resmon</code></td><td>Moniteur de ressources</td><td>CPU, RAM, disque, réseau en détail</td></tr>
+      <tr><td><code>perfmon /rel</code></td><td>Moniteur de fiabilité</td><td>Historique des incidents</td></tr>
+      <tr><td><code>winver</code></td><td>À propos de Windows</td><td>Version et build exactes</td></tr>
+      <tr><td><code>slmgr /xpr</code></td><td>Gestion des licences</td><td>État d'activation de Windows</td></tr>
+      <tr><td><code>shutdown /r /fw /t 0</code></td><td>Redémarrage</td><td>Redémarrer directement dans l'UEFI</td></tr>
+    </table>
+    <p>Raccourcis : <kbd>Win</kbd>+<kbd>I</kbd> Paramètres, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd> Gestionnaire des tâches, <kbd>Win</kbd>+<kbd>L</kbd> verrouiller la session, <kbd>Maj</kbd>+<kbd>F10</kbd> invite de commandes pendant l'installation.</p>
+  </section>
+
+  <section class="topic" id="prepa-test-installer" data-tags="procédure installer poste de A à Z mise en service complète étapes check-list installation Windows">
+    <h2>Procédure type : installer un poste de A à Z</h2>
+    <ol>
+      <li><strong>Analyser le besoin</strong> : qui, pour quoi faire (bureautique, développement, graphisme) ? Inventorier le matériel.</li>
+      <li><strong>Vérifier la compatibilité</strong> avec l'OS cible : CPU, RAM, stockage, TPM 2.0, UEFI ; préparer les pilotes <strong>réseau</strong> et <strong>stockage</strong> sur une clé.</li>
+      <li><strong>Sauvegarder</strong> les données existantes ; si possible <strong>débrancher</strong> les disques qui ne doivent pas être touchés.</li>
+      <li><strong>Créer la clé bootable</strong> : ISO officielle + Rufus ou Media Creation Tool, en GPT/UEFI.</li>
+      <li><strong>Configurer le firmware</strong> : mode UEFI (CSM désactivé), TPM activé, Secure Boot activé, date/heure, disques détectés, clé en premier (ou boot menu).</li>
+      <li><strong>Installer</strong> : langue/clavier, licence, installation personnalisée, choix du <strong>bon disque</strong> (DiskPart <code>clean</code> si le partitionnement bloque), copie, redémarrage (retirer la clé).</li>
+      <li><strong>Premier démarrage</strong> : nom du poste (convention), compte (entreprise ou local), mot de passe fort, paramètres de confidentialité.</li>
+      <li><strong>Pilotes</strong> : réseau d'abord, puis Windows Update, puis chipset, graphique, imprimante (pilote <strong>PCL6</strong> si le pilote du constructeur manque) ; plus aucun triangle jaune.</li>
+      <li><strong>Mises à jour</strong> : toutes, avec redémarrages ; mises à jour automatiques activées.</li>
+      <li><strong>Configuration</strong> : activation de la licence, fuseau horaire et horloge, énergie, logiciels nécessaires (et licenciés) seulement.</li>
+      <li><strong>Sécurité</strong> : utilisateur en compte <strong>standard</strong>, pare-feu et antivirus actifs, droits d'accès aux dossiers par groupes.</li>
+      <li><strong>Réseau</strong> : IP, passerelle, DNS, Internet, ressources de l'entreprise (partages, imprimantes).</li>
+      <li><strong>Ergonomie</strong> : régler écran, chaise, clavier, souris avec l'utilisateur.</li>
+      <li><strong>Valider et documenter</strong> : check-list de livraison, point de restauration, test avec l'utilisateur, fiche d'intervention.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="prepa-test-reseau" data-tags="procédure diagnostic réseau problème internet pas d'internet étapes ping ipconfig APIPA 169.254 DNS passerelle feuille de triche">
+    <h2>Procédure type : diagnostiquer un problème réseau</h2>
+    <p>Ta feuille de triche le dit bien : <em>« Problème internet : voir si les autres ont internet, sinon on fait les tests »</em>. Voici la version complète.</p>
+    <ol>
+      <li><strong>Les autres ont-ils Internet ?</strong>
+        <ul>
+          <li><strong>Non, personne</strong> → panne générale (box, routeur, switch, fournisseur) : ce n'est pas le poste. On vérifie l'équipement réseau ou on escalade au responsable réseau.</li>
+          <li><strong>Oui, les autres ont Internet</strong> → le problème vient de <strong>ce poste</strong> : on fait les tests ci-dessous.</li>
+        </ul>
+      </li>
+      <li><strong>Physique</strong> : câble branché, LED de la prise allumée, Wi-Fi activé, mode avion désactivé, bon réseau Wi-Fi.</li>
+      <li><strong><code>ipconfig /all</code></strong> : l'adresse IP est-elle valide ?
+        <ul>
+          <li><code>169.254.x.x</code> (APIPA) → pas de réponse du DHCP → <code>ipconfig /release</code> puis <code>/renew</code>, vérifier câble/Wi-Fi.</li>
+          <li>Pas de carte réseau visible → pilote (Gestionnaire de périphériques).</li>
+        </ul>
+      </li>
+      <li><strong><code>ping</code> la passerelle</strong> (l'adresse « Passerelle par défaut ») : échec → problème local (câble, Wi-Fi, configuration IP).</li>
+      <li><strong><code>ping 8.8.8.8</code></strong> : échec → la sortie vers Internet est bloquée (passerelle, pare-feu, proxy).</li>
+      <li><strong><code>ping google.com</code></strong> (ou <code>nslookup</code>) : échec alors que 8.8.8.8 répond → problème <strong>DNS</strong> → vérifier le serveur DNS, <code>ipconfig /flushdns</code>.</li>
+      <li><strong>Navigateur</strong> : tout répond mais pas les pages → proxy, pare-feu, antivirus.</li>
+      <li>Toujours : <strong>un seul changement à la fois</strong>, tester, noter ce qu'on a fait.</li>
+    </ol>
+    <div class="box warn">Certains pare-feu bloquent le <code>ping</code> (ICMP) : une absence de réponse n'est pas toujours une panne. Croise avec un autre test (navigateur, <code>nslookup</code>).</div>
+  </section>
+
+  <section class="topic" id="prepa-test-erreurs" data-tags="erreurs fréquentes pièges confusion vocabulaire exercices corrections">
+    <h2>Les erreurs fréquentes vues dans tes exercices</h2>
+    <table>
+      <tr><th>Erreur</th><th>Ce qu'il faut dire</th><th>Vu dans</th></tr>
+      <tr><td>« La carte mère fournit l'électricité »</td><td>Elle <strong>distribue</strong> l'alimentation du <strong>bloc d'alimentation</strong> et relie les composants.</td><td><a href="#ex1">Ex. 1</a></td></tr>
+      <tr><td>Port série compté comme sortie vidéo</td><td>Sorties vidéo : VGA, DVI, HDMI, DisplayPort.</td><td><a href="#ex1">Ex. 1</a></td></tr>
+      <tr><td>GB/s au lieu de Gb/s</td><td>Réseau en <strong>bits</strong> (Gb/s), disques en <strong>octets</strong> (Mo/s). 1 octet = 8 bits.</td><td><a href="#ex1">Ex. 1</a></td></tr>
+      <tr><td>« Changer le processeur » pour Windows 11</td><td>Un CPU récent demande souvent une nouvelle <strong>carte mère</strong> (socket, chipset).</td><td><a href="#ex3">Ex. 3</a></td></tr>
+      <tr><td>UEFI et Legacy inversés</td><td>Vieux OS → Legacy/MBR ; OS récents → UEFI/GPT/Secure Boot.</td><td><a href="#ex5">Ex. 5</a></td></tr>
+      <tr><td>Secure Boot = « fichiers corrompus »</td><td>Secure Boot vérifie la <strong>signature numérique</strong> du bootloader.</td><td><a href="#ex5">Ex. 5</a></td></tr>
+      <tr><td>Partition EFI = « contient l'OS »</td><td>EFI = fichiers de <strong>démarrage</strong> ; Windows est sur C:.</td><td><a href="#ex6">Ex. 6</a></td></tr>
+      <tr><td>MBR/GPT appelé « système de fichiers »</td><td>MBR/GPT = <strong>schéma de partition</strong> ; NTFS/FAT32/exFAT = systèmes de fichiers.</td><td><a href="#ex8">Ex. 8</a>, <a href="#ex9">Ex. 9</a></td></tr>
+      <tr><td><code>clean</code> = « formater »</td><td><code>clean</code> supprime la table de partitions : disque <strong>non alloué</strong>.</td><td><a href="#ex9">Ex. 9</a></td></tr>
+      <tr><td>Priorité au périphérique inconnu</td><td>Priorité au <strong>réseau</strong> : mises à jour, pilotes et activation en dépendent.</td><td><a href="#ex10">Ex. 10</a>, <a href="#ex13">Ex. 13</a></td></tr>
+      <tr><td>Nom de PC avec nom et prénom complets</td><td>15 caractères max, convention neutre (site-type-numéro).</td><td><a href="#ex12">Ex. 12</a></td></tr>
+      <tr><td>8.8.8.8 comme DNS normal en entreprise</td><td>DNS <strong>interne</strong> en entreprise ; 8.8.8.8 = test.</td><td><a href="#ex16">Ex. 16</a></td></tr>
+      <tr><td>Réponses sans chiffres</td><td>Donner les valeurs : 2 To, 4 partitions, 4 Go, 64 Go, 60-70 cm…</td><td><a href="#ex7">Ex. 7</a>, <a href="#ex14">Ex. 14</a></td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="prepa-test-jour-j" data-tags="jour du test check-list examen conseils dernière minute">
+    <h2>Check-list le jour du test</h2>
+    <ul class="checklist">
+      <li>Je sais réciter les 8 étapes du démarrage et dire ce qui se passe si chacune échoue.</li>
+      <li>Je sais comparer BIOS/UEFI, MBR/GPT, HDD/SSD SATA/SSD NVMe, NTFS/FAT32/exFAT.</li>
+      <li>Je connais les exigences de Windows 11 (TPM 2.0, UEFI, Secure Boot, 4 Go, 64 Go, CPU supporté).</li>
+      <li>Je sais écrire la séquence DiskPart et je dis toujours « vérifier le bon disque ».</li>
+      <li>Je connais l'ordre post-installation : réseau → mises à jour → pilotes → configuration → validation.</li>
+      <li>Je sais diagnostiquer un problème réseau : les autres ont-ils Internet ? puis IP → passerelle → 8.8.8.8 → nom (DNS) → navigateur.</li>
+      <li>Je connais les 4 paramètres IP (adresse, masque, passerelle, DNS) et le rôle du DHCP.</li>
+      <li>Je connais les types de comptes, le moindre privilège, NTFS vs partage (le plus restrictif gagne).</li>
+      <li>Je connais les 4 types de licences et la différence activation / enregistrement.</li>
+      <li>Je connais les chiffres de l'ergonomie.</li>
+      <li>Pendant le test : je lis toute la question, je réponds avec <strong>action + justification</strong>, j'utilise le vocabulaire exact, je relis les unités.</li>
+    </ul>
+  </section>
+</article>
+
+<!-- ============================ GLOSSAIRE ============================ -->
+<article class="chapter" id="glossaire" data-group="Préparation au test" data-title="Glossaire">
+  <p class="lead">Tous les sigles et termes du module, avec une définition courte, rangés par thème. Utilise aussi la recherche en haut de la page.</p>
+
+  <section class="topic" id="glossaire-materiel" data-tags="glossaire matériel CPU GPU RAM DIMM SO-DIMM DDR PSU socket chipset ATX 80 PLUS">
+    <h2>Matériel</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Carte mère</td><td>Circuit principal qui relie les composants, distribue l'alimentation et contient le firmware.</td></tr>
+      <tr><td>Socket</td><td>Support du processeur sur la carte mère (ex. Intel LGA1700, AMD AM5). Doit correspondre au CPU.</td></tr>
+      <tr><td>Chipset</td><td>Puce « chef d'orchestre » de la carte mère qui gère les échanges entre CPU, mémoire et périphériques.</td></tr>
+      <tr><td>CPU (Central Processing Unit)</td><td>Processeur : exécute les instructions. Fréquence en GHz, plusieurs cœurs et threads.</td></tr>
+      <tr><td>Cœur / thread</td><td>Cœur = unité de calcul physique ; thread = fil d'exécution logique traité par un cœur.</td></tr>
+      <tr><td>RAM (Random Access Memory)</td><td>Mémoire vive, rapide et <strong>volatile</strong> (effacée à l'extinction).</td></tr>
+      <tr><td>DIMM / SO-DIMM</td><td>Barrette de RAM pour PC de bureau / format compact pour portables.</td></tr>
+      <tr><td>DDR3, DDR4, DDR5</td><td>Générations de RAM, non interchangeables (encoche différente).</td></tr>
+      <tr><td>GPU (Graphics Processing Unit)</td><td>Processeur graphique, intégré au CPU ou sur une carte dédiée (PCIe).</td></tr>
+      <tr><td>PSU (Power Supply Unit)</td><td>Bloc d'alimentation : convertit le 230 V en 12 V, 5 V et 3,3 V.</td></tr>
+      <tr><td>80 PLUS</td><td>Certification du rendement d'une alimentation (Bronze, Silver, Gold, Platinum, Titanium).</td></tr>
+      <tr><td>ATX, Micro-ATX, Mini-ITX</td><td>Formats (tailles) de cartes mères, à accorder avec le boîtier.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-interfaces" data-tags="glossaire bus interfaces SATA NVMe PCIe M.2 USB HDMI DisplayPort DVI VGA RJ45 Thunderbolt PS/2 RAID HDD SSD">
+    <h2>Stockage, bus et connecteurs</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>HDD (Hard Disk Drive)</td><td>Disque dur mécanique à plateaux : grande capacité, bon marché, lent.</td></tr>
+      <tr><td>SSD (Solid State Drive)</td><td>Disque à mémoire flash, sans pièce mobile : rapide, temps d'accès quasi nul.</td></tr>
+      <tr><td>Bus</td><td>Chemin de communication entre composants (bus mémoire, PCIe, SATA, USB).</td></tr>
+      <tr><td>SATA (Serial ATA)</td><td>Interface des HDD, SSD SATA et lecteurs optiques ; SATA III = 6 Gb/s (~550 Mo/s utiles).</td></tr>
+      <tr><td>PCIe (PCI Express)</td><td>Bus rapide pour cartes d'extension et SSD NVMe ; largeur en lignes (x1, x4, x16).</td></tr>
+      <tr><td>NVMe (Non-Volatile Memory Express)</td><td>Protocole des SSD rapides qui passent par le PCIe (plusieurs Go/s).</td></tr>
+      <tr><td>M.2</td><td>Format physique de connecteur pour SSD ; un SSD M.2 peut être SATA <em>ou</em> NVMe.</td></tr>
+      <tr><td>RAID (Redundant Array of Independent Disks)</td><td>Regroupement de disques : RAID 0 (vitesse, aucune sécurité), RAID 1 (miroir), RAID 5 (parité, 3 disques min.). Un RAID n'est <strong>pas</strong> une sauvegarde.</td></tr>
+      <tr><td>USB 2.0 / 3.x / USB-C</td><td>480 Mb/s / 5 Gb/s et plus (ports souvent bleus) / connecteur réversible pouvant porter données, vidéo et alimentation.</td></tr>
+      <tr><td>Thunderbolt</td><td>Interface très rapide sur connecteur USB-C (écrans, stations d'accueil).</td></tr>
+      <tr><td>VGA, DVI, HDMI, DisplayPort</td><td>Sorties vidéo : VGA analogique (ancien), DVI, HDMI (vidéo + son), DisplayPort (haute résolution).</td></tr>
+      <tr><td>RJ45</td><td>Prise du câble réseau Ethernet.</td></tr>
+      <tr><td>PS/2</td><td>Ancien port clavier/souris, à ne pas brancher à chaud.</td></tr>
+      <tr><td>Port série (RS-232)</td><td>Ancien port de communication (appareils industriels) ; pas une sortie vidéo.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-compatibilite" data-tags="glossaire compatibilité OS x86 x64 ARM 32 bits 64 bits TPM pilote driver ISO">
+    <h2>Compatibilité et OS</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>OS (Operating System)</td><td>Système d'exploitation : interface entre le matériel et les applications.</td></tr>
+      <tr><td>x86 / x64 (x86_64)</td><td>Architecture des processeurs Intel/AMD, en 32 bits / 64 bits.</td></tr>
+      <tr><td>ARM</td><td>Architecture économe en énergie (smartphones, Apple Silicon, Snapdragon) ; demande des versions ARM des logiciels.</td></tr>
+      <tr><td>32 bits / 64 bits</td><td>Largeur de l'architecture ; en 32 bits, environ 4 Go de RAM utilisables au maximum.</td></tr>
+      <tr><td>TPM (Trusted Platform Module)</td><td>Puce (ou fonction du CPU : Intel PTT, AMD fTPM) qui stocke des clés de chiffrement. TPM 2.0 requis par Windows 11.</td></tr>
+      <tr><td>Pilote (driver)</td><td>Logiciel qui permet à l'OS de communiquer avec un matériel.</td></tr>
+      <tr><td>Pilote générique (universel)</td><td>Pilote qui fonctionne avec beaucoup de modèles, avec des fonctions de base seulement.</td></tr>
+      <tr><td>ISO</td><td>Fichier image d'un disque d'installation, à rendre bootable sur une clé.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-firmware" data-tags="glossaire firmware BIOS UEFI CSM Legacy Secure Boot POST boot order boot menu PXE CMOS">
+    <h2>Firmware et démarrage</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Firmware</td><td>Programme intégré à la carte mère, exécuté en premier à l'allumage.</td></tr>
+      <tr><td>BIOS (Basic Input/Output System)</td><td>Ancien firmware, interface texte, démarre sur des disques MBR.</td></tr>
+      <tr><td>UEFI (Unified Extensible Firmware Interface)</td><td>Firmware moderne : interface graphique, disques GPT, Secure Boot.</td></tr>
+      <tr><td>CSM / Legacy</td><td>Compatibility Support Module : mode de l'UEFI qui émule un BIOS pour les vieux systèmes.</td></tr>
+      <tr><td>Secure Boot</td><td>Démarrage sécurisé : l'UEFI n'exécute qu'un chargeur de démarrage à la signature numérique reconnue.</td></tr>
+      <tr><td>Power Good</td><td>Signal de l'alimentation à la carte mère : les tensions sont stables, le démarrage peut continuer.</td></tr>
+      <tr><td>POST (Power-On Self Test)</td><td>Auto-test du matériel à l'allumage ; erreurs signalées par bips ou messages.</td></tr>
+      <tr><td>Ordre de boot (boot order)</td><td>Liste des supports essayés pour démarrer, dans l'ordre.</td></tr>
+      <tr><td>Boot menu</td><td>Menu de démarrage rapide (souvent F12, F9, Échap) pour démarrer une fois sur un autre support.</td></tr>
+      <tr><td>PXE (Preboot eXecution Environment)</td><td>Démarrage par le réseau, utilisé pour déployer des postes.</td></tr>
+      <tr><td>Bootloader</td><td>Chargeur de démarrage : trouve et charge l'OS (Windows Boot Manager, GRUB).</td></tr>
+      <tr><td>WinRE</td><td>Windows Recovery Environment : environnement de réparation (réparation du démarrage, restauration).</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-stockage" data-tags="glossaire partition volume MBR GPT EFI ESP MSR NTFS FAT32 exFAT ext4 APFS formatage point de montage DiskPart">
+    <h2>Partitions et systèmes de fichiers</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Partition</td><td>Partie logique d'un disque physique, utilisée comme un espace indépendant.</td></tr>
+      <tr><td>Volume</td><td>Partition formatée avec un système de fichiers, accessible par une lettre (C:) ou un point de montage.</td></tr>
+      <tr><td>MBR (Master Boot Record)</td><td>Ancien schéma de partition : 4 partitions principales, 2 To maximum.</td></tr>
+      <tr><td>GPT (GUID Partition Table)</td><td>Schéma moderne : nombreuses partitions, très grands disques, copie de secours, utilisé avec l'UEFI.</td></tr>
+      <tr><td>Partition EFI (ESP)</td><td>Petite partition FAT32 contenant les fichiers de démarrage en mode UEFI.</td></tr>
+      <tr><td>MSR</td><td>Microsoft Reserved : petite partition réservée de Windows sur les disques GPT.</td></tr>
+      <tr><td>Partition de récupération</td><td>Contient WinRE pour réparer ou réinitialiser Windows.</td></tr>
+      <tr><td>Système de fichiers</td><td>Façon d'organiser les fichiers sur une partition (noms, dossiers, droits).</td></tr>
+      <tr><td>NTFS</td><td>Système de fichiers de Windows : permissions, journalisation, gros fichiers.</td></tr>
+      <tr><td>FAT32</td><td>Très compatible ; fichiers de 4 Go maximum ; utilisé pour la partition EFI.</td></tr>
+      <tr><td>exFAT</td><td>Pour clés USB et cartes SD : sans limite de 4 Go, compatible Windows/macOS, sans permissions.</td></tr>
+      <tr><td>ext4 / APFS</td><td>Systèmes de fichiers de Linux / de macOS.</td></tr>
+      <tr><td>Formater</td><td>Créer un système de fichiers vide sur une partition (efface le contenu).</td></tr>
+      <tr><td>Point de montage</td><td>Endroit où un support devient accessible : lettre sous Windows, dossier (/mnt, /media) sous Linux.</td></tr>
+      <tr><td>DiskPart</td><td>Outil Windows en ligne de commande pour gérer disques et partitions.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-config" data-tags="glossaire installation configuration Rufus Media Creation Tool licence OEM GPL activation update upgrade patch hotfix WSUS Intune PCL PostScript point de restauration">
+    <h2>Installation, configuration et maintenance</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Clé bootable</td><td>Clé USB à partir de laquelle on peut démarrer un PC (créée avec Rufus ou Media Creation Tool).</td></tr>
+      <tr><td>Installation propre / mise à niveau</td><td>Système neuf sur disque vidé / installation par-dessus un OS existant en gardant les données.</td></tr>
+      <tr><td>Licence commerciale</td><td>Droit d'usage payant, aux conditions de l'éditeur.</td></tr>
+      <tr><td>OEM (Original Equipment Manufacturer)</td><td>Licence fournie avec un PC neuf, liée à cette machine.</td></tr>
+      <tr><td>Open source</td><td>Code source public, logiciel généralement gratuit et modifiable.</td></tr>
+      <tr><td>GPL (General Public License)</td><td>Licence libre : on peut modifier et redistribuer, mais les versions modifiées restent sous GPL.</td></tr>
+      <tr><td>Activation</td><td>Validation qu'un logiciel est utilisé légalement (Internet, clé produit, serveur d'entreprise).</td></tr>
+      <tr><td>Update / patch / hotfix / upgrade</td><td>Mise à jour régulière / correctif / correctif urgent ciblé / passage à une version supérieure.</td></tr>
+      <tr><td>WSUS, Intune</td><td>Outils Microsoft pour gérer les mises à jour de tous les postes d'une entreprise.</td></tr>
+      <tr><td>PCL / PCL6</td><td>Langage d'impression (HP et autres) : pilote universel rapide pour la bureautique.</td></tr>
+      <tr><td>PostScript (PS)</td><td>Langage d'impression d'Adobe : qualité pour le graphisme et les PDF.</td></tr>
+      <tr><td>Point de restauration</td><td>Sauvegarde de l'état du système pour revenir en arrière après un problème.</td></tr>
+      <tr><td>Mise en veille</td><td>État basse consommation quand le poste est inactif.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-ergonomie" data-tags="glossaire ergonomie TMS 20-20-20 repose-pieds éclairage indirect">
+    <h2>Ergonomie</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Ergonomie</td><td>Adapter le travail et le poste à la personne, pas l'inverse.</td></tr>
+      <tr><td>TMS</td><td>Troubles musculosquelettiques : douleurs du dos, du cou, des poignets dues aux mauvaises postures répétées.</td></tr>
+      <tr><td>Règle 20-20-20</td><td>Toutes les 20 minutes, regarder à environ 6 mètres (20 pieds) pendant 20 secondes.</td></tr>
+      <tr><td>Éclairage indirect</td><td>Lumière renvoyée par un mur ou le plafond : pas d'éblouissement ni de reflets.</td></tr>
+      <tr><td>Bureau assis-debout</td><td>Bureau réglable en hauteur pour alterner les positions.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-donnees" data-tags="glossaire comptes groupes UAC ACL ACE NTFS partage héritage moindre privilège Active Directory Entra ID BitLocker chiffrement">
+    <h2>Données, comptes et droits d'accès</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Compte administrateur / standard / invité</td><td>Tous les droits / droits limités (usage quotidien) / accès très restreint.</td></tr>
+      <tr><td>UAC (User Account Control)</td><td>Contrôle de compte d'utilisateur : Windows demande une confirmation ou un mot de passe admin avant une action sensible.</td></tr>
+      <tr><td>Moindre privilège</td><td>Donner uniquement les droits nécessaires au travail.</td></tr>
+      <tr><td>Groupe</td><td>Ensemble d'utilisateurs auquel on attribue des droits en une fois.</td></tr>
+      <tr><td>ACL (Access Control List)</td><td>Liste des autorisations d'un fichier ou dossier ; chaque ligne (ACE) dit qui peut faire quoi.</td></tr>
+      <tr><td>Permissions NTFS</td><td>Contrôle total, modification, lecture et exécution, lecture, écriture ; valables en local et en réseau.</td></tr>
+      <tr><td>Permissions de partage</td><td>Droits sur un dossier partagé, appliqués seulement en réseau ; avec NTFS, le plus restrictif gagne.</td></tr>
+      <tr><td>Héritage</td><td>Les sous-dossiers reprennent automatiquement les droits du dossier parent.</td></tr>
+      <tr><td>AD (Active Directory) / Entra ID</td><td>Annuaires Microsoft (local / cloud, ex-Azure AD) pour gérer comptes et postes de façon centralisée.</td></tr>
+      <tr><td>Chiffrement (BitLocker)</td><td>Rendre les données illisibles sans la clé ; BitLocker chiffre un disque Windows (clé protégée par le TPM).</td></tr>
+      <tr><td>Sauvegarde</td><td>Copie des données sur un autre support pour pouvoir les restaurer.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-reseau" data-tags="glossaire réseau IP IPv4 masque passerelle DNS DHCP APIPA MAC Ethernet Wi-Fi WPA2 WPA3 VPN proxy ping ICMP">
+    <h2>Réseau</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Adresse IP</td><td>Identifiant d'un appareil sur le réseau (ex. 192.168.1.10).</td></tr>
+      <tr><td>Masque de sous-réseau</td><td>Indique quelle partie de l'IP désigne le réseau (ex. 255.255.255.0 = /24).</td></tr>
+      <tr><td>Passerelle (gateway)</td><td>Routeur par lequel le poste sort de son réseau local (vers Internet).</td></tr>
+      <tr><td>DNS (Domain Name System)</td><td>Service qui traduit un nom (google.com) en adresse IP.</td></tr>
+      <tr><td>DHCP (Dynamic Host Configuration Protocol)</td><td>Service qui attribue automatiquement IP, masque, passerelle et DNS, pour une durée (bail).</td></tr>
+      <tr><td>APIPA</td><td>Adresse 169.254.x.x que Windows se donne quand aucun DHCP ne répond.</td></tr>
+      <tr><td>Adresse MAC</td><td>Adresse physique unique de la carte réseau.</td></tr>
+      <tr><td>Ethernet / Wi-Fi</td><td>Réseau filaire (RJ45, stable) / sans fil (mobile, dépend du signal).</td></tr>
+      <tr><td>WPA2 / WPA3</td><td>Protocoles de sécurité (chiffrement) du Wi-Fi ; WPA3 est le plus récent.</td></tr>
+      <tr><td>VPN (Virtual Private Network)</td><td>Tunnel chiffré entre le poste et un réseau distant (télétravail, Wi-Fi public).</td></tr>
+      <tr><td>Proxy</td><td>Intermédiaire qui contrôle ou filtre l'accès Internet de l'entreprise.</td></tr>
+      <tr><td>ICMP / ping</td><td>Protocole de contrôle ; <code>ping</code> l'utilise pour tester si une machine répond.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-securite" data-tags="glossaire sécurité pare-feu firewall antivirus antimalware malware virus ransomware spyware phishing mot de passe fort">
+    <h2>Sécurité</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Pare-feu (firewall)</td><td>Filtre les connexions réseau entrantes et sortantes selon des règles (ports, applications).</td></tr>
+      <tr><td>Antivirus / antimalware</td><td>Détecte et bloque les logiciels malveillants (ex. Microsoft Defender).</td></tr>
+      <tr><td>Malware</td><td>Logiciel malveillant en général.</td></tr>
+      <tr><td>Virus</td><td>Malware qui se propage en infectant des fichiers.</td></tr>
+      <tr><td>Ransomware (rançongiciel)</td><td>Chiffre les données et exige une rançon.</td></tr>
+      <tr><td>Spyware (logiciel espion)</td><td>Collecte des informations à l'insu de l'utilisateur.</td></tr>
+      <tr><td>Hameçonnage (phishing)</td><td>Faux message qui pousse à donner ses identifiants ou à ouvrir une pièce jointe piégée.</td></tr>
+      <tr><td>Attaque par force brute / dictionnaire</td><td>Essayer toutes les combinaisons / les mots de passe les plus courants.</td></tr>
+      <tr><td>Mot de passe fort</td><td>Long, unique, difficile à deviner (idéalement une phrase de passe).</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="glossaire-supervision" data-tags="glossaire supervision diagnostic gestionnaire des tâches moniteur de ressources observateur d'événements moniteur de fiabilité fichier d'échange fuite mémoire BSOD méthode entonnoir">
+    <h2>Supervision et diagnostic</h2>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>Gestionnaire des tâches</td><td>Processus, utilisation CPU/RAM/disque/réseau, programmes au démarrage.</td></tr>
+      <tr><td>Moniteur de ressources</td><td>Vue détaillée de ce que chaque processus consomme.</td></tr>
+      <tr><td>Observateur d'événements</td><td>Journaux Windows (Système, Application, Sécurité) avec erreurs et avertissements.</td></tr>
+      <tr><td>Moniteur de fiabilité</td><td>Frise chronologique des plantages et installations.</td></tr>
+      <tr><td>Gestionnaire de périphériques</td><td>Liste du matériel et état des pilotes.</td></tr>
+      <tr><td>Fichier d'échange (swap)</td><td>Fichier sur le disque utilisé comme RAM de secours quand la RAM est pleine (lent).</td></tr>
+      <tr><td>Fuite mémoire</td><td>Programme qui consomme de plus en plus de RAM sans la libérer.</td></tr>
+      <tr><td>BSOD</td><td>Blue Screen Of Death : écran bleu après une erreur grave de Windows.</td></tr>
+      <tr><td>Méthode en entonnoir</td><td>Diagnostic du plus simple et probable vers le plus technique, en isolant la cause à chaque étape.</td></tr>
+    </table>
+  </section>
+</article>

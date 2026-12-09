@@ -1,0 +1,77 @@
+<article class="chapter" id="testeur" data-part="outils" data-group="Outils" data-title="Testeur de code" data-icon="▶️">
+  <p class="lead">Écris (ou colle) un programme C# et exécute-le directement dans le site, sans Visual Studio : la console s'affiche juste en dessous, avec les couleurs, les saisies et les erreurs.</p>
+
+  <section class="topic" id="testeur-outil" data-tags="tester exécuter lancer run compiler console simulateur essayer programme pas à pas debug débogueur déboguer variables readline saisie">
+    <h2>Écris ton code et lance-le</h2>
+    <div class="csu-host" data-csu="testeur">
+      <div class="csu-loading">Chargement du testeur… (si ce message reste affiché, le JavaScript est désactivé dans ton navigateur)</div>
+    </div>
+  </section>
+
+  <section class="topic" id="testeur-aide" data-tags="aide mode d'emploi raccourcis clavier ctrl entrée tab f10 pas à pas exemples">
+    <h2>Comment ça marche</h2>
+    <ul>
+      <li><strong>▶ Exécuter</strong> (ou <kbd>Ctrl</kbd>+<kbd>Entrée</kbd>) : le code est vérifié puis lancé. S'il y a des erreurs de compilation, le programme ne démarre pas et la liste des erreurs s'affiche sous la console (clique dessus pour voir la ligne).</li>
+      <li>Quand le programme fait un <code>Console.ReadLine()</code>, une zone de saisie apparaît <strong>dans la console</strong> (la ligne est surlignée en jaune) : tape ta réponse puis <kbd>Entrée</kbd>. Les flèches <kbd>↑</kbd> <kbd>↓</kbd> reprennent tes saisies précédentes.</li>
+      <li><strong>⏭ Pas à pas</strong> : le programme s'arrête avant chaque instruction. La ligne en jaune est la <em>prochaine</em> instruction exécutée. Le panneau <em>Variables</em> montre la valeur de chaque variable (en jaune si elle vient de changer) et la <em>pile d'appels</em> montre dans quelle fonction on se trouve.</li>
+      <li><strong>■ Arrêter</strong> (ou <kbd>Ctrl</kbd>+<kbd>C</kbd> dans la console) arrête le programme, même s'il est coincé dans une boucle infinie.</li>
+      <li>Si le programme plante (<em>exception</em>), le message .NET s'affiche en rouge comme dans la vraie console, avec la <strong>ligne</strong> du problème (cliquable) et une explication en français.</li>
+      <li>Le code est <strong>sauvegardé automatiquement</strong> dans ton navigateur : tu le retrouves en revenant sur la page.</li>
+      <li>Sur toutes les pages du cours, le bouton <strong>▶ Tester</strong> d'un bloc de code l'ouvre directement ici.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Raccourci</th><th>Effet dans l'éditeur</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Entrée</kbd></td><td>Exécuter le programme</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Maj</kbd>+<kbd>Tab</kbd></td><td>Indenter / désindenter (4 espaces, aussi sur plusieurs lignes sélectionnées)</td></tr>
+        <tr><td><kbd>Entrée</kbd></td><td>Nouvelle ligne avec la même indentation (+ 4 espaces après une <code>{</code>)</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Mettre / enlever <code>//</code> devant les lignes sélectionnées</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Annuler</td></tr>
+        <tr><td><kbd>F10</kbd> / <kbd>F5</kbd></td><td>En pas à pas : instruction suivante / continuer</td></tr>
+        <tr><td><kbd>Échap</kbd> puis <kbd>Tab</kbd></td><td>Sortir de l'éditeur avec le clavier</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Les soulignés <strong>rouges</strong> apparaissent pendant que tu tapes, comme dans Visual Studio. Passe la souris sur la ligne pour lire le message, ou clique sur « 🐞 Analyser ce code » pour une explication détaillée avec la correction.</div>
+  </section>
+
+  <section class="topic" id="testeur-limites" data-tags="limites différences visual studio culture virgule point fr-CH 3,5 interpréteur">
+    <h2>Différences avec le vrai Visual Studio</h2>
+    <p>Le testeur n'est <strong>pas</strong> le vrai compilateur .NET : c'est un <strong>interpréteur écrit pour ce site</strong>, qui fonctionne sans internet. Il couvre le C# vu au cours M319 :</p>
+    <ul class="checklist">
+      <li>instructions de niveau supérieur et fonctions locales, <code>if</code>, <code>switch</code>, toutes les boucles ;</li>
+      <li>variables, <code>const</code>, tableaux (aussi 2D), <code>List&lt;T&gt;</code>, tuples simples ;</li>
+      <li><code>Console</code> (couleurs, <code>Clear</code>, <code>ReadLine</code>, <code>ReadKey</code>), <code>Math</code>, <code>Random</code>, <code>Thread.Sleep</code>, méthodes des <code>string</code> et des <code>char</code>, <code>Parse</code> / <code>TryParse</code>.</li>
+    </ul>
+    <div class="box info"><strong>Culture fr-CH</strong> : comme sur l'ordinateur de l'école, les nombres à virgule s'écrivent avec une <strong>virgule</strong>. Tape <code>3,5</code> (et pas <code>3.5</code>) quand le programme demande un <code>double</code>, et <code>Console.WriteLine(3.5)</code> affiche <code>3,5</code>. Dans le code C#, on écrit toujours <code>3.5</code> avec un point. Tu peux changer la culture avec la liste « Culture ».</div>
+    <div class="box warn">Ce qui n'est <strong>pas</strong> pris en charge (et pas demandé au test) : <code>class</code>, <code>static</code>, <code>namespace</code>, LINQ, lambdas, <code>async</code>… Le testeur l'indique clairement. Les messages d'erreur ressemblent à ceux de Visual Studio, mais il peut y avoir de petites différences : en cas de doute, c'est Visual Studio qui a raison.</div>
+    <div class="box exam">Le jour du test, tu travailles dans <strong>Visual Studio</strong>. Sers-toi du testeur pour t'entraîner et comprendre tes erreurs, pas comme seule vérification.</div>
+  </section>
+</article>
+
+<article class="chapter" id="analyseur" data-part="outils" data-group="Outils" data-title="Trouver mes erreurs" data-icon="🐞">
+  <p class="lead">Colle ton code : l'analyseur t'explique ce qu'il fait, ligne par ligne, ou trouve les erreurs et les pièges, avec la ligne exacte et comment les corriger.</p>
+
+  <section class="topic" id="analyseur-outil" data-tags="erreur erreurs bug fautes corriger compilation cs1002 cs0103 point-virgule expliquer comprendre analyser analyse pièges">
+    <h2>Analyse ton code</h2>
+    <div class="csu-host" data-csu="analyseur">
+      <div class="csu-loading">Chargement de l'analyseur… (si ce message reste affiché, le JavaScript est désactivé dans ton navigateur)</div>
+    </div>
+  </section>
+
+  <section class="topic" id="analyseur-aide" data-tags="aide lire résultats badge erreur attention conseil piège avertissement">
+    <h2>Comment lire les résultats</h2>
+    <h3>🔍 Comprendre mon code</h3>
+    <p>Un résumé de ce que fait le programme, puis une explication à côté de chaque instruction (clique sur une explication pour surligner les lignes concernées). En dessous : la liste des variables avec leur rôle, les fonctions, et les notions du cours utilisées (avec un lien vers la théorie).</p>
+    <h3>🐞 Trouver les fautes</h3>
+    <table>
+      <thead><tr><th>Badge</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Erreur</strong></td><td>Erreur de compilation (code <code>CSxxxx</code>, comme dans Visual Studio) : le programme ne peut pas démarrer. Corrige toujours la <strong>première</strong> erreur d'abord : une erreur en provoque souvent d'autres.</td></tr>
+        <tr><td><strong>Attention</strong></td><td>Le code compile, mais il y a un risque : avertissement du compilateur, ou <strong>piège</strong> de logique (code <code>Lxxx</code>) comme un <code>int.Parse</code> qui plante si l'utilisateur tape des lettres, une boucle infinie, un <code>&lt;=</code> qui dépasse du tableau…</td></tr>
+        <tr><td><strong>Conseil</strong></td><td>Bonne pratique : nom de variable peu clair, code répété, indentation… Ça marche, mais ça peut coûter des points au test.</td></tr>
+      </tbody>
+    </table>
+    <p>Chaque carte montre la ligne fautive avec la partie soulignée, l'explication, comment corriger et souvent un exemple <em>faux / juste</em>. Clique sur une carte pour surligner la ligne dans l'éditeur.</p>
+    <div class="box warn">L'analyseur ne trouve pas <strong>tout</strong> : un programme sans erreur peut quand même donner un mauvais résultat. Teste-le toujours avec plusieurs valeurs (normales, limites, fausses). Voir aussi <a href="#erreurs">Erreurs fréquentes et comment les corriger</a>.</div>
+  </section>
+</article>

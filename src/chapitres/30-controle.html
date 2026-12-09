@@ -1,0 +1,4426 @@
+<!-- =====================================================================
+     Chapitres « Algorithmique » : formants, conditions, switch, boucles,
+     algorithmes classiques.
+     ===================================================================== -->
+
+<article class="chapter" id="algo" data-group="Algorithmique" data-title="Séquence, alternative, itération" data-icon="🧭">
+  <p class="lead">Tous les programmes, du shifumi au jeu vidéo, sont construits avec seulement <strong>trois briques</strong> : la <strong>séquence</strong>, l'<strong>alternative</strong> et l'<strong>itération</strong>. Ce sont les « formants algorithmiques » du test. Si tu sais les reconnaître et les utiliser, tu sais lire et écrire n'importe quel algorithme.</p>
+
+  <section class="topic" id="algo-formants" data-tags="loop if else si sinon tant que pour repeter formants algorithmiques structures de controle briques sequence alternative iteration boucle condition algorithme bases control flow structures fondamentales">
+    <h2>Les 3 formants algorithmiques</h2>
+    <p>Un <strong>algorithme</strong>, c'est une suite d'étapes précises pour résoudre un problème (comme une recette de cuisine). Pour écrire n'importe quel algorithme, on a besoin de seulement 3 sortes de « briques » qu'on appelle les <strong>formants algorithmiques</strong> (ou <em>structures de contrôle</em>) :</p>
+    <table>
+      <tr><th>Formant</th><th>En clair</th><th>Pseudo-code</th><th>En C#</th></tr>
+      <tr><td><strong>Séquence</strong></td><td>Les instructions s'exécutent <strong>l'une après l'autre</strong>, de haut en bas.</td><td>DÉBUT … FIN</td><td>des lignes qui finissent par <code>;</code></td></tr>
+      <tr><td><strong>Alternative</strong></td><td>On <strong>choisit</strong> un chemin selon une condition (vrai ou faux).</td><td>SI … ALORS … SINON</td><td><code>if</code>, <code>else if</code>, <code>else</code>, <code>switch</code></td></tr>
+      <tr><td><strong>Itération</strong></td><td>On <strong>répète</strong> un bloc d'instructions.</td><td>TANT QUE, POUR, RÉPÉTER</td><td><code>while</code>, <code>do…while</code>, <code>for</code>, <code>foreach</code></td></tr>
+    </table>
+    <p>Exemple avec une recette de crêpes :</p>
+    <ul>
+      <li><strong>Séquence</strong> : « mets la farine, puis les œufs, puis le lait » (dans l'ordre).</li>
+      <li><strong>Alternative</strong> : « <em>si</em> la pâte est trop épaisse, <em>alors</em> ajoute du lait, <em>sinon</em> ne fais rien ».</li>
+      <li><strong>Itération</strong> : « mélange <em>tant que</em> il y a des grumeaux ».</li>
+    </ul>
+    <div class="box info">Synonymes que tu peux entendre : <strong>alternative</strong> = condition, structure conditionnelle, sélection, branchement, test. <strong>Itération</strong> = boucle, répétition, <em>loop</em> en anglais.</div>
+    <div class="box exam">Le test porte sur les « <strong>Formants algorithmiques (séquence, alternative, itération)</strong> ». Tu dois savoir les <strong>nommer</strong> avec ces mots exacts, les <strong>reconnaître</strong> dans un code et les <strong>utiliser</strong> pour écrire un programme.</div>
+  </section>
+
+  <section class="topic" id="algo-sequence" data-tags="sequence ordre instructions haut en bas une apres l autre execution sequentielle point virgule">
+    <h2>La séquence : une instruction après l'autre</h2>
+    <p>La séquence est la brique la plus simple : l'ordinateur lit ton code <strong>de haut en bas</strong> et exécute chaque instruction <strong>dans l'ordre</strong>, une seule fois. Chaque instruction se termine par un <code>;</code>.</p>
+<pre><code class="cs">
+Console.WriteLine("Quel est ton prénom ?");   // 1) on pose la question
+string prenom = Console.ReadLine();           // 2) on lit la réponse
+string message = $"Bonjour {prenom} !";       // 3) on prépare le message
+Console.WriteLine(message);                   // 4) on l'affiche
+</code></pre>
+<pre class="console"><code>
+Quel est ton prénom ?
+Arthur
+Bonjour Arthur !
+</code></pre>
+    <h3>L'ordre est important</h3>
+    <p>Si tu inverses deux lignes, le résultat change (ou le programme ne compile plus). Ici, la somme est calculée <strong>trop tôt</strong> : à ce moment-là, <code>a</code> et <code>b</code> valent encore 0.</p>
+<pre class="bad"><code class="cs">
+int a = 0;
+int b = 0;
+int somme = a + b;        // calculée maintenant : 0 + 0
+a = 4;
+b = 6;
+Console.WriteLine(somme); // affiche 0, pas 10 !
+</code></pre>
+<pre class="good"><code class="cs">
+int a = 4;
+int b = 6;
+int somme = a + b;        // calculée APRÈS avoir les bonnes valeurs
+Console.WriteLine(somme); // affiche 10
+</code></pre>
+    <div class="box warn">Une variable doit être <strong>déclarée avant</strong> d'être utilisée. <code>Console.WriteLine(total);</code> écrit avant <code>int total = 8;</code> donne une erreur de compilation.</div>
+  </section>
+
+  <section class="topic" id="algo-alternative" data-tags="alternative condition si alors sinon choix if else switch branchement test decision">
+    <h2>L'alternative : faire un choix</h2>
+    <p>L'alternative permet au programme de <strong>choisir</strong> quoi faire selon une <strong>condition</strong>. Une condition est une question à laquelle on répond par <strong>vrai</strong> (<code>true</code>) ou <strong>faux</strong> (<code>false</code>) : « la note est-elle plus grande ou égale à 4 ? ».</p>
+    <p>En pseudo-code :</p>
+<pre><code>
+SI note >= 4 ALORS
+    ÉCRIRE "Réussi"
+SINON
+    ÉCRIRE "Échoué"
+FINSI
+</code></pre>
+    <p>En C# :</p>
+<pre><code class="cs">
+double note = 4.5;
+
+if (note >= 4)
+{
+    Console.WriteLine("Réussi");
+}
+else
+{
+    Console.WriteLine("Échoué");
+}
+</code></pre>
+<pre class="console"><code>
+Réussi
+</code></pre>
+    <p>Seulement <strong>une</strong> des deux branches est exécutée, jamais les deux. En C#, l'alternative s'écrit avec <code>if</code> / <code>else if</code> / <code>else</code> (voir <a href="#conditions">Conditions : if / else</a>) ou avec <code>switch</code> (voir <a href="#switch">switch / case</a>).</p>
+  </section>
+
+  <section class="topic" id="algo-iteration" data-tags="iteration boucle repeter tant que pour loop while for repetition">
+    <h2>L'itération : répéter</h2>
+    <p>L'itération (une <strong>boucle</strong>) permet de <strong>répéter</strong> des instructions sans les recopier. Il y a deux grandes familles :</p>
+    <table>
+      <tr><th>Situation</th><th>Pseudo-code</th><th>C#</th><th>Exemple</th></tr>
+      <tr><td>On <strong>sait combien</strong> de fois répéter</td><td>POUR i DE 1 À 10</td><td><code>for</code></td><td>afficher 10 lignes, parcourir un tableau</td></tr>
+      <tr><td>On <strong>ne sait pas</strong> combien de fois</td><td>TANT QUE … / RÉPÉTER … JUSQU'À</td><td><code>while</code>, <code>do…while</code></td><td>redemander tant que la saisie est fausse, jouer jusqu'à la victoire</td></tr>
+    </table>
+<pre><code>
+compteur ← 1
+TANT QUE compteur <= 3 FAIRE
+    ÉCRIRE "Tour ", compteur
+    compteur ← compteur + 1
+FINTANTQUE
+</code></pre>
+<pre><code class="cs">
+int compteur = 1;
+while (compteur <= 3)
+{
+    Console.WriteLine($"Tour {compteur}");
+    compteur++;
+}
+</code></pre>
+<pre class="console"><code>
+Tour 1
+Tour 2
+Tour 3
+</code></pre>
+    <p>Tout est expliqué en détail dans <a href="#boucles-while">Boucles while et do…while</a>, <a href="#boucles-for">Boucle for</a> et <a href="#boucles-avance">foreach, break, continue</a>.</p>
+  </section>
+
+  <section class="topic" id="algo-combiner" data-tags="combiner imbriquer formants ensemble reconnaitre identifier dans un code nombre mystere exemple complet">
+    <h2>Combiner les 3 formants (exemple complet)</h2>
+    <p>Un vrai programme mélange les trois briques, et on peut les <strong>emboîter</strong> : une alternative dans une itération, une itération dans une fonction, etc. Voici le nombre mystère, avec chaque formant indiqué en commentaire :</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    // ITÉRATION : on redemande tant que ce n'est pas un nombre
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Ce n'est pas un nombre, réessaie :");
+    }
+    return nombre;
+}
+
+// SÉQUENCE : on prépare le jeu
+int nombreMystere = Random.Shared.Next(1, 101);   // entre 1 et 100
+int essai = 0;
+int nbEssais = 0;
+Console.WriteLine("Devine le nombre entre 1 et 100 !");
+
+// ITÉRATION : on répète tant que le nombre n'est pas trouvé
+while (essai != nombreMystere)
+{
+    essai = GetNumberFromUser("Ton essai :");
+    nbEssais++;
+
+    // ALTERNATIVE : on compare l'essai avec le nombre mystère
+    if (essai < nombreMystere)
+    {
+        Console.WriteLine("C'est plus grand !");
+    }
+    else if (essai > nombreMystere)
+    {
+        Console.WriteLine("C'est plus petit !");
+    }
+}
+
+// SÉQUENCE : message de fin
+Console.WriteLine($"Bravo ! Trouvé en {nbEssais} essais.");
+</code></pre>
+<pre class="console"><code>
+Devine le nombre entre 1 et 100 !
+Ton essai :
+50
+C'est plus petit !
+Ton essai :
+salut
+Ce n'est pas un nombre, réessaie :
+25
+C'est plus grand !
+Ton essai :
+37
+Bravo ! Trouvé en 3 essais.
+</code></pre>
+    <div class="box tip">Pour reconnaître les formants dans un code : <strong>des lignes simples à la suite</strong> = séquence ; <strong><code>if</code> / <code>else</code> / <code>switch</code></strong> = alternative ; <strong><code>while</code> / <code>do</code> / <code>for</code> / <code>foreach</code></strong> = itération.</div>
+    <div class="box exam">On peut te demander de <strong>montrer où sont</strong> la séquence, l'alternative et l'itération dans ton programme. Prends l'habitude de mettre des commentaires clairs comme ci-dessus.</div>
+  </section>
+
+  <section class="topic" id="algo-pseudo-code" data-tags="pseudo-code pseudocode pseudo code algorithme ecrire lire si alors sinon tant que pour repeter jusqu a fleche affectation langage naturel">
+    <h2>Lire et écrire du pseudo-code</h2>
+    <p>Le <strong>pseudo-code</strong> est une façon d'écrire un algorithme <strong>en français</strong>, sans se soucier des <code>;</code> et des accolades. On l'écrit <em>avant</em> de coder pour réfléchir à la logique.</p>
+    <table>
+      <tr><th>Pseudo-code</th><th>Signification</th></tr>
+      <tr><td>DÉBUT … FIN</td><td>début et fin de l'algorithme</td></tr>
+      <tr><td>LIRE x</td><td>l'utilisateur tape une valeur, rangée dans x (entrée)</td></tr>
+      <tr><td>ÉCRIRE "texte"</td><td>afficher à l'écran (sortie)</td></tr>
+      <tr><td>x ← 5</td><td>« x reçoit 5 » (affectation). La flèche évite de confondre avec la comparaison.</td></tr>
+      <tr><td>SI … ALORS … SINON … FINSI</td><td>alternative</td></tr>
+      <tr><td>SELON x … CAS 1 : … FINSELON</td><td>alternative à plusieurs cas (switch)</td></tr>
+      <tr><td>TANT QUE … FAIRE … FINTANTQUE</td><td>itération (condition testée avant)</td></tr>
+      <tr><td>RÉPÉTER … JUSQU'À …</td><td>itération (au moins une fois)</td></tr>
+      <tr><td>POUR i DE 1 À 10 FAIRE … FINPOUR</td><td>itération avec compteur</td></tr>
+      <tr><td>ET, OU, NON, MOD</td><td>et, ou, contraire, reste de la division</td></tr>
+    </table>
+    <p>Exemple : dire si un nombre est pair ou impair.</p>
+<pre><code>
+DÉBUT
+    ÉCRIRE "Donne un nombre entier"
+    LIRE nombre
+    SI nombre MOD 2 = 0 ALORS
+        ÉCRIRE "Le nombre est pair"
+    SINON
+        ÉCRIRE "Le nombre est impair"
+    FINSI
+FIN
+</code></pre>
+    <div class="box info">Il n'y a pas « une seule » bonne façon d'écrire du pseudo-code : l'important est que ce soit <strong>clair</strong>, <strong>indenté</strong> (décalé) et qu'on voie bien la séquence, les alternatives et les itérations.</div>
+  </section>
+
+  <section class="topic" id="algo-pseudo-vers-cs" data-tags="traduire pseudo-code en c# convertir algorithme vers code correspondance tableau repeter jusqu a do while inverser condition">
+    <h2>Traduire du pseudo-code en C#</h2>
+    <p>Chaque mot du pseudo-code a son équivalent en C#. Garde ce tableau sous les yeux :</p>
+    <table>
+      <tr><th>Pseudo-code</th><th>C#</th></tr>
+      <tr><td>x ← 5</td><td><code>x = 5;</code></td></tr>
+      <tr><td>LIRE x (un entier)</td><td><code>x = GetNumberFromUser("…");</code> (avec <code>int.TryParse</code>)</td></tr>
+      <tr><td>LIRE mot (du texte)</td><td><code>string mot = Console.ReadLine();</code></td></tr>
+      <tr><td>ÉCRIRE "Bonjour"</td><td><code>Console.WriteLine("Bonjour");</code></td></tr>
+      <tr><td>SI cond ALORS … SINON … FINSI</td><td><code>if (cond) { … } else { … }</code></td></tr>
+      <tr><td>SELON x : CAS 1 …</td><td><code>switch (x) { case 1: … break; }</code></td></tr>
+      <tr><td>TANT QUE cond FAIRE …</td><td><code>while (cond) { … }</code></td></tr>
+      <tr><td>RÉPÉTER … JUSQU'À cond</td><td><code>do { … } while (!cond);</code> ⚠️ condition inversée</td></tr>
+      <tr><td>POUR i DE 1 À 10</td><td><code>for (int i = 1; i <= 10; i++) { … }</code></td></tr>
+      <tr><td>POUR CHAQUE note DANS notes</td><td><code>foreach (int note in notes) { … }</code></td></tr>
+      <tr><td>= (comparaison), ≠</td><td><code>==</code>, <code>!=</code></td></tr>
+      <tr><td>ET, OU, NON</td><td><code>&&</code>, <code>||</code>, <code>!</code></td></tr>
+      <tr><td>MOD</td><td><code>%</code></td></tr>
+    </table>
+    <div class="box warn"><strong>RÉPÉTER … JUSQU'À</strong> donne la condition pour <strong>s'arrêter</strong>, alors que le <code>while</code> de <code>do…while</code> donne la condition pour <strong>continuer</strong>. Il faut donc <strong>inverser</strong> la condition : « RÉPÉTER … JUSQU'À reponse = "non" » devient <code>do { … } while (reponse != "non");</code></div>
+    <h3>Exemple complet : moyenne de 3 notes</h3>
+<pre><code>
+DÉBUT
+    somme ← 0
+    POUR i DE 1 À 3 FAIRE
+        ÉCRIRE "Note ", i, " :"
+        LIRE note
+        somme ← somme + note
+    FINPOUR
+    moyenne ← somme / 3
+    ÉCRIRE "Moyenne : ", moyenne
+    SI moyenne >= 4 ALORS
+        ÉCRIRE "Réussi"
+    SINON
+        ÉCRIRE "Échoué"
+    FINSI
+FIN
+</code></pre>
+<pre><code class="cs">
+double GetDoubleFromUser(string question)
+{
+    double nombre;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur : ce n'est pas un nombre. Réessaie :");
+    }
+    return nombre;
+}
+
+double somme = 0;
+for (int i = 1; i <= 3; i++)
+{
+    double note = GetDoubleFromUser($"Note {i} :");
+    somme = somme + note;
+}
+
+double moyenne = somme / 3;
+Console.WriteLine($"Moyenne : {moyenne}");
+
+if (moyenne >= 4)
+{
+    Console.WriteLine("Réussi");
+}
+else
+{
+    Console.WriteLine("Échoué");
+}
+</code></pre>
+<pre class="console"><code>
+Note 1 :
+5
+Note 2 :
+4
+Note 3 :
+6
+Moyenne : 5
+Réussi
+</code></pre>
+  </section>
+
+  <section class="topic" id="algo-ordinogramme" data-tags="ordinogramme organigramme logigramme flowchart diagramme schema symboles losange rectangle parallelogramme ovale fleche dessin algorithme">
+    <h2>L'ordinogramme (organigramme)</h2>
+    <p>Un <strong>ordinogramme</strong> (aussi appelé organigramme de programmation, logigramme ou <em>flowchart</em>) est un <strong>dessin</strong> de l'algorithme. Chaque forme a un sens précis :</p>
+    <table>
+      <tr><th>Forme</th><th>Dessin (ASCII)</th><th>Signification</th></tr>
+      <tr><td>Ovale (rectangle arrondi)</td><td><code>( DÉBUT )</code></td><td>début ou fin du programme</td></tr>
+      <tr><td>Rectangle</td><td><code>[ total ← a + b ]</code></td><td>traitement, calcul, affectation</td></tr>
+      <tr><td>Parallélogramme</td><td><code>/ Lire note /</code></td><td>entrée (lire) ou sortie (écrire)</td></tr>
+      <tr><td>Losange</td><td><code>&lt; note >= 4 ? &gt;</code></td><td>décision (condition) : 2 sorties, oui / non</td></tr>
+      <tr><td>Flèche</td><td><code>|</code> <code>v</code> <code>--></code></td><td>sens de lecture</td></tr>
+    </table>
+    <h3>Ordinogramme d'une alternative (if / else)</h3>
+<pre><code>
+            ( DÉBUT )
+                |
+          / Lire note /
+                |
+         < note >= 4 ? >
+          /          \
+        oui          non
+        /              \
+ [ Écrire         [ Écrire
+   "Réussi" ]       "Échoué" ]
+        \              /
+         \            /
+             ( FIN )
+</code></pre>
+    <h3>Ordinogramme d'une itération (while)</h3>
+<pre><code>
+           ( DÉBUT )
+               |
+        [ compteur ← 1 ]
+               |
+               v
+  +---> < compteur <= 3 ? > --non--> ( FIN )
+  |            | oui
+  |            v
+  |    / Écrire compteur /
+  |            |
+  |   [ compteur ← compteur + 1 ]
+  |            |
+  +------------+
+</code></pre>
+    <div class="box tip">Comment lire un ordinogramme : une suite de cases reliées en ligne droite = <strong>séquence</strong> ; un losange dont les deux chemins se rejoignent plus bas = <strong>alternative</strong> ; une flèche qui <strong>remonte</strong> vers un losange = <strong>itération</strong> (boucle).</div>
+    <div class="box exam">Si on te donne un ordinogramme, traduis-le case par case : parallélogramme → <code>Console.ReadLine</code> / <code>Console.WriteLine</code>, rectangle → calcul, losange + flèche qui remonte → <code>while</code>, losange sans retour → <code>if</code>.</div>
+  </section>
+
+  <section class="topic" id="algo-procedural" data-tags="paradigme procedural programmation procedurale top-level statements instructions de niveau superieur fonctions locales pas de classe sans class static main program.cs structure">
+    <h2>Le paradigme procédural (pas de classes)</h2>
+    <p>Un <strong>paradigme</strong>, c'est une « façon de programmer ». Au module M319, on utilise le paradigme <strong>procédural</strong> :</p>
+    <ul>
+      <li>le programme est une <strong>suite d'instructions</strong> qui s'exécutent <strong>de haut en bas</strong> ;</li>
+      <li>on regroupe les morceaux de code réutilisables dans des <strong>fonctions</strong> (aussi appelées procédures) qu'on <strong>appelle</strong> quand on en a besoin ;</li>
+      <li>les données sont dans des <strong>variables</strong> et des <strong>tableaux</strong>.</li>
+    </ul>
+    <p>Dans un <code>Program.cs</code> moderne (instructions de niveau supérieur, <em>top-level statements</em>), on écrit le code <strong>directement</strong>, sans <code>namespace</code>, sans <code>class Program</code> et sans <code>static void Main</code>. Les fonctions sont des <strong>fonctions locales</strong> écrites dans le même fichier.</p>
+<pre><code class="cs">
+// ===== FONCTIONS =====
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessayez :");
+    }
+    return nombre;
+}
+
+void AfficherTitre(string titre)
+{
+    Console.WriteLine("================================");
+    Console.WriteLine(titre);
+    Console.WriteLine("================================");
+}
+
+// ===== PROGRAMME PRINCIPAL (exécuté de haut en bas) =====
+AfficherTitre("JEU DU SHIFUMI");
+int choix = GetNumberFromUser("Votre choix (1 à 3) :");
+Console.WriteLine($"Vous avez choisi {choix}");
+</code></pre>
+<pre class="console"><code>
+================================
+JEU DU SHIFUMI
+================================
+Votre choix (1 à 3) :
+2
+Vous avez choisi 2
+</code></pre>
+    <table>
+      <tr><th>✅ On fait (procédural)</th><th>❌ On ne fait pas</th></tr>
+      <tr><td>variables, tableaux, <code>List</code></td><td>créer ses propres <code>class</code></td></tr>
+      <tr><td>fonctions locales avec paramètres et <code>return</code></td><td><code>static</code>, <code>public</code>, <code>namespace</code></td></tr>
+      <tr><td>utiliser les outils de .NET : <code>Console</code>, <code>Random</code>, <code>Math</code>, <code>Thread.Sleep</code></td><td>programmation orientée objet (objets perso, héritage)</td></tr>
+    </table>
+    <div class="box info">Utiliser <code>Random.Shared.Next()</code> ou <code>new List&lt;int&gt;()</code>, c'est autorisé : ce sont des outils fournis par .NET. Ce qui est interdit, c'est de créer <strong>tes propres</strong> classes.</div>
+    <div class="box tip">Les fonctions locales peuvent être écrites <strong>en haut</strong> ou <strong>en bas</strong> du fichier : C# les trouve dans les deux cas. Choisis une organisation et garde-la (par exemple : fonctions en haut, puis le programme principal).</div>
+    <div class="box exam">« Respect du paradigme procédural » et « Respect des bonnes pratiques » font partie des critères du test : pas de classes, des fonctions bien nommées, du code indenté, des variables aux noms clairs. Voir aussi <a href="#fonctions">les fonctions</a>.</div>
+  </section>
+
+  <section class="topic" id="algo-decouper" data-tags="decouper probleme entrees traitement sorties analyse enonce ipo input process output etapes decomposer methode">
+    <h2>Découper un problème : entrées → traitement → sorties</h2>
+    <p>Devant un énoncé, ne commence pas à taper du code tout de suite. Pose-toi d'abord 3 questions :</p>
+    <ol>
+      <li><strong>Entrées</strong> : de quelles données ai-je besoin ? (ce que l'utilisateur tape, ce qui est tiré au hasard, ce qui est fixe)</li>
+      <li><strong>Traitement</strong> : quels calculs / décisions / répétitions faut-il faire ?</li>
+      <li><strong>Sorties</strong> : qu'est-ce qu'on doit afficher à la fin ?</li>
+    </ol>
+    <h3>Exemple : prix TTC</h3>
+    <table>
+      <tr><th>Entrées</th><th>Traitement</th><th>Sorties</th></tr>
+      <tr><td>prix HT, taux de TVA</td><td>TVA = prix × taux / 100 ; TTC = prix + TVA</td><td>afficher le prix TTC</td></tr>
+    </table>
+<pre><code class="cs">
+double GetDoubleFromUser(string question)
+{
+    double nombre;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur : ce n'est pas un nombre. Réessayez :");
+    }
+    return nombre;
+}
+
+// ===== ENTRÉES =====
+double prixHT = GetDoubleFromUser("Prix HT en CHF :");
+double tauxTva = GetDoubleFromUser("Taux de TVA en % :");
+
+// ===== TRAITEMENT =====
+double montantTva = prixHT * tauxTva / 100;
+double prixTTC = prixHT + montantTva;
+
+// ===== SORTIES =====
+Console.WriteLine($"TVA : {montantTva} CHF");
+Console.WriteLine($"Prix TTC : {prixTTC} CHF");
+</code></pre>
+<pre class="console"><code>
+Prix HT en CHF :
+200
+Taux de TVA en % :
+8
+TVA : 16 CHF
+Prix TTC : 216 CHF
+</code></pre>
+    <h3>Exemple : découper le shifumi en étapes</h3>
+    <ol>
+      <li>Afficher un message de bienvenue <em>(séquence)</em></li>
+      <li>Demander le choix du joueur (1, 2 ou 3) et redemander s'il est invalide <em>(itération + alternative)</em></li>
+      <li>Tirer le choix de l'ordinateur avec <code>Random.Shared.Next(1, 4)</code> <em>(séquence)</em></li>
+      <li>Afficher les deux choix <em>(séquence, peut-être un <code>switch</code> pour le nom)</em></li>
+      <li>Comparer pour trouver le gagnant <em>(alternative)</em></li>
+      <li>Afficher le résultat, proposer de rejouer <em>(itération)</em></li>
+    </ol>
+    <p>Chaque étape devient quelques lignes de code, ou une fonction. Le shifumi complet est dans <a href="#algos-classiques-score">Score : victoires, défaites, égalités</a>.</p>
+  </section>
+
+  <section class="topic" id="algo-commentaires-etapes" data-tags="commentaires etapes squelette plan avant de coder methode test pratique organisation 60 minutes compiler souvent">
+    <h2>Écrire les étapes en commentaires avant de coder</h2>
+    <p>Une méthode très efficace (surtout pendant un test) : écris d'abord ton algorithme <strong>en commentaires</strong> dans <code>Program.cs</code>, puis remplis chaque étape avec du code.</p>
+    <h3>1) Le squelette</h3>
+<pre><code class="cs">
+// 1. Afficher le titre du jeu
+// 2. Tirer un nombre mystère entre 1 et 100
+// 3. Tant que le joueur n'a pas trouvé :
+//    3a. demander un nombre
+//    3b. dire "plus grand" ou "plus petit"
+//    3c. compter l'essai
+// 4. Afficher "Bravo" et le nombre d'essais
+</code></pre>
+    <h3>2) On remplit étape par étape</h3>
+<pre><code class="cs">
+// 1. Afficher le titre du jeu
+Console.WriteLine("=== NOMBRE MYSTÈRE ===");
+
+// 2. Tirer un nombre mystère entre 1 et 100
+int mystere = Random.Shared.Next(1, 101);
+int essai = 0;
+int nbEssais = 0;
+
+// 3. Tant que le joueur n'a pas trouvé :
+while (essai != mystere)
+{
+    // 3a. demander un nombre
+    Console.WriteLine("Ton nombre :");
+    while (!int.TryParse(Console.ReadLine(), out essai))
+    {
+        Console.WriteLine("Un nombre, s'il te plaît :");
+    }
+
+    // 3b. dire "plus grand" ou "plus petit"
+    if (essai < mystere)
+    {
+        Console.WriteLine("Plus grand !");
+    }
+    else if (essai > mystere)
+    {
+        Console.WriteLine("Plus petit !");
+    }
+
+    // 3c. compter l'essai
+    nbEssais++;
+}
+
+// 4. Afficher "Bravo" et le nombre d'essais
+Console.WriteLine($"Bravo, trouvé en {nbEssais} essais !");
+</code></pre>
+    <div class="box tip"><strong>Compile et teste après chaque étape</strong> (bouton ▶ ou <kbd>F5</kbd>). Il est beaucoup plus facile de corriger 1 erreur que 15 erreurs d'un coup.</div>
+    <div class="box exam">Au test (60 min) : prends 5 minutes au début pour lire l'énoncé et écrire les étapes en commentaires. Les commentaires montrent aussi au prof que tu as compris l'algorithme, même si tout ne marche pas à la fin.</div>
+  </section>
+
+  <section class="topic" id="algo-exercices" data-tags="exercices entrainement pratique solution corrige algorithme formants pseudo-code traduire">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : reconnaître les formants</h3>
+    <p>Dans ce code, indique où se trouvent la séquence, l'alternative et l'itération.</p>
+<pre><code class="cs">
+int total = 0;
+for (int i = 1; i <= 5; i++)
+{
+    if (i % 2 == 0)
+    {
+        total = total + i;
+    }
+}
+Console.WriteLine($"Total : {total}");
+</code></pre>
+    <details><summary>Voir la solution</summary>
+      <ul>
+        <li><strong>Séquence</strong> : <code>int total = 0;</code> puis la boucle, puis <code>Console.WriteLine</code> (exécutés dans l'ordre).</li>
+        <li><strong>Itération</strong> : la boucle <code>for</code> (5 tours, i = 1 à 5).</li>
+        <li><strong>Alternative</strong> : le <code>if (i % 2 == 0)</code> (on n'ajoute que les nombres pairs), emboîté <em>dans</em> l'itération.</li>
+      </ul>
+      <p>Le programme affiche <code>Total : 6</code> (2 + 4).</p>
+    </details>
+
+    <h3>Exercice 2 : traduire en C#</h3>
+<pre><code>
+POUR i DE 10 À 1 (en descendant) FAIRE
+    ÉCRIRE i
+FINPOUR
+ÉCRIRE "Décollage !"
+</code></pre>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+for (int i = 10; i >= 1; i--)
+{
+    Console.WriteLine(i);
+}
+Console.WriteLine("Décollage !");
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : RÉPÉTER … JUSQU'À</h3>
+<pre><code>
+RÉPÉTER
+    ÉCRIRE "Donne un nombre entre 1 et 10"
+    LIRE nombre
+JUSQU'À nombre >= 1 ET nombre <= 10
+</code></pre>
+    <details><summary>Voir la solution</summary>
+      <p>On inverse la condition : « jusqu'à (entre 1 et 10) » devient « tant que (pas entre 1 et 10) », c'est-à-dire <code>nombre < 1 || nombre > 10</code>.</p>
+<pre><code class="cs">
+int nombre;
+do
+{
+    Console.WriteLine("Donne un nombre entre 1 et 10");
+    int.TryParse(Console.ReadLine(), out nombre);   // si ce n'est pas un nombre, nombre vaut 0
+} while (nombre < 1 || nombre > 10);
+
+Console.WriteLine($"Merci : {nombre}");
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : entrées → traitement → sorties</h3>
+    <p>Écris le pseudo-code puis le C# d'un programme qui demande deux nombres entiers et affiche le plus grand (ou « égalité »).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code>
+DÉBUT
+    LIRE a
+    LIRE b
+    SI a > b ALORS ÉCRIRE a
+    SINON SI b > a ALORS ÉCRIRE b
+    SINON ÉCRIRE "égalité"
+    FINSI
+FIN
+</code></pre>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+
+// Entrées
+int a = GetNumberFromUser("Premier nombre :");
+int b = GetNumberFromUser("Deuxième nombre :");
+
+// Traitement + sorties
+if (a > b)
+{
+    Console.WriteLine($"Le plus grand est {a}");
+}
+else if (b > a)
+{
+    Console.WriteLine($"Le plus grand est {b}");
+}
+else
+{
+    Console.WriteLine("Égalité !");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="conditions" data-group="Algorithmique" data-title="Conditions : if / else" data-icon="🔀">
+  <p class="lead">Les conditions permettent à ton programme de <strong>prendre des décisions</strong> : « <em>si</em> le joueur a gagné, affiche Bravo, <em>sinon</em> affiche Perdu ». C'est l'<strong>alternative</strong>, un des trois formants algorithmiques. On l'écrit avec <code>if</code> (si), <code>else if</code> (sinon si) et <code>else</code> (sinon).</p>
+
+  <section class="topic" id="conditions-if" data-tags="if statement egal different superieur inferieur ou egal if si condition simple comparaison operateurs egal different plus grand plus petit vrai faux true false">
+    <h2>if : exécuter seulement si…</h2>
+    <p><code>if</code> veut dire « <strong>si</strong> ». Le code entre les accolades <code>{ }</code> est exécuté <strong>seulement si</strong> la condition entre parenthèses est <strong>vraie</strong> (<code>true</code>). Sinon, il est sauté et le programme continue après.</p>
+<pre><code class="cs">
+int age = 17;
+
+if (age >= 18)
+{
+    Console.WriteLine("Tu es majeur.");   // sauté, car 17 >= 18 est faux
+}
+
+Console.WriteLine("Fin du programme.");   // toujours exécuté
+</code></pre>
+<pre class="console"><code>
+Fin du programme.
+</code></pre>
+    <h3>Les opérateurs de comparaison</h3>
+    <p>Une comparaison donne toujours un résultat <code>true</code> (vrai) ou <code>false</code> (faux).</p>
+    <table>
+      <tr><th>Opérateur</th><th>Signification</th><th>Exemple (avec <code>x = 5</code>)</th><th>Résultat</th></tr>
+      <tr><td><code>==</code></td><td>égal à</td><td><code>x == 5</code></td><td>true</td></tr>
+      <tr><td><code>!=</code></td><td>différent de</td><td><code>x != 5</code></td><td>false</td></tr>
+      <tr><td><code><</code></td><td>plus petit que</td><td><code>x < 3</code></td><td>false</td></tr>
+      <tr><td><code>></code></td><td>plus grand que</td><td><code>x > 3</code></td><td>true</td></tr>
+      <tr><td><code><=</code></td><td>plus petit <strong>ou égal</strong></td><td><code>x <= 5</code></td><td>true</td></tr>
+      <tr><td><code>>=</code></td><td>plus grand <strong>ou égal</strong></td><td><code>x >= 6</code></td><td>false</td></tr>
+    </table>
+    <div class="box warn"><code>=</code> (un seul signe) sert à <strong>donner une valeur</strong> : <code>x = 5;</code>. <code>==</code> (deux signes) sert à <strong>comparer</strong> : <code>if (x == 5)</code>. Ne les confonds pas !</div>
+  </section>
+
+  <section class="topic" id="conditions-if-else" data-tags="else statement if else si sinon deux cas alternative sinon autrement">
+    <h2>if / else : si… sinon…</h2>
+    <p><code>else</code> veut dire « <strong>sinon</strong> ». Il donne le code à exécuter quand la condition est <strong>fausse</strong>. On passe <strong>toujours</strong> dans un des deux blocs, <strong>jamais</strong> dans les deux.</p>
+<pre><code class="cs">
+int nombre = 7;
+
+if (nombre % 2 == 0)
+{
+    Console.WriteLine($"{nombre} est pair");
+}
+else
+{
+    Console.WriteLine($"{nombre} est impair");
+}
+</code></pre>
+<pre class="console"><code>
+7 est impair
+</code></pre>
+    <div class="box info"><code>%</code> (modulo) donne le <strong>reste</strong> de la division : <code>7 % 2</code> vaut 1. Un nombre est pair si <code>nombre % 2 == 0</code>.</div>
+    <p>Exemple de l'élève (calculatrice) : changer la couleur selon le résultat.</p>
+<pre><code class="cs">
+int resultat = 120;
+
+if (resultat > 100)
+{
+    Console.ForegroundColor = ConsoleColor.DarkRed;
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Blue;
+}
+Console.WriteLine($"Résultat : {resultat}");
+Console.ResetColor();
+</code></pre>
+    <div class="box warn">Le <code>else</code> n'a <strong>jamais</strong> de condition : <code>else (x < 5)</code> est une erreur. Si tu as besoin d'une condition, c'est <code>else if</code>.</div>
+  </section>
+
+  <section class="topic" id="conditions-else-if" data-tags="else if sinon si plusieurs cas chaine cascade conditions multiples notes champignons elif elseif">
+    <h2>else if : plusieurs cas en chaîne</h2>
+    <p>Quand il y a <strong>plus de deux possibilités</strong>, on enchaîne les tests avec <code>else if</code> (« sinon si »). C# teste les conditions <strong>de haut en bas</strong> et s'arrête à la <strong>première vraie</strong> : seul son bloc est exécuté, les autres sont ignorés. Le <code>else</code> final (optionnel) attrape tous les cas restants.</p>
+<pre><code class="cs">
+double note = 4.5;
+
+if (note >= 5.5)
+{
+    Console.WriteLine("Excellent !");
+}
+else if (note >= 4.5)
+{
+    Console.WriteLine("Bien");
+}
+else if (note >= 4)
+{
+    Console.WriteLine("Suffisant");
+}
+else
+{
+    Console.WriteLine("Insuffisant");
+}
+</code></pre>
+<pre class="console"><code>
+Bien
+</code></pre>
+    <p>Pas à pas avec <code>note = 4.5</code> :</p>
+    <table>
+      <tr><th>Test</th><th>Résultat</th><th>Que se passe-t-il ?</th></tr>
+      <tr><td><code>note >= 5.5</code></td><td>false</td><td>on passe au test suivant</td></tr>
+      <tr><td><code>note >= 4.5</code></td><td><strong>true</strong></td><td>on affiche « Bien » et on <strong>sort</strong> de toute la chaîne</td></tr>
+      <tr><td><code>note >= 4</code></td><td>—</td><td>pas testé</td></tr>
+      <tr><td><code>else</code></td><td>—</td><td>pas exécuté</td></tr>
+    </table>
+    <h3>Exemple du prof : les champignons</h3>
+<pre><code class="cs">
+int nbChampignons = 3;
+
+if (nbChampignons > 1)
+{
+    Console.WriteLine($"Il y a {nbChampignons} champignons dans la forêt");
+}
+else if (nbChampignons == 0 || nbChampignons == 1)
+{
+    Console.WriteLine($"Il y a {nbChampignons} champignon dans la forêt");
+}
+else
+{
+    Console.WriteLine("Il ne peut pas y avoir un nombre de champignons négatif !");
+}
+</code></pre>
+<pre class="console"><code>
+Il y a 3 champignons dans la forêt
+</code></pre>
+  </section>
+
+  <section class="topic" id="conditions-operateurs-logiques" data-tags="et-logique ou-logique double esperluette pipe et ou non and or not operateurs logiques combiner conditions composees table de verite priorite parentheses shifumi">
+    <h2>Conditions composées : &amp;&amp; (ET), || (OU), ! (NON)</h2>
+    <p>On peut combiner plusieurs comparaisons dans une seule condition :</p>
+    <table>
+      <tr><th>Opérateur</th><th>Nom</th><th>Vrai quand…</th><th>Exemple</th></tr>
+      <tr><td><code>&&</code></td><td>ET</td><td>les <strong>deux</strong> côtés sont vrais</td><td><code>age >= 13 && age <= 19</code> (ado)</td></tr>
+      <tr><td><code>||</code></td><td>OU</td><td><strong>au moins un</strong> des côtés est vrai</td><td><code>choix == 1 || choix == 2</code></td></tr>
+      <tr><td><code>!</code></td><td>NON</td><td>inverse : vrai devient faux et faux devient vrai</td><td><code>!estFini</code></td></tr>
+    </table>
+    <h3>Table de vérité</h3>
+    <table>
+      <tr><th>A</th><th>B</th><th><code>A && B</code></th><th><code>A || B</code></th><th><code>!A</code></th></tr>
+      <tr><td>true</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+      <tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr>
+      <tr><td>false</td><td>true</td><td>false</td><td>true</td><td>true</td></tr>
+      <tr><td>false</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+    </table>
+<pre><code class="cs">
+int age = 16;
+bool aUnBillet = true;
+
+if (age >= 16 && aUnBillet)
+{
+    Console.WriteLine("Tu peux entrer au concert.");
+}
+
+string reponse = "O";
+if (reponse == "o" || reponse == "O")
+{
+    Console.WriteLine("Tu as répondu oui.");
+}
+</code></pre>
+<pre class="console"><code>
+Tu peux entrer au concert.
+Tu as répondu oui.
+</code></pre>
+    <h3>Exemple du prof : qui gagne au shifumi ?</h3>
+    <p>Les parenthèses regroupent chaque cas gagnant : (pierre ET ciseaux) OU (feuille ET pierre) OU (ciseaux ET feuille).</p>
+<pre><code class="cs">
+int pierre = 1, feuille = 2, ciseaux = 3;
+int choixJoueur = 1;
+int choixOrdi = 3;
+
+if (choixJoueur == choixOrdi)
+{
+    Console.WriteLine("Égalité !");
+}
+else if ((choixJoueur == pierre && choixOrdi == ciseaux)
+      || (choixJoueur == feuille && choixOrdi == pierre)
+      || (choixJoueur == ciseaux && choixOrdi == feuille))
+{
+    Console.WriteLine("Bravo ! Vous avez gagné !");
+}
+else
+{
+    Console.WriteLine("L'ordinateur a gagné !");
+}
+</code></pre>
+<pre class="console"><code>
+Bravo ! Vous avez gagné !
+</code></pre>
+    <div class="box info"><strong>Priorité</strong> : <code>!</code> est calculé d'abord, puis <code>&&</code>, puis <code>||</code> (comme × avant + en maths). Dans le doute, <strong>mets des parenthèses</strong>, c'est plus clair.</div>
+    <div class="box tip"><strong>Court-circuit</strong> : avec <code>&&</code>, si la partie de gauche est fausse, C# ne regarde même pas la droite (le résultat sera faux de toute façon). Avec <code>||</code>, si la gauche est vraie, il ne regarde pas la droite. C'est pour ça que <code>!int.TryParse(...) || nombre < 1</code> fonctionne bien (voir <a href="#boucles-while-intervalle">valider un intervalle</a>).</div>
+  </section>
+
+  <section class="topic" id="conditions-intervalle" data-tags="intervalle entre deux valeurs bornes plage range x 1 x 3 compris entre min max hors limites">
+    <h2>Vérifier un intervalle (entre 1 et 3)</h2>
+    <p>Pour savoir si un nombre est <strong>entre</strong> deux valeurs, il faut <strong>deux</strong> comparaisons reliées par <code>&&</code> :</p>
+<pre class="good"><code class="cs">
+int choix = 2;
+
+if (choix >= 1 && choix <= 3)
+{
+    Console.WriteLine("Choix valide");
+}
+else
+{
+    Console.WriteLine("Choix invalide : tape 1, 2 ou 3");
+}
+</code></pre>
+    <p>Pour savoir si un nombre est <strong>en dehors</strong> de l'intervalle, on utilise <code>||</code> :</p>
+<pre class="good"><code class="cs">
+int choix = 5;
+
+if (choix < 1 || choix > 3)
+{
+    Console.WriteLine("Hors limites !");
+}
+</code></pre>
+    <table>
+      <tr><th>choix</th><th><code>choix >= 1 && choix <= 3</code></th><th><code>choix < 1 || choix > 3</code></th></tr>
+      <tr><td>0</td><td>false</td><td>true</td></tr>
+      <tr><td>2</td><td>true</td><td>false</td></tr>
+      <tr><td>5</td><td>false</td><td>true</td></tr>
+    </table>
+    <div class="box warn">Comme en maths « 1 ≤ x ≤ 3 », on a envie d'écrire <code>1 <= choix <= 3</code> : en C# c'est une <strong>erreur de compilation</strong>. Il faut écrire <code>choix >= 1 && choix <= 3</code>.</div>
+    <div class="box warn"><code>choix >= 1 || choix <= 3</code> est <strong>toujours vrai</strong> (n'importe quel nombre est soit ≥ 1, soit ≤ 3). Pour « entre », c'est <code>&&</code> !</div>
+  </section>
+
+  <section class="topic" id="conditions-imbriquees" data-tags="conditions imbriquees if dans un if emboitees nested routine du matin tpg cafe croissant sous-choix">
+    <h2>Conditions imbriquées (un if dans un if)</h2>
+    <p>On peut mettre un <code>if</code> <strong>à l'intérieur</strong> d'un autre <code>if</code>. Le deuxième test n'a lieu que si on est entré dans le premier bloc. Exemple : la <strong>routine du matin</strong> (exercice fait en classe).</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int number;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out number))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessayez :");
+        Console.ResetColor();
+    }
+    return number;
+}
+
+Console.WriteLine("Vous venez de vous lever. Comment allez-vous à l'école ?");
+Console.WriteLine("1 : À pied\n2 : En véhicule\n3 : En TPG");
+int transport = GetNumberFromUser("Votre choix :");
+
+if (transport == 1 || transport == 2)
+{
+    Console.WriteLine("Vous arrivez pile à l'heure.");
+}
+else if (transport == 3)
+{
+    Console.WriteLine("Vous avez pris les TPG, il vous reste du temps.");
+    int pause = GetNumberFromUser("1 : café\n2 : croissant");
+
+    // condition IMBRIQUÉE : testée seulement si transport == 3
+    if (pause == 1)
+    {
+        Console.WriteLine("Votre café était très bon, vous arrivez à l'heure.");
+    }
+    else if (pause == 2)
+    {
+        Console.WriteLine("Votre croissant était très bon, vous arrivez à l'heure.");
+    }
+    else
+    {
+        Console.WriteLine("Choix invalide... vous arrivez en retard !");
+    }
+}
+else
+{
+    Console.WriteLine("Choix invalide : vous restez au lit !");
+}
+</code></pre>
+<pre class="console"><code>
+Vous venez de vous lever. Comment allez-vous à l'école ?
+1 : À pied
+2 : En véhicule
+3 : En TPG
+Votre choix :
+3
+Vous avez pris les TPG, il vous reste du temps.
+1 : café
+2 : croissant
+1
+Votre café était très bon, vous arrivez à l'heure.
+</code></pre>
+    <div class="box tip">Indente bien (décale de 4 espaces à chaque niveau) : on doit voir d'un coup d'œil quel <code>else</code> va avec quel <code>if</code>. Dans Visual Studio : <kbd>Ctrl</kbd>+<kbd>K</kbd> puis <kbd>Ctrl</kbd>+<kbd>D</kbd> remet tout le fichier en forme.</div>
+    <div class="box info">Parfois on peut éviter l'imbrication avec <code>&&</code> : <code>if (transport == 3 && pause == 1)</code>. Mais quand la deuxième question n'est posée que dans un cas (comme ici), l'imbrication est la bonne solution.</div>
+  </section>
+
+  <section class="topic" id="conditions-string" data-tags="comparer string texte chaine oui non majuscule minuscule ToLower ToUpper Trim char apostrophe guillemets reponse">
+    <h2>Comparer des string (du texte)</h2>
+    <p>On compare deux textes avec <code>==</code> et <code>!=</code>, exactement comme les nombres. Le texte à comparer est entre <strong>guillemets doubles</strong> <code>"oui"</code>.</p>
+<pre><code class="cs">
+Console.WriteLine("Veux-tu continuer ? (oui/non)");
+string reponse = Console.ReadLine();
+
+if (reponse == "oui")
+{
+    Console.WriteLine("On continue !");
+}
+else if (reponse == "non")
+{
+    Console.WriteLine("Au revoir !");
+}
+else
+{
+    Console.WriteLine("Je n'ai pas compris.");
+}
+</code></pre>
+<pre class="console"><code>
+Veux-tu continuer ? (oui/non)
+OUI
+Je n'ai pas compris.
+</code></pre>
+    <h3>Majuscules et espaces</h3>
+    <p>La comparaison est <strong>sensible à la casse</strong> : <code>"OUI"</code> n'est pas égal à <code>"oui"</code>. Solutions :</p>
+<pre><code class="cs">
+string saisie = "  OUI ";
+string reponse = saisie.Trim().ToLower();   // enlève les espaces + met en minuscules
+
+if (reponse == "oui" || reponse == "o")
+{
+    Console.WriteLine("Réponse positive");
+}
+</code></pre>
+<pre class="console"><code>
+Réponse positive
+</code></pre>
+    <ul>
+      <li><code>.ToLower()</code> : tout en minuscules ; <code>.ToUpper()</code> : tout en majuscules.</li>
+      <li><code>.Trim()</code> : enlève les espaces au début et à la fin.</li>
+      <li><code>reponse == ""</code> : vrai si l'utilisateur a juste appuyé sur Entrée.</li>
+    </ul>
+    <h3>string ou char ?</h3>
+    <p>Un <code>char</code> (un seul caractère) s'écrit entre <strong>apostrophes</strong> : <code>'o'</code>. Un <code>string</code> s'écrit entre <strong>guillemets</strong> : <code>"o"</code>. On ne peut pas comparer un <code>string</code> avec un <code>char</code>.</p>
+<pre><code class="cs">
+char lettre = 'y';
+if (lettre == 'y' || lettre == 'Y')
+{
+    Console.WriteLine("Yes !");
+}
+</code></pre>
+    <div class="box warn"><code>Console.ReadLine()</code> renvoie toujours un <code>string</code>, même si l'utilisateur tape un chiffre. <code>if (saisie == 1)</code> est une erreur : compare avec <code>"1"</code>, ou convertis d'abord avec <code>int.TryParse</code> (voir <a href="#conversions">conversions</a>).</div>
+  </section>
+
+  <section class="topic" id="conditions-bool" data-tags="bool booleen true false variable condition if estValide trouve flag drapeau true inutile resultat comparaison">
+    <h2>Utiliser une variable bool dans une condition</h2>
+    <p>Un <code>bool</code> vaut <code>true</code> ou <code>false</code>. C'est déjà une condition : on peut le mettre <strong>directement</strong> dans le <code>if</code>.</p>
+<pre><code class="cs">
+int age = 20;
+bool estMajeur = age >= 18;   // on range le résultat de la comparaison
+
+if (estMajeur)                // se lit : « si est majeur »
+{
+    Console.WriteLine("Accès autorisé");
+}
+
+if (!estMajeur)               // se lit : « si PAS majeur »
+{
+    Console.WriteLine("Accès refusé");
+}
+</code></pre>
+<pre class="console"><code>
+Accès autorisé
+</code></pre>
+    <p><code>int.TryParse</code> renvoie aussi un <code>bool</code> : <code>true</code> si la conversion a réussi.</p>
+<pre><code class="cs">
+string saisie = "42";
+bool estUnNombre = int.TryParse(saisie, out int nombre);
+
+if (estUnNombre)
+{
+    Console.WriteLine($"Nombre reçu : {nombre}");
+}
+else
+{
+    Console.WriteLine("Ce n'est pas un nombre !");
+}
+</code></pre>
+<pre class="console"><code>
+Nombre reçu : 42
+</code></pre>
+    <div class="box tip"><code>if (estValide == true)</code> fonctionne, mais c'est inutile : écris <code>if (estValide)</code>. De même, <code>if (estValide == false)</code> s'écrit <code>if (!estValide)</code>.</div>
+    <div class="box info">Donne aux <code>bool</code> des noms qui sonnent comme une question oui/non : <code>estValide</code>, <code>aGagne</code>, <code>trouve</code>, <code>continuer</code>, <code>partieFinie</code>.</div>
+  </section>
+
+  <section class="topic" id="conditions-accolades" data-tags="accolades obligatoires sans accolades une ligne bloc { } indentation bonnes pratiques style">
+    <h2>Les accolades { } : obligatoires ou pas ?</h2>
+    <p>Si le bloc ne contient <strong>qu'une seule</strong> instruction, C# accepte qu'on oublie les accolades (le prof le fait parfois) :</p>
+<pre><code class="cs">
+int nb = 3;
+if (nb > 1)
+    Console.WriteLine("pluriel");
+else
+    Console.WriteLine("singulier");
+</code></pre>
+    <p>Mais c'est un piège dès qu'on ajoute une deuxième ligne : seule la <strong>première</strong> ligne fait partie du <code>if</code>, même si l'indentation fait croire le contraire.</p>
+<pre class="bad"><code class="cs">
+double note = 5;
+if (note < 4)
+    Console.WriteLine("Échoué");
+    Console.WriteLine("Il faut refaire le test");   // TOUJOURS affiché !
+</code></pre>
+<pre class="console"><code>
+Il faut refaire le test
+</code></pre>
+<pre class="good"><code class="cs">
+double note = 5;
+if (note < 4)
+{
+    Console.WriteLine("Échoué");
+    Console.WriteLine("Il faut refaire le test");   // seulement si note < 4
+}
+</code></pre>
+    <div class="box tip"><strong>Conseil : mets toujours les accolades</strong>, même pour une seule ligne. C'est plus lisible, ça évite les bugs, et ça fait partie des « bonnes pratiques » notées au test.</div>
+  </section>
+
+  <section class="topic" id="conditions-ternaire" data-tags="operateur ternaire ? : condition ? a : b if en une ligne pluriel s champignon raccourci conditional operator">
+    <h2>L'opérateur ternaire : condition ? a : b</h2>
+    <p>Le <strong>ternaire</strong> est un <code>if/else</code> en une ligne qui sert à <strong>choisir une valeur</strong>. Il se lit : « condition <strong>?</strong> valeur si vrai <strong>:</strong> valeur si faux ».</p>
+<pre><code class="cs">
+int nbChampignons = 3;
+string mot = "champignon" + (nbChampignons > 1 ? "s" : "");
+Console.WriteLine($"Il y a {nbChampignons} {mot} dans la forêt");
+
+double note = 3.5;
+string resultat = note >= 4 ? "Réussi" : "Échoué";
+Console.WriteLine(resultat);
+</code></pre>
+<pre class="console"><code>
+Il y a 3 champignons dans la forêt
+Échoué
+</code></pre>
+    <p>C'est exactement la même chose que :</p>
+<pre><code class="cs">
+double note = 3.5;
+string resultat;
+if (note >= 4)
+{
+    resultat = "Réussi";
+}
+else
+{
+    resultat = "Échoué";
+}
+</code></pre>
+    <p>Dans un <code>$"..."</code>, il faut <strong>entourer le ternaire de parenthèses</strong> (à cause du <code>:</code>) :</p>
+<pre><code class="cs">
+int nbEssais = 1;
+Console.WriteLine($"Trouvé en {nbEssais} essai{(nbEssais > 1 ? "s" : "")} !");
+</code></pre>
+<pre class="console"><code>
+Trouvé en 1 essai !
+</code></pre>
+    <div class="box tip">Utilise le ternaire seulement pour <strong>choisir une valeur simple</strong> (un mot, un nombre). Pour exécuter des actions ou pour plus de 2 cas, garde un vrai <code>if/else</code>.</div>
+  </section>
+
+  <section class="topic" id="conditions-pieges" data-tags="pieges erreurs frequentes point virgule apres if au lieu de ordre else if toujours vrai condition fausse bug debug CS0642">
+    <h2>Les pièges classiques des conditions</h2>
+    <h3>1. Le point-virgule après le if</h3>
+<pre class="bad"><code class="cs">
+int age = 12;
+if (age >= 18);      // le ; termine le if ici : il ne contrôle plus rien !
+{
+    Console.WriteLine("Majeur");   // TOUJOURS exécuté
+}
+</code></pre>
+    <p>Visual Studio affiche un avertissement « Possible instruction vide erronée ». Il ne faut <strong>jamais</strong> de <code>;</code> juste après <code>if (...)</code>.</p>
+
+    <h3>2. = au lieu de ==</h3>
+<pre class="bad"><code class="cs">
+bool partieFinie = false;
+if (partieFinie = true)    // donne la valeur true ! la condition est toujours vraie
+{
+    Console.WriteLine("Fin");
+}
+</code></pre>
+    <p>Avec un <code>int</code>, <code>if (x = 5)</code> ne compile même pas (« impossible de convertir int en bool »). Avec un <code>bool</code>, ça compile mais c'est faux. Écris <code>if (partieFinie)</code>.</p>
+
+    <h3>3. Le mauvais ordre des else if</h3>
+<pre class="bad"><code class="cs">
+double note = 6;
+if (note >= 4)
+{
+    Console.WriteLine("Suffisant");     // 6 >= 4 est vrai : on s'arrête ici !
+}
+else if (note >= 5.5)
+{
+    Console.WriteLine("Excellent");     // jamais atteint
+}
+</code></pre>
+    <p>Mets toujours les conditions <strong>les plus strictes en premier</strong> (du plus grand au plus petit).</p>
+
+    <h3>4. Une condition toujours vraie</h3>
+<pre class="bad"><code class="cs">
+int choix = 1;
+if (choix != 1 || choix != 2)    // toujours vrai : choix ne peut pas être 1 ET 2
+{
+    Console.WriteLine("Choix invalide");
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int choix = 1;
+if (choix != 1 && choix != 2)    // ni 1, ni 2
+{
+    Console.WriteLine("Choix invalide");
+}
+</code></pre>
+    <div class="box tip">Règle : « <strong>différent de A ET différent de B</strong> » s'écrit avec <code>&&</code>. Le contraire de <code>(x == 1 || x == 2)</code> est <code>(x != 1 && x != 2)</code>.</div>
+
+    <h3>5. Comparer des double avec ==</h3>
+    <p><code>0.1 + 0.2 == 0.3</code> est <strong>faux</strong> en C# (petites erreurs d'arrondi). Pour les <code>double</code>, préfère <code><</code>, <code>></code>, <code><=</code>, <code>>=</code>.</p>
+
+    <h3>6. Comparer avec le mauvais type</h3>
+    <p><code>if (reponse == 'o')</code> avec un <code>string reponse</code> ne compile pas : il faut <code>"o"</code> (guillemets).</p>
+  </section>
+
+  <section class="topic" id="conditions-saisie-invalide" data-tags="cas d erreur saisie invalide gerer erreurs mauvaise saisie robustesse verifier tryparse division par zero index hors limites crash">
+    <h2>Gérer les cas d'erreur (saisie invalide)</h2>
+    <p>Un bon programme ne <strong>plante pas</strong> quand l'utilisateur tape n'importe quoi. Avec une condition, on vérifie <strong>avant</strong> d'utiliser la valeur.</p>
+    <h3>Vérifier qu'on a bien un nombre</h3>
+<pre><code class="cs">
+Console.WriteLine("Combien de champignons ?");
+string saisie = Console.ReadLine();
+
+if (int.TryParse(saisie, out int nb))
+{
+    Console.WriteLine($"Tu as {nb} champignon{(nb > 1 ? "s" : "")}");
+}
+else
+{
+    Console.WriteLine("Erreur : ce n'est pas un nombre !");
+}
+</code></pre>
+<pre class="console"><code>
+Combien de champignons ?
+beaucoup
+Erreur : ce n'est pas un nombre !
+</code></pre>
+    <h3>Prévoir un cas « sinon » pour les choix invalides</h3>
+    <p>Le dernier <code>else</code> sert à traiter tout ce qui n'est pas prévu (par exemple un 7 dans un menu 1-2-3).</p>
+    <h3>Vérifier avant d'utiliser un index</h3>
+    <p>Dans le shifumi du prof, si l'utilisateur tape 5, <code>listeChoix[5]</code> fait planter le programme (<code>IndexOutOfRangeException</code>). On vérifie d'abord :</p>
+<pre><code class="cs">
+string[] listeChoix = ["Pierre", "Feuille", "Ciseaux"];
+int choix = 5;
+
+if (choix >= 1 && choix <= listeChoix.Length)
+{
+    Console.WriteLine($"Vous avez choisi : {listeChoix[choix - 1]}");
+}
+else
+{
+    Console.WriteLine("Choix invalide !");
+}
+</code></pre>
+<pre class="console"><code>
+Choix invalide !
+</code></pre>
+    <h3>Éviter la division par zéro</h3>
+<pre><code class="cs">
+int a = 10;
+int b = 0;
+if (b == 0)
+{
+    Console.WriteLine("Impossible de diviser par 0 !");
+}
+else
+{
+    Console.WriteLine($"{a} / {b} = {a / b}");
+}
+</code></pre>
+    <div class="box exam">Un <code>if</code> ne vérifie <strong>qu'une seule fois</strong>. Pour <strong>redemander</strong> jusqu'à ce que la saisie soit bonne, il faut une <strong>boucle</strong> : voir <a href="#boucles-while-tryparse">Valider une saisie avec int.TryParse</a>. C'est ce qui est attendu au test.</div>
+  </section>
+
+  <section class="topic" id="conditions-exercices" data-tags="exercices conditions if else entrainement solution corrige pair impair billet tpg age shifumi">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : pair ou impair</h3>
+    <p>Demande un nombre entier à l'utilisateur et affiche s'il est pair ou impair. Si ce n'est pas un nombre, affiche une erreur.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.WriteLine("Donne un nombre entier :");
+if (int.TryParse(Console.ReadLine(), out int nombre))
+{
+    if (nombre % 2 == 0)
+    {
+        Console.WriteLine($"{nombre} est pair");
+    }
+    else
+    {
+        Console.WriteLine($"{nombre} est impair");
+    }
+}
+else
+{
+    Console.WriteLine("Erreur : ce n'est pas un nombre entier.");
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : le prix du billet TPG</h3>
+    <p>Selon l'âge : moins de 6 ans → « Gratuit » ; de 6 à 24 ans → « Junior » ; 65 ans et plus → « Senior » ; sinon → « Adulte ». Un âge négatif → « Âge invalide ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int age = 30;
+
+if (age < 0)
+{
+    Console.WriteLine("Âge invalide");
+}
+else if (age < 6)
+{
+    Console.WriteLine("Gratuit");
+}
+else if (age <= 24)
+{
+    Console.WriteLine("Junior");
+}
+else if (age >= 65)
+{
+    Console.WriteLine("Senior");
+}
+else
+{
+    Console.WriteLine("Adulte");
+}
+</code></pre>
+      <p>L'ordre compte : on teste d'abord le cas invalide, puis les âges du plus petit au plus grand.</p>
+    </details>
+
+    <h3>Exercice 3 : résultat du shifumi</h3>
+    <p>Avec <code>choixJoueur</code> et <code>choixOrdi</code> (1 = pierre, 2 = feuille, 3 = ciseaux), affiche « Égalité », « Gagné » ou « Perdu ». Le choix de l'ordi est tiré avec <code>Random.Shared.Next(1, 4)</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int choixJoueur = 2;
+int choixOrdi = Random.Shared.Next(1, 4);   // 1, 2 ou 3 (le 4 est exclu)
+Console.WriteLine($"Joueur : {choixJoueur} / Ordinateur : {choixOrdi}");
+
+if (choixJoueur == choixOrdi)
+{
+    Console.WriteLine("Égalité");
+}
+else if ((choixJoueur == 1 && choixOrdi == 3)
+      || (choixJoueur == 2 && choixOrdi == 1)
+      || (choixJoueur == 3 && choixOrdi == 2))
+{
+    Console.WriteLine("Gagné");
+}
+else
+{
+    Console.WriteLine("Perdu");
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : le pluriel avec le ternaire</h3>
+    <p>Avec <code>int vies = 1;</code>, affiche « Il te reste 1 vie » ou « Il te reste 3 vies » selon la valeur, en une seule ligne.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int vies = 1;
+Console.WriteLine($"Il te reste {vies} vie{(vies > 1 ? "s" : "")}");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="switch" data-group="Algorithmique" data-title="switch / case" data-icon="🎚️">
+  <p class="lead">Le <code>switch</code> est une autre façon d'écrire une <strong>alternative</strong> : il compare <strong>une variable</strong> à une liste de <strong>valeurs exactes</strong> (1, 2, 3… ou "oui", "non"…) et exécute le bon cas. Parfait pour les <strong>menus</strong> et les <strong>choix</strong>.</p>
+
+  <section class="topic" id="switch-syntaxe" data-tags="switch statement selon switch case syntaxe selon cas break default structure choix multiple aiguillage">
+    <h2>La syntaxe du switch</h2>
+<pre><code class="cs">
+int jour = 3;
+
+switch (jour)                    // « selon la valeur de jour… »
+{
+    case 1:                      // « dans le cas où jour vaut 1 »
+        Console.WriteLine("Lundi");
+        break;                   // fin de ce cas : on sort du switch
+    case 2:
+        Console.WriteLine("Mardi");
+        break;
+    case 3:
+        Console.WriteLine("Mercredi");
+        break;
+    default:                     // « dans tous les autres cas » (comme else)
+        Console.WriteLine("Un autre jour");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+Mercredi
+</code></pre>
+    <table>
+      <tr><th>Mot-clé</th><th>Rôle</th></tr>
+      <tr><td><code>switch (variable)</code></td><td>la variable qu'on veut tester</td></tr>
+      <tr><td><code>case valeur:</code></td><td>un cas possible (attention aux <strong>deux-points</strong> <code>:</code>)</td></tr>
+      <tr><td><code>break;</code></td><td>termine le cas et sort du <code>switch</code></td></tr>
+      <tr><td><code>default:</code></td><td>tous les cas non prévus (comme le <code>else</code> final)</td></tr>
+    </table>
+    <p>C'est exactement la même chose que :</p>
+<pre><code class="cs">
+int jour = 3;
+
+if (jour == 1)
+{
+    Console.WriteLine("Lundi");
+}
+else if (jour == 2)
+{
+    Console.WriteLine("Mardi");
+}
+else if (jour == 3)
+{
+    Console.WriteLine("Mercredi");
+}
+else
+{
+    Console.WriteLine("Un autre jour");
+}
+</code></pre>
+  </section>
+
+  <section class="topic" id="switch-break-default" data-tags="break default obligatoire oubli erreur CS0163 fall through passer au cas suivant sortir du switch">
+    <h2>break et default : à quoi ils servent</h2>
+    <h3>break est obligatoire</h3>
+    <p>En C#, chaque <code>case</code> qui contient du code doit se terminer par <code>break;</code> (ou par un <code>return</code>). Si tu l'oublies, le programme <strong>ne compile pas</strong> : erreur <strong>CS0163</strong> « Le contrôle ne peut pas passer d'une étiquette case à une autre ».</p>
+<pre class="bad"><code class="cs">
+int choix = 1;
+switch (choix)
+{
+    case 1:
+        Console.WriteLine("Un");
+        // break oublié → erreur CS0163
+    case 2:
+        Console.WriteLine("Deux");
+        break;
+}
+</code></pre>
+    <h3>default : le filet de sécurité</h3>
+    <p><code>default</code> est <strong>optionnel</strong>, mais très utile pour gérer les <strong>saisies invalides</strong> (un 9 dans un menu de 1 à 3). Mets-le à la fin.</p>
+<pre><code class="cs">
+int choix = 9;
+switch (choix)
+{
+    case 1:
+        Console.WriteLine("Nouvelle partie");
+        break;
+    case 2:
+        Console.WriteLine("Scores");
+        break;
+    default:
+        Console.WriteLine($"Le choix {choix} n'existe pas !");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+Le choix 9 n'existe pas !
+</code></pre>
+  </section>
+
+  <section class="topic" id="switch-plusieurs-case" data-tags="plusieurs case meme code regrouper cas multiples case 1 case 2 week-end empiler">
+    <h2>Plusieurs case pour le même code</h2>
+    <p>Si plusieurs valeurs doivent faire <strong>la même chose</strong>, on écrit les <code>case</code> les uns sous les autres, <strong>sans code entre eux</strong> :</p>
+<pre><code class="cs">
+int jour = 7;
+
+switch (jour)
+{
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        Console.WriteLine("Jour d'école ou de travail");
+        break;
+    case 6:
+    case 7:
+        Console.WriteLine("Week-end !");
+        break;
+    default:
+        Console.WriteLine("Jour invalide (1 à 7)");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+Week-end !
+</code></pre>
+    <p>La routine du matin avec un <code>switch</code> : à pied (1) ou en véhicule (2) donnent le même résultat.</p>
+<pre><code class="cs">
+int transport = 2;
+
+switch (transport)
+{
+    case 1:
+    case 2:
+        Console.WriteLine("Vous arrivez pile à l'heure.");
+        break;
+    case 3:
+        Console.WriteLine("Vous avez pris les TPG, il vous reste du temps.");
+        break;
+    default:
+        Console.WriteLine("Choix invalide !");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+Vous arrivez pile à l'heure.
+</code></pre>
+    <div class="box info">C'est le seul cas où on peut « passer » d'un <code>case</code> au suivant : quand le <code>case</code> est <strong>vide</strong>.</div>
+  </section>
+
+  <section class="topic" id="switch-int" data-tags="switch int entier nombre choix shifumi pierre feuille ciseaux convertir numero en nom">
+    <h2>switch sur un int (nombre entier)</h2>
+    <p>Le cas le plus courant : transformer un numéro de choix en texte. Exemple du shifumi :</p>
+<pre><code class="cs">
+int choixOrdi = Random.Shared.Next(1, 4);   // 1, 2 ou 3
+string nomChoix = "";
+
+switch (choixOrdi)
+{
+    case 1:
+        nomChoix = "Pierre";
+        break;
+    case 2:
+        nomChoix = "Feuille";
+        break;
+    case 3:
+        nomChoix = "Ciseaux";
+        break;
+}
+
+Console.WriteLine($"L'ordinateur a choisi : {nomChoix}");
+</code></pre>
+<pre class="console"><code>
+L'ordinateur a choisi : Feuille
+</code></pre>
+    <div class="box tip">On déclare la variable <code>nomChoix</code> <strong>avant</strong> le <code>switch</code> (avec une valeur de départ <code>""</code>) pour pouvoir l'utiliser <strong>après</strong>.</div>
+  </section>
+
+  <section class="topic" id="switch-string" data-tags="switch string texte commande mot cle guillemets majuscules ToLower menu texte">
+    <h2>switch sur un string (texte)</h2>
+    <p>On peut aussi tester du texte. Les valeurs sont entre <strong>guillemets</strong>. Attention, c'est sensible aux majuscules : utilise <code>.ToLower()</code>.</p>
+<pre><code class="cs">
+Console.WriteLine("Commande (aide, jouer, quitter) :");
+string commande = Console.ReadLine().Trim().ToLower();
+
+switch (commande)
+{
+    case "aide":
+        Console.WriteLine("Tape 'jouer' pour commencer une partie.");
+        break;
+    case "jouer":
+        Console.WriteLine("C'est parti !");
+        break;
+    case "quitter":
+    case "q":
+        Console.WriteLine("Au revoir !");
+        break;
+    default:
+        Console.WriteLine($"Commande '{commande}' inconnue.");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+Commande (aide, jouer, quitter) :
+JOUER
+C'est parti !
+</code></pre>
+    <div class="box info">Visual Studio peut souligner <code>Console.ReadLine().Trim()</code> en vert (avertissement « peut être null »). Ce n'est <strong>pas une erreur</strong> : le programme compile et fonctionne.</div>
+  </section>
+
+  <section class="topic" id="switch-char" data-tags="switch char caractere operateur calculatrice + - * / apostrophes symbole">
+    <h2>switch sur un char (caractère)</h2>
+    <p>Un <code>char</code> s'écrit entre <strong>apostrophes</strong> : <code>'+'</code>. Exemple : une mini-calculatrice.</p>
+<pre><code class="cs">
+double a = 12;
+double b = 4;
+char operateur = '*';
+double resultat = 0;
+bool calculOk = true;
+
+switch (operateur)
+{
+    case '+':
+        resultat = a + b;
+        break;
+    case '-':
+        resultat = a - b;
+        break;
+    case '*':
+    case 'x':
+        resultat = a * b;
+        break;
+    case '/':
+        if (b == 0)
+        {
+            Console.WriteLine("Division par zéro impossible !");
+            calculOk = false;
+        }
+        else
+        {
+            resultat = a / b;
+        }
+        break;
+    default:
+        Console.WriteLine($"Opérateur '{operateur}' inconnu");
+        calculOk = false;
+        break;
+}
+
+if (calculOk)
+{
+    Console.WriteLine($"{a} {operateur} {b} = {resultat}");
+}
+</code></pre>
+<pre class="console"><code>
+12 * 4 = 48
+</code></pre>
+    <div class="box tip">Pour lire un <code>char</code> au clavier : <code>string saisie = Console.ReadLine();</code> puis <code>char operateur = saisie[0];</code> (la première lettre). Attention : si la saisie est vide, <code>saisie[0]</code> plante. Tu peux aussi faire un <code>switch</code> sur le <code>string</code> directement : <code>case "+":</code>.</div>
+  </section>
+
+  <section class="topic" id="switch-vs-if" data-tags="switch ou if lequel choisir difference quand utiliser comparaison avantages intervalle">
+    <h2>switch ou if : lequel choisir ?</h2>
+    <table>
+      <tr><th>Utilise <code>switch</code> quand…</th><th>Utilise <code>if</code> quand…</th></tr>
+      <tr><td>on compare <strong>une seule variable</strong></td><td>la condition utilise <strong>plusieurs variables</strong> (<code>choixJoueur == 1 && choixOrdi == 3</code>)</td></tr>
+      <tr><td>à des <strong>valeurs exactes</strong> (1, 2, 3, "oui", '+')</td><td>on teste des <strong>intervalles</strong> (<code>note >= 4</code>, <code>age < 18</code>)</td></tr>
+      <tr><td>il y a <strong>beaucoup de cas</strong> (menu, jours, opérateurs)</td><td>il y a 1 ou 2 cas, ou des <code>bool</code></td></tr>
+    </table>
+    <p>Les deux sont des <strong>alternatives</strong>. Tout ce qu'on fait avec <code>switch</code> peut se faire avec <code>if / else if</code>, mais pas l'inverse.</p>
+    <div class="box exam">L'énoncé du shifumi dit : « utiliser des structures conditionnelles (<code>if / else</code> ou <code>switch</code>) ». Les deux sont acceptés : choisis celui qui rend ton code le plus <strong>lisible</strong>. Typiquement : <code>switch</code> pour afficher le nom du choix, <code>if</code> pour trouver le gagnant.</div>
+  </section>
+
+  <section class="topic" id="switch-menu" data-tags="menu switch choix options afficher menu console addition multiplication quitter">
+    <h2>Un menu avec switch</h2>
+    <p>Le <code>switch</code> est l'outil idéal pour un menu : on affiche les options, on lit le choix, on exécute le bon cas.</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur : tapez un nombre :");
+    }
+    return nombre;
+}
+
+int a = 6;
+int b = 7;
+
+Console.WriteLine("===== MENU =====");
+Console.WriteLine("1. Addition");
+Console.WriteLine("2. Multiplication");
+Console.WriteLine("3. Les deux");
+int choix = GetNumberFromUser("Votre choix :");
+
+switch (choix)
+{
+    case 1:
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        break;
+    case 2:
+        Console.WriteLine($"{a} x {b} = {a * b}");
+        break;
+    case 3:
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        Console.WriteLine($"{a} x {b} = {a * b}");
+        break;
+    default:
+        Console.WriteLine("Ce choix n'existe pas.");
+        break;
+}
+</code></pre>
+<pre class="console"><code>
+===== MENU =====
+1. Addition
+2. Multiplication
+3. Les deux
+Votre choix :
+2
+6 x 7 = 42
+</code></pre>
+    <p>Pour que le menu <strong>revienne</strong> après chaque action jusqu'à ce qu'on choisisse « Quitter », il faut le mettre dans une boucle : voir <a href="#algos-classiques-menu">Le menu en boucle</a>.</p>
+  </section>
+
+  <section class="topic" id="switch-pieges" data-tags="pieges switch erreurs break dans une boucle case variable constante CS0150 CS0152 doublon type declarer variable dans case portee">
+    <h2>Les pièges du switch</h2>
+    <h3>1. break dans un switch ne sort PAS de la boucle</h3>
+    <p>Si le <code>switch</code> est dans une boucle, <code>break</code> sort seulement du <code>switch</code>, <strong>pas de la boucle</strong>. Pour quitter, utilise une variable <code>bool</code> :</p>
+<pre class="bad"><code class="cs">
+while (true)
+{
+    int choix = 3;
+    switch (choix)
+    {
+        case 3:
+            Console.WriteLine("Quitter");
+            break;      // sort du switch... mais la boucle continue à l'infini !
+    }
+}
+</code></pre>
+<pre class="good"><code class="cs">
+bool quitter = false;
+while (!quitter)
+{
+    int choix = 3;
+    switch (choix)
+    {
+        case 3:
+            Console.WriteLine("Quitter");
+            quitter = true;   // la boucle s'arrêtera au prochain test
+            break;
+    }
+}
+</code></pre>
+
+    <h3>2. Un case doit être une valeur fixe</h3>
+    <p><code>case limite:</code> avec une variable normale ne compile pas (« une valeur constante est attendue »). Il faut une valeur écrite en dur (<code>case 10:</code>) ou une <code>const</code>.</p>
+
+    <h3>3. Deux fois le même case</h3>
+    <p>Deux <code>case 1:</code> dans le même <code>switch</code> → erreur de compilation.</p>
+
+    <h3>4. Mauvais type</h3>
+    <p>Si la variable est un <code>string</code>, les cas sont <code>case "1":</code> (avec guillemets), pas <code>case 1:</code>.</p>
+
+    <h3>5. Déclarer une variable dans un case</h3>
+    <p>Toutes les variables déclarées dans les <code>case</code> partagent le même espace : deux <code>case</code> ne peuvent pas déclarer chacun un <code>int resultat</code>. Solutions : déclarer la variable <strong>avant</strong> le <code>switch</code>, ou mettre des accolades dans le <code>case</code> :</p>
+<pre><code class="cs">
+int choix = 1;
+switch (choix)
+{
+    case 1:
+    {
+        int resultat = 2 + 3;
+        Console.WriteLine(resultat);
+        break;
+    }
+    case 2:
+    {
+        int resultat = 2 * 3;   // OK grâce aux accolades
+        Console.WriteLine(resultat);
+        break;
+    }
+}
+</code></pre>
+  </section>
+
+  <section class="topic" id="switch-expression" data-tags="expression switch moderne fleche _ discard bonus c# 8 pattern matching or relationnel nouvelle syntaxe">
+    <h2>Bonus : l'expression switch moderne</h2>
+    <p>Depuis C# 8, il existe une écriture courte quand on veut juste <strong>choisir une valeur</strong>. Ce n'est <strong>pas obligatoire</strong> pour le test, mais tu peux la croiser sur internet.</p>
+<pre><code class="cs">
+int choix = 2;
+
+string nom = choix switch
+{
+    1 => "Pierre",
+    2 => "Feuille",
+    3 => "Ciseaux",
+    _ => "Inconnu"      // _ = tous les autres cas (comme default)
+};
+
+Console.WriteLine(nom);
+</code></pre>
+<pre class="console"><code>
+Feuille
+</code></pre>
+    <ul>
+      <li>la variable est <strong>avant</strong> le mot <code>switch</code> ;</li>
+      <li><code>=></code> se lit « donne » ; chaque ligne finit par une <strong>virgule</strong> ;</li>
+      <li><code>_</code> remplace <code>default</code> ;</li>
+      <li>il y a un <code>;</code> après l'accolade fermante.</li>
+    </ul>
+    <p>On peut même tester des intervalles (C# 9) :</p>
+<pre><code class="cs">
+double note = 4.5;
+string appreciation = note switch
+{
+    >= 5.5 => "Excellent",
+    >= 4 => "Suffisant",
+    _ => "Insuffisant"
+};
+Console.WriteLine(appreciation);
+</code></pre>
+<pre class="console"><code>
+Suffisant
+</code></pre>
+    <div class="box info">Dans un <code>switch</code> classique, on peut aussi écrire <code>case 1 or 2:</code> (C# 9) au lieu de <code>case 1: case 2:</code>.</div>
+    <div class="box tip">Au test, le <code>switch</code> classique avec <code>case</code> / <code>break</code> / <code>default</code> suffit largement. Utilise la version moderne seulement si tu la maîtrises.</div>
+  </section>
+
+  <section class="topic" id="switch-exercices" data-tags="exercices switch case entrainement solution corrige jour semaine calculatrice convertir if en switch">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : le nom du mois</h3>
+    <p>Avec <code>int mois = 12;</code>, affiche la saison : 12, 1, 2 → « Hiver » ; 3, 4, 5 → « Printemps » ; 6, 7, 8 → « Été » ; 9, 10, 11 → « Automne » ; autre → « Mois invalide ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int mois = 12;
+
+switch (mois)
+{
+    case 12:
+    case 1:
+    case 2:
+        Console.WriteLine("Hiver");
+        break;
+    case 3:
+    case 4:
+    case 5:
+        Console.WriteLine("Printemps");
+        break;
+    case 6:
+    case 7:
+    case 8:
+        Console.WriteLine("Été");
+        break;
+    case 9:
+    case 10:
+    case 11:
+        Console.WriteLine("Automne");
+        break;
+    default:
+        Console.WriteLine("Mois invalide");
+        break;
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : calculatrice avec un string</h3>
+    <p>Demande deux nombres puis un opérateur (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) et affiche le résultat avec un <code>switch</code> sur le <code>string</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+double GetDoubleFromUser(string question)
+{
+    double nombre;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+
+double a = GetDoubleFromUser("Premier nombre :");
+double b = GetDoubleFromUser("Deuxième nombre :");
+Console.WriteLine("Opérateur (+ - * /) :");
+string op = Console.ReadLine();
+
+switch (op)
+{
+    case "+":
+        Console.WriteLine($"Résultat : {a + b}");
+        break;
+    case "-":
+        Console.WriteLine($"Résultat : {a - b}");
+        break;
+    case "*":
+        Console.WriteLine($"Résultat : {a * b}");
+        break;
+    case "/":
+        if (b != 0)
+        {
+            Console.WriteLine($"Résultat : {a / b}");
+        }
+        else
+        {
+            Console.WriteLine("Division par zéro impossible");
+        }
+        break;
+    default:
+        Console.WriteLine("Opérateur inconnu");
+        break;
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : transformer un if en switch</h3>
+<pre><code class="cs">
+string reponse = "n";
+if (reponse == "o" || reponse == "oui")
+{
+    Console.WriteLine("On rejoue");
+}
+else if (reponse == "n" || reponse == "non")
+{
+    Console.WriteLine("Fin du jeu");
+}
+else
+{
+    Console.WriteLine("Réponse inconnue");
+}
+</code></pre>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string reponse = "n";
+switch (reponse)
+{
+    case "o":
+    case "oui":
+        Console.WriteLine("On rejoue");
+        break;
+    case "n":
+    case "non":
+        Console.WriteLine("Fin du jeu");
+        break;
+    default:
+        Console.WriteLine("Réponse inconnue");
+        break;
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="boucles-while" data-group="Algorithmique" data-title="Boucles while et do…while" data-icon="🔁">
+  <p class="lead">Une boucle <strong>répète</strong> un bloc de code. <code>while</code> (« <strong>tant que</strong> ») répète tant qu'une condition est vraie. C'est la boucle à utiliser quand on <strong>ne sait pas à l'avance</strong> combien de tours il faudra : redemander une saisie, jouer jusqu'à la victoire, rejouer…</p>
+
+  <section class="topic" id="boucles-while-pourquoi" data-tags="pourquoi boucle repeter eviter copier coller iteration loop repetition">
+    <h2>Pourquoi des boucles ?</h2>
+    <p>Imagine que tu veux afficher « Bonjour » 5 fois. Sans boucle :</p>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Bonjour");
+Console.WriteLine("Bonjour");
+Console.WriteLine("Bonjour");
+Console.WriteLine("Bonjour");
+Console.WriteLine("Bonjour");
+</code></pre>
+    <p>Et si c'était 1000 fois ? Ou « jusqu'à ce que l'utilisateur tape un nombre valide » (on ne sait pas combien de fois) ? Avec une boucle :</p>
+<pre class="good"><code class="cs">
+int compteur = 0;
+while (compteur < 5)
+{
+    Console.WriteLine("Bonjour");
+    compteur++;
+}
+</code></pre>
+    <p>Les boucles sont l'<strong>itération</strong>, un des trois formants algorithmiques (voir <a href="#algo-iteration">L'itération</a>).</p>
+  </section>
+
+  <section class="topic" id="boucles-while-syntaxe" data-tags="loop while loop repeter boucle while tant que syntaxe boucle condition compteur ++ incrementer pas a pas trace">
+    <h2>while : tant que…</h2>
+<pre><code class="cs">
+int compteur = 1;                 // 1) on prépare la variable
+
+while (compteur <= 3)             // 2) tant que la condition est vraie…
+{
+    Console.WriteLine($"Tour numéro {compteur}");
+    compteur++;                   // 3) …on modifie la variable
+}
+
+Console.WriteLine("Fini !");      // exécuté quand la condition devient fausse
+</code></pre>
+<pre class="console"><code>
+Tour numéro 1
+Tour numéro 2
+Tour numéro 3
+Fini !
+</code></pre>
+    <p>Fonctionnement : C# teste la condition. Si elle est vraie, il exécute le bloc <code>{ }</code>, puis <strong>remonte</strong> tester la condition à nouveau. Dès qu'elle est fausse, il saute après la boucle.</p>
+    <h3>Pas à pas</h3>
+    <table>
+      <tr><th>Tour</th><th><code>compteur</code> au test</th><th><code>compteur <= 3</code> ?</th><th>Action</th></tr>
+      <tr><td>1</td><td>1</td><td>true</td><td>affiche « Tour numéro 1 », compteur passe à 2</td></tr>
+      <tr><td>2</td><td>2</td><td>true</td><td>affiche « Tour numéro 2 », compteur passe à 3</td></tr>
+      <tr><td>3</td><td>3</td><td>true</td><td>affiche « Tour numéro 3 », compteur passe à 4</td></tr>
+      <tr><td>—</td><td>4</td><td><strong>false</strong></td><td>on sort de la boucle → « Fini ! »</td></tr>
+    </table>
+    <div class="box info"><code>compteur++;</code> veut dire « ajoute 1 à compteur » (comme <code>compteur = compteur + 1;</code> ou <code>compteur += 1;</code>). <code>compteur--;</code> enlève 1.</div>
+    <div class="box tip">Une boucle <code>while</code> a toujours <strong>3 ingrédients</strong> : une variable <strong>préparée avant</strong>, une <strong>condition</strong>, et quelque chose <strong>dans la boucle qui modifie</strong> la condition. Sans le 3e, la boucle ne s'arrête jamais !</div>
+  </section>
+
+  <section class="topic" id="boucles-while-condition-avant" data-tags="condition verifiee avant zero tour jamais execute while test au debut pre-test">
+    <h2>La condition est vérifiée AVANT</h2>
+    <p>Avec <code>while</code>, la condition est testée <strong>avant</strong> chaque tour, y compris le premier. Si elle est fausse dès le départ, la boucle s'exécute <strong>zéro fois</strong>.</p>
+<pre><code class="cs">
+int pointsDeVie = 0;
+
+while (pointsDeVie > 0)
+{
+    Console.WriteLine("Le héros se bat !");   // jamais affiché
+    pointsDeVie--;
+}
+
+Console.WriteLine("Le héros n'a plus de vie.");
+</code></pre>
+<pre class="console"><code>
+Le héros n'a plus de vie.
+</code></pre>
+    <p>C'est logique : « tant que le héros a des points de vie, il se bat ». S'il n'en a pas au départ, il ne se bat pas du tout.</p>
+  </section>
+
+  <section class="topic" id="boucles-while-do-while" data-tags="loop do while loop repeter do while faire tant que au moins une fois point virgule final repeter jusqu a post-test do...while">
+    <h2>do…while : au moins une fois</h2>
+    <p><code>do…while</code> (« <strong>fais</strong>… <strong>tant que</strong>… ») exécute le bloc <strong>d'abord</strong>, puis teste la condition à la <strong>fin</strong>. Le bloc est donc exécuté <strong>au moins une fois</strong>.</p>
+<pre><code class="cs">
+string reponse;          // déclarée AVANT le do, pour être visible dans le while
+
+do
+{
+    Console.WriteLine("Tape 'stop' pour arrêter :");
+    reponse = Console.ReadLine();
+} while (reponse != "stop");     // ← ne pas oublier le ; final !
+
+Console.WriteLine("Arrêté !");
+</code></pre>
+<pre class="console"><code>
+Tape 'stop' pour arrêter :
+bonjour
+Tape 'stop' pour arrêter :
+stop
+Arrêté !
+</code></pre>
+    <p>Ici le <code>do…while</code> est parfait : il faut poser la question <strong>au moins une fois</strong> avant de pouvoir vérifier la réponse.</p>
+    <h3>La version du prof : GetNumberFromUser avec do…while</h3>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    do
+    {
+        Console.WriteLine(question);
+    } while (!int.TryParse(Console.ReadLine(), out nombre));
+    return nombre;
+}
+
+int age = GetNumberFromUser("Quel âge as-tu ?");
+Console.WriteLine($"Tu as {age} ans.");
+</code></pre>
+<pre class="console"><code>
+Quel âge as-tu ?
+seize
+Quel âge as-tu ?
+16
+Tu as 16 ans.
+</code></pre>
+    <div class="box warn">Deux erreurs fréquentes : 1) oublier le <code>;</code> après <code>while (...)</code> à la fin du <code>do…while</code> ; 2) déclarer la variable <strong>dans</strong> le bloc <code>do { string reponse = ...; }</code> : elle n'existe plus dans le <code>while (...)</code> → erreur « le nom n'existe pas dans le contexte actuel ».</div>
+  </section>
+
+  <section class="topic" id="boucles-while-difference" data-tags="difference while do while comparaison tableau quand utiliser lequel choisir">
+    <h2>while ou do…while : la différence</h2>
+    <table>
+      <tr><th></th><th><code>while</code></th><th><code>do…while</code></th></tr>
+      <tr><td>Quand la condition est testée</td><td><strong>avant</strong> chaque tour</td><td><strong>après</strong> chaque tour</td></tr>
+      <tr><td>Nombre minimum de tours</td><td><strong>0</strong></td><td><strong>1</strong></td></tr>
+      <tr><td>Point-virgule après <code>while (...)</code></td><td>❌ surtout pas</td><td>✅ obligatoire</td></tr>
+      <tr><td>Se lit</td><td>« tant que …, fais … »</td><td>« fais …, tant que … »</td></tr>
+      <tr><td>Utilisation typique</td><td>valider une saisie déjà lue, jeu tant que pas fini</td><td>menu, « voulez-vous rejouer ? », poser une question</td></tr>
+    </table>
+    <p>Avec une condition <strong>fausse dès le départ</strong>, on voit la différence :</p>
+<pre><code class="cs">
+int x = 10;
+
+while (x < 5)
+{
+    Console.WriteLine("while : je suis dans la boucle");
+}
+
+do
+{
+    Console.WriteLine("do...while : je suis dans la boucle");
+} while (x < 5);
+</code></pre>
+<pre class="console"><code>
+do...while : je suis dans la boucle
+</code></pre>
+    <div class="box exam">Question classique : « Quelle est la différence entre <code>while</code> et <code>do…while</code> ? » Réponse : <code>while</code> teste <strong>avant</strong> (peut faire 0 tour), <code>do…while</code> teste <strong>après</strong> (fait toujours au moins 1 tour).</div>
+  </section>
+
+  <section class="topic" id="boucles-while-tryparse" data-tags="int.TryParse valider saisie boucle de validation while out nombre redemander erreur saisie GetNumberFromUser DemanderEntier classique double.TryParse">
+    <h2>Valider une saisie avec int.TryParse (LE classique)</h2>
+    <p>C'est <strong>la</strong> boucle la plus importante du module : redemander un nombre <strong>tant que</strong> l'utilisateur tape autre chose qu'un nombre.</p>
+<pre><code class="cs">
+int nombre;
+Console.WriteLine("Donne un nombre entier :");
+
+while (!int.TryParse(Console.ReadLine(), out nombre))
+{
+    Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessaie :");
+}
+
+Console.WriteLine($"Merci, tu as tapé {nombre}");
+</code></pre>
+<pre class="console"><code>
+Donne un nombre entier :
+abc
+Erreur : ce n'est pas un nombre valide. Réessaie :
+12.5
+Erreur : ce n'est pas un nombre valide. Réessaie :
+42
+Merci, tu as tapé 42
+</code></pre>
+    <h3>Explication morceau par morceau (de l'intérieur vers l'extérieur)</h3>
+    <ol>
+      <li><code>Console.ReadLine()</code> : lit ce que l'utilisateur tape (toujours un <code>string</code>).</li>
+      <li><code>int.TryParse(texte, out nombre)</code> : <strong>essaie</strong> de convertir le texte en <code>int</code>.
+        <ul>
+          <li>si ça marche : renvoie <code>true</code> et met la valeur dans <code>nombre</code> ;</li>
+          <li>si ça rate : renvoie <code>false</code> (et <code>nombre</code> vaut 0). <strong>Pas de plantage.</strong></li>
+        </ul>
+      </li>
+      <li><code>!</code> inverse le résultat : la boucle tourne <strong>tant que la conversion a ÉCHOUÉ</strong>.</li>
+      <li>Comme <code>Console.ReadLine()</code> est <strong>dans la condition</strong>, une nouvelle saisie est lue à chaque test.</li>
+    </ol>
+    <h3>Pas à pas</h3>
+    <table>
+      <tr><th>Saisie</th><th><code>int.TryParse</code> renvoie</th><th><code>!</code> → condition</th><th>Résultat</th></tr>
+      <tr><td>abc</td><td>false</td><td>true</td><td>on entre dans la boucle : message d'erreur</td></tr>
+      <tr><td>12.5</td><td>false (pas un entier)</td><td>true</td><td>message d'erreur</td></tr>
+      <tr><td>42</td><td>true (nombre = 42)</td><td>false</td><td>on sort de la boucle</td></tr>
+    </table>
+    <h3>En fonction (à réutiliser partout)</h3>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int number;
+
+    Console.WriteLine(question);
+
+    while (!int.TryParse(Console.ReadLine(), out number))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessayez :");
+        Console.ResetColor();
+    }
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("Nombre pris en compte");
+    Console.ResetColor();
+
+    return number;
+}
+
+int longueur = GetNumberFromUser("Rentrez une longueur");
+int largeur = GetNumberFromUser("Rentrez une largeur");
+Console.WriteLine($"Aire du rectangle : {longueur * largeur}");
+</code></pre>
+    <div class="box info">Pour un nombre à virgule, c'est pareil avec <code>double</code> : <code>while (!double.TryParse(Console.ReadLine(), out double prix))</code>. Plus de détails sur les conversions : <a href="#conversions">conversions</a>.</div>
+    <div class="box exam">Ce code doit être <strong>connu par cœur</strong> : <code>while (!int.TryParse(Console.ReadLine(), out nombre))</code>. <code>int.TryParse()</code> est explicitement cité dans les compétences du test. Écris ta fonction <code>GetNumberFromUser</code> en premier au test, tu t'en serviras tout le temps.</div>
+  </section>
+
+  <section class="topic" id="boucles-while-intervalle" data-tags="valider intervalle entre 1 et 3 nombre 1 nombre 3 bornes min max choix valide menu saisie limites DemanderEntierEntre">
+    <h2>Valider un nombre dans un intervalle (entre 1 et 3)</h2>
+    <p>Souvent, il ne suffit pas d'avoir un nombre : il doit être <strong>entre deux valeurs</strong> (un choix de menu 1 à 3, une note de 1 à 6…). On ajoute les conditions avec <code>||</code> (OU) :</p>
+<pre><code class="cs">
+int choix;
+Console.WriteLine("Choisis : 1. Pierre  2. Feuille  3. Ciseaux");
+
+while (!int.TryParse(Console.ReadLine(), out choix) || choix < 1 || choix > 3)
+{
+    Console.WriteLine("Choix invalide ! Tape 1, 2 ou 3 :");
+}
+
+Console.WriteLine($"Tu as choisi {choix}");
+</code></pre>
+<pre class="console"><code>
+Choisis : 1. Pierre  2. Feuille  3. Ciseaux
+salut
+Choix invalide ! Tape 1, 2 ou 3 :
+0
+Choix invalide ! Tape 1, 2 ou 3 :
+5
+Choix invalide ! Tape 1, 2 ou 3 :
+2
+Tu as choisi 2
+</code></pre>
+    <p>On recommence si : (ce n'est <strong>pas</strong> un nombre) <strong>OU</strong> (il est trop petit) <strong>OU</strong> (il est trop grand). On sort seulement quand les trois sont fausses.</p>
+    <table>
+      <tr><th>Saisie</th><th><code>!TryParse</code></th><th><code>choix < 1</code></th><th><code>choix > 3</code></th><th>On reboucle ?</th></tr>
+      <tr><td>salut</td><td>true</td><td>(pas testé)</td><td>(pas testé)</td><td>oui</td></tr>
+      <tr><td>0</td><td>false</td><td>true</td><td>(pas testé)</td><td>oui</td></tr>
+      <tr><td>5</td><td>false</td><td>false</td><td>true</td><td>oui</td></tr>
+      <tr><td>2</td><td>false</td><td>false</td><td>false</td><td><strong>non → sortie</strong></td></tr>
+    </table>
+    <h3>En fonction avec min et max</h3>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Erreur : entre un nombre entre {min} et {max} :");
+    }
+    return nombre;
+}
+
+int note = DemanderEntierEntre("Ta note (1 à 6) :", 1, 6);
+int nbChampignons = DemanderEntierEntre("Nombre de champignons (0 à 100) :", 0, 100);
+</code></pre>
+    <div class="box warn">Mets toujours <code>!int.TryParse(...)</code> <strong>en premier</strong>. Grâce au court-circuit du <code>||</code>, si ce n'est pas un nombre, C# ne teste même pas <code>choix < 1</code>. Et ce sont bien des <code>||</code> (OU), pas des <code>&&</code> : un nombre ne peut pas être à la fois plus petit que 1 ET plus grand que 3.</div>
+    <div class="box exam">Amélioration demandée dans l'énoncé du shifumi : « Vérifier que le joueur saisit un nombre compris entre 1 et 3. Dans le cas contraire, afficher un message d'erreur et lui demander de recommencer. » → c'est exactement cette boucle.</div>
+  </section>
+
+  <section class="topic" id="boucles-while-rejouer" data-tags="rejouer recommencer voulez-vous rejouer o/n oui non y/n restart do while boucle de jeu encore une partie">
+    <h2>« Voulez-vous rejouer ? (o/n) »</h2>
+    <p>Pour rejouer sans relancer le programme, on met <strong>tout le jeu</strong> dans un <code>do…while</code> et on pose la question à la fin :</p>
+<pre><code class="cs">
+string reponse;
+
+do
+{
+    // ----- une partie -----
+    int de = Random.Shared.Next(1, 7);      // dé de 1 à 6
+    Console.WriteLine($"Tu as lancé le dé : {de}");
+
+    // ----- rejouer ? -----
+    Console.WriteLine("Voulez-vous rejouer ? (o/n)");
+    reponse = Console.ReadLine().ToLower();
+
+} while (reponse == "o");
+
+Console.WriteLine("Au revoir !");
+</code></pre>
+<pre class="console"><code>
+Tu as lancé le dé : 4
+Voulez-vous rejouer ? (o/n)
+o
+Tu as lancé le dé : 6
+Voulez-vous rejouer ? (o/n)
+n
+Au revoir !
+</code></pre>
+    <h3>Version qui accepte seulement o ou n</h3>
+    <p>On peut aussi valider la réponse avec une petite boucle <code>while</code> :</p>
+<pre><code class="cs">
+Console.WriteLine("Voulez-vous rejouer ? (o/n)");
+string reponse = Console.ReadLine().ToLower();
+
+while (reponse != "o" && reponse != "n")
+{
+    Console.WriteLine("Répondez par o ou n :");
+    reponse = Console.ReadLine().ToLower();
+}
+</code></pre>
+    <div class="box warn">Ici c'est bien <code>&&</code> : on redemande si la réponse est « différente de o <strong>ET</strong> différente de n ». Avec <code>||</code>, la condition serait toujours vraie (boucle infinie).</div>
+  </section>
+
+  <section class="topic" id="boucles-while-bool" data-tags="variable bool de controle continuer restart flag drapeau quitter partieFinie boucle bool while (continuer)">
+    <h2>Une variable bool de contrôle (continuer, restart)</h2>
+    <p>Une autre façon de contrôler une boucle : une variable <code>bool</code> qui dit si on continue. C'est très lisible.</p>
+<pre><code class="cs">
+bool continuer = true;
+int total = 0;
+
+while (continuer)
+{
+    Console.WriteLine("Nombre à ajouter (0 pour terminer) :");
+    int.TryParse(Console.ReadLine(), out int nombre);
+
+    if (nombre == 0)
+    {
+        continuer = false;      // la boucle s'arrêtera au prochain test
+    }
+    else
+    {
+        total += nombre;
+        Console.WriteLine($"Total actuel : {total}");
+    }
+}
+
+Console.WriteLine($"Total final : {total}");
+</code></pre>
+<pre class="console"><code>
+Nombre à ajouter (0 pour terminer) :
+5
+Total actuel : 5
+Nombre à ajouter (0 pour terminer) :
+10
+Total actuel : 15
+Nombre à ajouter (0 pour terminer) :
+0
+Total final : 15
+</code></pre>
+    <h3>Le piège du restart (vu dans un exercice de l'élève)</h3>
+<pre class="bad"><code class="cs">
+bool restart = false;
+do
+{
+    Console.WriteLine("... calcul ...");
+    Console.WriteLine("Voulez-vous refaire un calcul ? (y/n)");
+    string reponse = Console.ReadLine();
+    if (reponse == "y")
+    {
+        restart = true;
+    }
+    else
+    {
+        Console.WriteLine("Fin du programme");
+        // restart n'est jamais remis à false : si on a dit "y" une fois, ça ne s'arrête plus !
+    }
+} while (restart);
+</code></pre>
+<pre class="good"><code class="cs">
+bool restart;
+do
+{
+    Console.WriteLine("... calcul ...");
+    Console.WriteLine("Voulez-vous refaire un calcul ? (y/n)");
+    string reponse = Console.ReadLine();
+    restart = reponse == "y" || reponse == "Y";   // true ou false à CHAQUE tour
+} while (restart);
+Console.WriteLine("Fin du programme");
+</code></pre>
+    <div class="box tip">Quand une variable <code>bool</code> contrôle une boucle, vérifie qu'elle reçoit une valeur <strong>dans les deux cas</strong> (vrai et faux) à chaque tour.</div>
+  </section>
+
+  <section class="topic" id="boucles-while-infinie" data-tags="boucle infinie volontaire while true break sortir boucle sans fin infinite loop">
+    <h2>Boucle infinie volontaire : while (true) + break</h2>
+    <p><code>while (true)</code> ne s'arrête jamais tout seul. On en sort avec <code>break;</code>, qui quitte la boucle <strong>immédiatement</strong>. Pratique quand la condition d'arrêt est au milieu du bloc.</p>
+<pre><code class="cs">
+while (true)
+{
+    Console.WriteLine("Tape un nombre (0 pour quitter) :");
+    if (!int.TryParse(Console.ReadLine(), out int n))
+    {
+        Console.WriteLine("Ce n'est pas un nombre.");
+        continue;           // retourne au début de la boucle
+    }
+
+    if (n == 0)
+    {
+        break;              // on sort de la boucle
+    }
+
+    Console.WriteLine($"Le double de {n} est {n * 2}");
+}
+
+Console.WriteLine("Programme terminé.");
+</code></pre>
+<pre class="console"><code>
+Tape un nombre (0 pour quitter) :
+21
+Le double de 21 est 42
+Tape un nombre (0 pour quitter) :
+0
+Programme terminé.
+</code></pre>
+    <div class="box info"><code>continue</code> saute la fin du tour et repart au test de la boucle. Voir <a href="#boucles-avance-continue">continue</a> et <a href="#boucles-avance-break">break</a>.</div>
+    <div class="box tip">Préfère quand c'est possible une vraie condition (<code>while (!quitter)</code>) : c'est plus facile à lire. Garde <code>while (true)</code> pour les cas où il est vraiment plus simple.</div>
+  </section>
+
+  <section class="topic" id="boucles-while-compteur" data-tags="compteur d essais nombre mystere compter les tours nbEssais ++ limite essais maximum while compteur">
+    <h2>Compter les essais (nombre mystère)</h2>
+    <p>Dans une boucle <code>while</code>, on ajoute souvent un <strong>compteur</strong> pour savoir combien de tours ont été faits. On le met à 0 avant, on fait <code>++</code> à chaque tour, et on l'affiche après.</p>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Mauvaise saisie ! " + question);
+    }
+    return nombre;
+}
+
+int nombreMystere = Random.Shared.Next(1, 101);
+int nbEssais = 0;
+int essai = GetNumberFromUser("Devine le nombre (1 à 100) :");
+nbEssais++;
+
+while (essai != nombreMystere)
+{
+    if (essai < nombreMystere)
+    {
+        Console.WriteLine("Trop petit !");
+    }
+    else
+    {
+        Console.WriteLine("Trop grand !");
+    }
+    essai = GetNumberFromUser($"Essai n°{nbEssais + 1} :");
+    nbEssais++;
+}
+
+Console.WriteLine($"Bravo ! Le nombre était {nombreMystere}, trouvé en {nbEssais} essais.");
+</code></pre>
+<pre class="console"><code>
+Devine le nombre (1 à 100) :
+50
+Trop grand !
+Essai n°2 :
+25
+Trop petit !
+Essai n°3 :
+30
+Bravo ! Le nombre était 30, trouvé en 3 essais.
+</code></pre>
+    <p>Version avec un <strong>nombre d'essais limité</strong> et la partie complète : voir <a href="#algos-classiques-nombre-mystere">Nombre mystère complet</a>.</p>
+  </section>
+
+  <section class="topic" id="boucles-while-piege-infinie" data-tags="piege boucle infinie oubli incrementer programme bloque fige ne s arrete pas ctrl+c point virgule apres while readline hors de la boucle">
+    <h2>Piège : la boucle infinie par oubli</h2>
+    <p>Si la condition ne devient <strong>jamais fausse</strong>, la boucle ne s'arrête jamais : le programme « gèle » ou affiche la même ligne à l'infini.</p>
+    <h3>1. Oublier de modifier la variable</h3>
+<pre class="bad"><code class="cs">
+int compteur = 1;
+while (compteur <= 3)
+{
+    Console.WriteLine(compteur);    // affiche 1, 1, 1, 1… pour toujours
+    // compteur++; oublié !
+}
+</code></pre>
+    <h3>2. Modifier dans le mauvais sens</h3>
+<pre class="bad"><code class="cs">
+int compteur = 1;
+while (compteur <= 3)
+{
+    Console.WriteLine(compteur);
+    compteur--;                     // 1, 0, -1, -2… s'éloigne de 3 !
+}
+</code></pre>
+    <h3>3. Un point-virgule après le while</h3>
+<pre class="bad"><code class="cs">
+int compteur = 1;
+while (compteur <= 3);              // ce ; est une boucle vide infinie : le programme gèle
+{
+    Console.WriteLine(compteur);
+    compteur++;
+}
+</code></pre>
+    <h3>4. Lire la saisie EN DEHORS de la boucle</h3>
+<pre class="bad"><code class="cs">
+string saisie = Console.ReadLine();     // lu UNE seule fois
+int nombre;
+while (!int.TryParse(saisie, out nombre))
+{
+    Console.WriteLine("Erreur !");      // saisie ne change jamais → infini
+}
+</code></pre>
+<pre class="good"><code class="cs">
+string saisie = Console.ReadLine();
+int nombre;
+while (!int.TryParse(saisie, out nombre))
+{
+    Console.WriteLine("Erreur ! Réessaie :");
+    saisie = Console.ReadLine();        // on relit à chaque tour
+}
+</code></pre>
+    <div class="box tip">Si ton programme tourne à l'infini : appuie sur <kbd>Ctrl</kbd>+<kbd>C</kbd> dans la console, ou sur le carré rouge ■ (Arrêter) dans Visual Studio (<kbd>Maj</kbd>+<kbd>F5</kbd>).</div>
+  </section>
+
+  <section class="topic" id="boucles-while-exercices" data-tags="exercices while do while entrainement solution corrige compte a rebours validation age somme jusqu a zero">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : compte à rebours</h3>
+    <p>Avec un <code>while</code>, affiche 10, 9, 8 … 1 puis « Bonne année ! ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nombre = 10;
+while (nombre >= 1)
+{
+    Console.WriteLine(nombre);
+    nombre--;
+}
+Console.WriteLine("Bonne année !");
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : demander un âge valide</h3>
+    <p>Demande un âge entre 0 et 120 et redemande tant que la saisie est invalide (pas un nombre ou hors limites).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int age;
+Console.WriteLine("Quel est ton âge ?");
+while (!int.TryParse(Console.ReadLine(), out age) || age < 0 || age > 120)
+{
+    Console.WriteLine("Âge invalide (0 à 120). Réessaie :");
+}
+Console.WriteLine($"Tu as {age} ans.");
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : somme jusqu'à zéro</h3>
+    <p>L'utilisateur tape des nombres. Quand il tape 0, on affiche la somme et combien de nombres il a tapés (sans compter le 0).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+
+int somme = 0;
+int compteur = 0;
+int nombre = GetNumberFromUser("Nombre (0 pour finir) :");
+
+while (nombre != 0)
+{
+    somme += nombre;
+    compteur++;
+    nombre = GetNumberFromUser("Nombre (0 pour finir) :");
+}
+
+Console.WriteLine($"Tu as tapé {compteur} nombres, somme = {somme}");
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : rejouer au dé</h3>
+    <p>Lance un dé (1 à 6) et affiche le résultat. Demande « Relancer ? (o/n) » et recommence tant que la réponse est « o ». À la fin, affiche combien de lancers ont été faits.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int nbLancers = 0;
+string reponse;
+do
+{
+    int de = Random.Shared.Next(1, 7);
+    nbLancers++;
+    Console.WriteLine($"Lancer {nbLancers} : {de}");
+
+    Console.WriteLine("Relancer ? (o/n)");
+    reponse = Console.ReadLine();
+} while (reponse == "o");
+
+Console.WriteLine($"Tu as lancé le dé {nbLancers} fois.");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="boucles-for" data-group="Algorithmique" data-title="Boucle for" data-icon="🔢">
+  <p class="lead">La boucle <code>for</code> (« <strong>pour</strong> ») sert quand on <strong>sait combien de fois</strong> répéter : afficher 10 lignes, faire 7 sauts, parcourir toutes les cases d'un tableau. Elle regroupe sur une seule ligne le compteur, la condition et l'incrémentation.</p>
+
+  <section class="topic" id="boucles-for-syntaxe" data-tags="loop for loop pour repeter for pour syntaxe initialisation condition incrementation i++ trois parties boucle compteur pas a pas ordre d execution">
+    <h2>La syntaxe du for, morceau par morceau</h2>
+<pre><code class="cs">
+for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Tour {i}");
+}
+</code></pre>
+<pre class="console"><code>
+Tour 1
+Tour 2
+Tour 3
+Tour 4
+Tour 5
+</code></pre>
+    <p>Entre les parenthèses, il y a <strong>3 parties séparées par des <code>;</code></strong> :</p>
+    <table>
+      <tr><th>Partie</th><th>Code</th><th>Rôle</th><th>Quand ?</th></tr>
+      <tr><td>1. Initialisation</td><td><code>int i = 1</code></td><td>crée le compteur et lui donne sa valeur de départ</td><td><strong>une seule fois</strong>, au début</td></tr>
+      <tr><td>2. Condition</td><td><code>i <= 5</code></td><td>on continue tant qu'elle est vraie</td><td><strong>avant</strong> chaque tour</td></tr>
+      <tr><td>3. Incrémentation</td><td><code>i++</code></td><td>fait avancer le compteur (+1)</td><td><strong>après</strong> chaque tour</td></tr>
+    </table>
+    <p>L'ordre d'exécution est donc : <strong>1 → 2 → bloc → 3 → 2 → bloc → 3 → 2 …</strong> jusqu'à ce que la condition soit fausse.</p>
+    <h3>Pas à pas</h3>
+    <table>
+      <tr><th>Étape</th><th>Valeur de <code>i</code></th><th><code>i <= 5</code> ?</th><th>Affichage</th></tr>
+      <tr><td>initialisation</td><td>1</td><td>true</td><td>Tour 1</td></tr>
+      <tr><td>i++</td><td>2</td><td>true</td><td>Tour 2</td></tr>
+      <tr><td>i++</td><td>3</td><td>true</td><td>Tour 3</td></tr>
+      <tr><td>i++</td><td>4</td><td>true</td><td>Tour 4</td></tr>
+      <tr><td>i++</td><td>5</td><td>true</td><td>Tour 5</td></tr>
+      <tr><td>i++</td><td>6</td><td><strong>false</strong></td><td>(sortie de la boucle)</td></tr>
+    </table>
+    <p>Le même programme écrit avec <code>while</code> : le <code>for</code> regroupe juste les 3 ingrédients sur une ligne.</p>
+<pre><code class="cs">
+int i = 1;                 // 1. initialisation
+while (i <= 5)             // 2. condition
+{
+    Console.WriteLine($"Tour {i}");
+    i++;                   // 3. incrémentation
+}
+</code></pre>
+    <div class="box info">On appelle souvent le compteur <code>i</code> (pour « index »), mais tu peux lui donner un nom plus parlant : <code>saut</code>, <code>ligne</code>, <code>joueur</code>…</div>
+  </section>
+
+  <section class="topic" id="boucles-for-1-a-10" data-tags="compter de 1 a 10 afficher les nombres for i 1 i 10 nombre de tours console write">
+    <h2>Compter de 1 à 10</h2>
+<pre><code class="cs">
+for (int i = 1; i <= 10; i++)
+{
+    Console.Write(i + " ");     // Write : reste sur la même ligne
+}
+Console.WriteLine();            // retour à la ligne à la fin
+</code></pre>
+<pre class="console"><code>
+1 2 3 4 5 6 7 8 9 10
+</code></pre>
+    <ul>
+      <li>On commence à <code>1</code> et on utilise <code><=</code> pour <strong>inclure</strong> le 10.</li>
+      <li>Nombre de tours de <code>a</code> à <code>b</code> inclus : <strong>b − a + 1</strong> (ici 10 − 1 + 1 = 10).</li>
+      <li><code>Console.Write</code> n'ajoute pas de retour à la ligne, contrairement à <code>Console.WriteLine</code>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="boucles-for-0-a-n" data-tags="de 0 a n-1 for i 0 i n repeter n fois commencer a zero nombre de tours strictement inferieur">
+    <h2>De 0 à n−1 (la forme la plus courante)</h2>
+    <p>Pour répéter quelque chose <strong>n fois</strong>, la forme standard est : on part de <code>0</code> et on s'arrête <strong>avant</strong> <code>n</code> avec <code><</code>.</p>
+<pre><code class="cs">
+int n = 5;
+for (int i = 0; i < n; i++)
+{
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+0 1 2 3 4
+</code></pre>
+    <p>On a bien <strong>5 tours</strong> (0, 1, 2, 3, 4). Cette forme est la plus utilisée parce que les cases d'un tableau sont numérotées <strong>à partir de 0</strong>.</p>
+<pre><code class="cs">
+// Répéter une action 3 fois
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Hip hip hip, hourra !");
+}
+</code></pre>
+    <div class="box tip">Retiens les deux formes : <code>for (int i = 0; i < n; i++)</code> → 0 à n−1 ; <code>for (int i = 1; i <= n; i++)</code> → 1 à n. Les deux font <strong>n tours</strong>.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-rebours" data-tags="a rebours compte a rebours decrementer i-- descendre a l envers marche arriere countdown thread.sleep decollage">
+    <h2>À rebours (compte à rebours)</h2>
+    <p>Pour descendre, on part de la grande valeur, on teste avec <code>>=</code> et on fait <code>i--</code> :</p>
+<pre><code class="cs">
+for (int i = 5; i >= 1; i--)
+{
+    Console.WriteLine(i);
+    Thread.Sleep(1000);     // attend 1000 ms = 1 seconde
+}
+Console.WriteLine("Décollage !");
+</code></pre>
+<pre class="console"><code>
+5
+4
+3
+2
+1
+Décollage !
+</code></pre>
+    <p>Parcourir un tableau à l'envers : on part du <strong>dernier index</strong> (<code>Length - 1</code>) jusqu'à 0.</p>
+<pre><code class="cs">
+string[] mots = ["un", "deux", "trois"];
+for (int i = mots.Length - 1; i >= 0; i--)
+{
+    Console.Write(mots[i] + " ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+trois deux un
+</code></pre>
+    <div class="box warn">Si tu descends (<code>i--</code>), la condition doit être <code>>=</code> ou <code>></code>. <code>for (int i = 5; i <= 1; i--)</code> ne fait <strong>aucun</strong> tour (5 ≤ 1 est faux), et <code>for (int i = 5; i >= 1; i++)</code> ne s'arrête jamais (i monte sans fin).</div>
+  </section>
+
+  <section class="topic" id="boucles-for-pas" data-tags="de 2 en 2 pas increment i 2 nombres pairs impairs sauter avancer de 5 en 5 step">
+    <h2>Avancer de 2 en 2 (ou de 5 en 5)</h2>
+    <p>La 3e partie peut être n'importe quel changement : <code>i += 2</code> avance de 2 à chaque tour.</p>
+<pre><code class="cs">
+// Nombres pairs de 0 à 10
+for (int i = 0; i <= 10; i += 2)
+{
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+
+// Nombres impairs de 1 à 9
+for (int i = 1; i < 10; i += 2)
+{
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+
+// De 5 en 5
+for (int i = 0; i <= 25; i += 5)
+{
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+0 2 4 6 8 10
+1 3 5 7 9
+0 5 10 15 20 25
+</code></pre>
+    <div class="box info"><code>i += 2</code> est le raccourci de <code>i = i + 2</code>. Il existe aussi <code>i -= 2</code>, <code>i *= 2</code> (1, 2, 4, 8, 16…).</div>
+  </section>
+
+  <section class="topic" id="boucles-for-i-humain" data-tags="i + 1 affichage humain numerotation commencer a 1 joueur 1 objet 1 index decalage choix - 1 menu numerote">
+    <h2>Afficher i + 1 pour les humains</h2>
+    <p>Les tableaux commencent à 0, mais les humains comptent à partir de 1. On garde <code>i</code> pour le tableau et on <strong>affiche</strong> <code>i + 1</code> :</p>
+<pre><code class="cs">
+string[] joueurs = ["Léa", "Tom", "Noé"];
+
+for (int i = 0; i < joueurs.Length; i++)
+{
+    Console.WriteLine($"Joueur {i + 1} : {joueurs[i]}");
+}
+</code></pre>
+<pre class="console"><code>
+Joueur 1 : Léa
+Joueur 2 : Tom
+Joueur 3 : Noé
+</code></pre>
+    <p>Pareil pour les questions : <code>$"Prix de l'objet {i + 1} en CHF :"</code>.</p>
+    <h3>Menu numéroté (shifumi)</h3>
+<pre><code class="cs">
+string[] listeChoix = ["Pierre", "Feuille", "Ciseaux"];
+
+Console.WriteLine("Choisissez votre symbole :");
+for (int i = 0; i < listeChoix.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {listeChoix[i]}");
+}
+
+int choix = 2;   // l'utilisateur a tapé 2 (Feuille)
+Console.WriteLine($"Vous avez choisi : {listeChoix[choix - 1]}");
+</code></pre>
+<pre class="console"><code>
+Choisissez votre symbole :
+1. Pierre
+2. Feuille
+3. Ciseaux
+Vous avez choisi : Feuille
+</code></pre>
+    <div class="box warn">Si tu affiches <code>i + 1</code>, l'utilisateur tape un numéro qui commence à 1 : pour retrouver la case du tableau, il faut faire <code>choix - 1</code>. Sinon tu affiches le mauvais élément, ou le programme plante avec le dernier choix.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-tableau" data-tags="parcourir un tableau for length .Length afficher tableau index case array elements boucle tableau">
+    <h2>Parcourir un tableau avec .Length</h2>
+    <p><code>tableau.Length</code> donne le <strong>nombre de cases</strong> du tableau. Les cases vont de <code>0</code> à <code>Length - 1</code>, d'où la condition <code>i < tableau.Length</code>.</p>
+<pre><code class="cs">
+string[] eleves = ["Laurent", "Anne", "Sandrine", "Sébastien"];
+
+for (int i = 0; i < eleves.Length; i++)
+{
+    Console.WriteLine($"Case {i} : {eleves[i]}");
+}
+Console.WriteLine($"Il y a {eleves.Length} élèves.");
+</code></pre>
+<pre class="console"><code>
+Case 0 : Laurent
+Case 1 : Anne
+Case 2 : Sandrine
+Case 3 : Sébastien
+Il y a 4 élèves.
+</code></pre>
+    <table>
+      <tr><th><code>i</code></th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+      <tr><td><code>eleves[i]</code></td><td>Laurent</td><td>Anne</td><td>Sandrine</td><td>Sébastien</td></tr>
+    </table>
+    <h3>Afficher sur une seule ligne</h3>
+<pre><code class="cs">
+int[] nombres = [7, 12, 25, 33, 48];
+for (int i = 0; i < nombres.Length; i++)
+{
+    Console.Write($"[{nombres[i]}] ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+[7] [12] [25] [33] [48]
+</code></pre>
+    <div class="box tip">Utilise <strong>toujours</strong> <code>.Length</code> plutôt qu'un nombre écrit en dur (<code>i < 4</code>) : si tu ajoutes un élément au tableau, la boucle s'adapte toute seule. Plus d'infos sur les tableaux : <a href="#tableaux">tableaux</a>.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-remplir" data-tags="remplir un tableau boucle saisie utilisateur random tirage new int[] initialiser tableau grille euromillions notes">
+    <h2>Remplir un tableau avec une boucle</h2>
+    <h3>Avec des saisies de l'utilisateur</h3>
+<pre><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+
+int[] notes = new int[3];          // 3 cases, toutes à 0 au départ
+
+for (int i = 0; i < notes.Length; i++)
+{
+    notes[i] = GetNumberFromUser($"Note {i + 1} :");
+}
+
+for (int i = 0; i < notes.Length; i++)
+{
+    Console.Write($"[{notes[i]}] ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+Note 1 :
+5
+Note 2 :
+4
+Note 3 :
+6
+[5] [4] [6]
+</code></pre>
+    <h3>Avec des nombres au hasard (tirage Euromillions)</h3>
+<pre><code class="cs">
+int[] tirage = new int[5];
+
+for (int i = 0; i < tirage.Length; i++)
+{
+    tirage[i] = Random.Shared.Next(1, 51);   // de 1 à 50 (le 51 est exclu)
+}
+
+Console.Write("Tirage : ");
+for (int i = 0; i < tirage.Length; i++)
+{
+    Console.Write($"[{tirage[i]}]");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+Tirage : [14][3][47][22][9]
+</code></pre>
+    <h3>Avec un calcul</h3>
+<pre><code class="cs">
+int[] carres = new int[6];
+for (int i = 0; i < carres.Length; i++)
+{
+    carres[i] = i * i;     // 0, 1, 4, 9, 16, 25
+}
+</code></pre>
+    <div class="box info"><code>Random.Shared.Next(min, max)</code> donne un nombre entre <code>min</code> (inclus) et <code>max</code> (<strong>exclu</strong>). Pour un dé de 1 à 6 : <code>Random.Shared.Next(1, 7)</code>.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-lapin" data-tags="lapin grobert exercice for sauts random lieux tableau location rendu lapin exemple">
+    <h2>Exemple : le lapin Grobert</h2>
+    <p>Exercice fait en classe : le lapin part du terrier et fait 7 sauts vers des lieux tirés au hasard. On <strong>sait</strong> qu'il y a 7 sauts → boucle <code>for</code>.</p>
+<pre><code class="cs">
+string[] lieux = ["Terrier", "Prairie", "Forêt", "Bosquet", "Pré", "Clairière", "Rivière", "Lac"];
+
+void AfficherSaut(string depart, string arrivee)
+{
+    Console.WriteLine("-----------------");
+    Console.WriteLine($"Grobert se trouve actuellement : {depart}");
+    Console.WriteLine($"et il sautille jusqu'à : {arrivee}");
+}
+
+string origine = lieux[0];   // il part du terrier
+
+for (int saut = 1; saut <= 7; saut++)
+{
+    string destination = lieux[Random.Shared.Next(0, lieux.Length)];
+    Console.WriteLine($"Saut n°{saut}");
+    AfficherSaut(origine, destination);
+    origine = destination;   // la destination devient le nouveau départ
+}
+
+Console.WriteLine("Grobert est fatigué, il rentre au Terrier.");
+</code></pre>
+<pre class="console"><code>
+Saut n°1
+-----------------
+Grobert se trouve actuellement : Terrier
+et il sautille jusqu'à : Forêt
+Saut n°2
+-----------------
+Grobert se trouve actuellement : Forêt
+et il sautille jusqu'à : Lac
+...
+Grobert est fatigué, il rentre au Terrier.
+</code></pre>
+    <div class="box warn">Avec <code>Random.Next(0, 7)</code>, l'index 7 (« Lac ») n'est <strong>jamais</strong> tiré, car le maximum est exclu. Écris <code>Random.Shared.Next(0, lieux.Length)</code> ou simplement <code>Random.Shared.Next(lieux.Length)</code> : tous les lieux peuvent sortir.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-piege-length" data-tags="piege Length IndexOutOfRangeException index hors limites crash plantage tableau depasser derniere case Length - 1 erreur execution">
+    <h2>Piège : i &lt;= Length et IndexOutOfRangeException</h2>
+    <p>Un tableau de 3 cases a les index 0, 1, 2. La case <code>[3]</code> <strong>n'existe pas</strong>. Avec <code><=</code>, la boucle va trop loin :</p>
+<pre class="bad"><code class="cs">
+int[] nombres = [10, 20, 30];
+for (int i = 0; i <= nombres.Length; i++)     // <= : va jusqu'à i = 3 !
+{
+    Console.WriteLine(nombres[i]);
+}
+</code></pre>
+<pre class="console"><code>
+10
+20
+30
+Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+</code></pre>
+    <table>
+      <tr><th><code>i</code></th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+      <tr><td><code>i <= 3</code> ?</td><td>true</td><td>true</td><td>true</td><td><strong>true</strong></td></tr>
+      <tr><td><code>nombres[i]</code></td><td>10</td><td>20</td><td>30</td><td>💥 plantage</td></tr>
+    </table>
+<pre class="good"><code class="cs">
+int[] nombres = [10, 20, 30];
+for (int i = 0; i < nombres.Length; i++)      // < : s'arrête à i = 2
+{
+    Console.WriteLine(nombres[i]);
+}
+</code></pre>
+    <div class="box warn">Règles à retenir : premier index = <code>0</code> ; dernier index = <code>Length - 1</code> ; condition de parcours = <code>i < tableau.Length</code> (strictement plus petit). Commencer à <code>i = 1</code> oublie la première case.</div>
+    <div class="box exam"><code>IndexOutOfRangeException</code> (« l'index était en dehors des limites du tableau ») est l'erreur la plus fréquente avec les tableaux. Si tu la vois, regarde tout de suite tes <code><=</code> et tes <code>+ 1</code> / <code>- 1</code>.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-autres-pieges" data-tags="pieges for point virgule apres for virgules modifier i dans la boucle i n existe plus apres la boucle portee scope erreurs">
+    <h2>Autres pièges du for</h2>
+    <h3>1. Un ; juste après le for</h3>
+<pre class="bad"><code class="cs">
+for (int i = 0; i < 3; i++);     // ; = la boucle fait 3 tours… de rien du tout
+{
+    Console.WriteLine("Bonjour");  // affiché une seule fois
+}
+</code></pre>
+    <h3>2. Des virgules au lieu des points-virgules</h3>
+    <p><code>for (int i = 0, i < 3, i++)</code> ne compile pas : les 3 parties sont séparées par des <code>;</code>.</p>
+    <h3>3. Utiliser i après la boucle</h3>
+    <p>La variable <code>i</code> créée dans le <code>for</code> n'existe <strong>que dans la boucle</strong>. Après l'accolade fermante, <code>Console.WriteLine(i);</code> donne l'erreur « le nom 'i' n'existe pas dans le contexte actuel ». Si tu as besoin de la valeur après, déclare une variable <strong>avant</strong> la boucle.</p>
+    <h3>4. Modifier i dans le bloc</h3>
+<pre class="bad"><code class="cs">
+for (int i = 0; i < 10; i++)
+{
+    Console.WriteLine(i);
+    i = i + 2;      // on modifie i en plus du i++ : très difficile à suivre
+}
+</code></pre>
+    <p>Laisse la 3e partie du <code>for</code> gérer <code>i</code>. Si tu veux avancer de 3 en 3, écris <code>i += 3</code> dans le <code>for</code>.</p>
+  </section>
+
+  <section class="topic" id="boucles-for-vs-while" data-tags="for ou while lequel choisir difference quand utiliser nombre de tours connu inconnu comparaison">
+    <h2>for ou while : lequel choisir ?</h2>
+    <table>
+      <tr><th></th><th><code>for</code></th><th><code>while</code> / <code>do…while</code></th></tr>
+      <tr><td>Nombre de tours</td><td><strong>connu à l'avance</strong> (10 fois, 7 sauts, la taille du tableau)</td><td><strong>inconnu</strong> (dépend de l'utilisateur ou du hasard)</td></tr>
+      <tr><td>Exemples</td><td>parcourir / remplir un tableau, afficher une table, dessiner, lancer un dé 100 fois</td><td>valider une saisie, nombre mystère, jeu jusqu'à victoire, rejouer, menu</td></tr>
+      <tr><td>Se lit</td><td>« <strong>pour</strong> i de 1 à 10 »</td><td>« <strong>tant que</strong> … »</td></tr>
+    </table>
+    <p>Les deux peuvent tout faire, mais choisir le bon rend le code plus clair :</p>
+<pre><code class="cs">
+// for : on sait qu'on veut 5 lancers
+for (int lancer = 1; lancer <= 5; lancer++)
+{
+    Console.WriteLine($"Lancer {lancer} : {Random.Shared.Next(1, 7)}");
+}
+
+// while : on ne sait pas combien de lancers il faudra pour faire un 6
+int de = 0;
+int nbLancers = 0;
+while (de != 6)
+{
+    de = Random.Shared.Next(1, 7);
+    nbLancers++;
+}
+Console.WriteLine($"Il a fallu {nbLancers} lancers pour faire un 6.");
+</code></pre>
+    <div class="box exam">Dans les exercices du cours : le lapin (7 sauts), l'Euromillions (5 numéros) et l'affichage du menu → <code>for</code>. Le nombre mystère, la validation <code>TryParse</code>, « rejouer ? » et la boucle de jeu du pendu → <code>while</code> / <code>do…while</code>.</div>
+  </section>
+
+  <section class="topic" id="boucles-for-exercices" data-tags="exercices for entrainement solution corrige table de multiplication somme 1 a 100 tableau a l envers nombres pairs">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : la table de 7</h3>
+    <p>Affiche « 7 x 1 = 7 » jusqu'à « 7 x 10 = 70 ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+for (int i = 1; i <= 10; i++)
+{
+    Console.WriteLine($"7 x {i} = {7 * i}");
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : somme de 1 à 100</h3>
+    <p>Calcule 1 + 2 + 3 + … + 100 avec une boucle et affiche le résultat (5050).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int somme = 0;
+for (int i = 1; i <= 100; i++)
+{
+    somme += i;
+}
+Console.WriteLine($"Somme : {somme}");
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : tableau à l'envers</h3>
+    <p>Avec <code>int[] nombres = [3, 8, 1, 9];</code>, affiche « 9 1 8 3 ».</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[] nombres = [3, 8, 1, 9];
+for (int i = nombres.Length - 1; i >= 0; i--)
+{
+    Console.Write(nombres[i] + " ");
+}
+Console.WriteLine();
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : prix des objets</h3>
+    <p>Demande combien d'objets ont été achetés, puis le prix de chacun (« Prix de l'objet 1 : »…), range-les dans un tableau <code>double[]</code> et affiche le total.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+double GetDoubleFromUser(string question)
+{
+    double nombre;
+    Console.WriteLine(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre) || nombre < 0)
+    {
+        Console.WriteLine("Erreur, réessaie :");
+    }
+    return nombre;
+}
+
+int nbObjets;
+Console.WriteLine("Combien d'objets as-tu achetés ?");
+while (!int.TryParse(Console.ReadLine(), out nbObjets) || nbObjets < 1)
+{
+    Console.WriteLine("Erreur : un nombre entier plus grand que 0 :");
+}
+
+double[] prix = new double[nbObjets];
+
+for (int i = 0; i < prix.Length; i++)
+{
+    prix[i] = GetDoubleFromUser($"Prix de l'objet {i + 1} en CHF :");
+}
+
+double total = 0;
+for (int i = 0; i < prix.Length; i++)
+{
+    total += prix[i];
+}
+Console.WriteLine($"Total : {total} CHF");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="boucles-avance" data-group="Algorithmique" data-title="foreach, break, continue, boucles imbriquées" data-icon="🧩">
+  <p class="lead">Pour aller plus loin avec les boucles : <code>foreach</code> pour parcourir facilement un tableau, un texte ou une liste ; <code>break</code> et <code>continue</code> pour contrôler une boucle de l'intérieur ; et les <strong>boucles imbriquées</strong> (une boucle dans une boucle) pour les tables, les dessins et la comparaison de deux tableaux.</p>
+
+  <section class="topic" id="boucles-avance-foreach" data-tags="loop foreach loop pour chaque foreach pour chaque element in parcourir tableau sans index boucle simple each">
+    <h2>foreach : pour chaque élément</h2>
+    <p><code>foreach</code> veut dire « <strong>pour chaque</strong> ». Il passe sur <strong>tous les éléments</strong> d'un tableau, un par un, sans avoir besoin de gérer un index <code>i</code>.</p>
+<pre><code class="cs">
+string[] fruits = ["pomme", "banane", "kiwi"];
+
+foreach (string fruit in fruits)      // « pour chaque fruit dans fruits »
+{
+    Console.WriteLine($"J'aime : {fruit}");
+}
+</code></pre>
+<pre class="console"><code>
+J'aime : pomme
+J'aime : banane
+J'aime : kiwi
+</code></pre>
+    <table>
+      <tr><th>Tour</th><th>Valeur de <code>fruit</code></th></tr>
+      <tr><td>1</td><td>"pomme" (case 0)</td></tr>
+      <tr><td>2</td><td>"banane" (case 1)</td></tr>
+      <tr><td>3</td><td>"kiwi" (case 2)</td></tr>
+    </table>
+    <ul>
+      <li>Le <strong>type</strong> de la variable doit correspondre au contenu : <code>string</code> pour un <code>string[]</code>, <code>int</code> pour un <code>int[]</code>.</li>
+      <li>Le nom de la variable est libre : on choisit souvent le singulier du nom du tableau (<code>fruit</code> dans <code>fruits</code>, <code>note</code> dans <code>notes</code>).</li>
+    </ul>
+    <p>La même chose avec <code>for</code> :</p>
+<pre><code class="cs">
+string[] fruits = ["pomme", "banane", "kiwi"];
+for (int i = 0; i < fruits.Length; i++)
+{
+    Console.WriteLine($"J'aime : {fruits[i]}");
+}
+</code></pre>
+    <h3>Exemple : additionner des notes</h3>
+<pre><code class="cs">
+int[] notes = [5, 4, 6, 5];
+int somme = 0;
+foreach (int note in notes)
+{
+    somme += note;
+}
+Console.WriteLine($"Somme : {somme}");
+</code></pre>
+<pre class="console"><code>
+Somme : 20
+</code></pre>
+  </section>
+
+  <section class="topic" id="boucles-avance-foreach-string" data-tags="foreach string lettre par lettre char caracteres parcourir un mot texte compter lettres voyelles pendu">
+    <h2>foreach sur un string (lettre par lettre)</h2>
+    <p>Un <code>string</code> est une suite de <code>char</code> : on peut le parcourir <strong>lettre par lettre</strong>.</p>
+<pre><code class="cs">
+string mot = "BANANE";
+int nbA = 0;
+
+foreach (char lettre in mot)
+{
+    Console.Write(lettre + " ");
+    if (lettre == 'A')
+    {
+        nbA++;
+    }
+}
+Console.WriteLine();
+Console.WriteLine($"Il y a {nbA} fois la lettre A.");
+</code></pre>
+<pre class="console"><code>
+B A N A N E
+Il y a 2 fois la lettre A.
+</code></pre>
+    <div class="box info">Avec <code>for</code>, c'est <code>mot[i]</code> qui donne la lettre n° i, et <code>mot.Length</code> le nombre de lettres. Utile pour le pendu quand on a besoin de la <strong>position</strong> de la lettre.</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-foreach-list" data-tags="foreach list liste List Add Count parcourir une liste collection">
+    <h2>foreach sur une List</h2>
+    <p>Une <code>List</code> est comme un tableau dont la taille peut changer (<code>.Add()</code> pour ajouter). <code>foreach</code> marche pareil :</p>
+<pre><code class="cs">
+List<string> courses = new List<string>();
+courses.Add("Pain");
+courses.Add("Lait");
+courses.Add("Chocolat");
+
+foreach (string article in courses)
+{
+    Console.WriteLine($"- {article}");
+}
+Console.WriteLine($"{courses.Count} articles");
+</code></pre>
+<pre class="console"><code>
+- Pain
+- Lait
+- Chocolat
+3 articles
+</code></pre>
+    <div class="box warn">Pour une <code>List</code>, le nombre d'éléments est <code>.Count</code> ; pour un tableau, c'est <code>.Length</code>. Pour un <code>string</code>, c'est aussi <code>.Length</code>.</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-foreach-limites" data-tags="limites foreach modifier element impossible lecture seule CS1656 pas d index position for ou foreach InvalidOperationException collection modifiee">
+    <h2>Limites du foreach : pas de modification, pas d'index</h2>
+    <h3>On ne peut pas modifier l'élément</h3>
+    <p>La variable du <code>foreach</code> est en <strong>lecture seule</strong> : la modifier donne une erreur de compilation (« impossible d'assigner à 'note', car il s'agit d'une variable d'itération foreach »).</p>
+<pre class="bad"><code class="cs">
+int[] notes = [3, 4, 5];
+foreach (int note in notes)
+{
+    note = note + 1;     // ERREUR de compilation
+}
+</code></pre>
+<pre class="good"><code class="cs">
+int[] notes = [3, 4, 5];
+for (int i = 0; i < notes.Length; i++)
+{
+    notes[i] = notes[i] + 1;   // OK avec for et l'index
+}
+</code></pre>
+    <h3>On ne connaît pas la position</h3>
+    <p><code>foreach</code> ne donne pas l'index. Si tu as besoin d'afficher « Joueur 1, Joueur 2… » ou de comparer avec la case d'un autre tableau, utilise <code>for</code>.</p>
+    <h3>On ne peut pas ajouter / enlever dans une List pendant le foreach</h3>
+    <p><code>courses.Add(...)</code> ou <code>courses.Remove(...)</code> dans un <code>foreach (... in courses)</code> fait planter le programme (<code>InvalidOperationException</code> : la collection a été modifiée).</p>
+    <table>
+      <tr><th>Besoin</th><th><code>foreach</code></th><th><code>for</code></th></tr>
+      <tr><td>Lire tous les éléments</td><td>✅ le plus simple</td><td>✅</td></tr>
+      <tr><td>Modifier / remplir les cases</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Connaître la position (i)</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Parcourir à l'envers, de 2 en 2</td><td>❌</td><td>✅</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="boucles-avance-break" data-tags="break sortir de la boucle arreter immediatement interrompre stop premiere occurrence trouver quitter boucle">
+    <h2>break : sortir de la boucle tout de suite</h2>
+    <p><code>break;</code> arrête la boucle <strong>immédiatement</strong>, même si la condition est encore vraie. Le programme continue après la boucle. Utile quand on a <strong>trouvé</strong> ce qu'on cherchait.</p>
+<pre><code class="cs">
+int[] nombres = [4, 8, 15, 16, 23, 42];
+
+for (int i = 0; i < nombres.Length; i++)
+{
+    if (nombres[i] > 10)
+    {
+        Console.WriteLine($"Premier nombre plus grand que 10 : {nombres[i]} (case {i})");
+        break;      // inutile de continuer
+    }
+}
+Console.WriteLine("Après la boucle");
+</code></pre>
+<pre class="console"><code>
+Premier nombre plus grand que 10 : 15 (case 2)
+Après la boucle
+</code></pre>
+    <p>Sans le <code>break</code>, le programme aurait aussi affiché 16, 23 et 42.</p>
+    <div class="box info"><code>break</code> fonctionne dans <code>for</code>, <code>foreach</code>, <code>while</code> et <code>do…while</code>. Dans un <code>switch</code>, il sert à terminer un <code>case</code> (voir <a href="#switch-pieges">pièges du switch</a>).</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-continue" data-tags="continue passer au tour suivant sauter ignorer element skip iteration suivante">
+    <h2>continue : passer au tour suivant</h2>
+    <p><code>continue;</code> <strong>saute la fin du tour actuel</strong> et passe directement au tour suivant (la boucle, elle, continue).</p>
+<pre><code class="cs">
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 3 == 0)
+    {
+        continue;           // on saute les multiples de 3
+    }
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+1 2 4 5 7 8 10
+</code></pre>
+    <table>
+      <tr><th></th><th><code>break</code></th><th><code>continue</code></th></tr>
+      <tr><td>Effet</td><td>arrête <strong>toute</strong> la boucle</td><td>arrête seulement <strong>ce tour</strong></td></tr>
+      <tr><td>Ensuite</td><td>le code après la boucle</td><td>le tour suivant (dans un <code>for</code> : le <code>i++</code> puis le test)</td></tr>
+    </table>
+    <div class="box warn">Dans un <code>while</code>, attention : si le <code>continue</code> est placé <strong>avant</strong> le <code>compteur++</code>, celui-ci est sauté et la boucle peut devenir infinie.</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-imbriquees" data-tags="boucles imbriquees boucle dans une boucle nested loop i j double boucle nombre total de tours n x m variable j">
+    <h2>Boucles imbriquées : une boucle dans une boucle</h2>
+    <p>On peut mettre une boucle <strong>à l'intérieur</strong> d'une autre. Pour <strong>chaque tour</strong> de la boucle extérieure, la boucle intérieure fait <strong>tous ses tours</strong>. Comme une horloge : pour chaque heure, l'aiguille des minutes fait un tour complet.</p>
+<pre><code class="cs">
+for (int i = 1; i <= 3; i++)           // boucle EXTÉRIEURE
+{
+    for (int j = 1; j <= 2; j++)       // boucle INTÉRIEURE
+    {
+        Console.WriteLine($"i = {i}, j = {j}");
+    }
+}
+</code></pre>
+<pre class="console"><code>
+i = 1, j = 1
+i = 1, j = 2
+i = 2, j = 1
+i = 2, j = 2
+i = 3, j = 1
+i = 3, j = 2
+</code></pre>
+    <table>
+      <tr><th>Tour de i</th><th>Tours de j</th><th>Lignes affichées</th></tr>
+      <tr><td>i = 1</td><td>j = 1, puis j = 2</td><td>2</td></tr>
+      <tr><td>i = 2</td><td>j = 1, puis j = 2 (j <strong>recommence</strong> à 1)</td><td>2</td></tr>
+      <tr><td>i = 3</td><td>j = 1, puis j = 2</td><td>2</td></tr>
+      <tr><td colspan="2"><strong>Total</strong></td><td><strong>3 × 2 = 6</strong></td></tr>
+    </table>
+    <ul>
+      <li><strong>Nombre total de tours</strong> du bloc intérieur = (tours de la boucle extérieure) × (tours de la boucle intérieure).</li>
+      <li>La boucle intérieure utilise une <strong>autre variable</strong> : par convention <code>j</code> (puis <code>k</code>). Réutiliser <code>i</code> donne une erreur de compilation.</li>
+      <li>À chaque nouveau tour de <code>i</code>, <code>j</code> est <strong>recréé</strong> et repart à sa valeur de départ.</li>
+    </ul>
+    <div class="box tip">Donne des noms parlants quand c'est possible : <code>ligne</code> / <code>colonne</code> pour un dessin, <code>i</code> pour la grille et <code>j</code> pour le tirage dans l'Euromillions.</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-tables-multiplication" data-tags="tables de multiplication livret tableau 10x10 boucles imbriquees alignement {x,4} console write">
+    <h2>Tables de multiplication</h2>
+<pre><code class="cs">
+int taille = 5;
+
+for (int i = 1; i <= taille; i++)          // une ligne par table
+{
+    for (int j = 1; j <= taille; j++)      // une colonne par multiplicateur
+    {
+        Console.Write($"{i * j,4}");       // ,4 = aligné à droite sur 4 caractères
+    }
+    Console.WriteLine();                   // fin de la ligne
+}
+</code></pre>
+<pre class="console"><code>
+   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25
+</code></pre>
+    <p>Avec <code>taille = 10</code>, tu obtiens le livret complet (10 × 10 = 100 calculs).</p>
+    <p>Version « une table après l'autre » :</p>
+<pre><code class="cs">
+for (int table = 2; table <= 3; table++)
+{
+    Console.WriteLine($"--- Table de {table} ---");
+    for (int j = 1; j <= 5; j++)
+    {
+        Console.WriteLine($"{table} x {j} = {table * j}");
+    }
+}
+</code></pre>
+<pre class="console"><code>
+--- Table de 2 ---
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+--- Table de 3 ---
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+</code></pre>
+  </section>
+
+  <section class="topic" id="boucles-avance-rectangle" data-tags="dessiner rectangle etoiles carre * console write writeline lignes colonnes dessin ascii cadre bordure">
+    <h2>Dessiner un rectangle d'étoiles</h2>
+    <p>La boucle extérieure fait les <strong>lignes</strong>, la boucle intérieure dessine les <strong>étoiles d'une ligne</strong>. Le secret : <code>Console.Write</code> (reste sur la ligne) dans la boucle intérieure, et <code>Console.WriteLine()</code> (retour à la ligne) après.</p>
+<pre><code class="cs">
+int largeur = 6;
+int hauteur = 3;
+
+for (int ligne = 0; ligne < hauteur; ligne++)
+{
+    for (int colonne = 0; colonne < largeur; colonne++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+******
+******
+******
+</code></pre>
+    <h3>Bonus : rectangle vide (seulement le bord)</h3>
+<pre><code class="cs">
+int largeur = 6;
+int hauteur = 4;
+
+for (int ligne = 0; ligne < hauteur; ligne++)
+{
+    for (int colonne = 0; colonne < largeur; colonne++)
+    {
+        if (ligne == 0 || ligne == hauteur - 1 || colonne == 0 || colonne == largeur - 1)
+        {
+            Console.Write("*");
+        }
+        else
+        {
+            Console.Write(" ");
+        }
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+******
+*    *
+*    *
+******
+</code></pre>
+  </section>
+
+  <section class="topic" id="boucles-avance-triangle" data-tags="dessiner triangle etoiles pyramide escalier j i inverse a l envers dessin ascii boucles imbriquees">
+    <h2>Dessiner un triangle d'étoiles</h2>
+    <p>Pour un triangle, le nombre d'étoiles <strong>dépend de la ligne</strong> : la boucle intérieure va jusqu'à <code>i</code>.</p>
+<pre><code class="cs">
+int taille = 5;
+
+for (int i = 1; i <= taille; i++)
+{
+    for (int j = 1; j <= i; j++)     // ligne 1 : 1 étoile, ligne 2 : 2 étoiles…
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+*
+**
+***
+****
+*****
+</code></pre>
+    <table>
+      <tr><th><code>i</code> (ligne)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>tours de <code>j</code> (étoiles)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    </table>
+    <p>Total d'étoiles : 1 + 2 + 3 + 4 + 5 = 15.</p>
+    <h3>Triangle à l'envers</h3>
+<pre><code class="cs">
+int taille = 4;
+for (int i = taille; i >= 1; i--)
+{
+    for (int j = 1; j <= i; j++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+****
+***
+**
+*
+</code></pre>
+    <h3>Bonus : pyramide</h3>
+    <p>Pour chaque ligne : d'abord des espaces, puis des étoiles (2 boucles intérieures à la suite).</p>
+<pre><code class="cs">
+int taille = 4;
+for (int i = 1; i <= taille; i++)
+{
+    for (int j = 1; j <= taille - i; j++)
+    {
+        Console.Write(" ");
+    }
+    for (int j = 1; j <= 2 * i - 1; j++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+<pre class="console"><code>
+   *
+  ***
+ *****
+*******
+</code></pre>
+  </section>
+
+  <section class="topic" id="boucles-avance-euromillions" data-tags="euromillions euromillion comparer deux tableaux correspondances double boucle i j grille tirage numeros communs bug">
+    <h2>Comparer deux tableaux (Euromillions)</h2>
+    <p>On veut savoir combien de numéros de la <strong>grille</strong> du joueur se trouvent dans le <strong>tirage</strong>, <strong>peu importe la position</strong>. Il faut comparer <strong>chaque</strong> numéro de la grille avec <strong>chaque</strong> numéro du tirage → double boucle <code>i</code> / <code>j</code>.</p>
+<pre><code class="cs">
+void AfficherNombres(int[] nombres, string titre)
+{
+    Console.Write($"{titre} : ");
+    for (int i = 0; i < nombres.Length; i++)
+    {
+        Console.Write($"[{nombres[i]}]");
+    }
+    Console.WriteLine();
+}
+
+int[] grille = [7, 12, 25, 33, 48];
+int[] tirage = new int[5];
+
+for (int i = 0; i < tirage.Length; i++)
+{
+    tirage[i] = Random.Shared.Next(1, 51);
+}
+
+AfficherNombres(grille, "Grille");
+AfficherNombres(tirage, "Tirage");
+
+int correspondances = 0;
+for (int i = 0; i < grille.Length; i++)            // chaque numéro de la grille…
+{
+    for (int j = 0; j < tirage.Length; j++)        // …comparé à chaque numéro du tirage
+    {
+        if (grille[i] == tirage[j])
+        {
+            correspondances++;
+        }
+    }
+}
+
+Console.WriteLine($"Il y a {correspondances} correspondance(s).");
+</code></pre>
+<pre class="console"><code>
+Grille : [7][12][25][33][48]
+Tirage : [33][2][41][7][19]
+Il y a 2 correspondance(s).
+</code></pre>
+    <p>Nombre de comparaisons : 5 × 5 = <strong>25</strong>. Pas à pas pour <code>i = 0</code> (grille[0] = 7) avec le tirage ci-dessus :</p>
+    <table>
+      <tr><th><code>j</code></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><td><code>tirage[j]</code></td><td>33</td><td>2</td><td>41</td><td>7</td><td>19</td></tr>
+      <tr><td><code>7 == tirage[j]</code> ?</td><td>non</td><td>non</td><td>non</td><td><strong>oui → +1</strong></td><td>non</td></tr>
+    </table>
+    <div class="box warn">Comparer seulement <code>grille[i] == tirage[i]</code> (même position) avec une seule boucle ne trouve pas un 7 qui serait à une autre place. Il faut bien les <strong>deux boucles</strong>.</div>
+    <div class="box warn">Bug vu dans un exercice : <code>correspondance =+ 1;</code> veut dire « correspondance = +1 » (vaut toujours 1) ! Le bon opérateur est <code>+=</code> : <code>correspondance += 1;</code> ou <code>correspondance++;</code>.</div>
+  </section>
+
+  <section class="topic" id="boucles-avance-break-imbrique" data-tags="break boucles imbriquees sortir des deux boucles bool trouve arreter double boucle condition">
+    <h2>break dans des boucles imbriquées</h2>
+    <p><code>break</code> ne sort que de la boucle <strong>dans laquelle il est écrit</strong> (la plus proche). Dans une double boucle, la boucle extérieure continue ! Pour tout arrêter, on utilise un <code>bool</code> :</p>
+<pre><code class="cs">
+int[] grille = [7, 12, 25];
+int[] tirage = [40, 12, 3];
+bool trouve = false;
+
+for (int i = 0; i < grille.Length && !trouve; i++)   // s'arrête aussi si trouvé
+{
+    for (int j = 0; j < tirage.Length; j++)
+    {
+        if (grille[i] == tirage[j])
+        {
+            Console.WriteLine($"Premier numéro commun : {grille[i]}");
+            trouve = true;
+            break;          // sort de la boucle j
+        }
+    }
+}
+
+if (!trouve)
+{
+    Console.WriteLine("Aucun numéro commun.");
+}
+</code></pre>
+<pre class="console"><code>
+Premier numéro commun : 12
+</code></pre>
+  </section>
+
+  <section class="topic" id="boucles-avance-exercices" data-tags="exercices foreach break continue boucles imbriquees entrainement solution corrige voyelles carre doublons">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : compter les voyelles</h3>
+    <p>Avec <code>foreach</code>, compte les voyelles (a, e, i, o, u, y) du mot tapé par l'utilisateur.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+Console.WriteLine("Tape un mot :");
+string mot = Console.ReadLine().ToLower();
+int nbVoyelles = 0;
+
+foreach (char lettre in mot)
+{
+    if (lettre == 'a' || lettre == 'e' || lettre == 'i'
+        || lettre == 'o' || lettre == 'u' || lettre == 'y')
+    {
+        nbVoyelles++;
+    }
+}
+Console.WriteLine($"{nbVoyelles} voyelle(s)");
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : carré de #</h3>
+    <p>Demande une taille n et dessine un carré de n × n caractères <code>#</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int n;
+Console.WriteLine("Taille du carré :");
+while (!int.TryParse(Console.ReadLine(), out n) || n < 1)
+{
+    Console.WriteLine("Un nombre plus grand que 0 :");
+}
+
+for (int ligne = 0; ligne < n; ligne++)
+{
+    for (int colonne = 0; colonne < n; colonne++)
+    {
+        Console.Write("#");
+    }
+    Console.WriteLine();
+}
+</code></pre>
+    </details>
+
+    <h3>Exercice 3 : nombres sauf les négatifs</h3>
+    <p>Avec <code>int[] valeurs = [5, -2, 8, -7, 3];</code>, affiche seulement les nombres positifs en utilisant <code>continue</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[] valeurs = [5, -2, 8, -7, 3];
+foreach (int valeur in valeurs)
+{
+    if (valeur < 0)
+    {
+        continue;
+    }
+    Console.Write(valeur + " ");
+}
+Console.WriteLine();
+</code></pre>
+      <p>Affiche <code>5 8 3</code>.</p>
+    </details>
+
+    <h3>Exercice 4 : y a-t-il des doublons ?</h3>
+    <p>Dans un tirage, vérifie si un numéro apparaît deux fois. Astuce : <code>j</code> commence à <code>i + 1</code> pour ne pas comparer une case avec elle-même.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int[] tirage = [14, 3, 27, 3, 9];
+bool doublon = false;
+
+for (int i = 0; i < tirage.Length; i++)
+{
+    for (int j = i + 1; j < tirage.Length; j++)
+    {
+        if (tirage[i] == tirage[j])
+        {
+            doublon = true;
+            Console.WriteLine($"Le {tirage[i]} apparaît deux fois (cases {i} et {j})");
+        }
+    }
+}
+
+if (!doublon)
+{
+    Console.WriteLine("Aucun doublon");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="algos-classiques" data-group="Algorithmique" data-title="Algorithmes classiques à connaître" data-icon="🛠️">
+  <p class="lead">Ces petits algorithmes reviennent dans <strong>tous</strong> les exercices : compter, additionner, trouver le plus grand, chercher une valeur, faire un menu, une boucle de jeu, rejouer, garder le score… Apprends-les comme des « recettes » : au test, tu n'auras qu'à les assembler.</p>
+
+  <section class="topic" id="algos-classiques-compteur" data-tags="compteur compter combien nombre de fois ++ initialiser a zero count counter compteur dans une boucle">
+    <h2>Le compteur (compter combien de fois)</h2>
+    <p>Un <strong>compteur</strong> est une variable <code>int</code> qui commence à <strong>0</strong> et à laquelle on ajoute <strong>1</strong> chaque fois qu'un événement se produit. La recette :</p>
+    <ol>
+      <li><strong>avant</strong> la boucle : <code>int compteur = 0;</code></li>
+      <li><strong>dans</strong> la boucle, souvent dans un <code>if</code> : <code>compteur++;</code></li>
+      <li><strong>après</strong> la boucle : on affiche le compteur.</li>
+    </ol>
+<pre><code class="cs">
+int[] notes = [5, 3, 4, 6, 2, 4];
+int nbSuffisantes = 0;                 // 1) avant la boucle
+
+foreach (int note in notes)
+{
+    if (note >= 4)
+    {
+        nbSuffisantes++;               // 2) dans la boucle
+    }
+}
+
+Console.WriteLine($"{nbSuffisantes} notes sur {notes.Length} sont suffisantes.");   // 3) après
+</code></pre>
+<pre class="console"><code>
+4 notes sur 6 sont suffisantes.
+</code></pre>
+    <h3>Exemple : combien de 6 en 60 lancers de dé ?</h3>
+<pre><code class="cs">
+int nbSix = 0;
+for (int lancer = 1; lancer <= 60; lancer++)
+{
+    int de = Random.Shared.Next(1, 7);
+    if (de == 6)
+    {
+        nbSix++;
+    }
+}
+Console.WriteLine($"Le 6 est sorti {nbSix} fois sur 60 lancers.");
+</code></pre>
+<pre class="console"><code>
+Le 6 est sorti 11 fois sur 60 lancers.
+</code></pre>
+    <div class="box warn">Si tu déclares <code>int compteur = 0;</code> <strong>dans</strong> la boucle, il est remis à 0 à chaque tour et ne dépassera jamais 1 !</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-accumulateur" data-tags="accumulateur somme total additionner moyenne average sum division entiere cast (double) ticket migros total prix">
+    <h2>L'accumulateur : somme et moyenne</h2>
+    <p>Un <strong>accumulateur</strong> ressemble au compteur, mais au lieu d'ajouter 1, on ajoute une <strong>valeur</strong> (un prix, une note…). On commence à 0 et on fait <code>total += valeur;</code> à chaque tour.</p>
+<pre><code class="cs">
+string[] articles = ["Pommes", "Viande hachée", "Lait", "Farine"];
+double[] prix = [2.8, 25.5, 1.8, 1.9];
+double total = 0;
+
+Console.WriteLine("========== MIGROS ==========");
+for (int i = 0; i < articles.Length; i++)
+{
+    Console.WriteLine($"{articles[i],-15} CHF {prix[i]}");
+    total += prix[i];                 // on accumule
+}
+Console.WriteLine("============================");
+Console.WriteLine($"{"TOTAL",-15} CHF {total}");
+</code></pre>
+<pre class="console"><code>
+========== MIGROS ==========
+Pommes          CHF 2,8
+Viande hachée   CHF 25,5
+Lait            CHF 1,8
+Farine          CHF 1,9
+============================
+TOTAL           CHF 32
+</code></pre>
+    <div class="box info"><code>{texte,-15}</code> aligne le texte à gauche sur 15 caractères (pratique pour faire des colonnes). Sur un PC réglé en français (Suisse), les nombres à virgule s'affichent avec une <strong>virgule</strong> : 2,8.</div>
+    <h3>La moyenne</h3>
+    <p>Moyenne = somme ÷ nombre d'éléments. Attention au piège de la <strong>division entière</strong> :</p>
+<pre><code class="cs">
+int[] notes = [5, 4, 6, 4];
+int somme = 0;
+foreach (int note in notes)
+{
+    somme += note;
+}
+
+double moyenneFausse = somme / notes.Length;            // int / int = 4 (on perd ,75 !)
+double moyenne = (double)somme / notes.Length;          // 19.0 / 4 = 4,75
+
+Console.WriteLine($"Somme : {somme}");
+Console.WriteLine($"Moyenne fausse : {moyenneFausse}");
+Console.WriteLine($"Moyenne : {moyenne}");
+Console.WriteLine($"Moyenne arrondie : {Math.Round(moyenne, 1)}");
+</code></pre>
+<pre class="console"><code>
+Somme : 19
+Moyenne fausse : 4
+Moyenne : 4,75
+Moyenne arrondie : 4,8
+</code></pre>
+    <div class="box warn">Un <code>int</code> divisé par un <code>int</code> donne un <code>int</code> : la partie après la virgule est <strong>coupée</strong>. Mets <code>(double)</code> devant la somme, ou déclare directement <code>double somme = 0;</code>. Et vérifie qu'il y a au moins un élément (division par 0 !).</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-max-min" data-tags="maximum minimum plus grand plus petit max min trouver le meilleur record tableau position index du max Math.Max">
+    <h2>Trouver le maximum et le minimum</h2>
+    <p>Idée : on suppose que le <strong>premier élément</strong> est le plus grand, puis on regarde tous les autres. Si on en trouve un plus grand, il devient le nouveau maximum.</p>
+<pre><code class="cs">
+int[] temperatures = [12, 18, 7, 21, 15];
+
+int max = temperatures[0];      // on part du premier élément
+int min = temperatures[0];
+int jourMax = 0;                // position du maximum
+
+for (int i = 1; i < temperatures.Length; i++)
+{
+    if (temperatures[i] > max)
+    {
+        max = temperatures[i];
+        jourMax = i;
+    }
+    if (temperatures[i] < min)
+    {
+        min = temperatures[i];
+    }
+}
+
+Console.WriteLine($"Maximum : {max} degrés (jour {jourMax + 1})");
+Console.WriteLine($"Minimum : {min} degrés");
+</code></pre>
+<pre class="console"><code>
+Maximum : 21 degrés (jour 4)
+Minimum : 7 degrés
+</code></pre>
+    <h3>Pas à pas du maximum</h3>
+    <table>
+      <tr><th><code>i</code></th><th><code>temperatures[i]</code></th><th>plus grand que <code>max</code> ?</th><th><code>max</code> après</th></tr>
+      <tr><td>(départ)</td><td>12</td><td>—</td><td>12</td></tr>
+      <tr><td>1</td><td>18</td><td>oui</td><td>18</td></tr>
+      <tr><td>2</td><td>7</td><td>non</td><td>18</td></tr>
+      <tr><td>3</td><td>21</td><td>oui</td><td>21</td></tr>
+      <tr><td>4</td><td>15</td><td>non</td><td>21</td></tr>
+    </table>
+    <div class="box warn">Ne commence pas avec <code>int max = 0;</code> : si toutes les valeurs sont négatives (températures en hiver : −3, −8, −1), le résultat serait 0, qui n'est même pas dans le tableau. Pars toujours du <strong>premier élément</strong>.</div>
+    <div class="box info">Pour comparer seulement deux nombres : <code>Math.Max(a, b)</code> et <code>Math.Min(a, b)</code>.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-recherche" data-tags="rechercher une valeur chercher trouver bool trouve existe dans le tableau contient recherche lineaire position -1 break">
+    <h2>Rechercher une valeur (bool trouve)</h2>
+    <p>Pour savoir si une valeur est dans un tableau : une variable <code>bool trouve = false;</code>, on parcourt le tableau, et si on tombe dessus, <code>trouve = true;</code>. On ne conclut qu'<strong>après</strong> la boucle.</p>
+<pre><code class="cs">
+string[] prenoms = ["Léa", "Tom", "Noé", "Emma"];
+
+Console.WriteLine("Qui cherches-tu ?");
+string cherche = Console.ReadLine();
+
+bool trouve = false;
+int position = -1;              // -1 = « pas de position »
+
+for (int i = 0; i < prenoms.Length; i++)
+{
+    if (prenoms[i] == cherche)
+    {
+        trouve = true;
+        position = i;
+        break;                  // trouvé : inutile de continuer
+    }
+}
+
+if (trouve)
+{
+    Console.WriteLine($"{cherche} est dans la liste (position {position + 1}).");
+}
+else
+{
+    Console.WriteLine($"{cherche} n'est pas dans la liste.");
+}
+</code></pre>
+<pre class="console"><code>
+Qui cherches-tu ?
+Noé
+Noé est dans la liste (position 3).
+</code></pre>
+    <h3>L'erreur classique : conclure trop tôt</h3>
+<pre class="bad"><code class="cs">
+string[] prenoms = ["Léa", "Tom", "Noé", "Emma"];
+string cherche = "Noé";
+for (int i = 0; i < prenoms.Length; i++)
+{
+    if (prenoms[i] == cherche)
+    {
+        Console.WriteLine("Trouvé !");
+    }
+    else
+    {
+        Console.WriteLine("Pas trouvé");   // affiché pour CHAQUE prénom différent !
+    }
+}
+</code></pre>
+<pre class="console"><code>
+Pas trouvé
+Pas trouvé
+Trouvé !
+Pas trouvé
+</code></pre>
+    <div class="box tip">On ne peut dire « pas trouvé » qu'après avoir regardé <strong>tous</strong> les éléments, donc <strong>après</strong> la boucle, grâce au <code>bool</code>.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-occurrences" data-tags="compter les occurrences nombre de fois qu une valeur apparait lettre dans un mot pendu frequence combien de fois">
+    <h2>Compter les occurrences</h2>
+    <p>Une <strong>occurrence</strong>, c'est une apparition. Compter les occurrences = compteur + condition d'égalité. Très utile pour le <strong>pendu</strong> (combien de fois la lettre est dans le mot ?).</p>
+<pre><code class="cs">
+string motSecret = "BANANE";
+Console.WriteLine("Propose une lettre :");
+char lettre = Console.ReadLine().ToUpper()[0];   // première lettre, en majuscule
+
+int occurrences = 0;
+for (int i = 0; i < motSecret.Length; i++)
+{
+    if (motSecret[i] == lettre)
+    {
+        occurrences++;
+    }
+}
+
+if (occurrences > 0)
+{
+    Console.WriteLine($"Bonne réponse ! La lettre {lettre} apparaît {occurrences} fois.");
+}
+else
+{
+    Console.WriteLine("Mauvaise réponse !");
+}
+</code></pre>
+<pre class="console"><code>
+Propose une lettre :
+a
+Bonne réponse ! La lettre A apparaît 2 fois.
+</code></pre>
+    <h3>Dans un tableau de nombres</h3>
+<pre><code class="cs">
+int[] lancers = [3, 6, 1, 6, 6, 2];
+int valeur = 6;
+int nb = 0;
+foreach (int lancer in lancers)
+{
+    if (lancer == valeur)
+    {
+        nb++;
+    }
+}
+Console.WriteLine($"Le {valeur} apparaît {nb} fois.");
+</code></pre>
+<pre class="console"><code>
+Le 6 apparaît 3 fois.
+</code></pre>
+    <div class="box warn"><code>Console.ReadLine()[0]</code> plante si l'utilisateur appuie juste sur Entrée (texte vide). Pour être sûr, vérifie d'abord <code>saisie.Length == 1</code> dans une boucle de validation.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-tous" data-tags="verifier si tous les elements tous au moins un aucun bool tousOk contre-exemple pendu mot complet underscore _ toutes les lettres trouvees">
+    <h2>Vérifier si tous les éléments…</h2>
+    <p>Pour vérifier que <strong>tous</strong> les éléments respectent une règle : on suppose que c'est vrai (<code>bool tous = true;</code>) et on cherche un <strong>contre-exemple</strong>. Si on en trouve un seul, c'est faux.</p>
+<pre><code class="cs">
+int[] notes = [5, 4, 3, 6];
+bool toutesSuffisantes = true;          // on suppose que oui
+
+foreach (int note in notes)
+{
+    if (note < 4)
+    {
+        toutesSuffisantes = false;      // un contre-exemple suffit
+        break;
+    }
+}
+
+if (toutesSuffisantes)
+{
+    Console.WriteLine("Toutes les notes sont suffisantes !");
+}
+else
+{
+    Console.WriteLine("Au moins une note est insuffisante.");
+}
+</code></pre>
+<pre class="console"><code>
+Au moins une note est insuffisante.
+</code></pre>
+    <h3>Le pendu : le mot est-il entièrement trouvé ?</h3>
+    <p>Le mot affiché contient des <code>_</code> pour les lettres cachées. Le joueur gagne quand il n'y a <strong>plus aucun</strong> <code>_</code>.</p>
+<pre><code class="cs">
+char[] motAffiche = ['B', 'A', 'N', 'A', 'N', '_'];
+bool motComplet = true;
+
+foreach (char c in motAffiche)
+{
+    if (c == '_')
+    {
+        motComplet = false;
+        break;
+    }
+}
+
+Console.WriteLine(motComplet ? "Gagné !" : "Il reste des lettres à trouver.");
+</code></pre>
+<pre class="console"><code>
+Il reste des lettres à trouver.
+</code></pre>
+    <table>
+      <tr><th>Question</th><th>Valeur de départ</th><th>On change la valeur quand…</th></tr>
+      <tr><td>« Est-ce que <strong>tous</strong> … ? »</td><td><code>true</code></td><td>on trouve un élément qui <strong>ne</strong> respecte <strong>pas</strong> la règle</td></tr>
+      <tr><td>« Est-ce qu'<strong>au moins un</strong> … ? »</td><td><code>false</code></td><td>on trouve un élément qui respecte la règle</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="algos-classiques-menu" data-tags="menu en boucle afficher menu lire choix switch recommencer quitter do while bool quitter console clear thread sleep appuyez sur entree">
+    <h2>Le menu en boucle</h2>
+    <p>Structure classique : <strong>afficher le menu → lire le choix → exécuter (switch) → recommencer</strong>, jusqu'à ce que l'utilisateur choisisse « Quitter ».</p>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine($"Erreur : tapez un nombre entre {min} et {max}.");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+bool quitter = false;
+
+do
+{
+    Console.Clear();
+    Console.WriteLine("========== MENU ==========");
+    Console.WriteLine("1. Table de multiplication");
+    Console.WriteLine("2. Pair ou impair");
+    Console.WriteLine("3. Lancer un dé");
+    Console.WriteLine("4. Quitter");
+    int choix = DemanderEntierEntre("Votre choix :", 1, 4);
+
+    switch (choix)
+    {
+        case 1:
+            int nombre = DemanderEntierEntre("Quelle table ?", 1, 12);
+            for (int i = 1; i <= 10; i++)
+            {
+                Console.WriteLine($"{nombre} x {i} = {nombre * i}");
+            }
+            break;
+        case 2:
+            int n = DemanderEntierEntre("Quel nombre ?", -1000, 1000);
+            Console.WriteLine(n % 2 == 0 ? "Pair" : "Impair");
+            break;
+        case 3:
+            Console.WriteLine("Le dé roule...");
+            Thread.Sleep(800);
+            Console.WriteLine($"Résultat : {Random.Shared.Next(1, 7)}");
+            break;
+        case 4:
+            quitter = true;
+            break;
+    }
+
+    if (!quitter)
+    {
+        Console.WriteLine("\nAppuyez sur Entrée pour revenir au menu...");
+        Console.ReadLine();
+    }
+} while (!quitter);
+
+Console.WriteLine("Au revoir !");
+</code></pre>
+<pre class="console"><code>
+========== MENU ==========
+1. Table de multiplication
+2. Pair ou impair
+3. Lancer un dé
+4. Quitter
+Votre choix :
+3
+Le dé roule...
+Résultat : 5
+
+Appuyez sur Entrée pour revenir au menu...
+</code></pre>
+    <ul>
+      <li><code>Console.Clear()</code> efface l'écran à chaque retour au menu.</li>
+      <li><code>Thread.Sleep(800)</code> fait une pause de 0,8 seconde (effet de suspense).</li>
+      <li><code>Console.ReadLine()</code> seul attend que l'utilisateur appuie sur Entrée.</li>
+      <li>On quitte avec un <code>bool</code>, car un <code>break</code> dans le <code>switch</code> ne sortirait pas de la boucle (voir <a href="#switch-pieges">pièges du switch</a>).</li>
+    </ul>
+    <div class="box exam"><code>Console.Clear()</code> et <code>Thread.Sleep()</code> sont cités dans les compétences du test. Un menu en boucle les utilise naturellement.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-nombre-mystere" data-tags="nombre mystere complet jeu deviner plus grand plus petit indices compteur d essais limite essais historique random shared next victoire defaite">
+    <h2>Nombre mystère complet</h2>
+    <p>Le jeu complet : nombre au hasard, saisie validée, indices « plus grand / plus petit », compteur, nombre d'essais <strong>limité</strong>, historique des essais, message de victoire ou de défaite.</p>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Erreur : un nombre entre {min} et {max} !");
+    }
+    return nombre;
+}
+
+int min = 1;
+int max = 100;
+int maxEssais = 7;
+
+int mystere = Random.Shared.Next(min, max + 1);   // max + 1 car la borne haute est exclue
+int nbEssais = 0;
+bool trouve = false;
+List<int> historique = new List<int>();
+
+Console.WriteLine("=== NOMBRE MYSTÈRE ===");
+Console.WriteLine($"Trouve le nombre entre {min} et {max} en {maxEssais} essais maximum.");
+
+while (!trouve && nbEssais < maxEssais)
+{
+    int essai = DemanderEntierEntre($"Essai {nbEssais + 1}/{maxEssais} :", min, max);
+    nbEssais++;
+    historique.Add(essai);
+
+    if (essai == mystere)
+    {
+        trouve = true;
+    }
+    else if (essai < mystere)
+    {
+        Console.WriteLine("C'est plus grand !");
+    }
+    else
+    {
+        Console.WriteLine("C'est plus petit !");
+    }
+}
+
+// Après la boucle : on regarde POURQUOI elle s'est arrêtée
+if (trouve)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine($"Bravo ! Trouvé en {nbEssais} essai{(nbEssais > 1 ? "s" : "")} !");
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine($"Perdu ! Le nombre était {mystere}.");
+}
+Console.ResetColor();
+
+Console.Write("Tes essais : ");
+foreach (int e in historique)
+{
+    Console.Write($"[{e}] ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+=== NOMBRE MYSTÈRE ===
+Trouve le nombre entre 1 et 100 en 7 essais maximum.
+Essai 1/7 :
+50
+C'est plus petit !
+Essai 2/7 :
+25
+C'est plus grand !
+Essai 3/7 :
+37
+Bravo ! Trouvé en 3 essais !
+Tes essais : [50] [25] [37]
+</code></pre>
+    <div class="box tip">La boucle a <strong>deux</strong> façons de s'arrêter (trouvé, ou plus d'essais). Après la boucle, on utilise le <code>bool trouve</code> pour savoir laquelle, et afficher le bon message.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-tour-par-tour" data-tags="jeu au tour par tour boucle de jeu game loop combat points de vie pv victoire defaite conditions de fin dragon heros attaque soin">
+    <h2>Jeu au tour par tour (boucle de jeu)</h2>
+    <p>Presque tous les jeux (pendu, combat, course…) suivent le même plan :</p>
+<pre><code>
+INITIALISATION (points de vie, score, mot secret…)
+TANT QUE la partie n'est pas finie
+    afficher l'état du jeu
+    action du joueur
+    vérifier si le joueur a gagné → sortir
+    action de l'adversaire
+FIN TANT QUE
+afficher VICTOIRE ou DÉFAITE
+</code></pre>
+    <p>Exemple : un combat contre un dragon.</p>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Choix invalide ({min} à {max}) :");
+    }
+    return nombre;
+}
+
+// ===== INITIALISATION =====
+int pvMax = 30;
+int pvHeros = pvMax;
+int pvDragon = 25;
+int tour = 0;
+
+Console.WriteLine("=== COMBAT CONTRE LE DRAGON ===");
+
+// ===== BOUCLE DE JEU : tant que les deux sont en vie =====
+while (pvHeros > 0 && pvDragon > 0)
+{
+    tour++;
+    Console.WriteLine($"\n--- Tour {tour} ---");
+    Console.WriteLine($"Héros : {pvHeros} PV | Dragon : {pvDragon} PV");
+
+    // 1) Action du joueur
+    int action = DemanderEntierEntre("1. Attaquer   2. Se soigner", 1, 2);
+    if (action == 1)
+    {
+        int degats = Random.Shared.Next(4, 9);       // 4 à 8
+        pvDragon -= degats;
+        Console.WriteLine($"Vous frappez : {degats} dégâts !");
+    }
+    else
+    {
+        int soin = Random.Shared.Next(5, 11);        // 5 à 10
+        pvHeros += soin;
+        if (pvHeros > pvMax)
+        {
+            pvHeros = pvMax;                         // pas plus que le maximum
+        }
+        Console.WriteLine($"Vous vous soignez : +{soin} PV.");
+    }
+
+    // 2) Le dragon est vaincu ? Alors il ne riposte pas
+    if (pvDragon <= 0)
+    {
+        break;
+    }
+
+    // 3) Action de l'adversaire
+    Thread.Sleep(500);
+    int attaque = Random.Shared.Next(3, 8);          // 3 à 7
+    pvHeros -= attaque;
+    Console.WriteLine($"Le dragon crache du feu : -{attaque} PV !");
+}
+
+// ===== FIN DE PARTIE =====
+if (pvHeros > 0)
+{
+    Console.WriteLine($"\nVICTOIRE ! Le dragon est vaincu en {tour} tours.");
+}
+else
+{
+    Console.WriteLine("\nDÉFAITE... Le dragon a gagné.");
+}
+</code></pre>
+<pre class="console"><code>
+=== COMBAT CONTRE LE DRAGON ===
+
+--- Tour 1 ---
+Héros : 30 PV | Dragon : 25 PV
+1. Attaquer   2. Se soigner
+1
+Vous frappez : 7 dégâts !
+Le dragon crache du feu : -5 PV !
+
+--- Tour 2 ---
+Héros : 25 PV | Dragon : 18 PV
+1. Attaquer   2. Se soigner
+...
+VICTOIRE ! Le dragon est vaincu en 4 tours.
+</code></pre>
+    <div class="box exam">Le pendu suit exactement ce plan : initialisation (mot secret tiré avec <code>Random.Shared.Next(mots.Length)</code>, 6 essais) → boucle <code>while (essaisRestants > 0 && !motComplet)</code> → afficher le mot et les essais → demander une lettre → vérifier → après la boucle, message de victoire ou de défaite + le mot secret.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-rejouer" data-tags="rejouer une partie recommencer boucle autour du jeu reinitialiser variables do while o/n nouvelle partie restart">
+    <h2>Rejouer une partie</h2>
+    <p>Pour rejouer, on met <strong>toute la partie</strong> dans un <code>do…while</code>. Le point important : les variables de la partie (points de vie, essais, nombre mystère…) doivent être <strong>(ré)initialisées au début de chaque partie</strong>, donc <strong>dans</strong> la boucle.</p>
+<pre class="good"><code class="cs">
+string reponse;
+do
+{
+    // ===== NOUVELLE PARTIE : on remet tout à zéro ICI =====
+    int mystere = Random.Shared.Next(1, 11);
+    int nbEssais = 0;
+    int essai = 0;
+
+    while (essai != mystere)
+    {
+        Console.WriteLine("Devine (1 à 10) :");
+        int.TryParse(Console.ReadLine(), out essai);
+        nbEssais++;
+    }
+    Console.WriteLine($"Trouvé en {nbEssais} essais !");
+
+    // ===== REJOUER ? =====
+    Console.WriteLine("Voulez-vous rejouer ? (o/n)");
+    reponse = Console.ReadLine().Trim().ToLower();
+} while (reponse == "o" || reponse == "oui");
+
+Console.WriteLine("Merci d'avoir joué !");
+</code></pre>
+<pre class="bad"><code class="cs">
+int mystere = Random.Shared.Next(1, 11);   // tiré UNE seule fois, avant la boucle…
+int nbEssais = 0;                          // …et jamais remis à 0
+string reponse;
+do
+{
+    // la 2e partie a le même nombre mystère et continue de compter les essais !
+    Console.WriteLine("... partie ...");
+    Console.WriteLine("Voulez-vous rejouer ? (o/n)");
+    reponse = Console.ReadLine();
+} while (reponse == "o");
+</code></pre>
+    <div class="box tip">Ce qui doit être <strong>gardé</strong> d'une partie à l'autre (le <strong>score total</strong>) se déclare <strong>avant</strong> la boucle. Ce qui est <strong>propre à une partie</strong> se déclare <strong>dans</strong> la boucle.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-score" data-tags="score victoires defaites egalites shifumi complet pierre feuille ciseaux rejouer statistiques compteur de victoires programme complet examen">
+    <h2>Score : victoires, défaites, égalités (shifumi complet)</h2>
+    <p>Le shifumi avec <strong>toutes les améliorations</strong> de l'énoncé : saisie validée entre 1 et 3, plusieurs manches, rejouer, et score des victoires / défaites / égalités. Les compteurs de score sont déclarés <strong>avant</strong> la boucle pour être gardés entre les manches.</p>
+<pre><code class="cs">
+// ===== FONCTIONS =====
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine($"Erreur : tapez un nombre entre {min} et {max}.");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+string NomDuSymbole(int choix)
+{
+    switch (choix)
+    {
+        case 1:
+            return "Pierre";
+        case 2:
+            return "Feuille";
+        default:
+            return "Ciseaux";
+    }
+}
+
+// ===== SCORE (gardé entre les manches) =====
+int victoires = 0;
+int defaites = 0;
+int egalites = 0;
+string reponse;
+
+// ===== BOUCLE « REJOUER » =====
+do
+{
+    Console.Clear();
+    Console.WriteLine("================================");
+    Console.WriteLine("JEU DU SHIFUMI");
+    Console.WriteLine("================================");
+    Console.WriteLine("Choisissez votre symbole :");
+    Console.WriteLine("1. Pierre\n2. Feuille\n3. Ciseaux");
+
+    int choixJoueur = DemanderEntierEntre("Votre choix :", 1, 3);
+    int choixOrdi = Random.Shared.Next(1, 4);          // 1, 2 ou 3
+
+    Console.WriteLine($"Vous avez choisi : {NomDuSymbole(choixJoueur)}");
+    Console.WriteLine($"L'ordinateur a choisi : {NomDuSymbole(choixOrdi)}");
+
+    if (choixJoueur == choixOrdi)
+    {
+        Console.WriteLine("Égalité !");
+        egalites++;
+    }
+    else if ((choixJoueur == 1 && choixOrdi == 3)
+          || (choixJoueur == 2 && choixOrdi == 1)
+          || (choixJoueur == 3 && choixOrdi == 2))
+    {
+        Console.WriteLine("Bravo ! Vous avez gagné !");
+        victoires++;
+    }
+    else
+    {
+        Console.WriteLine("Perdu ! L'ordinateur gagne.");
+        defaites++;
+    }
+
+    Console.WriteLine($"\nScore : {victoires} victoire(s) | {defaites} défaite(s) | {egalites} égalité(s)");
+
+    Console.WriteLine("Voulez-vous rejouer ? (o/n)");
+    reponse = Console.ReadLine().Trim().ToLower();
+} while (reponse == "o");
+
+Console.WriteLine("Merci d'avoir joué !");
+</code></pre>
+<pre class="console"><code>
+================================
+JEU DU SHIFUMI
+================================
+Choisissez votre symbole :
+1. Pierre
+2. Feuille
+3. Ciseaux
+Votre choix :
+4
+Erreur : tapez un nombre entre 1 et 3.
+1
+Vous avez choisi : Pierre
+L'ordinateur a choisi : Ciseaux
+Bravo ! Vous avez gagné !
+
+Score : 1 victoire(s) | 0 défaite(s) | 0 égalité(s)
+Voulez-vous rejouer ? (o/n)
+n
+Merci d'avoir joué !
+</code></pre>
+    <div class="box info">Dans <code>NomDuSymbole</code>, chaque <code>case</code> se termine par <code>return</code> au lieu de <code>break</code> : <code>return</code> sort directement de la fonction, donc le <code>break</code> n'est pas nécessaire.</div>
+    <div class="box exam">Ce programme utilise <strong>tout</strong> ce qui est au programme du test : séquence, alternative (<code>if</code> + <code>switch</code>), itération (<code>while</code> de validation + <code>do…while</code> de rejeu), fonctions, <code>int.TryParse</code>, <code>Random.Shared.Next</code>, <code>Console.Clear</code>, chaînes formatées avec <code>$"..."</code> et <code>\n</code>. Entraîne-toi à le réécrire <strong>sans regarder</strong>.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-manches" data-tags="manches gagnantes premier a 3 victoires best of trois manches partie en 3 points while victoires 3 match">
+    <h2>Partie en 3 manches gagnantes</h2>
+    <p>Amélioration du shifumi : le premier qui atteint 3 victoires gagne la partie. La boucle continue <strong>tant que personne n'a 3 victoires</strong> :</p>
+<pre><code class="cs">
+int victoiresJoueur = 0;
+int victoiresOrdi = 0;
+int manche = 0;
+
+while (victoiresJoueur < 3 && victoiresOrdi < 3)
+{
+    manche++;
+    Console.WriteLine($"\n--- Manche {manche} --- (Vous {victoiresJoueur} - {victoiresOrdi} Ordi)");
+
+    int choixJoueur = Random.Shared.Next(1, 4);   // au vrai jeu : DemanderEntierEntre(...)
+    int choixOrdi = Random.Shared.Next(1, 4);
+    Console.WriteLine($"Vous : {choixJoueur} / Ordi : {choixOrdi}");
+
+    if (choixJoueur == choixOrdi)
+    {
+        Console.WriteLine("Égalité, on rejoue la manche.");
+    }
+    else if ((choixJoueur == 1 && choixOrdi == 3)
+          || (choixJoueur == 2 && choixOrdi == 1)
+          || (choixJoueur == 3 && choixOrdi == 2))
+    {
+        Console.WriteLine("Manche gagnée !");
+        victoiresJoueur++;
+    }
+    else
+    {
+        Console.WriteLine("Manche perdue !");
+        victoiresOrdi++;
+    }
+}
+
+if (victoiresJoueur == 3)
+{
+    Console.WriteLine($"\nVous remportez la partie {victoiresJoueur} à {victoiresOrdi} !");
+}
+else
+{
+    Console.WriteLine($"\nL'ordinateur remporte la partie {victoiresOrdi} à {victoiresJoueur}.");
+}
+</code></pre>
+    <div class="box warn">La condition de la boucle utilise <code>&&</code> : on continue si le joueur a moins de 3 <strong>ET</strong> l'ordi a moins de 3. Dès que l'un des deux atteint 3, une des deux parties devient fausse et la boucle s'arrête.</div>
+  </section>
+
+  <section class="topic" id="algos-classiques-exercices" data-tags="exercices algorithmes classiques entrainement solution corrige statistiques notes moyenne max min de pendu lettre reveler">
+    <h2>Mini-exercices</h2>
+    <h3>Exercice 1 : statistiques de notes</h3>
+    <p>Demande combien de notes l'utilisateur veut entrer, puis chaque note (1 à 6). Affiche la moyenne, la meilleure note, la plus mauvaise et le nombre de notes suffisantes (≥ 4).</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.WriteLine($"Erreur : entre {min} et {max} :");
+    }
+    return nombre;
+}
+
+int nbNotes = DemanderEntierEntre("Combien de notes ?", 1, 20);
+int[] notes = new int[nbNotes];
+
+for (int i = 0; i < notes.Length; i++)
+{
+    notes[i] = DemanderEntierEntre($"Note {i + 1} :", 1, 6);
+}
+
+int somme = 0;
+int max = notes[0];
+int min = notes[0];
+int nbSuffisantes = 0;
+
+foreach (int note in notes)
+{
+    somme += note;                 // accumulateur
+    if (note > max)
+    {
+        max = note;                // maximum
+    }
+    if (note < min)
+    {
+        min = note;                // minimum
+    }
+    if (note >= 4)
+    {
+        nbSuffisantes++;           // compteur
+    }
+}
+
+double moyenne = (double)somme / notes.Length;
+Console.WriteLine($"Moyenne : {Math.Round(moyenne, 2)}");
+Console.WriteLine($"Meilleure note : {max}");
+Console.WriteLine($"Plus mauvaise note : {min}");
+Console.WriteLine($"Notes suffisantes : {nbSuffisantes}/{notes.Length}");
+</code></pre>
+    </details>
+
+    <h3>Exercice 2 : jusqu'au double 6</h3>
+    <p>Lance deux dés jusqu'à obtenir un double 6. Affiche chaque lancer et, à la fin, le nombre de lancers.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+int de1 = 0;
+int de2 = 0;
+int nbLancers = 0;
+
+while (!(de1 == 6 && de2 == 6))
+{
+    de1 = Random.Shared.Next(1, 7);
+    de2 = Random.Shared.Next(1, 7);
+    nbLancers++;
+    Console.WriteLine($"Lancer {nbLancers} : {de1} et {de2}");
+}
+
+Console.WriteLine($"Double 6 obtenu en {nbLancers} lancers !");
+</code></pre>
+      <p>On ne sait pas combien de lancers il faudra → <code>while</code>. La condition <code>!(de1 == 6 && de2 == 6)</code> peut aussi s'écrire <code>de1 != 6 || de2 != 6</code>.</p>
+    </details>
+
+    <h3>Exercice 3 : révéler une lettre (préparation du pendu)</h3>
+    <p>Avec <code>string motSecret = "SOLEIL";</code> et un tableau <code>char[] motAffiche</code> rempli de <code>'_'</code>, demande une lettre : si elle est dans le mot, remplace les <code>_</code> correspondants et affiche « Bonne réponse ! », sinon « Mauvaise réponse ! ». Affiche ensuite le mot avec des espaces.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string motSecret = "SOLEIL";
+char[] motAffiche = new char[motSecret.Length];
+for (int i = 0; i < motAffiche.Length; i++)
+{
+    motAffiche[i] = '_';
+}
+
+Console.WriteLine("Proposez une lettre :");
+string saisie = Console.ReadLine().ToUpper();
+while (saisie.Length != 1)
+{
+    Console.WriteLine("Une seule lettre, s'il vous plaît :");
+    saisie = Console.ReadLine().ToUpper();
+}
+char lettre = saisie[0];
+
+bool trouvee = false;
+for (int i = 0; i < motSecret.Length; i++)
+{
+    if (motSecret[i] == lettre)
+    {
+        motAffiche[i] = lettre;   // on dévoile TOUTES les occurrences
+        trouvee = true;
+    }
+}
+
+Console.WriteLine(trouvee ? "Bonne réponse !" : "Mauvaise réponse !");
+
+Console.Write("Mot : ");
+foreach (char c in motAffiche)
+{
+    Console.Write(c + " ");
+}
+Console.WriteLine();
+</code></pre>
+<pre class="console"><code>
+Proposez une lettre :
+l
+Bonne réponse !
+Mot : _ _ L _ _ L
+</code></pre>
+    </details>
+
+    <h3>Exercice 4 : recherche du meilleur joueur</h3>
+    <p>Avec <code>string[] joueurs = ["Léa", "Tom", "Noé"];</code> et <code>int[] scores = [120, 340, 210];</code>, affiche le nom du joueur qui a le meilleur score.</p>
+    <details><summary>Voir la solution</summary>
+<pre><code class="cs">
+string[] joueurs = ["Léa", "Tom", "Noé"];
+int[] scores = [120, 340, 210];
+
+int indexMeilleur = 0;
+for (int i = 1; i < scores.Length; i++)
+{
+    if (scores[i] > scores[indexMeilleur])
+    {
+        indexMeilleur = i;
+    }
+}
+
+Console.WriteLine($"Meilleur joueur : {joueurs[indexMeilleur]} avec {scores[indexMeilleur]} points");
+</code></pre>
+      <p>On garde la <strong>position</strong> du maximum : elle sert à retrouver le nom dans l'autre tableau (même index).</p>
+    </details>
+  </section>
+</article>

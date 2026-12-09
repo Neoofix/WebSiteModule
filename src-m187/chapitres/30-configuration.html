@@ -1,0 +1,509 @@
+<!-- =====================================================================
+     CHAPITRE 7 (jour 3) : CONFIGURATION ET MAINTIEN DE L'OS
+     CHAPITRE 8 (jour 4) : ERGONOMIE
+     ===================================================================== -->
+
+<!-- ===================== CONFIGURATION ET MAINTIEN DE L'OS ===================== -->
+<article class="chapter" id="configuration-os" data-group="Configuration et utilisation" data-title="Configuration et maintien de l'OS">
+  <p class="lead">Un Windows qui vient d'être installé <strong>démarre</strong>, mais il n'est pas encore <strong>prêt pour un utilisateur</strong>. Ce chapitre (chapitre 7 du cours, vu le <strong>jour 3</strong>) explique ce que le technicien doit régler, vérifier et entretenir pour livrer un poste fonctionnel, sécurisé, légal et maintenable : nom, compte, licence et activation, pilotes, énergie, mises à jour, sauvegarde.</p>
+
+  <section class="topic" id="configuration-os-pourquoi" data-tags="pourquoi configurer maintenir maintenance après installation poste prêt à l'emploi post-installation enjeux risques">
+    <h2>Pourquoi configurer et maintenir un OS ?</h2>
+    <p>Après l'installation (voir le chapitre <a href="#installation-os">Installation de l'OS</a>), on a un système « brut ». Si on le livre tel quel, on s'expose à quatre familles de problèmes :</p>
+    <table>
+      <thead><tr><th>Risque</th><th>Exemple concret</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Failles de sécurité</strong></td><td>Mises à jour désactivées : un virus exploite une faille connue depuis des mois.</td></tr>
+        <tr><td><strong>Dysfonctionnements</strong></td><td>Pilote réseau manquant : pas d'Internet, donc pas de mises à jour non plus.</td></tr>
+        <tr><td><strong>Baisse de performances</strong></td><td>Pilote graphique générique : résolution basse, écran qui « rame ».</td></tr>
+        <tr><td><strong>Non-conformité légale</strong></td><td>Windows non activé ou logiciel sans licence : amende lors d'un audit.</td></tr>
+      </tbody>
+    </table>
+    <p>Le travail du technicien est de passer d'un poste <em>installé</em> à un poste <em>exploitable</em> : adapté à l'utilisateur, licence validée, bonnes pratiques appliquées, fonctionnement optimisé, mises à jour assurées, puis <strong>vérifié</strong> avant la remise.</p>
+    <div class="box exam">Retiens la phrase-clé du cours : le technicien doit livrer un poste <strong>prêt à l'emploi, sécurisé et maintenable</strong>.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-parametres" data-tags="paramètres essentiels nom de la machine hostname nom d'hôte langue région fuseau horaire compte utilisateur pilotes après installation rename-computer convention de nommage">
+    <h2>Les paramètres essentiels après l'installation</h2>
+    <p>Quatre réglages sont à contrôler en premier :</p>
+    <ul>
+      <li><strong>Nom de la machine</strong> (<em>hostname</em>) : c'est le nom qui identifie le PC sur le réseau. En entreprise, il suit une <strong>convention de nommage</strong> (ex. <code>CPTA-PC-014</code> = service comptabilité, poste n° 14). Un PC nommé <code>DESKTOP-7GH2KQ1</code> (nom aléatoire donné par Windows) est impossible à retrouver dans un parc de 300 machines.</li>
+      <li><strong>Langue et région</strong> : langue d'affichage, disposition du clavier (Suisse romande : <em>Français (Suisse)</em>), format de date, et surtout <strong>fuseau horaire</strong>.</li>
+      <li><strong>Compte utilisateur</strong> : il définit qui se connecte et avec quels droits (voir <a href="#donnees-acces">Données, utilisateurs et droits d'accès</a>).</li>
+      <li><strong>Pilotes</strong> : sans eux, le matériel n'est pas (ou mal) reconnu.</li>
+    </ul>
+    <h3>Voir et changer le nom du poste</h3>
+    <p>Interface : <strong>Paramètres (<kbd>Win</kbd>+<kbd>I</kbd>) &gt; Système &gt; Informations système &gt; Renommer ce PC</strong>. En ligne de commande :</p>
+<pre class="console"><code>
+C:\> hostname
+DESKTOP-7GH2KQ1
+
+PS C:\> Rename-Computer -NewName "CPTA-PC-014" -Restart
+</code></pre>
+    <div class="box warn">Un nom de poste Windows doit faire <strong>15 caractères maximum</strong> (limite héritée de NetBIOS), sans espace ni caractères spéciaux. Une convention comme « Service-NomPrénom » dépasse vite cette limite : préfère des abréviations et un numéro (<code>RH-PC-003</code>). En plus, lier le nom du PC à une personne oblige à le renommer à chaque changement d'employé.</div>
+    <div class="box info">Tu l'as pratiqué dans l'<a href="#ex12"><strong>exercice 12</strong></a> (poste mal nommé, compte admin, mises à jour et antivirus désactivés) et dans l'<a href="#ex13"><strong>exercice 13</strong></a> (checklist de mise en service : nom, fuseau horaire, énergie…).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-horloge" data-tags="horloge heure synchronisée synchronisation NTP w32tm fuseau horaire time zone date kerberos certificat">
+    <h2>Une horloge synchronisée</h2>
+    <p>Le cours met « horloge synchronisée » dans la liste des contrôles finaux. Pourquoi est-ce si important ?</p>
+    <ul>
+      <li>Les <strong>certificats</strong> des sites HTTPS ont une date de validité : si l'heure du PC est fausse, les sites sécurisés affichent des erreurs.</li>
+      <li>En entreprise, l'authentification au domaine (protocole <strong>Kerberos</strong>) refuse la connexion si l'écart d'heure avec le serveur dépasse 5 minutes.</li>
+      <li>Les <strong>journaux</strong> (logs) doivent avoir la bonne heure pour comprendre une panne.</li>
+    </ul>
+    <p>Windows se synchronise automatiquement grâce au protocole <strong>NTP</strong> (<em>Network Time Protocol</em> = protocole qui donne l'heure exacte via le réseau). Réglage : <strong>Paramètres &gt; Heure et langue &gt; Date et heure</strong> : « Régler l'heure automatiquement » et le bon fuseau (<em>(UTC+01:00) Berne, Rome…</em>).</p>
+<pre class="console"><code>
+C:\> w32tm /query /status
+...
+Source : time.windows.com,0x8
+Dernière synchronisation réussie : 09.12.2026 08:12:41
+</code></pre>
+  </section>
+
+  <section class="topic" id="configuration-os-licence" data-tags="licence logicielle contrat droit d'utilisation CLUF EULA audit amende conformité légale nombre de postes">
+    <h2>La licence logicielle</h2>
+    <p>Quand on « achète » un logiciel, on n'achète pas le logiciel lui-même : on achète le <strong>droit de l'utiliser</strong> selon certaines règles. Ce contrat s'appelle une <strong>licence</strong> (en anglais <em>EULA</em> = <em>End User License Agreement</em>, en français CLUF = contrat de licence utilisateur final). Elle précise :</p>
+    <ul>
+      <li>les <strong>conditions d'installation</strong> (sur quel type de machine, pour quel usage : privé, scolaire, commercial) ;</li>
+      <li>le <strong>nombre de postes</strong> ou d'utilisateurs autorisés ;</li>
+      <li>les <strong>limites</strong> (interdiction de revendre, de modifier, durée…).</li>
+    </ul>
+    <p>En entreprise, ne pas respecter les licences peut entraîner des <strong>amendes</strong>, des <strong>sanctions légales</strong> et de mauvaises surprises lors d'un <strong>audit logiciel</strong> (contrôle par l'éditeur du nombre de licences réellement utilisées).</p>
+    <div class="box tip">Bon réflexe : tenir un inventaire des licences (logiciel, type, nombre, date d'expiration). Un logiciel « gratuit pour un usage personnel » n'est souvent <strong>pas</strong> gratuit pour une entreprise.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-types-licences" data-tags="types de licences commerciale propriétaire OEM original equipment manufacturer open source libre GPL general public license copyleft retail volume abonnement comparaison">
+    <h2>Les modèles de licence des systèmes d'exploitation</h2>
+    <p>Un OS est distribué selon un <strong>modèle de licence</strong>. Le cours en présente quatre :</p>
+    <table>
+      <thead><tr><th>Type</th><th>Coût</th><th>Ce qu'on a le droit de faire</th><th>Support</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Commerciale</strong> (propriétaire, « boîte » / <em>retail</em>)</td><td>Payante</td><td>Utiliser selon les conditions de l'éditeur ; code source fermé, pas de modification. Une licence <em>retail</em> peut en général être transférée sur un autre PC.</td><td>Éditeur</td><td>Windows, macOS</td></tr>
+        <tr><td><strong>OEM</strong> (<em>Original Equipment Manufacturer</em> = fabricant d'origine du matériel)</td><td>Incluse dans le prix du PC</td><td>Liée <strong>à la machine</strong> sur laquelle elle a été livrée : ne se transfère pas sur un autre PC.</td><td>Le fabricant du PC (HP, Dell, Lenovo…)</td><td>Windows préinstallé</td></tr>
+        <tr><td><strong>Open source</strong> (libre)</td><td>Souvent gratuite</td><td>Code source accessible ; on peut l'étudier, le modifier et le redistribuer selon la licence choisie.</td><td>Communauté (ou support payant d'une entreprise)</td><td>Distributions Linux (Ubuntu, Debian)</td></tr>
+        <tr><td><strong>GPL</strong> (<em>GNU General Public License</em>)</td><td>Gratuite</td><td>Licence libre « copyleft » : on peut modifier et redistribuer, <strong>à condition</strong> de redistribuer aussi le code source sous la même licence GPL.</td><td>Communauté</td><td>Noyau Linux</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>Précisions par rapport au support :</strong>
+      <ul>
+        <li>La GPL n'est pas un type « à côté » de l'open source : c'est <strong>une</strong> licence open source parmi d'autres (MIT, Apache, BSD…). Sa particularité est le <em>copyleft</em>.</li>
+        <li>« Liberté totale » est trompeur pour la GPL : elle impose justement une obligation (partager le code des versions modifiées qu'on distribue).</li>
+        <li>« Libre » veut dire <em>libre d'utiliser, modifier, partager</em>, pas forcément <em>gratuit</em>. Par exemple Red Hat Enterprise Linux est open source mais son abonnement (support, mises à jour) est payant.</li>
+      </ul>
+    </div>
+    <div class="box info">Tu l'as pratiqué dans l'<a href="#ex11"><strong>exercice 11</strong></a> : comparer des solutions gratuites (LibreOffice, GIMP, VLC, toutes open source) et payantes (Microsoft 365, Photoshop, en abonnement) pour chaque besoin, avec le coût total.</div>
+    <div class="box exam">Question classique : « Un client veut réinstaller le Windows OEM de son vieux PC sur son PC neuf. Est-ce permis ? » Réponse : <strong>non</strong>, une licence OEM est liée à la machine d'origine.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-activation" data-tags="activation windows clé produit product key licence numérique digital license KMS serveur d'activation filigrane activer windows enregistrement slmgr">
+    <h2>L'activation du système</h2>
+    <p>L'<strong>activation</strong> est la vérification, par l'éditeur, que la copie de Windows est utilisée légalement (une licence valide pour cette machine). Elle peut se faire :</p>
+    <ul>
+      <li><strong>automatiquement via Internet</strong> : Windows reconnaît le matériel (licence numérique déjà associée au PC ou au compte Microsoft) ;</li>
+      <li><strong>par clé produit</strong> (<em>product key</em>, 25 caractères) saisie à l'installation ou plus tard ;</li>
+      <li><strong>via un serveur d'entreprise</strong> (activation centralisée, par exemple un serveur <strong>KMS</strong> = <em>Key Management Service</em>) : les PC de l'entreprise s'activent auprès d'un serveur interne.</li>
+    </ul>
+    <p>Où vérifier : <strong>Paramètres &gt; Système &gt; Activation</strong>. Un Windows non activé affiche un filigrane « Activer Windows » en bas à droite et bloque une partie de la personnalisation (fond d'écran, couleurs…).</p>
+<pre class="console"><code>
+C:\> slmgr /xpr
+(une fenêtre s'ouvre) : La machine est activée de façon permanente.
+</code></pre>
+    <div class="box warn"><strong>Activation ≠ enregistrement.</strong> L'activation prouve que la licence est valide. L'<strong>enregistrement</strong> (s'inscrire chez le constructeur avec le numéro de série) sert à obtenir des services en plus : garantie, support, mises à jour. L'enregistrement n'est pas toujours obligatoire.</div>
+    <div class="box info">Dans l'<a href="#ex13"><strong>exercice 13</strong></a>, la licence non activée était le premier problème à corriger (Paramètres &gt; Système &gt; Activation, saisir la clé).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-internet" data-tags="dépendance internet connexion réseau nécessaire activation mises à jour synchronisation compte microsoft onedrive cloud saas hors ligne">
+    <h2>Ce qui dépend d'Internet</h2>
+    <p>Beaucoup d'étapes de la mise en service ont besoin d'une connexion réseau active :</p>
+    <table>
+      <thead><tr><th>Fonction</th><th>Sans Internet…</th></tr></thead>
+      <tbody>
+        <tr><td>Activation de la licence</td><td>impossible d'activer (sauf activation par téléphone ou serveur interne)</td></tr>
+        <tr><td>Mises à jour</td><td>le poste reste vulnérable</td></tr>
+        <tr><td>Synchronisation du compte (Microsoft, entreprise)</td><td>paramètres et mots de passe non synchronisés</td></tr>
+        <tr><td>Services cloud (OneDrive, applications SaaS)</td><td>accès limité ou impossible</td></tr>
+      </tbody>
+    </table>
+    <p>SaaS = <em>Software as a Service</em> : logiciel utilisé directement en ligne (ex. Microsoft 365 dans le navigateur).</p>
+    <div class="box tip">C'est pour ça que le <strong>pilote réseau</strong> est le premier à installer : sans lui, on ne peut ni activer, ni mettre à jour, ni télécharger les autres pilotes. Astuce vue dans l'exercice 10 : télécharger le pilote sur un autre PC et l'amener avec une clé USB.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-pilotes" data-tags="pilotes drivers gestionnaire de périphériques devmgmt.msc triangle jaune périphérique inconnu chipset carte graphique carte réseau mises à jour facultatives constructeur pnputil">
+    <h2>Les pilotes (drivers)</h2>
+    <p>Un <strong>pilote</strong> (<em>driver</em>) est un petit logiciel qui sert de « traducteur » entre Windows et un composant matériel précis. Sans le bon pilote, le matériel n'est pas reconnu, ou fonctionne avec des fonctions réduites.</p>
+    <p>Pilotes essentiels : <strong>réseau</strong> (accès Internet), <strong>chipset</strong> (le jeu de puces de la carte mère, pour la stabilité), <strong>graphique</strong> (bonne résolution, accélération), <strong>stockage</strong>.</p>
+    <h3>Repérer un pilote manquant</h3>
+    <p>Ouvre le <strong>Gestionnaire de périphériques</strong> : clic droit sur Démarrer, ou <kbd>Win</kbd>+<kbd>R</kbd> puis <code>devmgmt.msc</code>.</p>
+    <table>
+      <thead><tr><th>Ce que tu vois</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td>Triangle jaune avec « ! »</td><td>Le périphérique a un problème (pilote manquant, corrompu, conflit).</td></tr>
+        <tr><td>« Périphérique inconnu » dans « Autres périphériques »</td><td>Windows ne sait pas ce que c'est : aucun pilote trouvé.</td></tr>
+        <tr><td>Flèche vers le bas</td><td>Le périphérique est <strong>désactivé</strong> (volontairement).</td></tr>
+        <tr><td>« Carte graphique de base Microsoft »</td><td>Pilote générique : l'affichage marche, mais sans les performances ni toutes les résolutions.</td></tr>
+      </tbody>
+    </table>
+    <h3>Installer le bon pilote, dans l'ordre de préférence</h3>
+    <ol>
+      <li><strong>Windows Update</strong> &gt; Options avancées &gt; <strong>Mises à jour facultatives</strong> &gt; Mises à jour des pilotes.</li>
+      <li>Le <strong>site officiel du constructeur</strong> (du PC ou du composant : Intel, AMD, NVIDIA, Realtek…).</li>
+      <li>Dans le Gestionnaire de périphériques : clic droit &gt; <em>Mettre à jour le pilote</em> &gt; <em>Parcourir mon poste</em> (si tu as le pilote sur une clé USB).</li>
+    </ol>
+<pre class="console"><code>
+C:\> pnputil /enum-devices /problem
+Microsoft PnP Utility
+
+ID d'instance :          PCI\VEN_10EC&DEV_8168&SUBSYS_...
+Description du périphérique : Contrôleur Ethernet
+État :                   Problème
+Code du problème :       28 (0x1C) CM_PROB_FAILED_INSTALL
+</code></pre>
+    <div class="box warn">Ne télécharge jamais un pilote sur un site « de pilotes gratuits » inconnu : c'est une source classique de malwares. Uniquement Windows Update ou le site du constructeur.</div>
+    <div class="box info">Tu l'as pratiqué dans l'<a href="#ex10"><strong>exercice 10</strong></a> (résolution faible = pilote graphique absent, pas d'Internet = pilote réseau absent, périphérique inconnu) et l'<a href="#ex13"><strong>exercice 13</strong></a> (pilotes manquants via les mises à jour facultatives).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-pilotes-universels" data-tags="pilotes universels génériques generic driver class driver pilote classe windows PCL PCL6 PCL XL PostScript PS imprimante printer driver universal print driver UPD">
+    <h2>Pilotes universels (génériques) et imprimantes : PCL6 et PostScript</h2>
+    <p>Un <strong>pilote universel</strong> (ou <strong>générique</strong>) fonctionne avec un grand nombre de modèles différents, pas seulement un seul. Windows et les constructeurs (ex. « HP Universal Print Driver ») en proposent pour qu'un périphérique soit utilisable <strong>tout de suite</strong>, sans installation compliquée.</p>
+    <div class="box warn">Un pilote générique donne une <strong>compatibilité minimale</strong>. Exemple : une carte graphique NVIDIA marche avec le pilote de base de Windows, mais sans accélération 3D, sans CUDA (calcul sur GPU) et à résolution limitée. Le pilote générique <strong>dépanne</strong> ; le pilote officiel reste indispensable pour exploiter tout le matériel.</div>
+    <h3>Les trois familles de pilotes d'impression</h3>
+    <table>
+      <thead><tr><th>Pilote</th><th>En deux mots</th><th>Avantages</th><th>Limites</th><th>Usage idéal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pilote de classe Windows</strong> (Microsoft)</td><td>Pilote générique intégré à Windows, utilisé automatiquement si le pilote du constructeur n'est pas trouvé (ex. « Microsoft PCL6 Class Driver », « Microsoft IPP Class Driver »)</td><td>Rien à installer, marche avec la plupart des imprimantes</td><td>Peu de fonctions avancées (recto-verso, choix des bacs, agrafage), qualité moyenne</td><td>Dépannage, impression simple, PC de prêt</td></tr>
+        <tr><td><strong>PCL</strong> (<em>Printer Command Language</em>), surtout <strong>PCL6</strong></td><td>Langage d'impression créé par HP, très répandu (HP, Brother, Kyocera…)</td><td>Rapide, léger, stable, très compatible</td><td>Moins bon pour les images complexes</td><td>Bureautique, impressions courantes en entreprise</td></tr>
+        <tr><td><strong>PostScript</strong> (PS)</td><td>Langage de description de page créé par Adobe</td><td>Excellente qualité, rendu fidèle à l'écran, très bon pour les PDF et le graphisme</td><td>Plus lent et plus lourd, réservé aux imprimantes pro</td><td>Graphisme, PDF complexes</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Dans une entreprise, le choix le plus courant pour une imprimante réseau de bureau est le <strong>pilote PCL6</strong> (souvent la version « universelle » du constructeur) : un seul pilote pour tout le parc, rapide et fiable. On réserve PostScript aux postes de graphistes.</div>
+    <div class="box info">PCL6 s'appelle aussi « PCL XL ». C'est la version moderne de PCL (après PCL5). Le format PDF, lui, est un descendant de PostScript : c'est pour ça que PostScript imprime très bien les PDF.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-bonnes-pratiques" data-tags="bonnes pratiques configuration compte standard mises à jour automatiques logiciels nécessaires sécurité antivirus pare-feu dès le départ confidentialité">
+    <h2>Bonnes pratiques de configuration</h2>
+    <table>
+      <thead><tr><th>Bonne pratique</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td>Utiliser un <strong>compte standard</strong> au quotidien</td><td>Une erreur ou un malware lancé depuis ce compte ne peut pas modifier tout le système.</td></tr>
+        <tr><td>Activer les <strong>mises à jour automatiques</strong></td><td>On n'oublie plus de corriger les failles.</td></tr>
+        <tr><td>N'installer que les <strong>logiciels nécessaires</strong></td><td>Moins de logiciels = moins de failles possibles, et un PC plus rapide.</td></tr>
+        <tr><td>Régler la <strong>sécurité dès le départ</strong></td><td>Vérifier que l'antivirus (Microsoft Defender) et le pare-feu sont actifs.</td></tr>
+        <tr><td>Régler la <strong>confidentialité</strong></td><td>Choisir quelles données sont envoyées à Microsoft (diagnostics, publicité ciblée).</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Lien avec l'exercice 12 : les cinq erreurs typiques d'un poste mal configuré sont <strong>nom de machine non conforme, utilisateur administrateur, mises à jour désactivées, antivirus/pare-feu désactivés, aucun contrôle après l'installation</strong>. Sache donner la correction et la justification de chacune.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-applications" data-tags="applications logiciels installer désinstaller winget gestionnaire de paquets microsoft store programmes et fonctionnalités appwiz.cpl démarrage automatique">
+    <h2>Installer et désinstaller des applications</h2>
+    <p>Règle de base : n'installer que des logiciels <strong>approuvés</strong> et venant de <strong>sources fiables</strong> (Microsoft Store, site de l'éditeur, catalogue interne de l'entreprise).</p>
+    <ul>
+      <li>Désinstaller : <strong>Paramètres &gt; Applications &gt; Applications installées</strong> (ou l'ancien panneau <code>appwiz.cpl</code>).</li>
+      <li>Empêcher une application de se lancer au démarrage : <strong>Gestionnaire des tâches &gt; Applications de démarrage</strong> (voir <a href="#supervision">Supervision et diagnostic</a>).</li>
+    </ul>
+    <p><strong>winget</strong> est le gestionnaire de paquets de Windows : il installe et met à jour des logiciels en ligne de commande, depuis des dépôts officiels.</p>
+<pre class="console"><code>
+C:\> winget install --id VideoLAN.VLC
+Trouvé VLC media player [VideoLAN.VLC] Version 3.0.21
+Téléchargement en cours ...
+Installé correctement
+
+C:\> winget upgrade --all
+</code></pre>
+  </section>
+
+  <section class="topic" id="configuration-os-services" data-tags="services windows services.msc arrière-plan démarrage automatique manuel désactivé sc query get-service spouleur d'impression spooler">
+    <h2>Les services Windows</h2>
+    <p>Un <strong>service</strong> est un programme qui tourne en <strong>arrière-plan</strong>, sans fenêtre, souvent dès le démarrage, même si personne n'est connecté. Exemples : <em>Spouleur d'impression</em> (gère la file d'impression), <em>Windows Update</em>, <em>Client DHCP</em>, <em>Pare-feu Windows Defender</em>.</p>
+    <p>Console : <kbd>Win</kbd>+<kbd>R</kbd> puis <code>services.msc</code>. Chaque service a un <strong>type de démarrage</strong> : Automatique, Automatique (début différé), Manuel, Désactivé.</p>
+<pre class="console"><code>
+PS C:\> Get-Service Spooler
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Spooler            Spouleur d'impression
+
+PS C:\> Restart-Service Spooler
+</code></pre>
+    <div class="box tip">Les impressions restent bloquées dans la file ? Redémarrer le service <em>Spouleur d'impression</em> est un classique du support.</div>
+    <div class="box warn">Ne désactive pas un service au hasard « pour accélérer le PC » : certains sont indispensables (réseau, sécurité, mises à jour).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-energie" data-tags="gestion de l'énergie alimentation mode équilibré performances économie veille veille prolongée hibernation extinction écran processeur powercfg autonomie batterie écologie empreinte carbone">
+    <h2>La gestion de l'énergie</h2>
+    <p>Les paramètres d'énergie servent à <strong>réduire la consommation</strong>, à <strong>augmenter l'autonomie</strong> d'un portable et à <strong>adapter les performances</strong> à l'usage. Réglage : <strong>Paramètres &gt; Système &gt; Alimentation (et batterie)</strong>.</p>
+    <table>
+      <thead><tr><th>Réglage</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Extinction de l'écran</strong> après X minutes</td><td>Économise l'énergie et limite l'usure de l'écran.</td></tr>
+        <tr><td><strong>Mise en veille</strong></td><td>Le PC se met en pause : la RAM reste alimentée, le travail ouvert est conservé, reprise en quelques secondes.</td></tr>
+        <tr><td><strong>Veille prolongée</strong> (hibernation)</td><td>Le contenu de la RAM est copié sur le disque, puis le PC s'éteint complètement. Consommation quasi nulle.</td></tr>
+        <tr><td><strong>Mode d'alimentation</strong> (gestion du processeur)</td><td>« Économie d'énergie », « Équilibré », « Performances optimales » : ajuste la vitesse du processeur au besoin.</td></tr>
+      </tbody>
+    </table>
+    <p>Exemple : un mode économie ralentit un peu le poste mais augmente l'autonomie. En entreprise, on choisit généralement le mode <strong>Équilibré</strong> avec une mise en veille raisonnable (comme dans l'exercice 13).</p>
+<pre class="console"><code>
+C:\> powercfg /list
+
+Modes de gestion de l'alimentation existants (* Actif)
+-----------------------------------
+GUID du mode de gestion de l'alimentation : 381b4222-f694-41f0-9685-ff5bb260df2e  (Utilisation normale) *
+
+C:\> powercfg /batteryreport
+Rapport sur la durée de vie de la batterie enregistré dans C:\Windows\system32\battery-report.html
+</code></pre>
+    <div class="box info">Un bon paramétrage d'énergie, c'est triple gain : <strong>moins de consommation inutile</strong>, <strong>moins d'empreinte carbone</strong>, et <strong>un matériel qui dure plus longtemps</strong>. Démarche à la fois économique et écologique.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-mises-a-jour" data-tags="mises à jour windows update sécurité fonctionnalités pilotes facultatives PSWindowsUpdate Get-WindowsUpdate Install-WindowsUpdate WSUS Intune patch tuesday redémarrage">
+    <h2>Les mises à jour sous Windows</h2>
+    <h3>Trois types de mises à jour</h3>
+    <ul>
+      <li><strong>Mises à jour de sécurité</strong> : corrigent des failles (les plus urgentes).</li>
+      <li><strong>Mises à jour de fonctionnalités</strong> : ajoutent ou améliorent des outils (la grosse version annuelle de Windows 11, ex. 24H2).</li>
+      <li><strong>Mises à jour de pilotes</strong> : améliorent la compatibilité avec le matériel (souvent dans les mises à jour <em>facultatives</em>).</li>
+    </ul>
+    <h3>Trois façons de les installer</h3>
+    <ol>
+      <li><strong>Interface</strong> : Paramètres &gt; Windows Update &gt; <em>Rechercher des mises à jour</em>, puis redémarrer si demandé.</li>
+      <li><strong>PowerShell</strong>, avec le module <strong>PSWindowsUpdate</strong> :</li>
+    </ol>
+<pre class="console"><code>
+PS C:\> Install-Module PSWindowsUpdate        # une seule fois, en administrateur
+PS C:\> Get-WindowsUpdate                      # liste les mises à jour disponibles
+
+ComputerName Status KB          Size Title
+------------ ------ --          ---- -----
+CPTA-PC-014  -D---- KB5048685  45MB 2026-12 Mise à jour cumulative pour Windows 11...
+
+PS C:\> Install-WindowsUpdate -AcceptAll       # installe tout
+</code></pre>
+    <ol start="3">
+      <li><strong>Gestion centralisée</strong> en entreprise : <strong>WSUS</strong> (<em>Windows Server Update Services</em>, serveur interne qui distribue les mises à jour) ou <strong>Intune</strong> (service cloud de Microsoft pour gérer les appareils). Ils permettent de <strong>planifier et contrôler</strong> quelles mises à jour arrivent sur quels postes, et quand.</li>
+    </ol>
+    <div class="box warn"><code>Get-WindowsUpdate</code> et <code>Install-WindowsUpdate</code> <strong>ne sont pas intégrées à Windows</strong> : ce sont des commandes d'un module communautaire (PowerShell Gallery) qu'il faut d'abord installer avec <code>Install-Module PSWindowsUpdate</code>, dans un PowerShell lancé en administrateur. Sur un poste neuf, taper <code>Get-WindowsUpdate</code> donne une erreur « n'est pas reconnu ».</div>
+    <div class="box info">Microsoft publie ses correctifs de sécurité le deuxième mardi de chaque mois (« <em>Patch Tuesday</em> »).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-vocabulaire-maj" data-tags="update upgrade patch hotfix correctif mise à niveau vocabulaire différence KB mise à jour cumulative confondre">
+    <h2>Ne pas confondre : Update, Patch, Hotfix, Upgrade</h2>
+    <table>
+      <thead><tr><th>Terme</th><th>Ce que ça veut dire</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Update</strong> (mise à jour)</td><td>Correction ou amélioration <strong>régulière</strong> du système, sans changer de version.</td><td>La mise à jour cumulative mensuelle de Windows</td></tr>
+        <tr><td><strong>Patch</strong> (correctif)</td><td>Correction <strong>ciblée</strong> d'un problème précis (bug ou faille).</td><td>Un correctif « KB… » dédié à une vulnérabilité</td></tr>
+        <tr><td><strong>Hotfix</strong> (correctif à chaud / urgent)</td><td>Correctif <strong>urgent</strong>, publié hors du calendrier normal, pour un problème grave.</td><td>Correction poussée en urgence sur un serveur Exchange attaqué</td></tr>
+        <tr><td><strong>Upgrade</strong> (mise à niveau)</td><td>Passage à une <strong>version supérieure</strong> du produit.</td><td>Windows 10 → Windows 11</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Le tableau du support est mal aligné (les colonnes sont décalées). La bonne correspondance est celle ci-dessus. Nuance : un <em>hotfix</em> n'est pas forcément lié à la sécurité, il peut aussi corriger un bug bloquant ; ce qui le définit, c'est l'<strong>urgence</strong> et le fait qu'il sort hors cycle. Dans la pratique, « patch » et « update » sont souvent utilisés comme synonymes.</div>
+    <div class="box exam">Piège fréquent : <strong>update ≠ upgrade</strong>. Update = on reste dans la même version (Windows 11 reste Windows 11). Upgrade = on change de version (10 → 11).</div>
+  </section>
+
+  <section class="topic" id="configuration-os-bonnes-pratiques-maj" data-tags="bonnes pratiques mises à jour sources officielles sauvegarder avant planifier redémarrages journal de maintenance informer utilisateurs vaccin">
+    <h2>Bonnes pratiques de mise à jour</h2>
+    <ol>
+      <li><strong>Sources officielles uniquement</strong> : Windows Update, dépôts officiels Linux, App Store.</li>
+      <li><strong>Sauvegarder avant une grosse mise à jour</strong> (ex. mise à jour de fonctionnalités) : si elle échoue, on ne perd rien.</li>
+      <li><strong>Planifier les redémarrages</strong> : en dehors des heures de travail, pour ne pas interrompre les utilisateurs (Paramètres &gt; Windows Update &gt; Options avancées &gt; Heures d'activité).</li>
+      <li><strong>Tenir un journal de maintenance</strong> : date, poste, type de mise à jour, problème éventuel.</li>
+      <li><strong>Informer les utilisateurs</strong> : certaines mises à jour changent l'interface.</li>
+    </ol>
+    <p>Analogie du cours : mettre à jour un poste, c'est comme le <strong>vacciner</strong> contre de nouvelles menaces ; mieux vaut le faire régulièrement que d'attendre l'infection.</p>
+    <div class="box warn">Exemple concret du cours : un seul poste non mis à jour, branché sur le réseau de l'entreprise, peut être infecté par un malware qui se <strong>propage ensuite aux autres machines</strong> et provoque une perte de données. Le maintien à jour est une responsabilité critique.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-sauvegarde" data-tags="sauvegarde backup restauration point de restauration system restore rstrui historique des fichiers onedrive règle 3-2-1 image système récupération">
+    <h2>Sauvegarde et point de restauration</h2>
+    <p>Le cours insiste sur « sauvegarder avant une mise à jour importante ». Il faut bien distinguer deux outils qui n'ont pas du tout le même rôle :</p>
+    <table>
+      <thead><tr><th></th><th>Point de restauration</th><th>Sauvegarde (backup)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ce qui est protégé</strong></td><td>Les fichiers <strong>système</strong>, le registre, les pilotes, les programmes installés</td><td>Les <strong>données</strong> (documents, photos…) et/ou tout le disque</td></tr>
+        <tr><td><strong>Où c'est stocké</strong></td><td>Sur le <strong>même disque</strong> que Windows</td><td>Sur un <strong>autre support</strong> (disque externe, NAS, cloud)</td></tr>
+        <tr><td><strong>Sert à</strong></td><td>Annuler un pilote ou une mise à jour qui a cassé Windows</td><td>Récupérer des fichiers effacés, un disque mort, un ransomware</td></tr>
+        <tr><td><strong>Outil Windows</strong></td><td><code>rstrui</code> ; création dans « Créer un point de restauration » (<code>sysdm.cpl</code>, onglet Protection du système)</td><td>Historique des fichiers, Sauvegarde Windows, OneDrive</td></tr>
+      </tbody>
+    </table>
+<pre class="console"><code>
+PS C:\> Checkpoint-Computer -Description "Avant pilote GPU" -RestorePointType MODIFY_SETTINGS
+PS C:\> Get-ComputerRestorePoint
+
+CreationTime           Description          SequenceNumber EventType
+------------           -----------          -------------- ---------
+09.12.2026 09:14:02    Avant pilote GPU     12             BEGIN_SYSTEM_CHANGE
+</code></pre>
+    <div class="box warn">Un <strong>point de restauration n'est pas une sauvegarde</strong> : il ne sauve pas tes documents, et si le disque tombe en panne il disparaît avec lui. Dans l'exercice 13, « sauvegarde / point de retour » était cité comme une seule chose : ce sont bien deux mesures différentes et complémentaires.</div>
+    <div class="box tip">Règle <strong>3-2-1</strong> d'une bonne sauvegarde : <strong>3</strong> copies des données, sur <strong>2</strong> supports différents, dont <strong>1</strong> hors site (ailleurs que dans le bureau, par ex. dans le cloud). Et une sauvegarde qu'on n'a jamais essayé de restaurer n'est pas fiable : on teste la restauration.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-verification" data-tags="vérification finale checklist maintien opérationnel licence activée mises à jour matériel reconnu horloge énergie remise du poste livraison contrôle">
+    <h2>Checklist : vérifier que le poste est prêt</h2>
+    <p>Avant de remettre le poste à l'utilisateur, on contrôle (points du cours, complétés par l'exercice 13) :</p>
+    <ul class="checklist">
+      <li>Licence Windows <strong>activée</strong> (Paramètres &gt; Système &gt; Activation) et licences des logiciels valides.</li>
+      <li><strong>Mises à jour</strong> installées, redémarrage effectué, mises à jour automatiques actives.</li>
+      <li><strong>Matériel</strong> correctement reconnu : aucun triangle jaune ni périphérique inconnu dans le Gestionnaire de périphériques.</li>
+      <li><strong>Horloge</strong> synchronisée et bon fuseau horaire.</li>
+      <li><strong>Énergie</strong> configurée selon la politique de l'entreprise.</li>
+      <li><strong>Nom du poste</strong> conforme à la convention.</li>
+      <li>Utilisateur sur un <strong>compte standard</strong>, antivirus et pare-feu <strong>actifs</strong>.</li>
+      <li>Réseau et Internet fonctionnels (voir <a href="#reseau-securite">Réseau et sécurité</a>).</li>
+      <li>Point de restauration créé, sauvegarde des données en place.</li>
+    </ul>
+    <p>Objectif : un poste <strong>conforme, fonctionnel et utilisable</strong> en contexte professionnel.</p>
+    <div class="box exam">Au test, on peut te donner un poste « avec des problèmes » (comme dans les exercices 12 et 13) et te demander un <strong>plan d'action</strong> : pour chaque problème, la <strong>cause</strong>, la <strong>solution</strong> (où cliquer) et la <strong>justification</strong>. Entraîne-toi à rédiger ces trois colonnes.</div>
+  </section>
+
+  <section class="topic" id="configuration-os-revision" data-tags="questions de révision quiz entraînement test configuration licences mises à jour pilotes énergie">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Cite quatre paramètres à vérifier juste après l'installation de Windows et pourquoi chacun est important.
+        <details><summary>Réponse</summary>Nom de la machine (identifier le poste dans le parc / sur le réseau), langue et région / fuseau horaire (usage quotidien, heure correcte), compte utilisateur (droits et accès), pilotes (bon fonctionnement du matériel).</details></li>
+      <li>Quelle est la différence entre une licence OEM et une licence commerciale « retail » ?
+        <details><summary>Réponse</summary>La licence OEM est vendue avec le PC et reste liée à cette machine (non transférable, support par le fabricant du PC). La licence retail est achetée séparément et peut en général être réinstallée sur un autre PC (support par l'éditeur).</details></li>
+      <li>Activation et enregistrement, c'est la même chose ?
+        <details><summary>Réponse</summary>Non. L'activation vérifie que la licence est légale (obligatoire pour un Windows complet). L'enregistrement chez le constructeur donne accès à des services (garantie, support) et n'est pas toujours obligatoire.</details></li>
+      <li>Explique la différence entre update, patch, hotfix et upgrade.
+        <details><summary>Réponse</summary>Update : mise à jour régulière sans changer de version. Patch : correction ciblée d'un problème précis. Hotfix : correctif urgent publié hors du cycle normal. Upgrade : passage à une version supérieure (Windows 10 vers 11).</details></li>
+      <li>Une imprimante réseau imprime, mais pas en recto-verso et sans choix du bac. Que se passe-t-il probablement et que fais-tu ?
+        <details><summary>Réponse</summary>Elle utilise un pilote générique (pilote de classe Windows) qui n'offre qu'une compatibilité minimale. On installe le pilote du constructeur, typiquement le pilote PCL6 (ou universel PCL6) pour un usage bureautique.</details></li>
+      <li>Pourquoi le pilote réseau est-il le premier à installer, et comment faire s'il n'y a pas d'Internet ?
+        <details><summary>Réponse</summary>Sans réseau, impossible d'activer Windows, de faire les mises à jour ou de télécharger les autres pilotes. On télécharge le pilote sur un autre PC (site officiel du constructeur) et on le transfère avec une clé USB.</details></li>
+      <li>Un point de restauration suffit-il comme sauvegarde avant une grosse mise à jour ?
+        <details><summary>Réponse</summary>Non. Il ne protège que les fichiers système et se trouve sur le même disque. Il faut aussi une vraie sauvegarde des données sur un autre support (règle 3-2-1).</details></li>
+      <li>Que permettent WSUS et Intune en entreprise ?
+        <details><summary>Réponse</summary>Gérer les mises à jour de façon centralisée : choisir, planifier et contrôler la diffusion des correctifs sur tous les postes du parc.</details></li>
+    </ol>
+  </section>
+</article>
+
+<!-- ===================== ERGONOMIE ===================== -->
+<article class="chapter" id="ergonomie" data-group="Configuration et utilisation" data-title="Ergonomie du poste">
+  <p class="lead">Un poste parfaitement configuré ne sert à rien si l'utilisateur a mal au dos au bout d'une heure. L'<strong>ergonomie</strong> (chapitre 8 du cours, <strong>jour 4</strong>) consiste à adapter le poste de travail à la personne : posture, réglage du matériel, environnement (lumière, bruit, température) et pauses.</p>
+
+  <section class="topic" id="ergonomie-definition" data-tags="ergonomie définition principe adapter le travail à l'homme TMS troubles musculosquelettiques confort santé productivité prévention">
+    <h2>Qu'est-ce que l'ergonomie ?</h2>
+    <p>L'ergonomie consiste à <strong>adapter le travail à l'humain, et non l'inverse</strong>. Le but est de réduire les contraintes physiques et mentales pour améliorer à la fois le <strong>bien-être</strong> et la <strong>performance</strong>.</p>
+    <p>Un poste bien conçu permet de :</p>
+    <ul>
+      <li>diminuer la fatigue <strong>visuelle</strong> et <strong>musculaire</strong> ;</li>
+      <li>prévenir les <strong>TMS</strong> (<em>troubles musculosquelettiques</em> : douleurs et inflammations des muscles, tendons et nerfs, ex. tendinite du poignet, douleurs cervicales) ;</li>
+      <li>améliorer la concentration et la productivité ;</li>
+      <li>favoriser une posture saine sur la durée.</li>
+    </ul>
+    <p>Analogie du cours : une voiture mal réglée (siège trop bas, volant trop loin) fatigue le conducteur, même s'il ne s'en rend pas compte. Un poste de travail, c'est pareil.</p>
+    <div class="box exam">Résumé à retenir : <strong>Ergonomie = santé + confort + productivité</strong>.</div>
+  </section>
+
+  <section class="topic" id="ergonomie-risques" data-tags="mauvaise ergonomie conséquences fatigue douleurs cervicales dos poignets fatigue visuelle concentration absentéisme">
+    <h2>Les conséquences d'une mauvaise ergonomie</h2>
+    <table>
+      <thead><tr><th>Mauvais réglage</th><th>Conséquence</th></tr></thead>
+      <tbody>
+        <tr><td>Mauvaise position devant l'écran (écran trop bas, trop loin)</td><td>Douleurs cervicales (nuque) et au dos</td></tr>
+        <tr><td>Clavier ou souris mal placés</td><td>Douleurs aux poignets, aux épaules</td></tr>
+        <tr><td>Éclairage inadapté, reflets</td><td>Fatigue visuelle, maux de tête</td></tr>
+        <tr><td>Bruit, chaleur</td><td>Baisse de concentration, fatigue mentale</td></tr>
+      </tbody>
+    </table>
+    <p>À long terme : troubles de santé chroniques, baisse de productivité et <strong>absentéisme</strong>.</p>
+  </section>
+
+  <section class="topic" id="ergonomie-posture" data-tags="posture position assise dos droit avant-bras 90 degrés pieds à plat repose-pied écran hauteur des yeux distance 60 70 cm mauvaises postures">
+    <h2>La bonne posture</h2>
+    <h3>Les règles de base</h3>
+    <ul>
+      <li><strong>Dos droit</strong>, bien appuyé contre le dossier, <strong>épaules relâchées</strong>.</li>
+      <li><strong>Avant-bras parallèles au sol</strong>, coudes à environ <strong>90°</strong>.</li>
+      <li><strong>Pieds à plat</strong> au sol ou sur un repose-pied.</li>
+      <li>Écran <strong>à hauteur des yeux</strong>, à environ <strong>60 à 70 cm</strong> (environ une longueur de bras).</li>
+    </ul>
+    <div class="box tip">Test rapide pour la hauteur de l'écran : on doit pouvoir lire la <strong>première ligne</strong> en haut de l'écran sans lever ni baisser la tête.</div>
+    <h3>Les mauvaises postures fréquentes</h3>
+    <ul>
+      <li>S'asseoir sur le bord avant de la chaise (le dos n'est plus soutenu).</li>
+      <li>Croiser les jambes.</li>
+      <li>Se pencher en avant vers l'écran.</li>
+      <li>Travailler longtemps sur un portable posé à plat, sans support surélevé (la tête est penchée vers le bas).</li>
+    </ul>
+    <p>Répétées tous les jours, ces erreurs créent des tensions dans la nuque, le dos et les articulations.</p>
+    <div class="box info">Pour un portable utilisé toute la journée : support surélevé pour mettre l'écran à hauteur des yeux + <strong>clavier et souris externes</strong>. C'est la seule façon d'avoir à la fois l'écran haut et les mains basses.</div>
+  </section>
+
+  <section class="topic" id="ergonomie-materiel" data-tags="aménagement matériel écran clavier souris chaise siège bureau réglage reflets fenêtre perpendiculaire soutien lombaire 5 roulettes 72 75 cm bureau assis debout standing desk repose-poignet">
+    <h2>Régler le matériel</h2>
+    <p>Chaque élément se règle selon la <strong>morphologie</strong> (la taille, la corpulence) de l'utilisateur :</p>
+    <table>
+      <thead><tr><th>Élément</th><th>Réglage recommandé</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Écran</strong></td><td>Haut de l'écran au niveau des yeux (ou légèrement en dessous) ; à une longueur de bras ; <strong>perpendiculaire à la fenêtre</strong> (ni face, ni dos à elle) pour éviter reflets et éblouissement.</td></tr>
+        <tr><td><strong>Clavier</strong></td><td>Centré devant soi ; à une hauteur qui garde les <strong>poignets droits</strong> ; légèrement incliné si possible.</td></tr>
+        <tr><td><strong>Souris</strong></td><td>Proche du clavier (pour ne pas tendre le bras) ; taille adaptée à la main ; tapis avec repose-poignet si besoin.</td></tr>
+        <tr><td><strong>Chaise</strong></td><td>Réglable en hauteur, stable, <strong>5 roulettes</strong> ; dossier légèrement incliné vers l'arrière ; <strong>soutien lombaire</strong> (bas du dos) ajusté.</td></tr>
+        <tr><td><strong>Bureau</strong></td><td>Surface dégagée ; hauteur moyenne <strong>72 à 75 cm</strong> ; idéalement réglable pour alterner assis et debout.</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Précision : avec deux écrans, celui qu'on utilise le plus se place <strong>bien en face</strong>, l'autre juste à côté ; s'ils servent autant l'un que l'autre, on centre la jonction entre les deux devant soi. Pour les porteurs de verres progressifs, l'écran doit être plus <strong>bas</strong> que la hauteur des yeux, sinon ils lèvent la tête pour lire avec le bas de leurs lunettes.</div>
+  </section>
+
+  <section class="topic" id="ergonomie-environnement" data-tags="conditions environnementales éclairage lumière naturelle indirecte reflets bruit casque antibruit open space température 20 24 degrés courants d'air qualité de l'air aérer plantes">
+    <h2>L'environnement : lumière, bruit, température, air</h2>
+    <table>
+      <thead><tr><th>Facteur</th><th>Bonnes pratiques</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Éclairage</strong></td><td>Favoriser la lumière naturelle ; éviter les reflets sur l'écran ; éclairage <strong>indirect</strong> et réglable (stores, lampe d'appoint).</td></tr>
+        <tr><td><strong>Bruit</strong></td><td>Réduire les sources (ventilateurs, imprimantes, discussions) ; casque antibruit dans les espaces ouverts (<em>open space</em>).</td></tr>
+        <tr><td><strong>Température</strong></td><td>Entre <strong>20 et 24 °C</strong> selon la saison ; pas de courant d'air direct.</td></tr>
+        <tr><td><strong>Qualité de l'air</strong></td><td>Aérer 5 à 10 minutes plusieurs fois par jour ; les plantes vertes peuvent aider.</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">L'imprimante réseau bruyante au milieu des bureaux ? Le technicien peut proposer de la déplacer dans un local séparé : c'est aussi de l'ergonomie.</div>
+  </section>
+
+  <section class="topic" id="ergonomie-pauses" data-tags="pauses actives étirements règle 20-20-20 pause 5 minutes toutes les 45 60 minutes alterner tâches mouvement yeux">
+    <h2>Pauses actives et règle 20-20-20</h2>
+    <p>Même avec un poste parfait, le corps a besoin de <strong>bouger</strong>. Recommandations du cours :</p>
+    <ul>
+      <li>Une <strong>pause de 5 minutes toutes les 45 à 60 minutes</strong>.</li>
+      <li>Se lever, s'étirer, marcher quelques pas.</li>
+      <li>Alterner les tâches : écran, papier, discussion, déplacement.</li>
+      <li><strong>Règle 20-20-20</strong> : toutes les <strong>20 minutes</strong>, regarder au loin (environ 6 m, « 20 pieds » en anglais) pendant <strong>20 secondes</strong>. Les muscles des yeux se relâchent.</li>
+    </ul>
+    <p>Étirements simples : rouler les épaules lentement, étendre les bras au-dessus de la tête, faire pivoter doucement le buste.</p>
+  </section>
+
+  <section class="topic" id="ergonomie-prevention" data-tags="impacts santé productivité prévention audit ergonomique formation utilisateurs poste partagé rôle du technicien conseiller">
+    <h2>Prévention : le rôle du technicien</h2>
+    <p>Un poste ergonomique, c'est <strong>moins de douleurs, moins d'absentéisme et plus d'efficacité</strong> : moins de TMS, moins de fatigue visuelle et mentale, meilleure concentration et précision.</p>
+    <p>Lors d'une installation, le technicien ne se contente pas de brancher : il <strong>vérifie, conseille et ajuste</strong>.</p>
+    <ul>
+      <li><strong>Audit ergonomique</strong> à chaque installation de poste (hauteur d'écran, chaise, lumière…).</li>
+      <li><strong>Former</strong> régulièrement les utilisateurs (comment régler sa chaise, pauses).</li>
+      <li>Pour un <strong>poste partagé</strong> : prévoir du matériel réglable (bureau, siège, bras d'écran).</li>
+    </ul>
+    <div class="box info">Tu l'as pratiqué dans l'<a href="#ex14"><strong>exercice 14</strong></a> : observer un poste, identifier les erreurs (écran trop bas, pas de soutien lombaire, lumière inadaptée, bureau non réglable), proposer une correction et la <strong>justifier</strong> (quelle douleur elle évite).</div>
+    <div class="box exam">Format typique au test : un tableau <strong>Élément observé / Erreur / Correction / Justification</strong>. Pense toujours à la justification « santé » (cervicales, lombaires, poignets, yeux).</div>
+  </section>
+
+  <section class="topic" id="ergonomie-revision" data-tags="questions de révision quiz entraînement ergonomie posture">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Que signifie « adapter le travail à l'homme » ?
+        <details><summary>Réponse</summary>On règle le poste (écran, chaise, bureau, lumière) selon la personne qui l'utilise, au lieu de forcer la personne à s'adapter à un poste mal réglé.</details></li>
+      <li>Que veut dire TMS et donne deux exemples de causes ?
+        <details><summary>Réponse</summary>Troubles musculosquelettiques. Causes : clavier/souris mal placés (poignets pliés), écran trop bas (nuque penchée), chaise sans soutien lombaire, absence de pauses.</details></li>
+      <li>Où place-t-on l'écran par rapport à la fenêtre, et pourquoi ?
+        <details><summary>Réponse</summary>Perpendiculairement à la fenêtre : face à la fenêtre on est ébloui, dos à la fenêtre on a des reflets sur l'écran.</details></li>
+      <li>Donne la distance et la hauteur recommandées pour l'écran.
+        <details><summary>Réponse</summary>Environ 60 à 70 cm (une longueur de bras), le haut de l'écran au niveau des yeux : on lit la première ligne sans lever ni baisser la tête.</details></li>
+      <li>Explique la règle 20-20-20.
+        <details><summary>Réponse</summary>Toutes les 20 minutes, regarder au loin (environ 6 m) pendant 20 secondes, pour reposer les yeux.</details></li>
+      <li>Quelle température et quelle hauteur de bureau recommande le cours ?
+        <details><summary>Réponse</summary>Entre 20 et 24 °C ; bureau de 72 à 75 cm, idéalement réglable assis/debout.</details></li>
+      <li>Un utilisateur travaille toute la journée sur un portable posé sur la table. Que proposes-tu ?
+        <details><summary>Réponse</summary>Un support pour surélever le portable (écran à hauteur des yeux) avec un clavier et une souris externes, ou une station d'accueil avec un écran externe.</details></li>
+    </ol>
+  </section>
+</article>

@@ -1,0 +1,163 @@
+/* =====================================================================
+   Direction artistique v2 — sobre et lisible
+   Chargée EN DERNIER (après style.css et les tools/*.css) : elle a le dernier mot.
+   Principes : une seule couleur d'accent, pas de dégradés, pas d'ombres lourdes,
+   coins peu arrondis, titres à empattements, interface sans émojis.
+   ===================================================================== */
+:root {
+  --bg: #f7f7f5;
+  --bg-elev: #ffffff;
+  --bg-soft: #efeeea;
+  --text: #1f2124;
+  --text-soft: #5f646b;
+  --border: #dedcd6;
+  --accent: #2d5b8a;
+  --accent-soft: #e7eef6;
+  --link: #2d5b8a;
+  --code-bg: #1e1e1e;
+  --code-text: #dcdcdc;
+  --inline-code-bg: #efeee9;
+  --inline-code-text: #8f3b16;
+  --tip: #2f7a57;   --tip-bg: #ecf4ef;
+  --info: #2d5b8a;  --info-bg: #e9eff6;
+  --warn: #a8551c;  --warn-bg: #f7eee5;
+  --exam: #63488f;  --exam-bg: #f0ecf6;
+  --mark: #f6e3a1;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  --radius: 6px;
+  --font-title: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #161718;
+  --bg-elev: #1c1e20;
+  --bg-soft: #24272a;
+  --text: #e4e2dd;
+  --text-soft: #9d9b94;
+  --border: #303336;
+  --accent: #8db4dd;
+  --accent-soft: #1e2a37;
+  --link: #8db4dd;
+  --code-bg: #111213;
+  --inline-code-bg: #26292c;
+  --inline-code-text: #eaa47c;
+  --tip: #73c79e;   --tip-bg: #172620;
+  --info: #8db4dd;  --info-bg: #19232f;
+  --warn: #e0a06a;  --warn-bg: #2b2119;
+  --exam: #b9a5dd;  --exam-bg: #231f2c;
+  --mark: #5a4b16;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+
+/* ---------- Titres ---------- */
+h1, h2, .hero h1, .chapter-head h1, .topic h2 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.hero h1 { font-size: 34px; }
+.chapter-head h1 { font-size: 31px; }
+.topic h2 { font-size: 23px; }
+.topic h3 { font-size: 17.5px; font-weight: 650; }
+.lead { font-size: 17.5px; }
+.chapter-head .crumb { letter-spacing: .08em; font-size: 12px; }
+
+/* ---------- Barre du haut ---------- */
+.topbar { background: var(--bg-elev); box-shadow: none; }
+.brand { gap: 10px; font-weight: 650; }
+.brand-logo {
+  background: var(--text); color: var(--bg);
+  width: auto; min-width: 32px; height: 30px; padding: 0 7px;
+  border-radius: 4px; font-size: 13px; letter-spacing: .02em;
+}
+.icon-btn { border-radius: var(--radius); }
+.home-btn { font-size: 19px; }
+
+/* Onglets : simples liens soulignés */
+.part-tabs { background: none; border: 0; padding: 0; gap: 2px; }
+.part-tab {
+  border-radius: 0; padding: 8px 10px; font-weight: 600; font-size: 14.5px;
+  border-bottom: 2px solid transparent; color: var(--text-soft);
+}
+.part-tab:hover { color: var(--text); }
+.part-tab.active, body[data-part="code"] .part-tab.active, body[data-part="outils"] .part-tab.active {
+  background: none; box-shadow: none; color: var(--text); border-bottom-color: var(--accent);
+}
+@media (max-width: 1100px) { .part-tab span { display: inline; } .part-tab { font-size: 13.5px; padding: 8px 6px; } }
+@media (max-width: 700px) { .part-tabs { display: none; } }
+
+/* Recherche */
+#search { border-radius: var(--radius); background: var(--bg-elev); }
+#search:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+.results { border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
+.result { border-radius: 4px; }
+.rf, .badge { border-radius: 3px; }
+.rf.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* ---------- Menu ---------- */
+.sidebar { background: var(--bg); }
+.nav-icon { display: none; }
+.nav-link { border-radius: 4px; padding: 5px 10px; }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); }
+.nav-group-title { letter-spacing: .1em; font-size: 11px; }
+.nav-sub { margin-left: 16px; }
+
+/* ---------- Contenu : sections séparées par un filet, sans « cartes » ---------- */
+.content { padding-top: 34px; }
+.chapter { max-width: 860px; }
+.topic {
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  border-top: 1px solid var(--border);
+  padding: 6px 0 22px; margin: 0;
+}
+body[data-part="code"] .topic { border-left: 0; padding: 4px 0 16px; margin: 0; }
+.chapter-head + .topic, .toc + .topic, .hero + .topic { border-top: 0; }
+.topic.flash { animation: flash2 1.6s ease; }
+@keyframes flash2 { 0%, 30% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+/* Sommaire */
+.toc { border-radius: var(--radius); background: var(--bg-elev); box-shadow: none; }
+.chips { gap: 6px; }
+.chip { border-radius: 4px; background: transparent; padding: 3px 10px; font-size: 13.5px; }
+.chip:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.chip-n { background: none; color: var(--text-soft); min-width: 0; height: auto; font-weight: 600; }
+
+/* Accueil du module */
+.hero-search-hint { border-radius: var(--radius); background: var(--bg-soft); }
+.cards { gap: 10px; }
+.card, .card-big { border-radius: var(--radius); background: var(--bg-elev); box-shadow: none; }
+.card:hover { border-color: var(--accent); }
+.card-icon { display: none; }
+.card-big { border-color: var(--border); }
+
+/* ---------- Encadrés : libellés sans émoji ---------- */
+.box { border-radius: 0 var(--radius) var(--radius) 0; border-left-width: 3px; }
+.box::before { font-size: 11.5px; letter-spacing: .08em; }
+.box.tip::before  { content: "Astuce"; }
+.box.info::before { content: "À savoir"; }
+.box.warn::before { content: "Attention"; }
+.box.exam::before { content: "Pour le test"; }
+.pill { border-radius: 3px; }
+
+/* ---------- Code ---------- */
+code { border-radius: 3px; }
+pre { border-radius: var(--radius); }
+pre.console::before { border-radius: var(--radius) var(--radius) 0 0; }
+.copy-btn, .test-btn { border-radius: 4px; }
+details { border-radius: var(--radius); background: var(--bg-elev); }
+
+/* ---------- Divers ---------- */
+.toast, .to-top { border-radius: var(--radius); }
+.chapter-nav a { border-radius: var(--radius); }
+table { font-size: 14.5px; }
+
+/* ---------- Outils (testeur, analyseur, assistant, preuves) : même langage visuel ---------- */
+.csu-editor, .csu-console, .csu-panel, .csu-mode, .csu-cards, .csu-card, .csu-resume, .csu-ann,
+.csa-input, .csa-go, .csa-card, .sia-proof, .assist-card,
+[class^="csu-"][class*="box"], [class^="csu-"][class*="sum"] { border-radius: var(--radius) !important; }
+.csu-mode[aria-pressed="true"] { box-shadow: none !important; }
+.csu-card:hover { box-shadow: none !important; border-color: var(--accent); }
+.csa-card, .csa-input { box-shadow: none !important; }
+.sia-run { border-radius: 4px; }

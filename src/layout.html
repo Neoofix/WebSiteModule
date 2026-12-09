@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision C# — M319</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="icon-btn home-btn" href="../../index.html" title="Accueil : tous les modules" aria-label="Accueil : tous les modules">⌂</a>
+  <a class="brand" href="#accueil"><span class="brand-logo">319</span><span class="brand-text">Programmation C#</span></a>
+  <nav class="part-tabs" id="partTabs" aria-label="Parties du site">
+    <a class="part-tab" data-part="theorie" href="#accueil"><span>Théorie</span></a>
+    <a class="part-tab" data-part="code" href="#accueil"><span>Code à copier</span></a>
+    <a class="part-tab" data-part="outils" href="#accueil"><span>Tester mon code</span></a>
+  </nav>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="search" type="search" placeholder="Rechercher… (ex : TryParse, boucle for, tableau, couleur)" autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd">Ctrl K</kbd>
+    <button type="button" id="assistBtn" class="assist-toggle" tabindex="-1" aria-hidden="true"></button>
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Changer le thème" title="Thème clair / sombre">◐</button>
+</header>
+
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapitres"></nav>
+  <main id="content" class="content">
+
+<article class="chapter" id="accueil" data-group="Démarrer" data-title="Accueil" data-icon="🏠">
+  <div class="hero">
+    <h1>Révision C# — Module 319</h1>
+    <p class="lead">Toute la théorie vue en cours, expliquée depuis la base, avec des exemples, une bibliothèque de fonctions prêtes à copier-coller et les exercices corrigés.</p>
+    <div class="hero-search-hint">Utilise la <strong>barre de recherche</strong> en haut (raccourci <kbd>Ctrl</kbd>+<kbd>K</kbd> ou <kbd>/</kbd>) pour trouver n'importe quoi : <em>TryParse, while, tableau, couleur, Random, Substring…</em></div>
+  </div>
+  <section class="topic" id="accueil-test" data-tags="examen évaluation test 14 décembre programme matière">
+    <h2>Ce qui est demandé au test (14 décembre 2026)</h2>
+    <p>Évaluation pratique de <strong>60 minutes</strong> sur ordinateur. Voici ce que le prof a annoncé :</p>
+    <ul class="checklist">
+      <li><strong>Formants algorithmiques</strong> : séquence, alternative (<code>if</code> / <code>else</code> / <code>switch</code>), itération (<code>while</code>, <code>do while</code>, <code>for</code>, <code>foreach</code>).</li>
+      <li><strong>Respect des bonnes pratiques</strong> : noms de variables clairs, indentation, commentaires, fonctions.</li>
+      <li><strong>Respect du paradigme procédural</strong> : pas de classes, pas de <code>static</code>, juste du code et des fonctions.</li>
+      <li><strong>Entrées / sorties console</strong> : <code>Console.WriteLine("")</code>, <code>Console.ReadLine()</code>.</li>
+      <li><strong>Mise en forme des string</strong> : <code>"bla" + "bla"</code>, <code>$"var : {myVar}"</code>, <code>"ligne 1\nligne 2"</code>…</li>
+      <li><strong>Fonctions spécifiques</strong> : <code>int.TryParse()</code>, <code>Random.Shared.Next()</code>, <code>Console.Clear()</code>, <code>Thread.Sleep()</code>…</li>
+    </ul>
+    <div class="box exam"><strong>À retenir :</strong> tout ce qui est marqué avec le cadre « Pour le test » est particulièrement important.</div>
+  </section>
+  <section class="topic" id="accueil-mode-emploi" data-tags="mode d'emploi utilisation site comment">
+    <h2>Comment utiliser ce site</h2>
+    <ul>
+      <li>Le site a <strong>3 parties</strong>, avec les onglets en haut :
+        <ul>
+          <li><strong>Théorie</strong> : les explications, numérotées dans l'ordre où il faut les lire (1. Structure, 2. Variables…), les exercices corrigés et la préparation au test.</li>
+          <li><strong>Code à copier</strong> : des fonctions toutes faites (<code>GetIntFromUser</code>, <code>GetDoubleFromUser</code>, <code>AfficherTableau</code>…). Copie-les, colle-les dans ton <code>Program.cs</code>, et appelle-les.</li>
+          <li><strong>Tester mon code</strong> : un <a href="#testeur">testeur</a> pour écrire et exécuter ton programme C# directement dans le site (console, saisies, couleurs, pas à pas), et un <a href="#analyseur">analyseur</a> qui <em>explique</em> ton code ligne par ligne ou <em>trouve les fautes</em> (ligne, explication, correction). Chaque bloc de code du site a aussi un bouton <strong>▶ Tester</strong>.</li>
+        </ul></li>
+      <li>Le menu à gauche liste les chapitres de la partie ouverte. Dans un chapitre, les pastilles du haut permettent de sauter directement à un sujet.</li>
+      <li>Chaque bloc de code a un bouton <strong>Copier</strong> en haut à droite.</li>
+      <li>Dans la recherche, tu peux filtrer les résultats : <em>Tout</em>, <em>Théorie</em> ou <em>Code</em>.</li>
+      <li>Les cadres de couleur : <span class="pill tip">Astuce</span> <span class="pill info">Info</span> <span class="pill warn">Piège</span> <span class="pill exam">Pour le test</span></li>
+      <li>Le site marche <strong>sans internet</strong> : il suffit d'ouvrir <code>index.html</code> (l'accueil de tous les modules), puis de choisir le module 319. Le bouton ⌂ en haut à gauche ramène à cet accueil.</li>
+      <li>Le site ne contient <strong>aucune IA</strong> : tous les outils sont des algorithmes (règles écrites à l'avance). Explications et preuves : <a href="#sans-ia">Comment ça marche : 0 IA</a>.</li>
+    </ul>
+  </section>
+</article>
+
+<!--CHAPITRES-->
+
+  </main>
+</div>
+<div id="toast" class="toast" hidden>Copié !</div>
+<button id="toTop" class="to-top" type="button" title="Remonter en haut" hidden>↑</button>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

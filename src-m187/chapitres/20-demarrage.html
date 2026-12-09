@@ -1,0 +1,670 @@
+<!-- =====================================================================
+     DÉMARRAGE ET STOCKAGE : firmware, partitionnement, processus de démarrage
+     Source : SdC CIE 187 - Jour 2 (chapitres 3, 4 et 5 du cours)
+     ===================================================================== -->
+
+<!-- ===================== FIRMWARE : BIOS ET UEFI ===================== -->
+<article class="chapter" id="firmware" data-group="Démarrage et stockage" data-title="Firmware : BIOS et UEFI">
+  <p class="lead">Le firmware est le tout premier programme qui s'exécute quand on allume un PC. Il vérifie le matériel, puis lance le système d'exploitation. Savoir y entrer et le régler (ordre de démarrage, mode UEFI ou Legacy, Secure Boot, TPM) est indispensable avant toute installation.</p>
+
+  <section class="topic" id="firmware-role" data-tags="firmware micrologiciel microprogramme rôle définition puce flash initialiser matériel démarrage paramètres cmos nvram pile cr2032">
+    <h2>Rôle du firmware</h2>
+    <p>Le <strong>firmware</strong> (en français « micrologiciel » ou « microprogramme ») est un programme <strong>enregistré dans une puce de la carte mère</strong>. Il s'exécute <strong>dès la mise sous tension</strong>, avant tout système d'exploitation. Il permet :</p>
+    <ol>
+      <li>d'<strong>initialiser</strong> les composants (CPU, RAM, disques, carte graphique) ;</li>
+      <li>de <strong>vérifier</strong> qu'ils fonctionnent (le POST, voir <a href="#demarrage-post">POST</a>) ;</li>
+      <li>de <strong>charger les paramètres</strong> enregistrés (ordre de démarrage, date, options) ;</li>
+      <li>de <strong>lancer le démarrage</strong> du système d'exploitation.</li>
+    </ol>
+    <p>Avant d'installer un OS, il sert aussi à : vérifier que le matériel est détecté, <strong>choisir le support de démarrage</strong> (clé USB), <strong>régler le mode de démarrage</strong> et <strong>activer certaines fonctions</strong> (TPM, Secure Boot, virtualisation).</p>
+    <div class="box info">Le programme est dans une mémoire <strong>flash</strong> (non volatile). Les <strong>réglages</strong> que tu modifies sont enregistrés dans une petite mémoire (historiquement appelée « CMOS », aujourd'hui NVRAM) ; la <strong>pile bouton</strong> (CR2032) de la carte mère alimente l'horloge quand le PC est débranché. Une pile vide → date et heure qui se remettent à zéro à chaque démarrage.</div>
+    <div class="box warn">Une mauvaise configuration du firmware peut provoquer : <strong>installation impossible</strong>, <strong>système non compatible</strong>, <strong>démarrage incorrect</strong>.</div>
+  </section>
+
+  <section class="topic" id="firmware-bios-uefi" data-tags="bios basic input output system uefi unified extensible firmware interface différence comparaison legacy ancien moderne gpt secure boot interface graphique souris">
+    <h2>BIOS et UEFI : les deux types de firmware</h2>
+    <ul>
+      <li><strong>BIOS</strong> = <em>Basic Input/Output System</em> (système de base d'entrées/sorties). Créé en 1981 avec le premier IBM PC.</li>
+      <li><strong>UEFI</strong> = <em>Unified Extensible Firmware Interface</em> (interface micrologicielle extensible unifiée). Son successeur, généralisé sur les PC depuis les années 2010.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Critère</th><th>BIOS (Legacy)</th><th>UEFI</th></tr></thead>
+      <tbody>
+        <tr><td>Âge</td><td>Ancien (1981)</td><td>Moderne (standard actuel)</td></tr>
+        <tr><td>Interface</td><td>Texte, navigation <strong>au clavier</strong> uniquement</td><td><strong>Graphique</strong>, utilisable à la souris</td></tr>
+        <tr><td>Schéma de partition pour démarrer</td><td><strong>MBR</strong></td><td><strong>GPT</strong> (standard)</td></tr>
+        <tr><td>Taille de disque de démarrage</td><td>2 To max (limite du MBR)</td><td>Pratiquement illimitée (GPT)</td></tr>
+        <tr><td>Comment il démarre l'OS</td><td>Exécute un petit code placé dans le premier secteur du disque (MBR)</td><td>Lance un <strong>fichier .efi</strong> rangé dans la <strong>partition EFI</strong></td></tr>
+        <tr><td>Secure Boot</td><td>Non</td><td><strong>Oui</strong></td></tr>
+        <tr><td>Fonctionnalités</td><td>Limitées</td><td>Avancées (démarrage réseau, mise à jour intégrée, démarrage plus rapide…)</td></tr>
+        <tr><td>Exigé par Windows 11</td><td>Non supporté</td><td><strong>Oui</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="box info">Par habitude, tout le monde dit encore « aller dans le BIOS », même sur un PC qui a un UEFI. Windows, lui, appelle ce menu « Paramètres du microprogramme UEFI ».</div>
+    <div class="box warn"><strong>BIOS et disques GPT.</strong> Le support dit qu'un BIOS « peut utiliser GPT comme disque de données mais ne peut pas démarrer dessus ». C'est vrai pour <strong>Windows</strong> (qui exige UEFI pour démarrer sur GPT). Certains OS comme Linux savent toutefois démarrer depuis un disque GPT avec un BIOS (grâce à une petite partition spéciale pour GRUB). Pour le test, retiens la règle simple : <strong>BIOS ↔ MBR, UEFI ↔ GPT</strong>.</div>
+    <div class="box exam">Sigles à connaître par cœur : BIOS = <em>Basic Input/Output System</em> ; UEFI = <em>Unified Extensible Firmware Interface</em>. Différences principales : interface, GPT/MBR, Secure Boot.</div>
+  </section>
+
+  <section class="topic" id="firmware-acces" data-tags="accéder bios uefi touche suppr del f2 f10 f1 esc démarrage avancé paramètres du microprogramme shutdown /r /fw démarrage rapide fast boot">
+    <h2>Accéder au firmware</h2>
+    <p>On entre dans le firmware en appuyant sur une touche <strong>pendant les premières secondes</strong> après l'allumage (taper la touche plusieurs fois). La touche dépend du constructeur :</p>
+    <table>
+      <thead><tr><th>Touche</th><th>Souvent utilisée par</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Suppr</kbd> (<kbd>Del</kbd>)</td><td>La plupart des cartes mères de PC montés (ASUS, MSI, Gigabyte, ASRock)</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>Dell, Acer, portables ASUS</td></tr>
+        <tr><td><kbd>F10</kbd></td><td>HP (souvent après <kbd>Esc</kbd>)</td></tr>
+        <tr><td><kbd>F1</kbd> ou <kbd>Entrée</kbd></td><td>Lenovo ThinkPad / ThinkCentre</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Menu de démarrage de certains HP et autres</td></tr>
+      </tbody>
+    </table>
+    <p>Dans l'exercice 5, la touche du poste étudié était <kbd>F10</kbd>. En BIOS on navigue au <strong>clavier</strong> (flèches, <kbd>Entrée</kbd>, <kbd>F10</kbd> pour enregistrer et quitter) ; en UEFI on peut aussi utiliser la <strong>souris</strong>.</p>
+    <h3>Si le PC démarre trop vite</h3>
+    <p>Avec un SSD et le démarrage rapide de Windows, on n'a souvent pas le temps d'appuyer. On peut alors redémarrer <strong>directement dans l'UEFI depuis Windows</strong> :</p>
+    <ul>
+      <li><strong>Paramètres &gt; Système &gt; Récupération &gt; Démarrage avancé : Redémarrer maintenant</strong>, puis <strong>Dépannage &gt; Options avancées &gt; Paramètres du microprogramme UEFI</strong> ;</li>
+      <li>ou en ligne de commande (invite de commandes en administrateur) :</li>
+    </ul>
+<pre class="console"><code>
+C:\> shutdown /r /fw /t 0
+</code></pre>
+    <p><code>/r</code> = redémarrer, <code>/fw</code> = vers le firmware (<em>firmware</em>), <code>/t 0</code> = sans attendre. Cette option ne fonctionne que si Windows a démarré en mode UEFI.</p>
+  </section>
+
+  <section class="topic" id="firmware-ordre-boot" data-tags="ordre de démarrage boot order priorité boot menu menu de démarrage f12 f11 f8 clé usb disque pxe réseau lecteur optique dvd">
+    <h2>L'ordre de démarrage (boot order)</h2>
+    <p>Le firmware essaie les supports <strong>dans l'ordre</strong> de la liste et démarre sur le <strong>premier qui contient un système démarrable</strong>. Supports possibles :</p>
+    <ul>
+      <li>disque interne (HDD, SSD — en UEFI, l'entrée s'appelle souvent <strong>Windows Boot Manager</strong>) ;</li>
+      <li>clé USB ;</li>
+      <li>lecteur optique (DVD) ;</li>
+      <li>réseau : <strong>PXE</strong> (<em>Preboot eXecution Environment</em>), démarrage depuis un serveur pour installer des postes à distance.</li>
+    </ul>
+    <p><strong>Exemple :</strong> pour installer Windows, on place la clé USB <strong>avant</strong> le disque interne. Sinon le PC démarre sur l'ancien système comme si de rien n'était (situation de l'exercice 5, question 7, et de l'exercice 8, situation 3).</p>
+    <div class="box tip"><strong>Le menu de démarrage (boot menu)</strong> évite de modifier l'ordre permanent : une touche au démarrage (souvent <kbd>F12</kbd> chez Dell/Lenovo, <kbd>F11</kbd> chez MSI/ASRock, <kbd>F8</kbd> chez ASUS, <kbd>F9</kbd> chez HP) affiche la liste des supports et on choisit la clé <strong>pour ce démarrage seulement</strong>. Pratique : après l'installation, le PC redémarre normalement sur le disque.</div>
+    <div class="box info"><strong>Lien métier :</strong> l'ordre de démarrage est indispensable pour l'installation, le dépannage (démarrer sur une clé de secours) et le déploiement de postes (PXE).</div>
+  </section>
+
+  <section class="topic" id="firmware-modes" data-tags="modes de démarrage uefi legacy csm compatibility support module émulation bios mbr gpt boot mode hérité">
+    <h2>Les modes de démarrage : UEFI et Legacy (CSM)</h2>
+    <p>Un firmware UEFI propose souvent deux modes :</p>
+    <ul>
+      <li><strong>Mode UEFI</strong> : le fonctionnement moderne, natif.</li>
+      <li><strong>Mode Legacy</strong> (« hérité ») grâce au <strong>CSM</strong> (<em>Compatibility Support Module</em>, module de compatibilité) : l'UEFI <strong>imite un ancien BIOS</strong> pour pouvoir démarrer de vieux systèmes ou de vieilles clés.</li>
+    </ul>
+    <p>Le mode choisi influence :</p>
+    <ul>
+      <li>la <strong>compatibilité avec l'OS</strong> (Windows 11 exige UEFI) ;</li>
+      <li>le <strong>schéma de partitionnement</strong> : UEFI s'utilise avec <strong>GPT</strong>, Legacy avec <strong>MBR</strong> (voir <a href="#partitionnement-lien-firmware">le lien firmware / partitionnement</a>) ;</li>
+      <li>le <strong>déroulement du démarrage</strong> (voir <a href="#demarrage-bios-vs-uefi">BIOS vs UEFI dans le démarrage</a>).</li>
+    </ul>
+    <div class="box warn">Le mode utilisé <strong>à l'installation</strong> doit rester le même ensuite. Un Windows installé en UEFI/GPT ne démarre plus si on repasse le firmware en Legacy (et inversement) : message du type « No bootable device ». Avant de toucher au CSM sur un poste déjà installé, vérifie le mode actuel dans <code>msinfo32</code>.</div>
+    <div class="box info">Le CSM est en voie de disparition : depuis 2020 environ, beaucoup de PC neufs n'ont plus de mode Legacy du tout. Dans l'exercice 4, il fallait <strong>désactiver le CSM</strong> pour installer Windows 11 en UEFI natif.</div>
+  </section>
+
+  <section class="topic" id="firmware-secure-boot" data-tags="secure boot démarrage sécurisé signature certificat bootloader malware rootkit bootkit linux shim windows 11 activer désactiver">
+    <h2>Secure Boot (démarrage sécurisé)</h2>
+    <p>Le <strong>Secure Boot</strong> est une fonction de sécurité de l'<strong>UEFI</strong> (elle n'existe pas en BIOS/Legacy). Principe : avant de lancer le programme de démarrage, le firmware vérifie sa <strong>signature numérique</strong>. Si le programme n'est pas signé par un éditeur de confiance (par exemple Microsoft), il refuse de le lancer.</p>
+    <ul>
+      <li>il vérifie que le système démarré est <strong>authentique</strong> ;</li>
+      <li>il empêche le chargement de <strong>logiciels malveillants</strong> au démarrage (les <em>bootkits</em>, qui se lancent avant l'antivirus) ;</li>
+      <li>il protège l'<strong>intégrité</strong> du système.</li>
+    </ul>
+    <div class="box warn"><strong>Deux précisions sur le support.</strong> (1) Pour Windows 11, l'exigence officielle est un PC <strong>compatible</strong> Secure Boot ; on l'active quand même par bonne pratique (voir <a href="#compatibilite-windows11">les exigences de Windows 11</a>). (2) « Certains Linux nécessitent sa désactivation » : les grandes distributions (Ubuntu, Fedora, Debian, openSUSE…) démarrent <strong>avec</strong> Secure Boot activé grâce à un chargeur signé (<em>shim</em>). On ne le désactive que pour des distributions ou des pilotes non signés (certains pilotes de cartes graphiques, des outils de dépannage anciens).</div>
+    <div class="box tip">Vérifier l'état : <code>msinfo32</code> → ligne « État du démarrage sécurisé » (Activé / Désactivé / Non pris en charge), ou <code>Confirm-SecureBootUEFI</code> dans PowerShell administrateur.</div>
+  </section>
+
+  <section class="topic" id="firmware-parametres" data-tags="paramètres firmware date heure tpm ptt ftpm détection disques sata mode ahci raid intel rst vmd virtualisation vt-x amd-v svm mot de passe superviseur">
+    <h2>Paramètres firmware complémentaires</h2>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Pourquoi le vérifier</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Date et heure</strong></td><td>Une heure fausse provoque des erreurs de certificats (sites web, activation, mises à jour) et de synchronisation.</td></tr>
+        <tr><td><strong>TPM</strong> (Intel PTT / AMD fTPM)</td><td>Doit être activé pour Windows 11 et BitLocker.</td></tr>
+        <tr><td><strong>Détection des disques</strong></td><td>Vérifier que le disque cible est bien reconnu <strong>avant</strong> l'installation : s'il n'apparaît pas ici, l'installateur ne le verra pas non plus (câble, disque défectueux, slot désactivé).</td></tr>
+        <tr><td><strong>Mode SATA / stockage</strong> (AHCI, RAID, Intel RST/VMD)</td><td>En mode RAID ou VMD, l'installateur Windows peut ne voir <strong>aucun disque</strong> sans pilote. Solution : charger le pilote Intel RST pendant l'installation, ou passer en AHCI <strong>avant</strong> d'installer.</td></tr>
+        <tr><td><strong>Virtualisation</strong> (Intel VT-x, AMD-V / SVM)</td><td>Indispensable pour les machines virtuelles (Hyper-V, VirtualBox, VMware, WSL 2).</td></tr>
+        <tr><td><strong>Mot de passe superviseur</strong></td><td>Empêche un utilisateur de modifier le firmware (ex. démarrer sur une clé USB) : courant en entreprise et en école.</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Ne change jamais le mode SATA (AHCI ↔ RAID) sur un Windows <strong>déjà installé</strong> sans procédure : Windows ne trouve plus son disque au démarrage (écran bleu INACCESSIBLE_BOOT_DEVICE).</div>
+  </section>
+
+  <section class="topic" id="firmware-mise-a-jour" data-tags="mise à jour bios uefi flasher flash update firmware coupure courant reset cmos réinitialiser load defaults valeurs par défaut">
+    <h2>Mettre à jour ou réinitialiser le firmware</h2>
+    <p>Une <strong>mise à jour du firmware</strong> (« flasher le BIOS ») peut être nécessaire : support d'un nouveau processeur, correction de failles de sécurité, compatibilité avec un OS. On la télécharge <strong>uniquement sur le site du fabricant</strong> de la carte mère ou du PC, pour le modèle exact.</p>
+    <div class="box warn">Pendant une mise à jour du firmware, <strong>ne jamais couper le courant</strong> (brancher un portable sur secteur). Une interruption peut rendre la carte mère inutilisable (« brickée »).</div>
+    <p>Si un réglage empêche le PC de démarrer, on revient aux valeurs d'usine : option <strong>Load Optimized Defaults</strong> / <strong>Load Setup Defaults</strong> (souvent <kbd>F9</kbd>) dans le firmware, ou <strong>reset CMOS</strong> (cavalier CLR_CMOS sur la carte mère, ou retrait de la pile quelques minutes, PC débranché).</p>
+  </section>
+
+  <section class="topic" id="firmware-installation" data-tags="préparer firmware avant installation os check-list boot usb secure boot tpm mode uefi lien installation">
+    <h2>Préparer le firmware avant une installation</h2>
+    <p>Avant d'installer un OS, le firmware sert à démarrer sur le support d'installation, activer les fonctions nécessaires et garantir la compatibilité. Check-list type pour Windows 11 :</p>
+    <ol class="checklist">
+      <li>Mode de démarrage <strong>UEFI</strong> (CSM / Legacy désactivé).</li>
+      <li><strong>Secure Boot</strong> activé.</li>
+      <li><strong>TPM 2.0</strong> activé (PTT / fTPM).</li>
+      <li>Le <strong>disque cible</strong> est détecté.</li>
+      <li>La <strong>clé USB</strong> est en premier dans l'ordre de démarrage (ou choisie via le boot menu).</li>
+      <li>Date et heure correctes.</li>
+      <li><kbd>F10</kbd> : enregistrer et quitter (<em>Save &amp; Exit</em>).</li>
+    </ol>
+    <p>C'est exactement la démarche de ton explication structurée dans l'<strong>exercice 5</strong> (configurer et analyser le firmware) et de l'<strong>exercice 4</strong>.</p>
+  </section>
+
+  <section class="topic" id="firmware-verifier" data-tags="vérifier mode bios msinfo32 mode bios uefi hérité legacy bcdedit bootmgfw.efi winload.efi">
+    <h2>Savoir depuis Windows si le PC a démarré en UEFI</h2>
+    <p><code>msinfo32</code> → <strong>Résumé système</strong> → ligne <strong>Mode BIOS</strong> : « UEFI » ou « Hérité » (Legacy). Autre méthode : <code>bcdedit</code> (invite de commandes en administrateur) montre le chemin du chargeur de Windows.</p>
+<pre class="console"><code>
+C:\> bcdedit
+
+Gestionnaire de démarrage Windows
+---------------------------------
+identificateur          {bootmgr}
+device                  partition=\Device\HarddiskVolume1
+path                    \EFI\Microsoft\Boot\bootmgfw.efi
+description             Windows Boot Manager
+...
+Chargeur de démarrage Windows
+-----------------------------
+identificateur          {current}
+device                  partition=C:
+path                    \Windows\system32\winload.efi
+description             Windows 11
+</code></pre>
+    <p>Lecture : des fichiers en <strong>.efi</strong> → démarrage <strong>UEFI</strong>. En Legacy, on verrait <code>winload.exe</code> et pas de chemin <code>\EFI\</code>.</p>
+  </section>
+
+  <section class="topic" id="firmware-questions" data-tags="questions révision quiz test examen firmware bios uefi entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Que signifient BIOS et UEFI ? Cite trois différences.
+        <details><summary>Réponse</summary>BIOS = Basic Input/Output System ; UEFI = Unified Extensible Firmware Interface. Différences : interface texte au clavier vs graphique à la souris ; MBR (2 To max) vs GPT ; pas de Secure Boot vs Secure Boot ; code dans le MBR vs fichier .efi dans la partition EFI.</details></li>
+      <li>Qu'est-ce que le CSM ?
+        <details><summary>Réponse</summary>Compatibility Support Module : option d'un firmware UEFI qui émule un BIOS (mode Legacy) pour démarrer d'anciens systèmes ou supports en MBR.</details></li>
+      <li>Ta clé d'installation est branchée mais le PC redémarre sur l'ancien Windows. Pourquoi et que faire ?
+        <details><summary>Réponse</summary>Le disque interne est avant la clé dans l'ordre de démarrage. Mettre la clé en premier dans l'UEFI, ou utiliser le boot menu (F12, F11, F8…) pour choisir la clé une seule fois.</details></li>
+      <li>À quoi sert le Secure Boot ?
+        <details><summary>Réponse</summary>À vérifier la signature numérique du programme de démarrage pour ne lancer qu'un système authentique et bloquer les malwares qui se chargent avant l'OS (bootkits). Il n'existe qu'en UEFI.</details></li>
+      <li>Que signifie PXE et quand l'utilise-t-on ?
+        <details><summary>Réponse</summary>Preboot eXecution Environment : démarrage du PC depuis le réseau. Utilisé en entreprise pour installer automatiquement de nombreux postes depuis un serveur.</details></li>
+      <li>Pourquoi vérifier la détection des disques dans le firmware avant d'installer ?
+        <details><summary>Réponse</summary>Si le firmware ne voit pas le disque, l'installateur ne le verra pas non plus. On détecte ainsi tout de suite un câble débranché, un disque défectueux ou un mode de stockage (RAID/VMD) qui demandera un pilote.</details></li>
+      <li>Comment entrer dans l'UEFI si le PC démarre trop vite pour appuyer sur la touche ?
+        <details><summary>Réponse</summary>Depuis Windows : Paramètres &gt; Système &gt; Récupération &gt; Démarrage avancé &gt; Dépannage &gt; Options avancées &gt; Paramètres du microprogramme UEFI, ou la commande shutdown /r /fw /t 0.</details></li>
+    </ol>
+  </section>
+</article>
+
+
+<!-- ===================== PARTITIONNEMENT ET STOCKAGE ===================== -->
+<article class="chapter" id="partitionnement" data-group="Démarrage et stockage" data-title="Partitionnement et stockage">
+  <p class="lead">Un disque neuf ne peut pas être utilisé tel quel : il faut le découper en partitions, choisir un schéma (MBR ou GPT) et formater chaque partition avec un système de fichiers. Ce chapitre explique comment un disque est organisé et comment le préparer pour accueillir un système d'exploitation, avec la Gestion des disques et DiskPart.</p>
+
+  <section class="topic" id="partitionnement-pourquoi" data-tags="pourquoi partitionner importance mauvais partitionnement perte de données réinstallation maintenance">
+    <h2>Pourquoi le partitionnement est important</h2>
+    <p>Un mauvais partitionnement peut entraîner : une <strong>installation impossible</strong>, une <strong>perte de données</strong> lors d'une réinstallation, une <strong>maintenance difficile</strong>, un <strong>manque de place</strong> ou de mauvaises performances.</p>
+    <p>En entreprise, le technicien <strong>anticipe</strong> l'organisation du disque pour garantir stabilité, évolutivité et facilité de maintenance.</p>
+  </section>
+
+  <section class="topic" id="partitionnement-supports" data-tags="supports de stockage critères capacité débit lecture écriture temps d'accès hdd ssd sata nvme choisir">
+    <h2>Les supports de stockage et leurs critères</h2>
+    <p>Rappel (détails dans <a href="#materiel-stockage">Le stockage</a>) : <strong>HDD</strong> mécanique (grande capacité, peu cher, lent), <strong>SSD SATA</strong> (bien plus rapide, bon compromis), <strong>SSD NVMe</strong> (très rapide, sur bus PCIe). Trois critères pour choisir :</p>
+    <table>
+      <thead><tr><th>Critère</th><th>Définition</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Capacité</strong></td><td>Quantité de données stockables</td><td>512 Go, 1 To</td></tr>
+        <tr><td><strong>Débit</strong> (lecture / écriture)</td><td>Quantité de données transférées par seconde : vitesse de chargement</td><td>HDD ~150 Mo/s, NVMe ~3 500 à 7 000 Mo/s</td></tr>
+        <tr><td><strong>Temps d'accès</strong></td><td>Délai pour atteindre une donnée</td><td>HDD ~10 ms, SSD ~0,1 ms</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Un SSD NVMe réduit fortement le temps de démarrage et améliore la fluidité globale. Dans l'exercice 9, tu as choisi le SSD de 512 Go (et pas le HDD) pour installer Windows : bon réflexe.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-principe" data-tags="partition principe définition diviser disque physique partie logique espace indépendant partitionner">
+    <h2>Le principe du partitionnement</h2>
+    <p><strong>Partitionner</strong>, c'est découper un <strong>disque physique</strong> en plusieurs <strong>parties logiques</strong> appelées <strong>partitions</strong>. Pour l'OS, chaque partition se comporte comme un disque indépendant. Comparaison : une armoire (le disque) avec des étagères (les partitions).</p>
+    <p>Une partition peut contenir : un <strong>système d'exploitation</strong>, des <strong>données utilisateur</strong>, des <strong>outils de récupération</strong> ou les <strong>fichiers de démarrage</strong>.</p>
+    <h3>Pourquoi partitionner ?</h3>
+    <ul>
+      <li><strong>Séparer le système et les données</strong> : on peut réinstaller Windows (formater C:) sans toucher aux documents placés sur D:.</li>
+      <li><strong>Faciliter la maintenance</strong> : chaque partie a un rôle clair.</li>
+      <li><strong>Mieux organiser</strong> l'espace de stockage.</li>
+    </ul>
+    <div class="box warn">Deux partitions d'un <strong>même disque</strong> meurent ensemble : si le disque tombe en panne, C: et D: sont perdus. Une partition de données <strong>n'est pas une sauvegarde</strong>. Une vraie sauvegarde est sur un <strong>autre support</strong> (disque externe, NAS, cloud).</div>
+  </section>
+
+  <section class="topic" id="partitionnement-types" data-tags="types de partitions partition système partition de données partition de récupération recovery winre partition efi esp msr microsoft reserved">
+    <h2>Les types de partitions</h2>
+    <table>
+      <thead><tr><th>Type</th><th>Contenu / rôle</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Partition EFI</strong> (ESP, <em>EFI System Partition</em>)</td><td>Fichiers de démarrage en mode UEFI (gestionnaires de démarrage, fichiers <code>.efi</code>)</td></tr>
+        <tr><td><strong>Partition système</strong> (au sens courant : celle de l'OS, C:)</td><td>Le système d'exploitation, les programmes</td></tr>
+        <tr><td><strong>Partition de données</strong></td><td>Fichiers et documents des utilisateurs</td></tr>
+        <tr><td><strong>Partition de récupération</strong> (<em>Recovery</em>)</td><td>Outils pour réparer ou restaurer le système (WinRE, <em>Windows Recovery Environment</em>)</td></tr>
+        <tr><td><strong>Partition MSR</strong> (<em>Microsoft Reserved</em>, Windows en GPT)</td><td>16 Mo réservés à Windows, invisibles dans la Gestion des disques</td></tr>
+      </tbody>
+    </table>
+    <h3>La partition EFI en détail</h3>
+    <p>La partition EFI est utilisée en mode <strong>UEFI</strong>. Petite (100 à 500 Mo), formatée en <strong>FAT32</strong> (le seul système de fichiers que tous les UEFI savent lire), elle contient les <strong>fichiers de démarrage</strong> et les <strong>gestionnaires de boot</strong>, par exemple <code>\EFI\Microsoft\Boot\bootmgfw.efi</code> pour Windows. <strong>Sans elle, un système en mode UEFI ne peut pas démarrer.</strong></p>
+    <div class="box warn">La partition EFI <strong>ne contient pas le système d'exploitation</strong> : elle ne contient que de quoi le <strong>lancer</strong>. Windows lui-même (dossier <code>C:\Windows</code>) est sur la partition C:.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-windows-defaut" data-tags="partitions windows par défaut gestion des disques diskmgmt partition du système efi démarrer fichier d'échange vidage sur incident récupération 100 mo terminologie système démarrage">
+    <h2>Le découpage par défaut d'un disque Windows (UEFI/GPT)</h2>
+    <p>Quand on installe Windows sur un disque vide en mode UEFI, l'installateur crée automatiquement 4 partitions :</p>
+    <table>
+      <thead><tr><th>N°</th><th>Partition</th><th>Taille typique</th><th>Système de fichiers</th><th>Libellé dans la Gestion des disques</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>EFI</td><td>100 Mo</td><td>FAT32</td><td>« Partition du système EFI »</td></tr>
+        <tr><td>2</td><td>MSR</td><td>16 Mo</td><td>aucun</td><td>(non affichée)</td></tr>
+        <tr><td>3</td><td>Windows (C:)</td><td>le reste</td><td>NTFS</td><td>« Démarrer, Fichier d'échange, Vidage sur incident, Partition de données de base »</td></tr>
+        <tr><td>4</td><td>Récupération</td><td>500 Mo à 1 Go</td><td>NTFS</td><td>« Partition de récupération »</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>Le piège de vocabulaire de Microsoft.</strong> Dans la Gestion des disques, la partition marquée « <strong>Système</strong> » est la partition <strong>EFI</strong> (celle qui contient les fichiers de démarrage), et la partition marquée « <strong>Démarrer</strong> » (<em>Boot</em>) est <strong>C:</strong> (celle qui contient Windows). C'est l'inverse de l'intuition ! Les autres mentions de C: : « Fichier d'échange » = elle contient <code>pagefile.sys</code> (la RAM de secours) ; « Vidage sur incident » = Windows y écrit le contenu de la mémoire en cas d'écran bleu.</div>
+    <p>Tu as relevé ce découpage sur ton propre PC dans l'<strong>exercice 6</strong> (EFI 100 Mo, C: 237,61 Go, Récupération 760 Mo). Windows <strong>protège</strong> l'EFI et la récupération (pas de « Supprimer » dans le menu) parce que les effacer empêcherait le démarrage ou la réparation du système.</p>
+  </section>
+
+  <section class="topic" id="partitionnement-schemas" data-tags="schéma de partitionnement table de partitions mbr gpt master boot record guid partition table comparaison différences 2 to 4 partitions 128 partitions style de partition">
+    <h2>Les schémas de partitionnement : MBR et GPT</h2>
+    <p>Le <strong>schéma de partitionnement</strong> (ou « style de partition », ou « table de partitions ») est la façon dont la liste des partitions est écrite sur le disque. Deux standards :</p>
+    <ul>
+      <li><strong>MBR</strong> = <em>Master Boot Record</em> (enregistrement d'amorçage principal) : l'ancien, né avec le BIOS en 1983.</li>
+      <li><strong>GPT</strong> = <em>GUID Partition Table</em> (table de partitions GUID ; GUID = <em>Globally Unique Identifier</em>, identifiant unique) : le moderne, lié à l'UEFI.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Critère</th><th>MBR</th><th>GPT</th></tr></thead>
+      <tbody>
+        <tr><td>Âge</td><td>Ancien standard</td><td>Standard moderne</td></tr>
+        <tr><td>Nombre de partitions</td><td><strong>4 principales</strong> max, ou 3 principales + 1 étendue (contenant des partitions logiques)</td><td><strong>128</strong> sous Windows (aucune notion de partition étendue)</td></tr>
+        <tr><td>Taille max du disque</td><td><strong>2 To</strong> (au-delà, l'espace est inutilisable)</td><td>Pratiquement illimitée (des milliards de To)</td></tr>
+        <tr><td>Firmware de démarrage</td><td>BIOS / Legacy (CSM)</td><td>UEFI</td></tr>
+        <tr><td>Robustesse</td><td>Table en un seul exemplaire au début du disque : si elle est abîmée, tout est perdu</td><td><strong>Copie de secours</strong> à la fin du disque + contrôle d'intégrité (CRC) : <strong>plus sûr</strong></td></tr>
+        <tr><td>Usage actuel</td><td>Vieux PC, petites clés USB</td><td>Standard des PC actuels</td></tr>
+      </tbody>
+    </table>
+    <div class="box info">Précision : la limite de 2 To du MBR vient du fait qu'il compte les secteurs de 512 octets sur 32 bits : 2^32 × 512 octets = 2 Tio (environ 2,2 To). Un disque de 4 To en MBR n'affichera donc que 2 To utilisables.</div>
+    <div class="box exam">Question classique : « Différencie MBR et GPT. » → MBR : ancien, 4 partitions principales (ou 3 + 1 étendue), disques de 2 To max, BIOS/Legacy. GPT : moderne, 128 partitions, très grands disques, UEFI, copie de secours de la table.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-mbr" data-tags="mbr partition principale primaire étendue logique premier secteur 512 octets code d'amorçage">
+    <h2>MBR : partitions principales, étendue et logiques</h2>
+    <p>Le MBR occupe le <strong>tout premier secteur</strong> du disque (512 octets). Il contient deux choses : un petit <strong>code d'amorçage</strong> (lancé par le BIOS) et la <strong>table des partitions</strong>, qui n'a que <strong>4 cases</strong>. D'où les règles :</p>
+    <ul>
+      <li>jusqu'à <strong>4 partitions principales</strong> (primaires) ;</li>
+      <li>ou <strong>3 principales + 1 étendue</strong>. La partition étendue est une « boîte » qui ne stocke rien elle-même mais contient autant de <strong>partitions logiques</strong> qu'on veut.</li>
+    </ul>
+    <p>Limites : peu flexible et inadapté aux grands disques modernes.</p>
+  </section>
+
+  <section class="topic" id="partitionnement-lien-firmware" data-tags="lien partitionnement firmware uefi gpt legacy bios mbr combinaison erreur installation windows ne peut être installé que sur des disques gpt">
+    <h2>Le lien entre partitionnement et firmware</h2>
+    <p>Le schéma de partition dépend du <strong>mode de démarrage</strong> :</p>
+    <table>
+      <thead><tr><th>Mode de démarrage</th><th>Schéma pour le disque système</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr><td>UEFI</td><td><strong>GPT</strong></td><td>Recommandé, standard actuel, obligatoire pour installer Windows en UEFI</td></tr>
+        <tr><td>Legacy (BIOS ou CSM)</td><td><strong>MBR</strong></td><td>Windows ne démarre pas sur un disque GPT en Legacy</td></tr>
+      </tbody>
+    </table>
+    <p>Pour un disque de <strong>données</strong> (pas de démarrage), ce lien n'existe pas : un disque GPT de données est lisible même sur un PC démarré en Legacy.</p>
+    <div class="box warn"><strong>Précision sur le support.</strong> Le support dit que « UEFI peut fonctionner avec MBR (mode compatibilité CSM) ». En réalité, avec le CSM ce n'est plus l'UEFI qui démarre, c'est le BIOS émulé. La norme UEFI sait même lire une partition EFI sur un disque MBR, mais <strong>l'installateur de Windows, lui, refuse</strong> : en mode UEFI il affiche <em>« Impossible d'installer Windows sur ce disque. Le disque sélectionné est de style de partition MBR. Sur les systèmes EFI, Windows ne peut être installé que sur des disques GPT. »</em> Et dans l'autre sens (clé démarrée en Legacy, disque en GPT) : <em>« Le disque sélectionné possède une table de partition GPT. »</em> Solution dans les deux cas : démarrer la clé dans le bon mode, ou convertir le disque (voir <a href="#partitionnement-diskpart">DiskPart</a>).</div>
+  </section>
+
+  <section class="topic" id="partitionnement-volumes" data-tags="volume formater formatage système de fichiers ntfs fat32 exfat ext4 apfs lettre de lecteur point de montage c: d: mount">
+    <h2>Volumes, formatage et systèmes de fichiers</h2>
+    <p>Une partition fraîchement créée est un <strong>espace brut</strong>. Pour y ranger des fichiers, on la <strong>formate</strong> : on y écrit un <strong>système de fichiers</strong>, c'est-à-dire la méthode de rangement (où est chaque fichier, son nom, sa taille, ses droits). Elle devient alors un <strong>volume</strong> exploitable, reconnu par l'OS :</p>
+    <ul>
+      <li>sous Windows, par une <strong>lettre de lecteur</strong> (C:, D:…) ;</li>
+      <li>sous Linux, par un <strong>point de montage</strong> (un dossier, par ex. <code>/home</code> ou <code>/mnt/donnees</code>).</li>
+    </ul>
+    <table>
+      <thead><tr><th>Système de fichiers</th><th>Signification</th><th>Utilisé pour</th><th>Limites à connaître</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NTFS</strong></td><td><em>New Technology File System</em></td><td>Disques internes Windows (obligatoire pour C:)</td><td>Droits d'accès, chiffrement, journalisation ; macOS le lit seulement</td></tr>
+        <tr><td><strong>FAT32</strong></td><td><em>File Allocation Table</em> 32 bits</td><td>Partition EFI, clés USB de démarrage UEFI, compatibilité maximale</td><td><strong>Fichier de 4 Go maximum</strong> ; pas de droits d'accès</td></tr>
+        <tr><td><strong>exFAT</strong></td><td><em>Extended FAT</em></td><td>Clés USB et disques externes partagés Windows/macOS</td><td>Pas de limite de 4 Go ; pas de droits ni de journalisation</td></tr>
+        <tr><td><strong>ext4</strong></td><td><em>Fourth Extended File System</em></td><td>Linux</td><td>Non lu nativement par Windows</td></tr>
+        <tr><td><strong>APFS</strong></td><td><em>Apple File System</em></td><td>macOS</td><td>Non lu nativement par Windows</td></tr>
+      </tbody>
+    </table>
+    <p>Organisation typique d'un poste : <strong>volume système</strong> C: (OS), <strong>volume de données</strong> D: (documents), éventuellement un <strong>volume secondaire</strong> E: (sauvegardes, applications). Les systèmes de fichiers et les droits NTFS sont approfondis dans le chapitre <a href="#donnees-acces">Gestion des données et accès</a>.</p>
+    <div class="box info"><strong>Formatage rapide ou complet ?</strong> Le formatage rapide réécrit seulement la structure vide du système de fichiers (quelques secondes). Le formatage complet vérifie en plus chaque secteur du disque (et efface les données) : beaucoup plus long.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-gestion-disques" data-tags="gestion des disques diskmgmt.msc initialiser disque nouveau volume simple réduire étendre volume formater lettre de lecteur espace non alloué interface graphique">
+    <h2>Préparer un disque avec la Gestion des disques</h2>
+    <p>La <strong>Gestion des disques</strong> est l'outil graphique de Windows. Pour l'ouvrir : clic droit sur le bouton Démarrer → <strong>Gestion du disque</strong>, ou <kbd>Win</kbd> + <kbd>R</kbd> → <code>diskmgmt.msc</code>.</p>
+    <h3>Ajouter un disque neuf (ex. second disque de données)</h3>
+    <ol>
+      <li>À l'ouverture, Windows propose d'<strong>initialiser le disque</strong> : choisir <strong>GPT</strong> (sauf cas particulier).</li>
+      <li>Le disque apparaît en <strong>« Non alloué »</strong> (bande noire). Clic droit → <strong>Nouveau volume simple</strong>.</li>
+      <li>Indiquer la <strong>taille</strong> (en Mo) de la partition.</li>
+      <li>Attribuer une <strong>lettre de lecteur</strong> (ex. D:).</li>
+      <li>Choisir le <strong>système de fichiers</strong> (NTFS), un <strong>nom de volume</strong> (« Donnees »), cocher <strong>formatage rapide</strong>.</li>
+      <li>Terminer : le volume apparaît dans l'Explorateur.</li>
+    </ol>
+    <h3>Autres actions utiles (clic droit sur un volume)</h3>
+    <ul>
+      <li><strong>Réduire le volume</strong> : libère de l'espace à la fin d'une partition (ex. réduire C: pour créer D:).</li>
+      <li><strong>Étendre le volume</strong> : agrandit une partition avec l'espace <strong>non alloué situé juste après</strong> elle.</li>
+      <li><strong>Modifier la lettre de lecteur et les chemins d'accès</strong>.</li>
+      <li><strong>Formater</strong>, <strong>Supprimer le volume</strong> (efface tout le contenu !).</li>
+    </ul>
+    <div class="box warn">« Étendre le volume » est grisé ? L'espace non alloué n'est pas <strong>juste à droite</strong> de la partition (par exemple la partition de récupération est entre les deux). La Gestion des disques ne sait pas déplacer les partitions.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-diskpart" data-tags="diskpart ligne de commande cli list disk select disk clean convert gpt convert mbr create partition primary format fs=ntfs quick assign letter list volume exit">
+    <h2>Préparer un disque avec DiskPart (ligne de commande)</h2>
+    <p><strong>DiskPart</strong> est l'outil de partitionnement en ligne de commande de Windows. Il fonctionne aussi <strong>pendant l'installation de Windows</strong> (<kbd>Maj</kbd> + <kbd>F10</kbd>), là où il n'y a pas d'interface graphique. On le lance dans une invite de commandes <strong>administrateur</strong> :</p>
+<pre class="console"><code>
+C:\> diskpart
+
+DISKPART> list disk
+
+  N° disque  Statut         Taille   Libre    Dyn  GPT
+  ---------  -------------  -------  -------  ---  ---
+  Disque 0    En ligne        476 G octets      0 octets        *
+  Disque 1    En ligne        931 G octets   931 G octets
+
+DISKPART> select disk 1
+
+Le disque 1 est maintenant le disque sélectionné.
+
+DISKPART> clean
+
+DiskPart a réussi à nettoyer le disque.
+
+DISKPART> convert gpt
+
+DiskPart a correctement converti le disque sélectionné au format GPT.
+
+DISKPART> create partition primary size=204800
+
+DiskPart a réussi à créer la partition spécifiée.
+
+DISKPART> format fs=ntfs quick label="Donnees"
+
+  100 pour cent effectués
+
+DiskPart a formaté le volume.
+
+DISKPART> assign letter=D
+
+DiskPart a correctement assigné la lettre de lecteur ou le point de montage.
+
+DISKPART> exit
+</code></pre>
+    <table>
+      <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td><code>list disk</code></td><td>Liste les disques physiques. Une <strong>*</strong> dans la colonne GPT = disque en GPT (sinon MBR).</td></tr>
+        <tr><td><code>select disk N</code></td><td>Choisit le disque sur lequel les commandes suivantes vont agir.</td></tr>
+        <tr><td><code>clean</code></td><td><strong>Supprime toutes les partitions</strong> du disque sélectionné (le disque devient entièrement « non alloué »).</td></tr>
+        <tr><td><code>convert gpt</code> / <code>convert mbr</code></td><td>Change le schéma de partition (uniquement sur un disque <strong>vide</strong>, donc après <code>clean</code>).</td></tr>
+        <tr><td><code>create partition primary size=N</code></td><td>Crée une partition de N <strong>Mo</strong> (sans <code>size</code> : tout l'espace libre). 204800 Mo = 200 Go.</td></tr>
+        <tr><td><code>format fs=ntfs quick label="Nom"</code></td><td>Formatage rapide en NTFS avec un nom de volume.</td></tr>
+        <tr><td><code>assign letter=D</code></td><td>Donne la lettre D: au volume.</td></tr>
+        <tr><td><code>list volume</code> / <code>list partition</code></td><td>Liste les volumes (avec lettres, systèmes de fichiers) / les partitions du disque sélectionné.</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn"><strong>DiskPart ne demande aucune confirmation.</strong> <code>clean</code> sur le mauvais disque = toutes ses partitions supprimées instantanément. Avant <code>clean</code> : identifier le disque par sa <strong>taille</strong> avec <code>list disk</code>, puis vérifier avec <code>detail disk</code> (affiche le modèle et les volumes). Dans le doute, <strong>débrancher</strong> physiquement les disques qui contiennent des données (ta check-list de l'exercice 9).</div>
+    <div class="box info">Précision : <code>clean</code> efface la <strong>table de partitions</strong>, pas chaque octet du disque. Pour l'utilisateur, les données sont perdues (il faudrait des logiciels de récupération spécialisés). Pour effacer réellement tout le disque avant de le donner ou le jeter, on utilise <code>clean all</code>, qui réécrit des zéros partout (très long sur un HDD).</div>
+  </section>
+
+  <section class="topic" id="partitionnement-powershell" data-tags="powershell get-disk get-partition get-volume partition style gpt mbr mbr2gpt conversion sans perte de données">
+    <h2>Vérifier et convertir en PowerShell</h2>
+<pre class="console"><code>
+PS C:\> Get-Disk
+
+Number Friendly Name            Serial Number   HealthStatus OperationalStatus Total Size Partition Style
+------ -------------            -------------   ------------ ----------------- ---------- ---------------
+0      Samsung SSD 980 PRO 500GB 0025_38B2_...  Healthy      Online             465.76 GB GPT
+1      ST1000DM010-2EP102       Z9A1B2C3        Healthy      Online             931.51 GB MBR
+
+PS C:\> Get-Partition -DiskNumber 0
+
+PartitionNumber  DriveLetter Offset         Size Type
+---------------  ----------- ------         ---- ----
+1                            1048576      100 MB System
+2                            105906176     16 MB Reserved
+3                C           122683392 464.88 GB Basic
+4                            499282395136 760 MB Recovery
+</code></pre>
+    <p>Lecture : le disque 0 (SSD) est en <strong>GPT</strong> avec le découpage Windows standard (System = EFI, Reserved = MSR, Basic = C:, Recovery). Le disque 1 (HDD) est en <strong>MBR</strong>.</p>
+    <div class="box tip"><strong>Convertir le disque système MBR → GPT sans perdre les données</strong> (par ex. pour passer à Windows 11) : l'outil Microsoft <code>mbr2gpt</code>, en administrateur : <code>mbr2gpt /validate /allowFullOS</code> pour tester, puis <code>mbr2gpt /convert /allowFullOS</code>. Ensuite, passer le firmware en mode UEFI (désactiver CSM), sinon le PC ne démarre plus. Faire une sauvegarde avant !</div>
+  </section>
+
+  <section class="topic" id="partitionnement-raid" data-tags="raid raid 0 raid 1 raid 5 miroir agrégation redondance plusieurs disques tolérance de panne">
+    <h2>Pour aller plus loin : le RAID</h2>
+    <p>Hors du support du cours, mais tu croiseras ce mot (notamment dans le firmware : « mode SATA RAID »). Le <strong>RAID</strong> (<em>Redundant Array of Independent Disks</em>) combine plusieurs disques pour qu'ils apparaissent comme un seul :</p>
+    <table>
+      <thead><tr><th>Niveau</th><th>Principe</th><th>Avantage</th><th>Inconvénient</th></tr></thead>
+      <tbody>
+        <tr><td>RAID 0 (agrégation)</td><td>Les données sont réparties sur 2 disques</td><td>Plus rapide, capacité additionnée</td><td>Un disque meurt = <strong>tout</strong> est perdu</td></tr>
+        <tr><td>RAID 1 (miroir)</td><td>Les 2 disques contiennent la même chose</td><td>Un disque peut mourir sans perte</td><td>Capacité d'un seul disque</td></tr>
+        <tr><td>RAID 5</td><td>Données + parité sur 3 disques ou plus</td><td>Tolère la panne d'un disque</td><td>Utilisé surtout sur serveurs et NAS</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Le RAID protège contre la <strong>panne d'un disque</strong>, pas contre une suppression, un virus ou un ransomware (l'erreur est copiée sur les deux disques). Le RAID ne remplace jamais une sauvegarde.</div>
+  </section>
+
+  <section class="topic" id="partitionnement-bonnes-pratiques" data-tags="bonnes pratiques contraintes techniques taille système espace libre mises à jour séparer système données gpt uefi besoin métier">
+    <h2>Contraintes techniques et bonnes pratiques</h2>
+    <h3>À anticiper</h3>
+    <ul>
+      <li><strong>Taille du système</strong> : prévoir l'OS + les mises à jour (Windows 11 : 64 Go minimum, en pratique 128 Go ou plus pour C:).</li>
+      <li><strong>Besoins des utilisateurs</strong> : documents, projets, VM…</li>
+      <li><strong>Compatibilité de l'OS</strong> : certains imposent une structure (Windows en UEFI → GPT + EFI + MSR).</li>
+      <li><strong>Type de disque</strong> : OS sur le SSD, grosses données sur le HDD.</li>
+    </ul>
+    <h3>Bonnes pratiques</h3>
+    <ol class="checklist">
+      <li><strong>Séparer système et données</strong> : réinstallation facilitée.</li>
+      <li><strong>Garder de l'espace libre</strong> : pour les mises à jour et l'évolution (au moins 15-20 % libres).</li>
+      <li><strong>Utiliser GPT avec UEFI</strong> : le standard actuel.</li>
+      <li><strong>Adapter au besoin métier</strong> : pas de configuration unique pour tout le monde.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="partitionnement-questions" data-tags="questions révision quiz test examen partitionnement mbr gpt entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Qu'est-ce qu'une partition ? Et un volume ?
+        <details><summary>Réponse</summary>Une partition est une partie logique d'un disque physique, utilisée comme un espace indépendant. Une fois formatée avec un système de fichiers (NTFS, FAT32…) et reconnue par l'OS (lettre de lecteur ou point de montage), elle devient un volume exploitable.</details></li>
+      <li>Cite deux avantages à séparer le système et les données sur deux partitions.
+        <details><summary>Réponse</summary>On peut réinstaller ou formater la partition système sans toucher aux documents ; la maintenance et l'organisation sont plus simples (chaque partition a un rôle clair).</details></li>
+      <li>Que signifient MBR et GPT ? Donne deux limites du MBR.
+        <details><summary>Réponse</summary>MBR = Master Boot Record ; GPT = GUID Partition Table. Limites du MBR : 4 partitions principales maximum (ou 3 + 1 étendue), disques de 2 To maximum ; de plus la table n'existe qu'en un exemplaire.</details></li>
+      <li>À quoi sert la partition EFI et dans quel système de fichiers est-elle formatée ?
+        <details><summary>Réponse</summary>Elle contient les fichiers de démarrage et les gestionnaires de boot (.efi) utilisés par l'UEFI. Elle est en FAT32. Sans elle, un système en mode UEFI ne démarre pas. Elle ne contient pas l'OS lui-même.</details></li>
+      <li>L'installateur Windows dit : « Sur les systèmes EFI, Windows ne peut être installé que sur des disques GPT. » Que se passe-t-il et que faire ?
+        <details><summary>Réponse</summary>La clé a démarré en mode UEFI mais le disque est en MBR. Si le disque ne contient rien d'important : Maj+F10, diskpart, list disk, select disk N, clean, convert gpt, exit, puis reprendre l'installation. Sinon sauvegarder d'abord (ou mbr2gpt sur un Windows existant).</details></li>
+      <li>Que fait la commande DiskPart clean ? Quelle précaution prendre ?
+        <details><summary>Réponse</summary>Elle supprime toutes les partitions du disque sélectionné, qui devient entièrement non alloué : les données deviennent inaccessibles. Il faut vérifier le numéro et la taille du disque avec list disk (et detail disk) avant, sauvegarder, voire débrancher les disques de données.</details></li>
+      <li>Pourquoi une clé USB de démarrage UEFI est-elle généralement en FAT32 ? Quelle limite cela pose-t-il ?
+        <details><summary>Réponse</summary>Parce que tous les firmwares UEFI savent lire FAT32 (c'est aussi le format de la partition EFI). Limite : un fichier ne peut pas dépasser 4 Go.</details></li>
+      <li>Dans la Gestion des disques, quelle partition porte la mention « Système » et laquelle porte « Démarrer » ?
+        <details><summary>Réponse</summary>« Système » = la partition EFI (fichiers de démarrage). « Démarrer » (Boot) = la partition C: qui contient Windows. C'est l'inverse de ce qu'on pourrait croire.</details></li>
+    </ol>
+  </section>
+</article>
+
+
+<!-- ===================== PROCESSUS DE DÉMARRAGE ===================== -->
+<article class="chapter" id="demarrage" data-group="Démarrage et stockage" data-title="Processus de démarrage">
+  <p class="lead">Entre l'appui sur le bouton et l'écran de connexion, l'ordinateur suit toujours la même séquence d'étapes. Chaque étape dépend de la précédente : si une seule échoue, le système ne démarre pas. Connaître cette séquence permet de trouver très vite où et pourquoi un PC bloque.</p>
+
+  <section class="topic" id="demarrage-definition" data-tags="processus de démarrage boot amorçage séquence définition pourquoi technicien diagnostic">
+    <h2>Définition et intérêt</h2>
+    <p>Le <strong>processus de démarrage</strong> (<em>boot</em>, ou amorçage) est la <strong>séquence d'actions exécutées automatiquement</strong> après la mise sous tension. Il permet :</p>
+    <ul>
+      <li>d'<strong>initialiser le matériel</strong> ;</li>
+      <li>de <strong>vérifier</strong> son bon fonctionnement ;</li>
+      <li>de <strong>charger le système d'exploitation en mémoire</strong> (RAM).</li>
+    </ul>
+    <p>Sans ce processus, aucun logiciel ne peut s'exécuter. Les problèmes de démarrage sont fréquents : un mauvais diagnostic fait perdre du temps et peut mener à une mauvaise manipulation (ex. supprimer des données en réinstallant pour rien). Le technicien doit savoir <strong>à quelle étape</strong> le démarrage échoue.</p>
+  </section>
+
+  <section class="topic" id="demarrage-etapes" data-tags="étapes du démarrage ordre séquence power on power good firmware post configuration mbr partition efi bootloader chargement os 8 étapes">
+    <h2>Les 8 étapes du démarrage</h2>
+    <ol>
+      <li><strong>Mise sous tension</strong> (<em>Power On</em>) : on appuie sur le bouton.</li>
+      <li><strong>Signal Power Good</strong> : l'alimentation confirme que les tensions sont stables.</li>
+      <li><strong>Initialisation du firmware</strong> (BIOS/UEFI).</li>
+      <li><strong>POST</strong> (<em>Power-On Self Test</em>) : test du matériel.</li>
+      <li><strong>Chargement de la configuration</strong> BIOS/UEFI (ordre de boot, options).</li>
+      <li><strong>Lecture des informations de démarrage</strong> : le <strong>MBR</strong> (BIOS) ou la <strong>partition EFI</strong> (UEFI).</li>
+      <li><strong>Chargement du bootloader</strong> (chargeur d'amorçage).</li>
+      <li><strong>Chargement du système d'exploitation</strong>.</li>
+    </ol>
+<pre class="console"><code>
+POWER ON → Power Good → Firmware BIOS/UEFI → POST → Config. BIOS/UEFI
+        → MBR ou partition EFI → Bootloader → Chargement de l'OS
+</code></pre>
+    <div class="box exam">L'<strong>ordre des étapes</strong> est une question de test typique. Moyen mnémotechnique : <strong>« Pour Pouvoir Faire Parler Correctement Mon Bel Ordinateur »</strong> = Power on, Power good, Firmware, POST, Configuration, MBR/EFI, Bootloader, OS.</div>
+    <p>Tu as remis ces étapes dans l'ordre et associé des pannes à chaque étape dans l'<strong>exercice 7</strong>.</p>
+  </section>
+
+  <section class="topic" id="demarrage-alimentation" data-tags="mise sous tension power on power good signal alimentation psu tension stable bloqué aucun démarrage ventilateurs">
+    <h2>Étapes 1 et 2 : mise sous tension et Power Good</h2>
+    <p><strong>Mise sous tension :</strong> quand on appuie sur le bouton POWER, la carte mère demande à l'alimentation (PSU) de démarrer ; celle-ci envoie l'électricité à tous les composants (carte mère, processeur, mémoire, disques, carte graphique).</p>
+    <p><strong>Power Good :</strong> l'alimentation vérifie que ses tensions (12 V, 5 V, 3,3 V) sont <strong>stables et correctes</strong>. Si oui, elle envoie un signal appelé <strong>Power Good</strong> à la carte mère, qui libère alors le processeur. Si le signal n'arrive pas, le processeur reste bloqué : <strong>aucun démarrage possible</strong>.</p>
+    <table>
+      <thead><tr><th>Symptôme</th><th>Étape en cause</th><th>Pistes</th></tr></thead>
+      <tbody>
+        <tr><td>Rien du tout : pas de lumière, pas de ventilateur</td><td>Mise sous tension</td><td>Câble secteur, prise, interrupteur à l'arrière de l'alimentation, bouton du boîtier</td></tr>
+        <tr><td>Les ventilateurs tournent une seconde puis s'arrêtent, ou tournent sans rien d'autre</td><td>Power Good / alimentation</td><td>Alimentation défaillante, court-circuit, connecteur 24 broches ou CPU 8 broches mal branché</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="topic" id="demarrage-post" data-tags="post power-on self test test matériel bips codes sonores beep codes ram cpu gpu clavier écran noir led de diagnostic q-code">
+    <h2>Étapes 3 à 5 : firmware, POST et configuration</h2>
+    <p>Le <strong>firmware</strong> (BIOS ou UEFI) s'active : il initialise les composants (CPU, RAM, disques), charge ses paramètres et prépare le lancement de l'OS.</p>
+    <p>Il exécute ensuite le <strong>POST</strong> (<em>Power-On Self Test</em>, autotest à la mise sous tension) : une vérification rapide du matériel essentiel :</p>
+    <ul>
+      <li>la <strong>mémoire</strong> (RAM) ;</li>
+      <li>le <strong>processeur</strong> (CPU) ;</li>
+      <li>la <strong>carte graphique</strong> (GPU) ;</li>
+      <li>le <strong>clavier</strong> et les périphériques de base.</li>
+    </ul>
+    <p>En cas d'erreur, le POST le signale par des <strong>messages à l'écran</strong> ou, si l'écran ne peut pas encore afficher, par des <strong>codes sonores</strong> (bips) ou des <strong>LED de diagnostic</strong> sur la carte mère (CPU, DRAM, VGA, BOOT). <strong>Si le POST échoue, le démarrage s'arrête immédiatement.</strong></p>
+    <div class="box info">La signification des bips dépend du fabricant du firmware (AMI, Phoenix…) : il faut consulter le manuel de la carte mère. Sur beaucoup de PC, <strong>un seul bip court</strong> signifie « POST réussi ». Une série répétée de bips longs indique très souvent un problème de <strong>RAM</strong> (barrette mal enfoncée).</div>
+    <p>Enfin, le firmware applique sa <strong>configuration</strong> : notamment l'<strong>ordre de démarrage</strong> pour savoir sur quel support chercher un système.</p>
+  </section>
+
+  <section class="topic" id="demarrage-recherche" data-tags="recherche support de démarrage boot device no boot device found no bootable device ordre de boot disque clé usb pxe">
+    <h2>La recherche du support de démarrage</h2>
+    <p>Le firmware parcourt les supports <strong>dans l'ordre de boot configuré</strong> (disque, clé USB, réseau PXE…) et s'arrête sur le premier qui contient un système démarrable.</p>
+    <p>Si aucun support valide n'est trouvé : message d'erreur du type <strong>« No boot device found »</strong>, <strong>« No bootable device »</strong> ou <strong>« Reboot and select proper boot device »</strong>.</p>
+    <div class="box tip">Ce message est une <strong>bonne nouvelle pour le diagnostic</strong> : il prouve que l'alimentation, le firmware et le POST fonctionnent. Le problème est <strong>après</strong> la détection du matériel : disque absent, ordre de boot, mode UEFI/Legacy, ou OS non installé.</div>
+  </section>
+
+  <section class="topic" id="demarrage-bootloader" data-tags="bootloader chargeur d'amorçage gestionnaire de démarrage mbr partition efi fichier .efi bootmgfw.efi windows boot manager grub boot.efi multiboot dual boot bcd">
+    <h2>Étapes 6 et 7 : MBR / partition EFI et bootloader</h2>
+    <p>Le firmware doit maintenant trouver et lancer le <strong>bootloader</strong> (chargeur d'amorçage) : un petit programme qui sert d'<strong>intermédiaire entre le firmware et l'OS</strong>. Il y a deux chemins :</p>
+    <ul>
+      <li><strong>BIOS → MBR</strong> : le BIOS lit le <strong>premier secteur</strong> du disque (le MBR, 512 octets), qui contient un minuscule programme ; celui-ci lance le bootloader situé sur la partition active.</li>
+      <li><strong>UEFI → partition EFI</strong> (sur un disque GPT) : l'UEFI sait lire la partition EFI (FAT32) et y lance directement un <strong>fichier de démarrage <code>.efi</code></strong> (ex. <code>\EFI\Microsoft\Boot\bootmgfw.efi</code>). L'adresse de ce fichier est enregistrée dans la liste de démarrage de l'UEFI.</li>
+    </ul>
+    <h3>Exemples de bootloaders</h3>
+    <table>
+      <thead><tr><th>OS</th><th>Bootloader</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td><strong>Windows Boot Manager</strong> (bootmgr / bootmgfw.efi), configuré par la base BCD (<em>Boot Configuration Data</em>)</td></tr>
+        <tr><td>Linux</td><td><strong>GRUB</strong> (<em>GRand Unified Bootloader</em>)</td></tr>
+        <tr><td>macOS</td><td><strong>boot.efi</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Son rôle : <strong>lancer le système choisi</strong>. Sur un PC avec plusieurs OS (<strong>multiboot</strong> ou <em>dual boot</em>, ex. Windows + Linux), il affiche un <strong>menu</strong> pour choisir.</p>
+  </section>
+
+  <section class="topic" id="demarrage-os" data-tags="chargement système d'exploitation noyau kernel winload ntoskrnl pilotes services écran de connexion winlogon">
+    <h2>Étape 8 : chargement du système d'exploitation</h2>
+    <p>Le bootloader charge le <strong>noyau</strong> de l'OS en mémoire. Le système démarre ensuite tous ses services : <strong>pilotes</strong>, <strong>interface graphique</strong>, <strong>connexion réseau</strong>… Quand l'écran de connexion apparaît, l'utilisateur peut interagir avec l'ordinateur.</p>
+    <div class="box info"><strong>Pour Windows en détail :</strong> Windows Boot Manager → <code>winload.efi</code> (chargeur de Windows) → noyau <code>ntoskrnl.exe</code> + pilotes de démarrage → services → <code>winlogon</code> (écran de connexion). Un problème à ce stade (mise à jour ratée, pilote défectueux) donne souvent un <strong>écran bleu</strong> ou une boucle de « Réparation automatique ».</div>
+  </section>
+
+  <section class="topic" id="demarrage-bios-vs-uefi" data-tags="différences bios uefi démarrage séquence comparaison mbr gpt partition efi boot legacy">
+    <h2>BIOS et UEFI dans le démarrage : les différences</h2>
+    <table>
+      <thead><tr><th>Étape</th><th>Démarrage BIOS (Legacy)</th><th>Démarrage UEFI</th></tr></thead>
+      <tbody>
+        <tr><td>Firmware</td><td>BIOS (ou UEFI en mode CSM)</td><td>UEFI natif</td></tr>
+        <tr><td>Schéma du disque</td><td>MBR</td><td>GPT</td></tr>
+        <tr><td>Ce que lit le firmware</td><td>Le 1er secteur du disque (code du MBR)</td><td>La partition EFI (FAT32)</td></tr>
+        <tr><td>Ce qu'il exécute</td><td>Le petit code du MBR, qui lance le bootloader</td><td>Un fichier <code>.efi</code> (bootloader)</td></tr>
+        <tr><td>Vérification de sécurité</td><td>Aucune</td><td>Secure Boot (signature du bootloader)</td></tr>
+        <tr><td>Chargeur Windows</td><td><code>winload.exe</code></td><td><code>winload.efi</code></td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Phrase-réponse : « Le BIOS (avec MBR) est l'ancienne méthode, limitée aux disques de 2 To, qui exécute le code du premier secteur ; l'UEFI (avec GPT) est la méthode moderne, qui lance un fichier .efi depuis la partition EFI et permet le Secure Boot. »</div>
+  </section>
+
+  <section class="topic" id="demarrage-problemes" data-tags="problèmes de démarrage courants pannes boot aucun support bootloader corrompu incompatibilité bios uefi partition efi manquante tableau diagnostic">
+    <h2>Problèmes de démarrage courants</h2>
+    <table>
+      <thead><tr><th>Symptôme</th><th>Étape</th><th>Cause possible</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Aucune réaction</td><td>Mise sous tension</td><td>Câble, prise, alimentation</td><td>Vérifier l'alimentation électrique, tester un autre câble</td></tr>
+        <tr><td>Ventilateurs puis arrêt</td><td>Power Good</td><td>Alimentation défectueuse</td><td>Tester / remplacer l'alimentation</td></tr>
+        <tr><td>Bips, pas d'image</td><td>POST</td><td>RAM, GPU ou CPU défaillant ou mal installé</td><td>Manuel (codes), réinstaller les barrettes, tester une barrette à la fois</td></tr>
+        <tr><td>« No boot device »</td><td>Recherche du support</td><td>Disque non reconnu ou ordre de boot incorrect</td><td>Vérifier dans le firmware que le disque est détecté et en première position</td></tr>
+        <tr><td>Disque détecté mais rien ne démarre</td><td>MBR / partition EFI</td><td>Mauvais mode (UEFI vs Legacy), <strong>partition EFI manquante</strong> (erreur de partitionnement)</td><td>Remettre le bon mode ; réparer les fichiers de démarrage</td></tr>
+        <tr><td>« BOOTMGR is missing », « Bootloader corrompu »</td><td>Bootloader</td><td>Mauvaise installation, virus, autre OS installé par-dessus</td><td>Réparer le démarrage depuis WinRE (ou GRUB sous Linux)</td></tr>
+        <tr><td>Logo Windows puis écran bleu / boucle de réparation</td><td>Chargement de l'OS</td><td>Mise à jour ou pilote défectueux, fichiers système abîmés</td><td>Environnement de récupération : désinstaller la mise à jour, point de restauration, mode sans échec</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="topic" id="demarrage-diagnostic" data-tags="méthode diagnostic démarrage dépannage étape messages d'erreur exemple no boot device found analyse">
+    <h2>Méthode de diagnostic</h2>
+    <ol>
+      <li><strong>Identifier à quelle étape</strong> le processus s'arrête (lumières ? ventilateurs ? bips ? logo du fabricant ? logo Windows ?).</li>
+      <li><strong>Lire les messages d'erreur</strong> affichés (les noter, les photographier).</li>
+      <li><strong>Contrôler le firmware</strong> : disque détecté, ordre de boot, mode UEFI/Legacy.</li>
+      <li><strong>Vérifier le disque et les partitions</strong> (partition EFI présente, schéma GPT/MBR cohérent avec le mode).</li>
+    </ol>
+    <p>Une approche logique, étape par étape, fait gagner beaucoup de temps.</p>
+    <h3>Exemple du cours : « No boot device found »</h3>
+    <ul>
+      <li><strong>Analyse</strong> : le firmware fonctionne (le POST est OK, puisqu'il affiche un message). Le problème se situe <strong>après</strong> la détection du matériel.</li>
+      <li><strong>Causes possibles</strong> : disque non détecté, ordre de boot incorrect, OS non installé (ou installé dans l'autre mode).</li>
+      <li><strong>Action</strong> : entrer dans le firmware, vérifier que le disque est présent et en première position.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="demarrage-reparer" data-tags="réparer démarrage winre environnement de récupération réparation du démarrage bcdboot bootrec fixmbr fixboot rebuildbcd chkdsk sfc invite de commandes">
+    <h2>Outils de réparation du démarrage Windows</h2>
+    <p>Quand Windows ne démarre plus, on utilise l'<strong>environnement de récupération</strong> (WinRE) : il apparaît automatiquement après plusieurs échecs de démarrage, ou en démarrant sur la clé d'installation → <strong>Réparer l'ordinateur</strong>. On y trouve : <strong>Outil de redémarrage système</strong> (réparation automatique), <strong>Désinstaller des mises à jour</strong>, <strong>Restauration du système</strong>, <strong>Invite de commandes</strong>.</p>
+<pre class="console"><code>
+X:\Sources> bcdboot C:\Windows /f UEFI
+Les fichiers de démarrage ont été créés.
+</code></pre>
+    <p><code>bcdboot</code> recrée les fichiers de démarrage de Windows dans la partition EFI à partir du dossier <code>C:\Windows</code>. Dans WinRE, la lettre de la partition Windows n'est pas forcément C: : vérifier avec <code>diskpart</code> → <code>list volume</code>.</p>
+    <div class="box info">Sur les anciens systèmes en BIOS/MBR, on utilisait <code>bootrec /fixmbr</code> (réécrit le code du MBR), <code>bootrec /fixboot</code> et <code>bootrec /rebuildbcd</code> (reconstruit la liste des systèmes). Ces commandes sont moins adaptées aux PC UEFI, où <code>bcdboot</code> est la méthode recommandée.</div>
+  </section>
+
+  <section class="topic" id="demarrage-questions" data-tags="questions révision quiz test examen processus de démarrage boot post bootloader entraînement">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Remets dans l'ordre : Bootloader, POST, Power Good, Chargement de l'OS, Mise sous tension, Firmware, Lecture MBR / partition EFI, Configuration BIOS/UEFI.
+        <details><summary>Réponse</summary>Mise sous tension → Power Good → Firmware → POST → Configuration BIOS/UEFI → Lecture MBR / partition EFI → Bootloader → Chargement de l'OS.</details></li>
+      <li>Que signifie POST et que vérifie-t-il ?
+        <details><summary>Réponse</summary>Power-On Self Test : test du matériel essentiel au démarrage (RAM, CPU, carte graphique, clavier/périphériques de base). En cas d'erreur : messages ou bips, et le démarrage s'arrête.</details></li>
+      <li>À quoi sert le signal Power Good ?
+        <details><summary>Réponse</summary>L'alimentation l'envoie à la carte mère quand ses tensions sont stables et correctes. Sans ce signal, le processeur ne démarre pas et rien ne se passe.</details></li>
+      <li>Qu'est-ce qu'un bootloader ? Donne deux exemples.
+        <details><summary>Réponse</summary>Un petit programme intermédiaire entre le firmware et l'OS, qui lance le système choisi (avec un menu en multiboot). Exemples : Windows Boot Manager, GRUB (Linux), boot.efi (macOS).</details></li>
+      <li>Quelle différence entre le démarrage BIOS et UEFI pour trouver le bootloader ?
+        <details><summary>Réponse</summary>Le BIOS exécute le petit programme contenu dans le premier secteur du disque (MBR). L'UEFI lit la partition EFI (FAT32) d'un disque GPT et y lance un fichier .efi, après vérification Secure Boot si elle est activée.</details></li>
+      <li>Un PC affiche « No boot device found ». Quelles étapes fonctionnent, et que vérifies-tu ?
+        <details><summary>Réponse</summary>Alimentation, Power Good, firmware et POST fonctionnent. On vérifie dans le firmware que le disque est détecté, qu'il est en tête de l'ordre de boot et que le mode (UEFI/Legacy) correspond à l'installation ; sinon l'OS n'est peut-être pas installé.</details></li>
+      <li>Une série de bips et aucun affichage au démarrage : quelle étape, quelle cause probable ?
+        <details><summary>Réponse</summary>Le POST a échoué. Cause fréquente : RAM mal enfoncée ou défectueuse (ou GPU). On consulte le manuel de la carte mère pour la signification exacte des bips.</details></li>
+    </ol>
+  </section>
+</article>

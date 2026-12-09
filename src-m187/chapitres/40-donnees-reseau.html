@@ -1,0 +1,701 @@
+<!-- =====================================================================
+     CHAPITRE 9 (jour 4) : GESTION DES DONNÉES ET DES ACCÈS
+     CHAPITRE 10 (jour 4) : RÉSEAU ET SÉCURITÉ
+     ===================================================================== -->
+
+<!-- ===================== DONNÉES, UTILISATEURS ET DROITS ===================== -->
+<article class="chapter" id="donnees-acces" data-group="Données, réseau et sécurité" data-title="Données, utilisateurs et droits d'accès">
+  <p class="lead">Un système d'exploitation ne sert pas qu'à lancer des programmes : il <strong>range les données</strong>, <strong>identifie les utilisateurs</strong> et <strong>contrôle qui a le droit de faire quoi</strong>. Ce chapitre (chapitre 9 du cours, <strong>jour 4</strong>) couvre les systèmes de fichiers, les points de montage, les comptes et groupes, les permissions NTFS et de partage, et l'héritage.</p>
+
+  <section class="topic" id="donnees-acces-pourquoi" data-tags="pourquoi gestion des données accès perte de fichiers accès non autorisé organisation sécurité confidentialité">
+    <h2>Pourquoi gérer les données et les accès ?</h2>
+    <p>Une mauvaise gestion entraîne : <strong>perte de fichiers</strong> importants, <strong>accès non autorisés</strong> (un stagiaire qui lit les salaires), difficultés à s'organiser et <strong>risques de sécurité</strong>.</p>
+    <p>Le technicien doit garantir que les données sont :</p>
+    <ul>
+      <li><strong>organisées</strong> (on les retrouve) ;</li>
+      <li><strong>accessibles uniquement aux bonnes personnes</strong> ;</li>
+      <li><strong>protégées</strong> contre les erreurs et les accès non autorisés.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="donnees-acces-organisation" data-tags="organisation des données fichiers dossiers répertoires arborescence hiérarchie chemin path chemin absolu racine extension">
+    <h2>Fichiers, dossiers et arborescence</h2>
+    <p>Les données sont rangées en <strong>fichiers</strong> (un document, une image, un programme), eux-mêmes rangés dans des <strong>dossiers</strong> (ou <em>répertoires</em>), qui peuvent contenir d'autres dossiers. Le tout forme une <strong>arborescence</strong> : un arbre à l'envers, avec un dossier principal (la <strong>racine</strong>, ex. <code>C:\</code>) et des branches de sous-dossiers.</p>
+    <p>L'adresse complète d'un fichier s'appelle son <strong>chemin</strong> :</p>
+<pre class="console"><code>
+C:\Users\lea.martin\Documents\Projets\Reseau\Exercice1.docx
+ │        │          │         │       │      └── fichier (extension .docx = Word)
+ │        │          │         │       └── sous-dossier
+ │        │          └── dossier Documents de l'utilisateur
+ │        └── profil de l'utilisateur lea.martin
+ └── racine du lecteur C:
+</code></pre>
+    <p>Cette organisation permet de retrouver facilement l'information, de <strong>séparer les données de l'utilisateur</strong> (dans <code>C:\Users</code>) <strong>des fichiers système</strong> (dans <code>C:\Windows</code> et <code>C:\Program Files</code>) et de simplifier l'administration.</p>
+    <h3>Bonnes pratiques d'organisation</h3>
+    <ul>
+      <li>Des <strong>noms clairs</strong> (« Factures_2026 » plutôt que « Nouveau dossier (3) »).</li>
+      <li>Séparer les données <strong>personnelles</strong> et <strong>professionnelles</strong>.</li>
+      <li>Éviter les dossiers inutiles et les niveaux trop profonds.</li>
+    </ul>
+    <p>Une mauvaise organisation fait perdre du temps et augmente le risque de <strong>suppression accidentelle</strong>.</p>
+    <div class="box info">Dans l'<a href="#ex15"><strong>exercice 15</strong></a>, tu as proposé une arborescence d'entreprise : <code>Entreprise</code> avec les dossiers <code>Commun</code>, <code>RH</code>, <code>Comptabilite</code> et <code>Direction</code> (dont <code>Direction\Confidentiel</code>). Un dossier par service, c'est la base pour pouvoir ensuite donner des droits par service.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-systemes-fichiers" data-tags="système de fichiers file system NTFS FAT32 exFAT EXT4 APFS journalisation limite 4 Go formatage compatibilité clé USB">
+    <h2>Les systèmes de fichiers</h2>
+    <p>Un <strong>système de fichiers</strong> est la façon dont les données sont rangées physiquement sur un support (disque, clé USB). C'est lui qui permet de créer des fichiers et des dossiers, de leur donner un nom, de gérer les accès. Sans système de fichiers (disque non <strong>formaté</strong>), Windows ne peut pas utiliser le disque.</p>
+    <table>
+      <thead><tr><th>Système</th><th>Utilisé par</th><th>Avantages</th><th>Limites</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NTFS</strong> (<em>New Technology File System</em>)</td><td>Windows (disque système)</td><td>Permissions de sécurité, gros fichiers, <strong>journalisation</strong>, chiffrement, quotas</td><td>macOS le lit mais n'y écrit pas sans outil ; Linux récent le gère</td></tr>
+        <tr><td><strong>FAT32</strong> (<em>File Allocation Table</em> 32 bits)</td><td>Tous les systèmes (et appareils : TV, autoradio)</td><td>Compatibilité maximale</td><td><strong>4 Go maximum par fichier</strong>, pas de permissions, pas de journalisation</td></tr>
+        <tr><td><strong>exFAT</strong> (<em>Extended FAT</em>)</td><td>Windows, macOS, Linux récent</td><td>Gros fichiers, compatible, idéal pour les <strong>supports amovibles</strong> (clés USB, cartes SD)</td><td>Pas de permissions, pas de journalisation : moins robuste que NTFS</td></tr>
+        <tr><td><strong>EXT4</strong> (<em>Fourth Extended File System</em>)</td><td>Linux</td><td>Fiable, rapide, journalisé, permissions Linux</td><td>Non lu nativement par Windows</td></tr>
+        <tr><td><strong>APFS</strong> (<em>Apple File System</em>)</td><td>macOS, iOS</td><td>Moderne, optimisé pour les SSD, chiffrement intégré</td><td>Non compatible nativement avec Windows et Linux</td></tr>
+      </tbody>
+    </table>
+    <p>La <strong>journalisation</strong> : avant de modifier le disque, le système note dans un « journal » ce qu'il va faire. En cas de coupure de courant, il peut reprendre ou annuler proprement, au lieu de laisser des fichiers corrompus.</p>
+    <div class="box warn">Le tableau du support est mal mis en page (colonnes mélangées). Corrections : la limite de <strong>4 Go par fichier</strong> concerne <strong>FAT32</strong> (pas NTFS). « Moins robuste que NTFS » concerne <strong>exFAT</strong>. exFAT est aujourd'hui pris en charge nativement par Linux (depuis le noyau 5.4, 2019). « Non reconnu nativement par Windows » concerne <strong>EXT4</strong>, et « non compatible Windows/Linux » concerne <strong>APFS</strong>.</div>
+    <div class="box exam">Question piège classique : « Je n'arrive pas à copier un fichier vidéo de 6 Go sur ma clé USB alors qu'il reste 20 Go libres. » → La clé est en <strong>FAT32</strong> (limite 4 Go par fichier). Solution : reformater en <strong>exFAT</strong> (ou NTFS), après avoir sauvegardé son contenu, car le formatage efface tout.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-montage" data-tags="point de montage mount lettre de lecteur D: E: /mnt /media lecteur réseau net use connecter un lecteur réseau monter un disque">
+    <h2>Les points de montage</h2>
+    <p>Un <strong>point de montage</strong> est l'endroit par lequel le système donne accès à un support de stockage (disque, clé USB, partage réseau). « Monter » un support, c'est l'accrocher à un emplacement accessible.</p>
+    <table>
+      <thead><tr><th>Système</th><th>Comment un support est monté</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td>Par une <strong>lettre de lecteur</strong> : <code>C:</code> (système), <code>D:</code>, <code>E:</code>… Un partage réseau peut aussi recevoir une lettre (ex. <code>Z:</code>).</td></tr>
+        <tr><td>Linux</td><td>Par un <strong>dossier</strong> de l'arborescence unique qui commence à <code>/</code> : <code>/mnt</code> (montages manuels), <code>/media</code> (clés USB, montées automatiquement).</td></tr>
+      </tbody>
+    </table>
+    <p>Utilité : accéder aux périphériques de stockage, en utiliser plusieurs en même temps, intégrer des supports externes. Exemple : un <strong>lecteur réseau</strong> monté donne accès aux fichiers partagés du serveur comme s'ils étaient sur le PC.</p>
+<pre class="console"><code>
+C:\> net use Z: \\SRV-FICHIERS\Comptabilite /persistent:yes
+La commande s'est terminée correctement.
+
+C:\> net use
+État         Local     Distant                          Réseau
+-------------------------------------------------------------------------------
+OK           Z:        \\SRV-FICHIERS\Comptabilite      Microsoft Windows Network
+</code></pre>
+    <div class="box info">Windows sait aussi monter un disque dans un <strong>dossier vide</strong> d'un volume NTFS (au lieu d'une lettre), via la Gestion des disques (<code>diskmgmt.msc</code>). C'est rare, mais ça montre que la « lettre » n'est qu'un type de point de montage parmi d'autres.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-comptes" data-tags="compte utilisateur local compte microsoft compte entreprise active directory AD Azure AD Entra ID domaine identifiant mot de passe environnement">
+    <h2>Les comptes utilisateurs : local, Microsoft, entreprise</h2>
+    <p>Un <strong>compte utilisateur</strong> identifie la personne qui utilise le système. Il a un <strong>nom d'utilisateur</strong>, un <strong>mot de passe</strong> (ou code PIN, empreinte…), des <strong>droits</strong> et son propre <strong>environnement</strong> (bureau, documents, paramètres, applications).</p>
+    <table>
+      <thead><tr><th>Type de compte</th><th>Où il est géré</th><th>Usage typique</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Compte local</strong></td><td>Uniquement sur ce PC (base locale)</td><td>Poste isolé, PC de test, compte administrateur de secours</td></tr>
+        <tr><td><strong>Compte Microsoft</strong> (adresse e-mail Outlook, Hotmail…)</td><td>Chez Microsoft, dans le cloud</td><td>PC privé : synchronisation des paramètres, OneDrive, Store, licence numérique</td></tr>
+        <tr><td><strong>Compte d'entreprise</strong> (domaine <strong>AD</strong> ou <strong>Entra ID</strong>)</td><td>Sur un serveur central de l'entreprise</td><td>Entreprise : un seul compte pour se connecter à n'importe quel poste, gestion centralisée</td></tr>
+      </tbody>
+    </table>
+    <p><strong>AD</strong> = <em>Active Directory</em> : l'annuaire de Windows Server qui contient tous les comptes, groupes et ordinateurs de l'entreprise.</p>
+    <div class="box warn">Le support parle d'« Azure AD » : depuis 2023, Microsoft l'a renommé <strong>Microsoft Entra ID</strong>. C'est la version cloud de l'annuaire (utilisée avec Microsoft 365 et Intune). Les deux noms désignent la même chose.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-types-comptes" data-tags="types de comptes privilèges administrateur utilisateur standard invité guest droits limités tous les droits malware">
+    <h2>Administrateur, standard, invité</h2>
+    <table>
+      <thead><tr><th>Type</th><th>Droits</th><th>Peut…</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Administrateur</strong></td><td>Tous les droits sur le système</td><td>Installer des logiciels et pilotes, modifier les paramètres système, gérer les autres comptes</td></tr>
+        <tr><td><strong>Utilisateur standard</strong></td><td>Droits limités</td><td>Utiliser les applications, gérer ses propres fichiers et paramètres ; doit demander un admin pour le reste</td></tr>
+        <tr><td><strong>Invité</strong></td><td>Accès très restreint</td><td>Utilisation temporaire, rien n'est conservé</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Une fausse manipulation ou un <strong>malware lancé avec des droits administrateur</strong> peut endommager tout le système (supprimer des fichiers système, désactiver l'antivirus, s'installer partout). D'où la règle : <strong>compte standard pour le travail quotidien</strong>, compte admin seulement pour les tâches techniques.</div>
+    <div class="box info">Le compte <strong>Invité</strong> intégré existe toujours dans Windows 10/11 mais il est <strong>désactivé</strong> par défaut et ne s'utilise plus vraiment. Pour prêter un PC, on crée plutôt un compte standard temporaire.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-uac" data-tags="UAC user account control contrôle de compte d'utilisateur élévation exécuter en tant qu'administrateur fenêtre confirmation bureau sécurisé">
+    <h2>L'UAC (contrôle de compte d'utilisateur)</h2>
+    <p><strong>UAC</strong> = <em>User Account Control</em>, en français <strong>Contrôle de compte d'utilisateur</strong>. C'est la fenêtre qui assombrit l'écran et demande « Voulez-vous autoriser cette application à apporter des modifications à votre appareil ? ».</p>
+    <p>Principe : même un administrateur travaille normalement <strong>avec des droits réduits</strong>. Quand une action a besoin des pleins droits, Windows demande une <strong>élévation</strong> :</p>
+    <ul>
+      <li>connecté en <strong>administrateur</strong> → simple bouton <em>Oui</em> ;</li>
+      <li>connecté en <strong>standard</strong> → il faut taper le nom et le mot de passe d'un compte administrateur.</li>
+    </ul>
+    <p>Pour ouvrir une invite de commandes avec les pleins droits : clic droit &gt; <em>Exécuter en tant qu'administrateur</em>. Le titre de la fenêtre commence alors par « Administrateur : ».</p>
+    <div class="box warn">Ne jamais désactiver l'UAC « parce que la fenêtre dérange » : c'est elle qui empêche un programme malveillant de prendre les pleins droits sans que tu le voies.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-moindre-privilege" data-tags="principe du moindre privilège least privilege droits nécessaires besoin d'en connaître sécurité">
+    <h2>Le principe du moindre privilège</h2>
+    <p>On donne à chaque utilisateur <strong>uniquement les droits nécessaires pour faire son travail</strong>, pas plus.</p>
+    <p>Objectifs : réduire les erreurs de manipulation, <strong>limiter l'impact d'un malware</strong> (il n'aura que les droits de l'utilisateur), améliorer la sécurité.</p>
+    <p>Exemple (exercice 15) : la comptabilité accède à ses documents, mais pas à ceux des RH ni de la direction. Et personne ne travaille au quotidien avec un compte administrateur.</p>
+    <div class="box exam">Définition à savoir par cœur : <strong>moindre privilège = uniquement les droits nécessaires à son travail</strong>, avec un exemple concret.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-groupes" data-tags="groupes utilisateurs groupe local administrateurs utilisateurs invités net localgroup net user whoami lusrmgr.msc gestion de l'ordinateur arrivée départ employé">
+    <h2>Les groupes</h2>
+    <p>Un <strong>groupe</strong> rassemble plusieurs comptes. En entreprise, on donne les permissions <strong>aux groupes</strong>, et non à chaque personne.</p>
+    <p>Exemple : le groupe « Comptabilité » a accès au dossier Comptabilité. Quand Léa arrive à la compta, on l'ajoute au groupe : elle a immédiatement tous les bons accès. Quand elle part, on la retire : tous ses accès disparaissent d'un coup.</p>
+    <p>Avantages : administration plus simple, <strong>moins d'erreurs</strong>, arrivées et départs faciles à gérer.</p>
+    <h3>Groupes locaux intégrés à Windows</h3>
+    <ul>
+      <li><strong>Administrateurs</strong> : tous les droits sur le PC.</li>
+      <li><strong>Utilisateurs</strong> : comptes standards.</li>
+      <li><strong>Invités</strong> : accès minimal.</li>
+      <li><strong>Utilisateurs du Bureau à distance</strong> : peuvent se connecter à distance (RDP).</li>
+    </ul>
+    <h3>En ligne de commande</h3>
+<pre class="console"><code>
+C:\> net user lea.martin * /add
+Tapez un mot de passe pour l'utilisateur :
+La commande s'est terminée correctement.
+
+C:\> net localgroup Comptabilite /add
+C:\> net localgroup Comptabilite lea.martin /add
+
+C:\> whoami /groups
+Nom du groupe                          Type             ...
+====================================== ================ ...
+Tout le monde                          Groupe bien connu
+BUILTIN\Utilisateurs                   Alias
+PC-COMPTA-01\Comptabilite              Alias
+</code></pre>
+    <p>Interface graphique : <kbd>Win</kbd>+<kbd>R</kbd> → <code>lusrmgr.msc</code> (Utilisateurs et groupes locaux), ou Paramètres &gt; Comptes &gt; Autres utilisateurs.</p>
+    <div class="box warn"><code>lusrmgr.msc</code> n'existe <strong>pas</strong> sur Windows <strong>Famille</strong> (Home) : il faut passer par Paramètres &gt; Comptes, ou par les commandes <code>net user</code> / <code>net localgroup</code> (ou <code>New-LocalUser</code> en PowerShell), qui fonctionnent sur toutes les éditions.</div>
+    <div class="box info">Dans l'exercice 15 tu as créé les groupes <em>Tous</em>, <em>RH</em>, <em>Comptabilité</em>, <em>Direction</em> et <em>Admins-IT</em> : un groupe par service, plus un groupe pour l'informatique.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-profils" data-tags="profil utilisateur C:\Users dossier personnel bureau documents appdata environnement profil corrompu profil temporaire">
+    <h2>Le profil utilisateur</h2>
+    <p>À la première connexion d'un compte, Windows crée son <strong>profil</strong> : le dossier <code>C:\Users\nom</code> avec Bureau, Documents, Images, Téléchargements et le dossier caché <code>AppData</code> (paramètres des applications). C'est « l'environnement propre » de l'utilisateur dont parle le cours.</p>
+    <p>Par défaut, un utilisateur standard <strong>ne peut pas ouvrir le profil d'un autre</strong> : c'est réglé par les permissions NTFS.</p>
+    <div class="box tip">Message « Vous êtes connecté avec un profil temporaire » : le profil est corrompu, les fichiers enregistrés seront perdus à la déconnexion. Il ne faut pas laisser l'utilisateur travailler ainsi ; on sauvegarde ses données et on répare ou recrée le profil.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-ntfs" data-tags="permissions NTFS droits contrôle total modification lecture et exécution lecture écriture affichage du contenu du dossier ACL liste de contrôle d'accès autoriser refuser deny cumul">
+    <h2>Les permissions NTFS</h2>
+    <p>Sur une partition <strong>NTFS</strong>, chaque fichier et dossier a une liste de qui peut faire quoi (une <strong>ACL</strong>, <em>Access Control List</em> = liste de contrôle d'accès). On la voit dans : clic droit &gt; <strong>Propriétés &gt; onglet Sécurité</strong>.</p>
+    <table>
+      <thead><tr><th>Permission</th><th>Ce qu'elle permet</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Contrôle total</strong></td><td>Tout, y compris <strong>modifier les permissions</strong> et prendre possession</td></tr>
+        <tr><td><strong>Modification</strong></td><td>Lire, exécuter, écrire, <strong>supprimer</strong></td></tr>
+        <tr><td><strong>Lecture et exécution</strong></td><td>Ouvrir les fichiers et lancer les programmes</td></tr>
+        <tr><td><strong>Affichage du contenu du dossier</strong></td><td>(dossiers seulement) voir la liste des fichiers</td></tr>
+        <tr><td><strong>Lecture</strong></td><td>Uniquement consulter</td></tr>
+        <tr><td><strong>Écriture</strong></td><td>Créer des fichiers, ajouter du contenu (mais pas supprimer)</td></tr>
+      </tbody>
+    </table>
+    <p>Les permissions NTFS s'appliquent <strong>toujours</strong> : quand on est assis devant le PC (accès local) <strong>et</strong> quand on passe par le réseau.</p>
+    <h3>Comment se combinent-elles ?</h3>
+    <ul>
+      <li>Si un utilisateur est dans plusieurs groupes, ses permissions NTFS <strong>s'additionnent</strong> : Lecture (groupe Tous) + Modification (groupe RH) = Modification.</li>
+      <li>Un <strong>Refuser</strong> explicite l'emporte sur un Autoriser. On l'évite autant que possible : il complique tout. Mieux vaut simplement ne pas donner le droit.</li>
+    </ul>
+    <div class="box warn">Le support ne dit pas que, <strong>à l'intérieur de NTFS</strong>, les droits des différents groupes se cumulent. La règle « le plus restrictif l'emporte » ne s'applique qu'à la combinaison <strong>NTFS + partage</strong> (section suivante). Ne mélange pas les deux.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-icacls" data-tags="icacls commande permissions ligne de commande (OI) (CI) (I) F M RX R W héritage afficher droits grant">
+    <h2>Lire les permissions avec icacls</h2>
+    <p><code>icacls</code> affiche et modifie les permissions NTFS en ligne de commande.</p>
+<pre class="console"><code>
+C:\> icacls D:\Entreprise\Comptabilite
+D:\Entreprise\Comptabilite PC-COMPTA-01\Comptabilite:(OI)(CI)(M)
+                           BUILTIN\Administrateurs:(I)(OI)(CI)(F)
+                           AUTORITE NT\Système:(I)(OI)(CI)(F)
+
+1 fichiers correctement traités ; échec du traitement de 0 fichiers
+
+C:\> icacls D:\Entreprise\Commun /grant "Tous:(OI)(CI)RX"
+</code></pre>
+    <table>
+      <thead><tr><th>Code</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>F</code> / <code>M</code> / <code>RX</code> / <code>R</code> / <code>W</code></td><td>Contrôle total (<em>Full</em>) / Modification / Lecture et exécution / Lecture / Écriture</td></tr>
+        <tr><td><code>(I)</code></td><td>Permission <strong>héritée</strong> du dossier parent</td></tr>
+        <tr><td><code>(OI)</code> <code>(CI)</code></td><td>Transmise aux fichiers (<em>Object Inherit</em>) et aux sous-dossiers (<em>Container Inherit</em>)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="topic" id="donnees-acces-partage" data-tags="dossier partagé partage réseau permissions de partage share SMB chemin UNC \\serveur\partage net share partage avancé lecture modifier contrôle total tout le monde">
+    <h2>Les dossiers partagés et les permissions de partage</h2>
+    <p>Partager un dossier le rend accessible depuis les autres PC du réseau, via le protocole <strong>SMB</strong> (<em>Server Message Block</em>, le protocole de partage de fichiers de Windows). On y accède par un <strong>chemin UNC</strong> (<em>Universal Naming Convention</em>) : <code>\\NOM-DU-PC\NomDuPartage</code>.</p>
+    <p>Mise en place : clic droit sur le dossier &gt; Propriétés &gt; <strong>onglet Partage &gt; Partage avancé</strong> &gt; cocher « Partager ce dossier » &gt; bouton <strong>Autorisations</strong>.</p>
+    <p>Les <strong>permissions de partage</strong> sont plus simples que NTFS : <strong>Lecture</strong>, <strong>Modifier</strong>, <strong>Contrôle total</strong>.</p>
+<pre class="console"><code>
+C:\> net share
+Nom partage  Ressource                       Remarque
+-------------------------------------------------------------------------------
+C$           C:\                             Partage par défaut
+IPC$                                         IPC distant
+ADMIN$       C:\Windows                      Administration à distance
+Compta       D:\Entreprise\Comptabilite
+La commande s'est terminée correctement.
+</code></pre>
+    <div class="box info">Les partages qui finissent par <code>$</code> sont <strong>cachés</strong> (ils n'apparaissent pas quand on parcourt le réseau). <code>C$</code> et <code>ADMIN$</code> sont des partages d'administration créés automatiquement par Windows.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-ntfs-vs-partage" data-tags="NTFS vs partage différence combinaison le plus restrictif s'applique permission effective accès local accès réseau exemple calcul">
+    <h2>NTFS + partage : le plus restrictif l'emporte</h2>
+    <table>
+      <thead><tr><th></th><th>Permissions NTFS</th><th>Permissions de partage</th></tr></thead>
+      <tbody>
+        <tr><td>S'appliquent</td><td><strong>Toujours</strong> (local et réseau)</td><td><strong>Seulement via le réseau</strong></td></tr>
+        <tr><td>Où les régler</td><td>Onglet <em>Sécurité</em></td><td>Onglet <em>Partage &gt; Partage avancé &gt; Autorisations</em></td></tr>
+        <tr><td>Finesse</td><td>Détaillées (6 niveaux + permissions spéciales)</td><td>3 niveaux seulement</td></tr>
+        <tr><td>Portée</td><td>Dossier, sous-dossiers <strong>et fichiers</strong></td><td>Le partage entier</td></tr>
+      </tbody>
+    </table>
+    <p>Quand on accède <strong>par le réseau</strong>, Windows calcule les deux et applique <strong>la plus restrictive</strong> des deux.</p>
+    <table>
+      <thead><tr><th>Partage</th><th>NTFS</th><th>Accès via le réseau</th><th>Accès local (devant le PC)</th></tr></thead>
+      <tbody>
+        <tr><td>Lecture</td><td>Modification</td><td><strong>Lecture</strong></td><td>Modification</td></tr>
+        <tr><td>Contrôle total</td><td>Lecture</td><td><strong>Lecture</strong></td><td>Lecture</td></tr>
+        <tr><td>Modifier</td><td>Modification</td><td><strong>Modification</strong></td><td>Modification</td></tr>
+        <tr><td>Lecture</td><td>(aucune)</td><td><strong>Aucun accès</strong></td><td>Aucun accès</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Pratique courante en entreprise : mettre le <strong>partage</strong> large (ex. « Utilisateurs authentifiés : Modifier ») et faire le <strong>vrai réglage fin en NTFS</strong>. Comme ça, il n'y a qu'un seul endroit à gérer.</div>
+    <div class="box exam">Exemple du cours, à savoir refaire : partage = Lecture, NTFS = Modification → via le réseau, l'utilisateur peut seulement <strong>lire</strong>. Pense aussi à l'inverse : en local, le partage ne compte pas.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-heritage" data-tags="héritage des permissions inheritance dossier parent sous-dossiers désactiver l'héritage propagation copier déplacer">
+    <h2>L'héritage des permissions</h2>
+    <p>Par défaut, un sous-dossier ou un fichier <strong>reçoit automatiquement les permissions de son dossier parent</strong>. Exemple : le dossier « Comptabilité » n'autorise que le groupe Comptabilité → les sous-dossiers « Factures » et « Budgets » ont automatiquement les mêmes droits.</p>
+    <p>Avantages : on règle une seule fois en haut de l'arborescence, pas besoin de reconfigurer chaque dossier.</p>
+    <p>Pour un dossier qui doit être plus fermé que son parent (ex. <code>Direction\Confidentiel</code>) : Propriétés &gt; Sécurité &gt; <strong>Avancé</strong> &gt; <strong>Désactiver l'héritage</strong> (on choisit de convertir les droits hérités en droits explicites, puis on retire ceux qui sont en trop).</p>
+    <div class="box warn">Une mauvaise configuration en haut de l'arbre se <strong>propage partout</strong> : si on donne « Tous : Modification » sur <code>Entreprise</code>, tous les sous-dossiers, y compris RH, deviennent modifiables par tout le monde (sauf ceux dont l'héritage est coupé).</div>
+    <div class="box info">Détail utile : sur le <strong>même volume</strong> NTFS, un fichier <strong>déplacé</strong> garde en principe ses permissions d'origine ; un fichier <strong>copié</strong> est un nouveau fichier qui prend les permissions du dossier de destination. Après avoir déplacé des fichiers sensibles, vérifie donc leurs droits (onglet Sécurité ou <code>icacls</code>).</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-securisation" data-tags="sécurisation des données mots de passe forts verrouiller la session Win+L chiffrement BitLocker chiffrement de l'appareil EFS sauvegarde contrôle des accès">
+    <h2>Sécuriser les données</h2>
+    <ul>
+      <li><strong>Mots de passe forts</strong> (longs, uniques ; voir <a href="#reseau-securite-bonnes-pratiques">bonnes pratiques de sécurité</a>).</li>
+      <li><strong>Limiter les droits administrateur</strong>.</li>
+      <li><strong>Sauvegarder régulièrement</strong> (voir <a href="#configuration-os-sauvegarde">Sauvegarde et point de restauration</a>).</li>
+      <li><strong>Contrôler les accès</strong> (permissions par groupe, vérifiées régulièrement).</li>
+      <li><strong>Verrouiller sa session</strong> dès qu'on quitte son poste : <kbd>Win</kbd>+<kbd>L</kbd>.</li>
+      <li><strong>Chiffrer</strong> les données sensibles : le chiffrement rend les données illisibles sans la clé, même si on vole le disque. Sous Windows : <strong>BitLocker</strong> (éditions Pro/Entreprise) ou « Chiffrement de l'appareil » (sur beaucoup de PC en édition Famille).</li>
+    </ul>
+    <div class="box warn">Avec BitLocker, la <strong>clé de récupération</strong> (48 chiffres) doit être conservée en lieu sûr (compte Microsoft, annuaire de l'entreprise, imprimée). Sans elle, après certaines modifications du firmware ou du matériel, les données sont <strong>définitivement perdues</strong>.</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-bonnes-pratiques" data-tags="bonnes pratiques gestion des accès supprimer comptes inutilisés pas de partage de compte vérifier permissions groupes traçabilité checklist">
+    <h2>Bonnes pratiques de gestion des accès</h2>
+    <ul class="checklist">
+      <li>Donner <strong>uniquement les droits nécessaires</strong> (moindre privilège).</li>
+      <li><strong>Supprimer (ou désactiver) les comptes inutilisés</strong>, par ex. ceux des employés partis.</li>
+      <li>Imposer des <strong>mots de passe forts</strong>.</li>
+      <li><strong>Pas de comptes partagés</strong> : chacun son compte, sinon on ne sait pas qui a fait quoi (<strong>traçabilité</strong>).</li>
+      <li><strong>Vérifier régulièrement</strong> les permissions.</li>
+      <li>Donner les droits <strong>aux groupes</strong>, pas aux individus.</li>
+      <li><strong>Tester</strong> : se connecter avec un compte de chaque groupe et essayer de créer, modifier, supprimer un fichier (comme dans la checklist de l'exercice 15).</li>
+    </ul>
+    <div class="box info">Tu as pratiqué tout ce chapitre dans l'<a href="#ex15"><strong>exercice 15</strong></a> : arborescence par service, groupes, tableau des permissions (Lecture / Modification / Contrôle total par groupe et par dossier), analyse des erreurs (fichiers mélangés, tout le monde a accès à tout, comptes admin au quotidien, droits non attribués par groupe).</div>
+  </section>
+
+  <section class="topic" id="donnees-acces-revision" data-tags="questions de révision quiz entraînement permissions ntfs partage groupes comptes">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Pourquoi ne peut-on pas copier un fichier de 5 Go sur une clé en FAT32, et que faire ?
+        <details><summary>Réponse</summary>FAT32 limite la taille d'un fichier à 4 Go. On sauvegarde le contenu de la clé puis on la reformate en exFAT (ou NTFS).</details></li>
+      <li>Qu'est-ce qu'un point de montage ? Donne un exemple Windows et un exemple Linux.
+        <details><summary>Réponse</summary>L'emplacement par lequel le système donne accès à un support de stockage. Windows : une lettre de lecteur (D:, ou Z: pour un lecteur réseau). Linux : un dossier comme /mnt ou /media.</details></li>
+      <li>Explique le principe du moindre privilège avec un exemple.
+        <details><summary>Réponse</summary>Chaque utilisateur reçoit seulement les droits nécessaires à son travail. Ex. : la comptabilité peut modifier le dossier Comptabilité mais n'a aucun accès au dossier RH ; l'utilisateur travaille avec un compte standard, pas administrateur.</details></li>
+      <li>Pourquoi attribue-t-on les permissions à des groupes plutôt qu'à des utilisateurs ?
+        <details><summary>Réponse</summary>Administration plus simple, moins d'erreurs ; à l'arrivée ou au départ d'un employé, il suffit de l'ajouter ou de le retirer du groupe.</details></li>
+      <li>Partage : Contrôle total. NTFS : Lecture. Que peut faire l'utilisateur via le réseau ? Et en local ?
+        <details><summary>Réponse</summary>Via le réseau : Lecture (le plus restrictif des deux). En local : Lecture aussi (seul NTFS s'applique).</details></li>
+      <li>Léa est dans le groupe « Tous » (NTFS Lecture) et dans le groupe « RH » (NTFS Modification) sur le dossier RH. Quelle est sa permission NTFS effective ?
+        <details><summary>Réponse</summary>Modification : à l'intérieur de NTFS, les permissions des groupes s'additionnent (sauf Refuser explicite).</details></li>
+      <li>Qu'est-ce que l'héritage et quel est son danger ?
+        <details><summary>Réponse</summary>Les sous-dossiers et fichiers reçoivent automatiquement les permissions du dossier parent. Danger : une permission trop large en haut de l'arborescence se propage à tous les sous-dossiers.</details></li>
+      <li>À quoi sert l'UAC ?
+        <details><summary>Réponse</summary>Contrôle de compte d'utilisateur : toute action qui demande les droits administrateur doit être confirmée (ou nécessite le mot de passe admin pour un compte standard). Ça empêche un programme de prendre les pleins droits en silence.</details></li>
+    </ol>
+  </section>
+</article>
+
+<!-- ===================== RÉSEAU ET SÉCURITÉ ===================== -->
+<article class="chapter" id="reseau-securite" data-group="Données, réseau et sécurité" data-title="Réseau et sécurité">
+  <p class="lead">Un poste doit être <strong>connecté</strong> (Internet, ressources de l'entreprise, mises à jour) et <strong>protégé</strong> (données, système, réseau de l'entreprise). Ce chapitre (chapitre 10 du cours, <strong>jour 4</strong>) explique les types de connexion, les paramètres IP (adresse, masque, passerelle, DNS, DHCP), les commandes de test, puis l'antivirus, le pare-feu et les bonnes pratiques.</p>
+
+  <section class="topic" id="reseau-securite-pourquoi" data-tags="pourquoi connecter sécuriser poste réseau internet ressources entreprise malware vol de données compromission">
+    <h2>Pourquoi connecter et sécuriser ?</h2>
+    <table>
+      <thead><tr><th>Sans connexion réseau</th><th>Sans sécurité</th></tr></thead>
+      <tbody>
+        <tr><td>Pas d'Internet</td><td>Infection par un malware</td></tr>
+        <tr><td>Pas d'accès aux ressources (serveur de fichiers, imprimantes)</td><td>Vol de données</td></tr>
+        <tr><td>Pas de mises à jour</td><td>Compromission du système (un pirate en prend le contrôle)</td></tr>
+      </tbody>
+    </table>
+    <p>Le technicien doit rendre le poste <strong>connecté, fonctionnel et sécurisé</strong>.</p>
+  </section>
+
+  <section class="topic" id="reseau-securite-connexions" data-tags="types de connexion ethernet filaire RJ45 câble wi-fi sans fil wlan 4G 5G réseau mobile hotspot partage de connexion VPN switch routeur box">
+    <h2>Les types de connexion</h2>
+    <table>
+      <thead><tr><th>Connexion</th><th>Comment</th><th>Points forts</th><th>Points faibles / quand l'utiliser</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ethernet</strong> (filaire)</td><td>Câble avec prise <strong>RJ45</strong> entre la carte réseau et un switch ou routeur</td><td>Rapide, stable, peu d'interférences</td><td>Pas mobile. Standard en entreprise et pour les serveurs.</td></tr>
+        <tr><td><strong>Wi-Fi</strong> (sans fil)</td><td>Ondes radio vers un point d'accès ou une box</td><td>Flexible, mobile</td><td>Dépend de la portée et de la qualité du signal ; doit être sécurisé (WPA2/WPA3).</td></tr>
+        <tr><td><strong>4G / 5G</strong> (réseau mobile)</td><td>Clé USB, carte SIM intégrée ou partage de connexion d'un smartphone (<em>hotspot</em>)</td><td>Disponible presque partout</td><td>Débit variable selon la couverture. En déplacement ou en dépannage.</td></tr>
+        <tr><td><strong>VPN</strong> (<em>Virtual Private Network</em>)</td><td>Tunnel chiffré, <strong>par-dessus</strong> une connexion existante, vers un réseau distant</td><td>Confidentialité et intégrité des données</td><td>Télétravail, Wi-Fi public.</td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Le VPN n'est pas un « type de connexion » comme les trois autres : il ne remplace pas le câble ou le Wi-Fi, il <strong>fonctionne par-dessus</strong> (il faut déjà avoir Internet). Il chiffre le trafic, mais ne protège pas contre un virus ou un site de phishing.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-ip" data-tags="adresse IP IPv4 IPv6 identifier appareil 192.168.1.10 adresse privée publique plages privées 10.0.0.0 172.16 192.168 loopback 127.0.0.1 octets">
+    <h2>L'adresse IP</h2>
+    <p>Une <strong>adresse IP</strong> (<em>Internet Protocol</em>) identifie un appareil sur un réseau, comme une adresse postale. Sans adresse IP valide, le poste ne peut pas communiquer.</p>
+    <p>Une adresse <strong>IPv4</strong> s'écrit en 4 nombres de 0 à 255 séparés par des points, par ex. <code>192.168.1.10</code> (4 octets = 32 bits).</p>
+    <table>
+      <thead><tr><th>Plage</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>10.x.x.x</code>, <code>172.16.x.x</code> à <code>172.31.x.x</code>, <code>192.168.x.x</code></td><td><strong>Adresses privées</strong> : utilisées dans les réseaux internes (maison, entreprise), pas directement sur Internet</td></tr>
+        <tr><td>Autres (ex. <code>8.8.8.8</code>)</td><td><strong>Adresses publiques</strong> : visibles sur Internet</td></tr>
+        <tr><td><code>127.0.0.1</code></td><td><strong>Boucle locale</strong> (<em>localhost</em>) : le PC lui-même</td></tr>
+        <tr><td><code>169.254.x.x</code></td><td><strong>APIPA</strong> : adresse que Windows se donne tout seul quand il <strong>n'a pas réussi à joindre le serveur DHCP</strong> (signe de panne)</td></tr>
+      </tbody>
+    </table>
+    <div class="box info">Il existe aussi <strong>IPv6</strong> (128 bits, écrit en hexadécimal, ex. <code>fe80::1c2b:3a4d:5e6f:7a8b</code>), créé parce qu'il n'y a plus assez d'adresses IPv4. Tu le verras apparaître dans <code>ipconfig</code>.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-masque" data-tags="masque de sous-réseau subnet mask 255.255.255.0 /24 CIDR partie réseau partie hôte même réseau">
+    <h2>Le masque de sous-réseau</h2>
+    <p>Le <strong>masque</strong> indique quelle partie de l'adresse IP désigne le <strong>réseau</strong> et quelle partie désigne la <strong>machine</strong> (l'hôte).</p>
+    <p>Avec le masque <code>255.255.255.0</code> (noté aussi <code>/24</code> : les 24 premiers bits sont le réseau) :</p>
+<pre class="console"><code>
+Adresse IP : 192.168.1 . 10
+Masque     : 255.255.255 . 0
+             └─ réseau ┘   └ hôte (machine n° 10)
+→ Réseau 192.168.1.0, machines possibles de 192.168.1.1 à 192.168.1.254
+</code></pre>
+    <p>Pourquoi c'est important : deux appareils dont la partie « réseau » est identique se parlent <strong>directement</strong>. Sinon, le PC doit passer par la <strong>passerelle</strong>.</p>
+    <div class="box warn">Erreur classique de configuration manuelle : IP <code>192.168.1.10</code> avec un masque faux comme <code>255.255.0.0</code> ou une IP d'un autre réseau (<code>192.168.2.10</code>). Le PC croit que la passerelle n'est pas sur son réseau, ou n'arrive pas à joindre certaines machines.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-passerelle" data-tags="passerelle par défaut default gateway routeur box sortir du réseau internet 192.168.1.1">
+    <h2>La passerelle par défaut</h2>
+    <p>La <strong>passerelle par défaut</strong> (<em>default gateway</em>) est l'adresse du <strong>routeur</strong> (la box à la maison) : la « porte de sortie » du réseau local. Tout ce qui n'est pas sur le réseau local (donc Internet) passe par elle.</p>
+    <p>Elle doit être <strong>sur le même réseau</strong> que le PC (ex. PC en <code>192.168.1.10/24</code>, passerelle <code>192.168.1.1</code>).</p>
+    <div class="box tip">Passerelle absente ou fausse : le PC voit les autres machines du bureau (imprimante, serveur local), mais <strong>pas Internet</strong>.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-dns" data-tags="DNS domain name system serveur DNS résolution de noms annuaire google.com 8.8.8.8 1.1.1.1 nom de domaine adresse IP traduire">
+    <h2>Le DNS</h2>
+    <p><strong>DNS</strong> = <em>Domain Name System</em>. C'est « l'annuaire téléphonique » d'Internet : il <strong>traduit un nom</strong> (<code>google.com</code>) <strong>en adresse IP</strong> (<code>142.250.x.x</code>). Les humains retiennent des noms, les machines ont besoin d'adresses.</p>
+    <p>Le PC envoie ses questions à un <strong>serveur DNS</strong> : celui de l'entreprise, de la box, ou un public (<code>8.8.8.8</code> Google, <code>1.1.1.1</code> Cloudflare).</p>
+    <div class="box tip">Symptôme typique d'une panne DNS : <code>ping 8.8.8.8</code> marche (Internet est là) mais <code>ping google.com</code> répond « impossible de trouver l'hôte » et aucun site ne s'ouvre par son nom.</div>
+    <div class="box warn">Dans l'exercice 16 tu proposais « le DNS de l'entreprise ou celui de Google ». Attention : sur un PC d'<strong>entreprise</strong> membre d'un domaine, il faut utiliser le <strong>DNS interne</strong>. Avec 8.8.8.8, Internet marche, mais le PC ne trouve plus les serveurs internes (ouverture de session au domaine, lecteurs réseau, imprimantes). Un DNS public ne sert qu'à <strong>tester</strong> ou sur un poste isolé.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-dhcp" data-tags="DHCP dynamic host configuration protocol configuration automatique IP manuelle fixe statique bail lease DORA serveur DHCP réservation imprimante serveur">
+    <h2>Configuration manuelle (statique) ou automatique (DHCP)</h2>
+    <p>Pour communiquer, le poste a besoin de <strong>4 paramètres</strong> : adresse IP, masque, passerelle, DNS. Deux façons de les obtenir :</p>
+    <table>
+      <thead><tr><th></th><th>Automatique (DHCP)</th><th>Manuelle (statique, IP fixe)</th></tr></thead>
+      <tbody>
+        <tr><td>Comment</td><td>Un <strong>serveur DHCP</strong> (souvent la box ou un serveur) donne les 4 paramètres au PC</td><td>Le technicien tape les 4 paramètres à la main</td></tr>
+        <tr><td>Avantages</td><td>Rapide, <strong>pas d'erreur de saisie</strong>, pas de doublon d'adresse, gestion simplifiée</td><td>L'adresse ne change jamais : on sait toujours où trouver l'appareil</td></tr>
+        <tr><td>Pour qui</td><td>La grande majorité des postes de travail, smartphones…</td><td><strong>Serveurs, imprimantes réseau</strong>, équipements réseau</td></tr>
+        <tr><td>Risque</td><td>Serveur DHCP en panne → adresse APIPA 169.254.x.x</td><td>Une faute de frappe → <strong>plus aucune communication</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>DHCP</strong> = <em>Dynamic Host Configuration Protocol</em>. L'adresse est prêtée pour une durée limitée appelée <strong>bail</strong> (<em>lease</em>), puis renouvelée. L'échange se fait en 4 messages, qu'on retient avec le mot <strong>DORA</strong> : <em>Discover</em> (le PC cherche un serveur), <em>Offer</em> (le serveur propose une adresse), <em>Request</em> (le PC la demande), <em>Acknowledge</em> (le serveur confirme).</p>
+    <p>Réglage : Paramètres &gt; Réseau et Internet &gt; Ethernet (ou Wi-Fi) &gt; <strong>Attribution d'adresse IP</strong> : <em>Automatique (DHCP)</em> ou <em>Manuelle</em>. Ancien panneau : <code>ncpa.cpl</code> &gt; propriétés de la carte &gt; « Protocole Internet version 4 (TCP/IPv4) ».</p>
+    <div class="box tip">Pour qu'une imprimante garde toujours la même adresse sans configuration manuelle sur l'imprimante, on peut aussi faire une <strong>réservation DHCP</strong> : le serveur DHCP donne toujours la même IP à cette adresse MAC.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-ipconfig" data-tags="ipconfig ipconfig /all release renew flushdns configuration réseau adresse MAC adresse physique bail DHCP afficher commande cmd">
+    <h2>ipconfig : afficher la configuration réseau</h2>
+<pre class="console"><code>
+C:\> ipconfig
+
+Configuration IP de Windows
+
+Carte Ethernet Ethernet :
+
+   Suffixe DNS propre à la connexion. . . : home
+   Adresse IPv6 de liaison locale. . . . .: fe80::1c2b:3a4d:5e6f:7a8b%12
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.10
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Passerelle par défaut. . . . . . . . . : 192.168.1.1
+</code></pre>
+    <p><code>ipconfig /all</code> donne en plus : l'<strong>adresse physique</strong> (MAC, identifiant unique de la carte réseau), si le <strong>DHCP</strong> est activé, le <strong>serveur DHCP</strong>, le <strong>bail</strong> et les <strong>serveurs DNS</strong>.</p>
+<pre class="console"><code>
+C:\> ipconfig /all
+   ...
+   Adresse physique . . . . . . . . . . . : 3C-52-82-1A-2B-3C
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.10(préféré)
+   Bail obtenu. . . . . . . . . . . . . . : mercredi 9 décembre 2026 07:58:12
+   Bail expirant. . . . . . . . . . . . . : jeudi 10 décembre 2026 07:58:12
+   Passerelle par défaut. . . . . . . . . : 192.168.1.1
+   Serveur DHCP . . . . . . . . . . . . . : 192.168.1.1
+   Serveurs DNS. . . . . . . . . . . . . .: 192.168.1.1
+</code></pre>
+    <table>
+      <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td><code>ipconfig /release</code></td><td>Rend l'adresse au serveur DHCP</td></tr>
+        <tr><td><code>ipconfig /renew</code></td><td>Redemande une adresse au serveur DHCP</td></tr>
+        <tr><td><code>ipconfig /flushdns</code></td><td>Vide le cache DNS local (utile si un site a changé d'adresse)</td></tr>
+      </tbody>
+    </table>
+    <div class="box exam">Si <code>ipconfig</code> affiche une adresse en <strong>169.254.x.x</strong>, le PC <strong>n'a pas obtenu d'adresse du serveur DHCP</strong> (câble, Wi-Fi, box ou serveur DHCP en panne). C'est un indice très fréquent dans les questions de dépannage.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-ping" data-tags="ping ICMP tester connectivité réponse délai d'attente dépassé TTL temps perte paquets impossible de trouver l'hôte 8.8.8.8 google.com">
+    <h2>ping : tester la communication</h2>
+    <p><code>ping</code> envoie un petit message (protocole <strong>ICMP</strong>, <em>Internet Control Message Protocol</em>) à une machine et attend sa réponse. Il mesure aussi le temps aller-retour.</p>
+<pre class="console"><code>
+C:\> ping 192.168.1.1
+
+Envoi d'une requête 'Ping'  192.168.1.1 avec 32 octets de données :
+Réponse de 192.168.1.1 : octets=32 temps=2 ms TTL=64
+Réponse de 192.168.1.1 : octets=32 temps=1 ms TTL=64
+Réponse de 192.168.1.1 : octets=32 temps=1 ms TTL=64
+Réponse de 192.168.1.1 : octets=32 temps=3 ms TTL=64
+
+Statistiques Ping pour 192.168.1.1:
+    Paquets : envoyés = 4, reçus = 4, perdus = 0 (perte 0%),
+Durée approximative des boucles en millisecondes :
+    Minimum = 1ms, Maximum = 3ms, Moyenne = 1ms
+</code></pre>
+    <table>
+      <thead><tr><th>Message</th><th>Ce que ça veut dire</th></tr></thead>
+      <tbody>
+        <tr><td><code>Réponse de … temps=…</code></td><td>La machine répond : la communication fonctionne.</td></tr>
+        <tr><td><code>Délai d'attente de la demande dépassé.</code></td><td>Pas de réponse : machine éteinte, injoignable, ou ping bloqué par un pare-feu.</td></tr>
+        <tr><td><code>Impossible de joindre l'hôte de destination.</code></td><td>Aucun chemin vers la cible (souvent un problème de passerelle ou de réseau local).</td></tr>
+        <tr><td><code>La requête Ping n'a pas pu trouver l'hôte google.com.</code></td><td>Le nom n'a pas été traduit en IP : <strong>problème DNS</strong>.</td></tr>
+      </tbody>
+    </table>
+    <p>Les deux tests du cours se complètent : <code>ping 8.8.8.8</code> teste l'<strong>accès à Internet</strong> (par une adresse IP, sans DNS) ; <code>ping google.com</code> teste en plus la <strong>résolution DNS</strong>.</p>
+    <div class="box warn">Un ping qui échoue ne prouve pas toujours que la machine est en panne : beaucoup de pare-feu (y compris celui de Windows sur un PC, par défaut) <strong>bloquent les pings entrants</strong>. Un serveur peut très bien fonctionner et ne pas répondre au ping.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-tracert-nslookup" data-tags="tracert traceroute itinéraire sauts routeurs nslookup résolution DNS serveur réponse ne faisant pas autorité commandes diagnostic">
+    <h2>tracert et nslookup</h2>
+    <h3>tracert : voir le chemin</h3>
+    <p><code>tracert</code> affiche la liste des routeurs (<strong>sauts</strong>) traversés jusqu'à la destination. Utile pour voir <strong>où</strong> ça bloque : chez nous (saut 1 = notre passerelle), chez le fournisseur d'accès, ou plus loin.</p>
+<pre class="console"><code>
+C:\> tracert 8.8.8.8
+
+Détermination de l'itinéraire vers dns.google [8.8.8.8]
+avec un maximum de 30 sauts :
+
+  1     1 ms     1 ms     1 ms  192.168.1.1
+  2     8 ms     7 ms     8 ms  10.20.0.1
+  3     *        *        *     Délai d'attente de la demande dépassé.
+  4    11 ms    12 ms    11 ms  dns.google [8.8.8.8]
+
+Itinéraire déterminé.
+</code></pre>
+    <p>Une ligne <code>*  *  *</code> isolée n'est pas grave (ce routeur ne répond simplement pas) ; si <strong>tout</strong> s'arrête après un saut, le problème est à cet endroit.</p>
+    <h3>nslookup : interroger le DNS</h3>
+<pre class="console"><code>
+C:\> nslookup google.com
+Serveur :   UnKnown
+Address:  192.168.1.1
+
+Réponse ne faisant pas autorité :
+Nom :    google.com
+Addresses:  2a00:1450:400a:802::200e
+          142.250.203.110
+</code></pre>
+    <p>On voit <strong>quel serveur DNS</strong> a répondu et <strong>quelle adresse</strong> il a donnée. « Réponse ne faisant pas autorité » est normal : la réponse vient d'un cache, pas du serveur officiel du domaine. Pour tester un autre serveur DNS : <code>nslookup google.com 8.8.8.8</code>.</p>
+    <div class="box info">Tu as utilisé <code>ipconfig</code>, <code>ping</code> et <code>nslookup</code> dans l'<a href="#ex16"><strong>exercice 16</strong></a> (tableau « contrôle → outil »).</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-powershell" data-tags="powershell Test-NetConnection Get-NetIPConfiguration Resolve-DnsName test port tnc commandes réseau">
+    <h2>Les équivalents PowerShell</h2>
+<pre class="console"><code>
+PS C:\> Get-NetIPConfiguration
+
+InterfaceAlias       : Ethernet
+IPv4Address          : 192.168.1.10
+IPv4DefaultGateway   : 192.168.1.1
+DNSServer            : 192.168.1.1
+
+PS C:\> Test-NetConnection intranet.entreprise.ch -Port 443
+
+ComputerName     : intranet.entreprise.ch
+RemoteAddress    : 10.0.5.20
+RemotePort       : 443
+TcpTestSucceeded : True
+
+PS C:\> Resolve-DnsName google.com
+</code></pre>
+    <p><code>Test-NetConnection</code> (alias <code>tnc</code>) a un gros avantage sur <code>ping</code> : avec <code>-Port</code>, il teste si un <strong>port précis</strong> est ouvert (par ex. 443 pour un site HTTPS), même si le ping est bloqué.</p>
+  </section>
+
+  <section class="topic" id="reseau-securite-verifier" data-tags="vérification de la connectivité ordre des tests adresse IP valide passerelle DNS accès internet navigateur IP mais pas internet causes possibles">
+    <h2>Vérifier la connectivité, dans l'ordre</h2>
+    <p>Après avoir connecté un poste, on vérifie <strong>du plus proche au plus lointain</strong> :</p>
+    <table>
+      <thead><tr><th>N°</th><th>Contrôle</th><th>Outil</th><th>Si ça échoue…</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Interface connectée (câble branché, Wi-Fi associé)</td><td>Icône réseau, Paramètres &gt; Réseau</td><td>Câble, Wi-Fi désactivé, pilote de la carte</td></tr>
+        <tr><td>2</td><td><strong>Adresse IP valide</strong> + masque</td><td><code>ipconfig</code></td><td>169.254.x.x = DHCP non joint</td></tr>
+        <tr><td>3</td><td>Accès à la <strong>passerelle</strong></td><td><code>ping 192.168.1.1</code></td><td>Problème sur le réseau local</td></tr>
+        <tr><td>4</td><td>Accès à <strong>Internet</strong> par IP</td><td><code>ping 8.8.8.8</code></td><td>Box / routeur / fournisseur d'accès</td></tr>
+        <tr><td>5</td><td><strong>Résolution DNS</strong></td><td><code>nslookup google.com</code>, <code>ping google.com</code></td><td>Serveur DNS faux ou en panne</td></tr>
+        <tr><td>6</td><td>Accès web</td><td>Navigateur</td><td>Proxy, pare-feu, filtre</td></tr>
+      </tbody>
+    </table>
+    <p>Exemple du cours : « le poste a une adresse IP mais Internet ne fonctionne pas ». Causes possibles : <strong>passerelle incorrecte</strong>, <strong>DNS incorrect</strong>, <strong>Wi-Fi déconnecté</strong>, <strong>pare-feu qui bloque</strong>. La méthode complète de dépannage est dans <a href="#supervision-panne-internet">Dépanner « pas d'Internet »</a>.</p>
+  </section>
+
+  <section class="topic" id="reseau-securite-complementaires" data-tags="paramètres réseau complémentaires proxy serveur mandataire filtrage VPN wi-fi sécurisé WPA2 WPA3 WEP chiffrement mot de passe wi-fi">
+    <h2>Proxy, VPN et Wi-Fi sécurisé</h2>
+    <ul>
+      <li><strong>Proxy</strong> (serveur mandataire) : un intermédiaire par lequel passent les connexions web de l'entreprise, pour <strong>filtrer</strong> ou <strong>contrôler</strong> l'accès à Internet. Réglage : Paramètres &gt; Réseau et Internet &gt; Proxy. Un proxy mal configuré = certains sites (ou tous) ne s'ouvrent pas.</li>
+      <li><strong>VPN</strong> : tunnel chiffré vers le réseau de l'entreprise, pour accéder aux ressources internes à distance.</li>
+      <li><strong>Wi-Fi sécurisé</strong> : chiffrement <strong>WPA2</strong> ou <strong>WPA3</strong> (<em>Wi-Fi Protected Access</em>) + mot de passe fort.</li>
+    </ul>
+    <div class="box warn">Les anciens chiffrements <strong>WEP</strong> et <strong>WPA</strong> (premier du nom) se cassent en quelques minutes : à ne plus jamais utiliser. Un Wi-Fi « ouvert » (sans mot de passe, comme dans certains cafés) ne chiffre rien : utiliser un VPN dessus.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-imprimante" data-tags="imprimante réseau IP fixe ajouter une imprimante par adresse IP pilote PCL6 TCP/IP port 9100 IPP partage d'imprimante">
+    <h2>Installer une imprimante réseau</h2>
+    <p>Pour un usage personnel, une imprimante se branche souvent en USB ; en entreprise, on la met <strong>en réseau</strong> (Ethernet ou Wi-Fi) pour que plusieurs postes l'utilisent.</p>
+    <ol>
+      <li>Donner à l'imprimante une <strong>adresse IP fixe</strong> (ou une réservation DHCP), sinon son adresse peut changer et les PC ne la trouvent plus.</li>
+      <li>Vérifier qu'on la joint : <code>ping 192.168.1.50</code>.</li>
+      <li>Sur le PC : Paramètres &gt; Bluetooth et appareils &gt; Imprimantes et scanners &gt; <strong>Ajouter un appareil</strong> ; si elle n'apparaît pas : « Ajouter manuellement » &gt; <strong>par adresse TCP/IP</strong>.</li>
+      <li>Choisir le <strong>pilote</strong> : celui du constructeur, typiquement <strong>PCL6</strong> pour la bureautique (voir <a href="#configuration-os-pilotes-universels">Pilotes universels, PCL6 et PostScript</a>).</li>
+      <li>Imprimer une <strong>page de test</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="reseau-securite-menaces" data-tags="malware logiciel malveillant virus ransomware rançongiciel spyware logiciel espion cheval de troie trojan phishing hameçonnage ver worm">
+    <h2>Les principales menaces</h2>
+    <p><strong>Malware</strong> = logiciel malveillant (terme général). Les types à connaître :</p>
+    <table>
+      <thead><tr><th>Menace</th><th>Ce qu'elle fait</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Virus</strong></td><td>Se propage en infectant des fichiers ou des programmes pour perturber le fonctionnement du système.</td></tr>
+        <tr><td><strong>Ransomware</strong> (rançongiciel)</td><td><strong>Chiffre</strong> (rend illisibles) les données et exige une <strong>rançon</strong> pour les rendre.</td></tr>
+        <tr><td><strong>Spyware</strong> (logiciel espion)</td><td>Collecte discrètement des informations (mots de passe, navigation) sans autorisation.</td></tr>
+        <tr><td><strong>Cheval de Troie</strong> (trojan)</td><td>Se fait passer pour un logiciel utile pour se faire installer par l'utilisateur.</td></tr>
+        <tr><td><strong>Phishing</strong> (hameçonnage)</td><td>Faux e-mail ou faux site qui pousse à donner ses identifiants. Pas un logiciel : une arnaque.</td></tr>
+      </tbody>
+    </table>
+    <div class="box tip">Contre un ransomware, la meilleure défense est une <strong>sauvegarde hors ligne</strong> (débranchée) : on peut tout restaurer sans payer.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-antivirus" data-tags="antivirus antimalware microsoft defender sécurité windows analyse complète définitions signatures protection en temps réel Get-MpComputerStatus">
+    <h2>Antivirus et antimalware</h2>
+    <p>Un antivirus/antimalware <strong>détecte</strong> les logiciels malveillants, <strong>bloque</strong> certaines menaces et <strong>protège</strong> les données. Windows intègre <strong>Microsoft Defender</strong> (application <em>Sécurité Windows</em>).</p>
+    <p>À vérifier : protection en temps réel <strong>activée</strong>, définitions (signatures des virus connus) <strong>à jour</strong>, aucune menace en attente. En cas d'avertissement : mettre à jour, puis lancer une <strong>analyse complète</strong>.</p>
+<pre class="console"><code>
+PS C:\> Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated
+
+AntivirusEnabled RealTimeProtectionEnabled AntivirusSignatureLastUpdated
+---------------- ------------------------- -----------------------------
+            True                      True 09.12.2026 06:41:10
+
+PS C:\> Update-MpSignature
+PS C:\> Start-MpScan -ScanType FullScan
+</code></pre>
+    <div class="box warn">Aucune protection n'est parfaite sans <strong>bonnes pratiques de l'utilisateur</strong> : un antivirus ne protège pas quelqu'un qui donne lui-même son mot de passe sur un faux site.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-pare-feu" data-tags="pare-feu firewall règles entrantes sortantes ports applications autorisées profils domaine privé public wf.msc firewall.cpl netsh bloquer autoriser application bloquée">
+    <h2>Le pare-feu</h2>
+    <p>Le <strong>pare-feu</strong> (<em>firewall</em>) contrôle les communications réseau : il <strong>autorise</strong> ou <strong>bloque</strong> des connexions selon des <strong>règles</strong>.</p>
+    <ul>
+      <li><strong>Règles entrantes</strong> : ce qui arrive de l'extérieur vers le PC. Par défaut, Windows <strong>bloque</strong> l'entrant non sollicité.</li>
+      <li><strong>Règles sortantes</strong> : ce qui part du PC. Par défaut, Windows <strong>autorise</strong> le sortant.</li>
+      <li><strong>Ports autorisés</strong> : un port est un numéro qui identifie un service sur une machine (une IP = un immeuble, le port = le numéro d'appartement).</li>
+      <li><strong>Applications autorisées</strong> : on peut autoriser un programme plutôt qu'un port.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Port</th><th>Service</th></tr></thead>
+      <tbody>
+        <tr><td>53</td><td>DNS</td></tr>
+        <tr><td>80 / 443</td><td>HTTP / HTTPS (web, 443 = chiffré)</td></tr>
+        <tr><td>445</td><td>SMB (partage de fichiers Windows)</td></tr>
+        <tr><td>3389</td><td>RDP (Bureau à distance)</td></tr>
+      </tbody>
+    </table>
+    <p>Windows applique un <strong>profil</strong> selon le réseau : <strong>Domaine</strong> (réseau de l'entreprise), <strong>Privé</strong> (maison, confiance), <strong>Public</strong> (gare, café : le plus strict). Consoles : <em>Sécurité Windows &gt; Pare-feu et protection du réseau</em>, ou <code>wf.msc</code> pour les règles avancées.</p>
+<pre class="console"><code>
+PS C:\> Get-NetFirewallProfile | Select-Object Name, Enabled
+
+Name    Enabled
+----    -------
+Domain     True
+Private    True
+Public     True
+</code></pre>
+    <h3>Exemple concret du cours</h3>
+    <p>Un logiciel fonctionne mais <strong>ne peut pas accéder au réseau</strong>. Cause possible : il est <strong>bloqué par le pare-feu</strong>. Solution : vérifier les règles et <strong>autoriser l'application</strong> si elle est légitime (Sécurité Windows &gt; Pare-feu &gt; « Autoriser une application via le pare-feu »), plutôt que de désactiver le pare-feu.</p>
+    <div class="box warn">Le support parle de « pare-feu local (physique ou logiciel) ». Précision : le pare-feu <strong>local</strong> d'un poste est <strong>logiciel</strong> (le Pare-feu Windows Defender). Un pare-feu <strong>physique</strong> est un boîtier placé sur le réseau, qui protège tout le réseau de l'entreprise, pas un seul PC. Les deux sont complémentaires.</div>
+    <div class="box exam">Ne jamais « résoudre » un problème en <strong>désactivant</strong> le pare-feu ou l'antivirus. On crée une règle précise pour l'application concernée. (Exercice 16 : « pare-feu désactivé » = poste exposé aux intrusions → le réactiver.)</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-maj-securite" data-tags="mises à jour de sécurité correctifs failles vulnérabilités bugs patchs critiques mises à jour applicatives navigateur logiciels">
+    <h2>Les mises à jour de sécurité</h2>
+    <p>Les mises à jour corrigent des <strong>failles de sécurité</strong>, des <strong>bugs</strong> et des <strong>vulnérabilités connues</strong>. Il y a les correctifs de sécurité, les patchs critiques et les mises à jour <strong>applicatives</strong> (navigateur, Office, lecteur PDF… pas seulement Windows !).</p>
+    <p>Le processus complet a été vu dans <a href="#configuration-os-mises-a-jour">Les mises à jour sous Windows</a>.</p>
+    <div class="box tip">Une faille « connue » est publiée : les pirates savent exactement comment l'exploiter. Plus on attend pour corriger, plus le risque augmente.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-bonnes-pratiques" data-tags="bonnes pratiques de sécurité mot de passe fort long unique gestionnaire de mots de passe MFA authentification multifacteur verrouiller session sources fiables logiciels inconnus 1234">
+    <h2>Bonnes pratiques de sécurité</h2>
+    <ul>
+      <li><strong>Mots de passe forts</strong> : longs (au moins 12 caractères, une phrase de passe c'est bien), <strong>uniques</strong> pour chaque service, stockés dans un gestionnaire de mots de passe.</li>
+      <li>Activer l'<strong>authentification multifacteur</strong> (MFA : mot de passe + code sur le téléphone) quand c'est possible.</li>
+      <li><strong>Verrouiller sa session</strong> (<kbd>Win</kbd>+<kbd>L</kbd>).</li>
+      <li><strong>Sauvegarder</strong> régulièrement.</li>
+      <li><strong>Éviter les logiciels inconnus</strong> ; ne télécharger que depuis des <strong>sources fiables</strong>.</li>
+      <li>Ne pas ouvrir les liens ni les pièces jointes suspects.</li>
+    </ul>
+    <div class="box info">Dans l'<a href="#ex16"><strong>exercice 16</strong></a>, le mot de passe « 1234 » (cassé instantanément par force brute) et un logiciel téléchargé d'un site inconnu faisaient partie des problèmes à corriger : remplacer le mot de passe, analyser puis désinstaller le logiciel.</div>
+  </section>
+
+  <section class="topic" id="reseau-securite-checklist" data-tags="vérification finale checklist poste connecté sécurisé réseau internet DNS pare-feu antivirus mises à jour validation">
+    <h2>Checklist : poste connecté et sécurisé</h2>
+    <ul class="checklist">
+      <li>Connexion réseau active et stable (filaire si possible).</li>
+      <li>IP, masque, passerelle et DNS conformes à la configuration prévue (<code>ipconfig /all</code>).</li>
+      <li>Passerelle joignable (<code>ping</code>).</li>
+      <li>Résolution DNS fonctionnelle (<code>nslookup</code>).</li>
+      <li>Accès Internet (plusieurs sites dans le navigateur).</li>
+      <li>Pare-feu <strong>activé</strong> sur tous les profils.</li>
+      <li>Antivirus actif, <strong>à jour</strong>, aucune menace en attente.</li>
+      <li>Mises à jour de sécurité installées, redémarrage effectué.</li>
+      <li>Mot de passe conforme, compte standard, logiciels uniquement approuvés.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="reseau-securite-revision" data-tags="questions de révision quiz entraînement réseau IP DNS DHCP pare-feu ping">
+    <h2>Questions de révision</h2>
+    <ol>
+      <li>Cite les 4 paramètres IP nécessaires à un poste et le rôle de chacun.
+        <details><summary>Réponse</summary>Adresse IP (identifie le poste), masque de sous-réseau (sépare partie réseau / partie machine), passerelle par défaut (sortie vers les autres réseaux et Internet), serveur DNS (traduit les noms en adresses IP).</details></li>
+      <li>Quelle est la différence entre DHCP et configuration manuelle ? Pour quels appareils choisit-on une IP fixe ?
+        <details><summary>Réponse</summary>DHCP : un serveur fournit automatiquement les paramètres (rapide, sans erreur). Manuelle : on les tape à la main (risque d'erreur). IP fixe pour les serveurs, imprimantes réseau et équipements réseau, qu'on doit toujours retrouver à la même adresse.</details></li>
+      <li><code>ipconfig</code> affiche 169.254.12.7. Que conclus-tu ?
+        <details><summary>Réponse</summary>Adresse APIPA : le PC n'a pas pu joindre le serveur DHCP. Vérifier le câble ou le Wi-Fi, la carte réseau, la box ou le serveur DHCP, puis <code>ipconfig /renew</code>.</details></li>
+      <li><code>ping 8.8.8.8</code> fonctionne mais <code>ping google.com</code> échoue. Où est le problème ?
+        <details><summary>Réponse</summary>Dans la résolution DNS : Internet est accessible, mais le nom n'est pas traduit en adresse. Vérifier le serveur DNS configuré (<code>ipconfig /all</code>, <code>nslookup</code>).</details></li>
+      <li>Un logiciel marche mais n'accède pas au réseau. Cause probable et bonne solution ?
+        <details><summary>Réponse</summary>Il est bloqué par le pare-feu. On vérifie les règles et on autorise cette application précise ; on ne désactive pas le pare-feu.</details></li>
+      <li>Quelle est la différence entre règles entrantes et sortantes ?
+        <details><summary>Réponse</summary>Entrantes : connexions qui arrivent vers le PC (bloquées par défaut si non sollicitées). Sortantes : connexions qui partent du PC (autorisées par défaut sous Windows).</details></li>
+      <li>Qu'est-ce qu'un ransomware et quelle est la meilleure protection ?
+        <details><summary>Réponse</summary>Un logiciel malveillant qui chiffre les données et demande une rançon. Meilleure protection : sauvegardes régulières, dont une hors ligne, plus mises à jour, antivirus et prudence de l'utilisateur.</details></li>
+      <li>Pourquoi un PC d'entreprise ne doit-il pas utiliser 8.8.8.8 comme DNS ?
+        <details><summary>Réponse</summary>Le DNS public de Google ne connaît pas les noms internes de l'entreprise (domaine, serveurs de fichiers, imprimantes) : l'ouverture de session au domaine et l'accès aux ressources internes ne marcheraient plus.</details></li>
+    </ol>
+  </section>
+</article>

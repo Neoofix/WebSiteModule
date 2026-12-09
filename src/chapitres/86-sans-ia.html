@@ -1,0 +1,85 @@
+<article class="chapter" id="sans-ia" data-part="outils" data-group="Outils" data-title="Comment ça marche : 0 IA" data-icon="🔬">
+  <p class="lead">Ce site ne contient <strong>aucune intelligence artificielle</strong>. Le testeur, l'analyseur d'erreurs, la recherche et l'assistant de code sont des <strong>algorithmes</strong> : des règles écrites à l'avance, qui donnent toujours le même résultat pour la même entrée, sans internet. Cette page explique comment chaque outil fonctionne et te donne des <strong>preuves que tu peux vérifier toi-même</strong>.</p>
+
+  <section class="topic" id="sans-ia-reponse" data-tags="ia intelligence artificielle algorithme chatgpt claude sans ia preuve honnetete">
+    <h2>La réponse courte</h2>
+    <ul class="checklist">
+      <li><strong>Dans le site : 0 IA.</strong> Aucun modèle d'IA, aucun réseau de neurones, aucune connexion à un service en ligne (ChatGPT, Claude, Copilot…). Tout est du code JavaScript ordinaire, écrit à l'avance et lisible, intégré dans la page du module (<code>modules/M319/index.html</code>), qui suit des règles.</li>
+      <li><strong>Même entrée → même sortie.</strong> Tu peux poser 100 fois la même question à l'assistant : tu auras 100 fois exactement la même réponse (preuve plus bas).</li>
+      <li><strong>Il n'invente rien.</strong> L'assistant ne peut répondre qu'avec ses 184 recettes de code écrites à l'avance. Si ta demande ne correspond à aucune, il dit qu'il n'a pas compris (ou, au pire, te propose la recette la plus proche) : il ne crée jamais un texte nouveau.</li>
+    </ul>
+    <div class="box warn"><strong>Pour être tout à fait honnête :</strong> le site a été <strong>fabriqué avec l'aide d'une IA</strong> (Claude, d'Anthropic). C'est elle qui a rédigé les textes, les exemples et le code des outils, en partant de tes cours et de tes programmes. Mais une fois écrit, ce code ne contient pas d'IA : c'est comme une calculatrice fabriquée par un ingénieur. L'ingénieur réfléchit pendant la fabrication, la calculatrice, elle, ne fait qu'appliquer ses règles.</div>
+  </section>
+
+  <section class="topic" id="sans-ia-difference" data-tags="difference ia algorithme regles modele entraine apprentissage">
+    <h2>IA ou algorithme : quelle différence ?</h2>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Algorithme (ce site)</th><th>IA (ex. ChatGPT)</th></tr>
+      <tr><td>Comment il « sait »</td><td>Des <strong>règles écrites à l'avance</strong> (des <code>if</code>, des boucles, des listes de mots-clés), lisibles dans le code.</td><td>Un <strong>modèle entraîné</strong> sur des milliards de textes : des milliards de nombres que personne n'a écrits à la main.</td></tr>
+      <tr><td>Même question deux fois</td><td>Toujours <strong>exactement</strong> la même réponse.</td><td>Souvent une réponse un peu différente.</td></tr>
+      <tr><td>Question inconnue</td><td>« Je n'ai pas compris », ou la recette la plus proche : il ne sort jamais de ses règles.</td><td>Il produit une réponse nouvelle, parfois inventée.</td></tr>
+      <tr><td>Peut-on expliquer pourquoi ?</td><td><strong>Oui</strong> : on peut suivre chaque règle appliquée (voir la preuve 4).</td><td>Très difficilement.</td></tr>
+      <tr><td>Internet</td><td>Pas nécessaire.</td><td>En général nécessaire (le modèle tourne sur des serveurs).</td></tr>
+      <tr><td>Taille</td><td>Tout le site tient en quelques Mo de texte lisible.</td><td>Un modèle de langage capable de comprendre le français pèse au minimum des centaines de Mo, en général plusieurs Go.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="topic" id="sans-ia-outils" data-tags="fonctionnement testeur interpreteur lexer parser analyseur recherche assistant levenshtein recettes">
+    <h2>Comment marche chaque outil</h2>
+
+    <h3>🔎 La recherche</h3>
+    <p>Au chargement, le site fait une liste de tous les sujets (titre, mots-clés, texte). Quand tu tapes, il enlève les accents et les majuscules, retire les petits mots (« je », « une », « qui »…), puis donne des points à chaque sujet : <strong>+12</strong> si le mot est dans le titre, <strong>+7</strong> s'il est dans les mots-clés, <strong>+1</strong> par apparition dans le texte… Les sujets sont triés par points. C'est un simple calcul de score.</p>
+
+    <h3>▶️ Le testeur (exécuter du C#)</h3>
+    <p>C'est un <strong>interpréteur C#</strong> écrit en JavaScript, qui travaille en 4 étapes, comme un vrai compilateur :</p>
+    <ol>
+      <li><strong>Lexer</strong> : découpe ton texte en « mots » (<code>int</code>, <code>age</code>, <code>=</code>, <code>16</code>, <code>;</code>).</li>
+      <li><strong>Parseur</strong> : vérifie la grammaire du C# et construit un arbre (« ceci est une déclaration de variable entière nommée age »). S'il manque un <code>;</code>, c'est ici qu'il le voit.</li>
+      <li><strong>Vérificateur</strong> : contrôle les types et les noms (on ne range pas un <code>string</code> dans un <code>int</code>, la variable existe…) et produit les erreurs avec les mêmes codes que Visual Studio (<code>CS0103</code>…).</li>
+      <li><strong>Exécution</strong> : parcourt l'arbre instruction par instruction et fait ce qu'elles disent (calculer, afficher, attendre une saisie…).</li>
+    </ol>
+    <p>Pour vérifier qu'il ne se trompe pas, ses résultats ont été comparés avec le vrai compilateur .NET sur les programmes du site : mêmes erreurs sur 796 blocs de code, même affichage sur 657 programmes.</p>
+
+    <h3>🐞 Trouver mes erreurs</h3>
+    <ul>
+      <li><strong>Erreurs de compilation</strong> : un <strong>catalogue de 106 codes d'erreur</strong>. Pour chaque code, un texte d'explication écrit à l'avance, complété avec ton code (le nom de ta variable, ta ligne).</li>
+      <li><strong>Pièges</strong> : <strong>51 règles</strong> qui parcourent l'arbre de ton programme. Exemple de règle : « si une affectation <code>=</code> est suivie d'un <code>+</code> collé au nombre (<code>x =+ 1</code>), signaler qu'on voulait sûrement <code>+=</code> ».</li>
+      <li><strong>Comprendre mon code</strong> : pour chaque sorte d'instruction, une phrase modèle (« Boucle while : tant que … , le programme répète … »), et des règles qui reconnaissent les motifs connus (compteur, boucle de validation avec <code>TryParse</code>, nombre mystère…).</li>
+    </ul>
+
+    <h3>💡 L'assistant de code</h3>
+    <ol>
+      <li><strong>Nettoyage</strong> de ta phrase : minuscules, sans accents.</li>
+      <li><strong>Correction des fautes</strong> par la <em>distance de Levenshtein</em> : on compte combien de lettres il faut changer pour passer d'un mot à un mot connu (« bouckle » → « boucle » : 1 lettre). Si c'est très proche, on corrige.</li>
+      <li><strong>Extraction des paramètres</strong> : les nombres (en chiffres ou en lettres), les bornes (« entre 1 et 10 »), le type (« char », « à virgule »), les noms, les textes entre guillemets…</li>
+      <li><strong>Score des 184 recettes</strong> : chaque recette (boucle for, saisie validée, tableau…) a sa liste de mots-clés. Chaque mot trouvé rapporte des points ; la recette qui a le plus de points gagne.</li>
+      <li><strong>Génération</strong> : la recette remplit son modèle de code avec tes paramètres (le 7 de « 7 fois » devient <code>i &lt; 7</code>).</li>
+      <li><strong>Contrôle « rien d'ignoré »</strong> : on vérifie que les mots importants de ta phrase se retrouvent dans le code ; sinon l'assistant te dit ce qu'il n'a pas pris en compte.</li>
+    </ol>
+<pre><code>
+// Le principe du score (simplifié)
+score de la recette « boucle for N fois » =
+      2 points par mot « boucle » / « répéter » / « tourner »
+    + 1 point  par mot « for »
+    + 1 point  par mot « fois »
+    + bonus si un nombre a été trouvé dans la phrase
+la recette avec le plus grand score est choisie
+</code></pre>
+  </section>
+
+  <section class="topic" id="sans-ia-preuves" data-tags="preuve verifier deterministe hors ligne internet reseau taille regles">
+    <h2>Les preuves (vérifie toi-même)</h2>
+    <p>Chaque bouton lance un vrai test, ici dans ton navigateur.</p>
+    <div class="sia-host" id="sansIaProofs"></div>
+  </section>
+
+  <section class="topic" id="sans-ia-manuel" data-tags="wifi mode avion bloc-notes code source devtools reseau f12">
+    <h2>Les preuves à faire à la main</h2>
+    <ol>
+      <li><strong>Coupe internet</strong> (mode avion ou Wi-Fi désactivé), ferme le navigateur, puis rouvre <code>index.html</code> : tout marche pareil, y compris l'assistant. Une IA en ligne ne pourrait plus répondre.</li>
+      <li><strong>Regarde le trafic réseau</strong> : appuie sur <kbd>F12</kbd>, onglet <em>Réseau</em> (<em>Network</em>), puis utilise l'assistant et le testeur : aucune requête n'apparaît.</li>
+      <li><strong>Lis le code</strong> : ouvre <code>modules/M319/index.html</code> avec le Bloc-notes. Tout le site est dedans, en texte lisible. Les sources séparées sont dans le dossier <code>src/tools/</code> (par exemple <code>50-cs-assistant.js</code> pour l'assistant) : tu y verras les listes de mots-clés et les modèles de code.</li>
+      <li><strong>Pose une question hors sujet</strong> à l'assistant (« écris un poème sur la mer ») : tu n'auras jamais de poème, parce qu'aucune règle ne parle de poèmes. Il te dit qu'il n'a pas compris, ou il te propose la recette de code la plus proche.</li>
+    </ol>
+  </section>
+</article>

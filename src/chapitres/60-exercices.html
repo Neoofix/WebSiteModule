@@ -1,0 +1,2919 @@
+<!-- =====================================================================
+     EXERCICES CORRIGÉS (exercices faits en cours + exercices perso)
+     ===================================================================== -->
+
+<!-- ============================ PREMIERS PAS ============================ -->
+<article class="chapter" id="ex-premiers-pas" data-group="Exercices corrigés" data-title="Premiers pas : champignons &amp; aire du cercle" data-icon="🍄">
+  <p class="lead">Les tout premiers exercices du cours (exos 1, 1b, 2v1, 2v2, 2v3) : déclarer des variables, construire une phrase, calculer l'aire d'un cercle, lire un nombre au clavier et gérer le pluriel. C'est la base de TOUT le reste.</p>
+
+  <section class="topic" id="ex-premiers-pas-enonce" data-tags="exercice 1 1b 2v1 2v2 2v3 champignon champignons forêt foret aire cercle rayon énoncé enonce consigne">
+    <h2>Énoncé</h2>
+    <ol>
+      <li><strong>Exo 1</strong> : déclare une note (<code>6</code>), le mot <code>"champignon"</code> et le mot <code>"forêt"</code>. Affiche la phrase « Il y a 6 champignons dans la forêt » de deux façons : avec la <strong>concaténation</strong> (<code>+</code>) et avec l'<strong>interpolation</strong> (<code>$"...{variable}..."</code>).</li>
+      <li><strong>Exo 1b</strong> : calcule l'aire d'un cercle de rayon <code>5.7</code> (aire = π × r²). Affiche le résultat complet, puis avec seulement 4 chiffres après la virgule.</li>
+      <li><strong>Exo 2v1</strong> : demande à l'utilisateur un nombre de champignons et affiche la phrase avec ce nombre.</li>
+      <li><strong>Exo 2v2</strong> : pareil, mais gère le <strong>pluriel</strong> (« 1 champignon », « 3 champignons ») et refuse les nombres négatifs.</li>
+      <li><strong>Exo 2v3</strong> : pareil, mais le programme ne doit <strong>jamais planter</strong>, même si l'utilisateur tape <code>abc</code> : on redemande tant que la saisie n'est pas un entier positif.</li>
+    </ol>
+    <h3>Exemple d'exécution (exo 2v3)</h3>
+<pre class="console"><code>
+Combien de champignons ?
+abc
+Mauvaise saisie... Entrez un nombre entier positif :
+-4
+Mauvaise saisie... Entrez un nombre entier positif :
+3
+Il y a 3 champignons dans la forêt
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-premiers-pas-analyse" data-tags="analyse méthode methode entrées sorties traitement concaténation concatenation interpolation Math.PI F4 Parse TryParse pluriel">
+    <h2>Analyse / méthode</h2>
+    <table>
+      <tr><th>Étape</th><th>Ce qu'on fait</th><th>Notion</th></tr>
+      <tr><td>Entrées</td><td>des valeurs fixes (exo 1, 1b) puis une saisie au clavier (exo 2)</td><td><a href="#variables">variables</a>, <a href="#console">Console.ReadLine</a></td></tr>
+      <tr><td>Traitement</td><td>coller du texte, calculer π × r², convertir le texte saisi en <code>int</code>, tester si &gt; 1</td><td><a href="#strings">chaînes</a>, <a href="#operateurs">opérateurs</a>, <a href="#conversions">conversions</a>, <a href="#conditions">if / else</a></td></tr>
+      <tr><td>Sorties</td><td>des phrases dans la console</td><td><a href="#console">Console.WriteLine</a></td></tr>
+    </table>
+    <ul>
+      <li><strong>Concaténation</strong> : <code>"Il y a " + note + " champignons"</code> → on colle des morceaux avec <code>+</code>. Facile d'oublier un espace !</li>
+      <li><strong>Interpolation</strong> : <code>$"Il y a {note} champignons"</code> → plus lisible, c'est la méthode à préférer.</li>
+      <li><code>Math.PI</code> contient π (3.14159…). Pas besoin d'écrire <code>3.14</code> soi-même. Voir <a href="#nombres">nombres</a>.</li>
+      <li><code>{aire:F4}</code> = afficher avec 4 décimales (<code>F2</code> = 2 décimales, idéal pour des francs).</li>
+      <li><code>int.Parse</code> convertit du texte en entier mais <strong>plante</strong> si le texte n'est pas un nombre. <code>int.TryParse</code> ne plante jamais : il renvoie <code>true</code>/<code>false</code>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex-premiers-pas-erreurs" data-tags="erreurs pièges plantage crash FormatException Parse espace oublié pluriel s">
+    <h2>Les pièges de ces exercices</h2>
+    <h3>1. <code>int.Parse</code> fait planter le programme</h3>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Combien de champignons ?");
+int nbChampi = int.Parse(Console.ReadLine());   // si on tape "abc" → CRASH
+</code></pre>
+<pre class="console"><code>
+Combien de champignons ?
+abc
+Unhandled exception. System.FormatException: The input string 'abc' was not in a correct format.
+</code></pre>
+    <p>C'est pour ça que la version 2v3 utilise <code>int.TryParse</code> dans une boucle <code>while</code> : tant que la conversion échoue, on redemande.</p>
+<pre class="good"><code class="cs">
+int nbChampi;
+Console.WriteLine("Combien de champignons ?");
+// on redemande tant que ce n'est PAS un entier OU qu'il est négatif
+while (!int.TryParse(Console.ReadLine(), out nbChampi) || nbChampi < 0)
+{
+    Console.WriteLine("Mauvaise saisie... Entrez un nombre entier positif :");
+}
+Console.WriteLine($"Vous avez saisi {nbChampi}");
+</code></pre>
+    <h3>2. Les espaces oubliés dans la concaténation</h3>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Il y a" + note + objet + "dans la" + lieu);   // Il y a6champignondans laforêt
+</code></pre>
+    <p>Avec l'interpolation <code>$"Il y a {note} {objet} dans la {lieu}"</code>, on voit directement les espaces : beaucoup moins d'erreurs.</p>
+    <div class="box warn">Le pluriel : 0 et 1 → pas de « s » ; 2 et plus → « s ». Un nombre négatif de champignons n'a pas de sens : il faut le refuser (message d'erreur ou nouvelle saisie).</div>
+  </section>
+
+  <section class="topic" id="ex-premiers-pas-corrige" data-tags="corrigé corrige solution complet champignons cercle TryParse pluriel AfficherEnteteExercice">
+    <h2>Corrigé complet</h2>
+    <p>Tous les exercices dans un seul <code>Program.cs</code>. Une petite fonction <code>AfficherEnteteExercice</code> sépare chaque exercice dans la console.</p>
+<pre class="good"><code class="cs">
+// ===== Premiers pas : champignons & aire du cercle =====
+
+// Affiche un titre pour séparer les exercices dans la console
+void AfficherEnteteExercice(string id)
+{
+    Console.WriteLine();
+    Console.WriteLine("###################");
+    Console.WriteLine($"## Exercice {id} ##");
+    Console.WriteLine("###################");
+}
+
+// ---------- Exercice 1 : variables, concaténation, interpolation ----------
+AfficherEnteteExercice("1");
+int note = 6;
+string objet = "champignon";
+string lieu = "forêt";
+
+// Concaténation : on colle les morceaux avec + (attention aux espaces !)
+string phrase1 = "Il y a " + note + " " + objet + "s dans la " + lieu;
+// Interpolation : $ devant les guillemets, les variables entre { }
+string phrase2 = $"Il y a {note} {objet}s dans la {lieu}";
+Console.WriteLine(phrase1);
+Console.WriteLine(phrase2);
+
+// ---------- Exercice 1b : aire d'un cercle ----------
+AfficherEnteteExercice("1b");
+double rayon = 5.7;
+double aire = Math.PI * rayon * rayon;   // même chose : Math.PI * Math.Pow(rayon, 2)
+Console.WriteLine($"Un cercle de rayon {rayon} a une aire de {aire}");
+Console.WriteLine($"Avec 4 décimales : {aire:F4}");
+
+// ---------- Exercice 2v1 : lire un nombre avec int.Parse ----------
+AfficherEnteteExercice("2v1");
+Console.WriteLine("Combien de champignons ?");
+string saisie = Console.ReadLine();     // ReadLine renvoie TOUJOURS du texte (string)
+int nbChampi1 = int.Parse(saisie);      // conversion texte -> entier (plante si "abc")
+Console.WriteLine($"Il y a {nbChampi1} {objet}(s) dans la {lieu}");
+
+// ---------- Exercice 2v2 : gérer le pluriel ----------
+AfficherEnteteExercice("2v2");
+Console.WriteLine("Combien de champignons ?");
+int nbChampi2 = int.Parse(Console.ReadLine());
+if (nbChampi2 > 1)
+{
+    Console.WriteLine($"Il y a {nbChampi2} {objet}s dans la {lieu}");
+}
+else if (nbChampi2 >= 0)   // 0 ou 1
+{
+    Console.WriteLine($"Il y a {nbChampi2} {objet} dans la {lieu}");
+}
+else
+{
+    Console.WriteLine("Il ne peut pas y avoir un nombre négatif de champignons !");
+}
+
+// ---------- Exercice 2v3 : saisie sécurisée avec TryParse ----------
+AfficherEnteteExercice("2v3");
+int nbChampi3;
+Console.WriteLine("Combien de champignons ?");
+// Tant que la saisie n'est pas un entier OU qu'elle est négative, on redemande
+while (!int.TryParse(Console.ReadLine(), out nbChampi3) || nbChampi3 < 0)
+{
+    Console.WriteLine("Mauvaise saisie... Entrez un nombre entier positif :");
+}
+
+if (nbChampi3 > 1)
+{
+    Console.WriteLine($"Il y a {nbChampi3} {objet}s dans la {lieu}");
+}
+else
+{
+    Console.WriteLine($"Il y a {nbChampi3} {objet} dans la {lieu}");
+}
+</code></pre>
+<pre class="console"><code>
+###################
+## Exercice 1 ##
+###################
+Il y a 6 champignons dans la forêt
+Il y a 6 champignons dans la forêt
+
+###################
+## Exercice 1b ##
+###################
+Un cercle de rayon 5,7 a une aire de 102,07034531513239
+Avec 4 décimales : 102,0703
+...
+</code></pre>
+    <div class="box warn">Sur un PC réglé en français (Suisse), les nombres à virgule s'affichent avec une <strong>virgule</strong> : <code>102,0703</code>. Et quand l'utilisateur tape un nombre décimal, <code>double.TryParse</code> attend aussi une virgule : <kbd>5,7</kbd> marche, <kbd>5.7</kbd> est refusé ! Par contre, dans le <strong>code C#</strong>, on écrit toujours <code>5.7</code> avec un point.</div>
+    <div class="box tip">Visual Studio peut souligner <code>Console.ReadLine()</code> en jaune (avertissement « null »). Ce n'est <strong>pas</strong> une erreur : le programme compile et marche.</div>
+  </section>
+
+  <section class="topic" id="ex-premiers-pas-plus-loin" data-tags="aller plus loin variante amélioration périmètre perimetre double.TryParse fonction Pluriel">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Demande le <strong>rayon</strong> à l'utilisateur avec <code>double.TryParse</code> (rayon strictement positif), puis affiche l'aire ET le périmètre (2 × π × r) avec 2 décimales.</li>
+      <li>Écris une fonction <code>string Pluriel(int nombre, string mot)</code> qui renvoie le mot avec ou sans « s ».</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+// Renvoie le mot au pluriel si nombre > 1
+string Pluriel(int nombre, string mot)
+{
+    if (nombre > 1)
+    {
+        return mot + "s";
+    }
+    return mot;
+}
+
+// Demande un nombre à virgule strictement positif
+double DemanderDoublePositif(string question)
+{
+    double valeur;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out valeur) || valeur <= 0)
+    {
+        Console.Write("Erreur, entrez un nombre positif : ");
+    }
+    return valeur;
+}
+
+double rayon = DemanderDoublePositif("Rayon du cercle : ");
+double aire = Math.PI * Math.Pow(rayon, 2);
+double perimetre = 2 * Math.PI * rayon;
+Console.WriteLine($"Aire      : {aire:F2}");
+Console.WriteLine($"Périmètre : {perimetre:F2}");
+
+for (int n = 0; n <= 3; n++)
+{
+    Console.WriteLine($"Il y a {n} {Pluriel(n, "champignon")} dans la forêt");
+}
+</code></pre>
+<pre class="console"><code>
+Rayon du cercle : 2
+Aire      : 12,57
+Périmètre : 12,57
+Il y a 0 champignon dans la forêt
+Il y a 1 champignon dans la forêt
+Il y a 2 champignons dans la forêt
+Il y a 3 champignons dans la forêt
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ======================= RECTANGLE & TABLEAU ======================= -->
+<article class="chapter" id="ex-rectangle-tableau" data-group="Exercices corrigés" data-title="Aire du rectangle &amp; tableau de 10 entiers" data-icon="📐">
+  <p class="lead">Exercices 3 et 4 du prof : on écrit UNE fonction <code>DemanderUnEntierAuUser</code> et on la réutilise partout (rectangle, puis 10 cases d'un tableau). C'est exactement le genre de fonction à savoir écrire les yeux fermés pour le test.</p>
+
+  <section class="topic" id="ex-rectangle-tableau-enonce" data-tags="exercice 3 4 aire rectangle longueur largeur tableau 10 entiers énoncé enonce consigne">
+    <h2>Énoncé</h2>
+    <ol>
+      <li><strong>Exo 3</strong> : demande une longueur et une largeur (entiers) puis affiche l'aire du rectangle. La saisie doit être sécurisée par une fonction <code>DemanderUnEntierAuUser(string question)</code>.</li>
+      <li><strong>Exo 4</strong> : crée un tableau de 10 entiers, remplis-le avec une boucle <code>for</code> en appelant la même fonction, puis affiche le tableau de deux façons : <code>[3] [8] [1]…</code> et <code>3, 8, 1, …</code>.</li>
+    </ol>
+<pre class="console"><code>
+Entrez une longueur :
+douze
+Mauvaise saisie !!! Entrez une longueur :
+12
+Entrez une largeur :
+5
+L'aire d'un rectangle de longueur 12 et de largeur 5 vaut : 60
+
+Entrez le nombre n°1 :
+4
+Entrez le nombre n°2 :
+...
+[4] [7] [1] [9] [12] [3] [5] [8] [2] [6]
+4, 7, 1, 9, 12, 3, 5, 8, 2, 6
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-rectangle-tableau-analyse" data-tags="analyse méthode fonction réutilisable paramètre return tableau for Length string.Join">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : 2 entiers (rectangle), puis 10 entiers (tableau).</li>
+      <li><strong>Traitement</strong> : multiplication <code>longueur * largeur</code> ; remplissage d'un <code>int[]</code> case par case.</li>
+      <li><strong>Sorties</strong> : l'aire ; le contenu du tableau.</li>
+    </ul>
+    <p>Notions : <a href="#fonctions">fonctions</a> (paramètre + <code>return</code>), <a href="#conversions">int.TryParse</a>, <a href="#boucles-while">boucle while</a>, <a href="#tableaux">tableaux</a>, <a href="#boucles-for">boucle for</a>, <a href="#string-methodes">string.Join</a>.</p>
+    <div class="box exam">La fonction « demander un entier » revient dans <strong>presque tous</strong> les exercices. Le prof l'appelle <code>DemanderUnEntierAuUser</code>, toi <code>GetNumberFromUser</code> : le nom importe peu, mais il faut savoir l'écrire sans aide.</div>
+    <p>Le tableau : <code>new int[10]</code> crée 10 cases numérotées de <strong>0 à 9</strong>. La boucle <code>for (int i = 0; i < nombres.Length; i++)</code> passe exactement sur ces 10 cases. Pour afficher « n°1 » à l'utilisateur, on écrit <code>i + 1</code>.</p>
+  </section>
+
+  <section class="topic" id="ex-rectangle-tableau-erreurs" data-tags="erreurs pièges 1er 2er index hors limites IndexOutOfRangeException négatif">
+    <h2>Les pièges de cet exercice</h2>
+    <ul>
+      <li>Dans le code du prof, le message était <code>$"Rentrez un {i+1}er entier !"</code> → ça affiche « 1er », mais aussi « 2er », « 3er »… Plus simple : <code>$"Entrez le nombre n°{i + 1} :"</code>.</li>
+      <li>Écrire <code>i <= nombres.Length</code> au lieu de <code>i < nombres.Length</code> → la boucle essaie d'utiliser la case 10 qui n'existe pas → <code>IndexOutOfRangeException</code>.</li>
+      <li>Une longueur négative ou nulle n'a pas de sens : la fonction pourrait la refuser (voir « Pour aller plus loin »).</li>
+    </ul>
+<pre class="bad"><code class="cs">
+int[] nombres = new int[10];
+for (int i = 0; i <= nombres.Length; i++)   // <= : va jusqu'à 10 → CRASH
+{
+    nombres[i] = DemanderUnEntierAuUser("Nombre ?");
+}
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-rectangle-tableau-corrige" data-tags="corrigé corrige solution complet DemanderUnEntierAuUser rectangle tableau string.Join">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">
+// Demande un entier à l'utilisateur et redemande tant que la saisie n'est pas valide
+// Entrée : la question à afficher
+// Sortie : l'entier saisi
+int DemanderUnEntierAuUser(string maQuestion)
+{
+    int nb;
+    Console.WriteLine(maQuestion);
+    while (!int.TryParse(Console.ReadLine(), out nb))
+    {
+        Console.WriteLine("Mauvaise saisie !!! " + maQuestion);
+    }
+    return nb;
+}
+
+// ========== Exercice 3 : aire d'un rectangle ==========
+int longueur = DemanderUnEntierAuUser("Entrez une longueur :");
+int largeur = DemanderUnEntierAuUser("Entrez une largeur :");
+int aireRectangle = longueur * largeur;
+Console.WriteLine($"L'aire d'un rectangle de longueur {longueur} et de largeur {largeur} vaut : {aireRectangle}");
+Console.WriteLine();
+
+// ========== Exercice 4 : tableau de 10 entiers ==========
+int[] nombres = new int[10];   // 10 cases : indices 0 à 9
+
+// Remplissage case par case
+for (int i = 0; i < nombres.Length; i++)
+{
+    nombres[i] = DemanderUnEntierAuUser($"Entrez le nombre n°{i + 1} :");
+}
+
+// Affichage, méthode 1 : boucle for
+for (int i = 0; i < nombres.Length; i++)
+{
+    Console.Write($"[{nombres[i]}] ");
+}
+Console.WriteLine();   // retour à la ligne après la boucle
+
+// Affichage, méthode 2 : string.Join colle toutes les cases avec un séparateur
+Console.WriteLine(string.Join(", ", nombres));
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-rectangle-tableau-plus-loin" data-tags="aller plus loin somme moyenne minimum maximum min max tableau positif périmètre">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Écris <code>DemanderEntierPositif</code> qui refuse les nombres ≤ 0, et affiche aussi le <strong>périmètre</strong> du rectangle.</li>
+      <li>Après avoir rempli le tableau, affiche la <strong>somme</strong>, la <strong>moyenne</strong>, le <strong>plus petit</strong> et le <strong>plus grand</strong> nombre (sans LINQ, avec une boucle !).</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+// Demande un entier strictement positif
+int DemanderEntierPositif(string question)
+{
+    int nb;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nb) || nb <= 0)
+    {
+        Console.Write("Erreur, entrez un entier plus grand que 0 : ");
+    }
+    return nb;
+}
+
+int longueur = DemanderEntierPositif("Longueur : ");
+int largeur = DemanderEntierPositif("Largeur : ");
+Console.WriteLine($"Aire = {longueur * largeur}, périmètre = {2 * (longueur + largeur)}");
+
+int[] nombres = new int[10];
+for (int i = 0; i < nombres.Length; i++)
+{
+    nombres[i] = DemanderEntierPositif($"Nombre n°{i + 1} : ");
+}
+
+int somme = 0;
+int min = nombres[0];   // on part de la 1re case
+int max = nombres[0];
+for (int i = 0; i < nombres.Length; i++)
+{
+    somme += nombres[i];
+    if (nombres[i] < min)
+    {
+        min = nombres[i];
+    }
+    if (nombres[i] > max)
+    {
+        max = nombres[i];
+    }
+}
+// (double) pour éviter la division entière : 25 / 10 donnerait 2 au lieu de 2.5
+double moyenne = (double)somme / nombres.Length;
+
+Console.WriteLine($"Somme : {somme}");
+Console.WriteLine($"Moyenne : {moyenne:F2}");
+Console.WriteLine($"Min : {min} / Max : {max}");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ COURSE DE SIMON ============================ -->
+<article class="chapter" id="ex-course-simon" data-group="Exercices corrigés" data-title="Statistiques de course de Simon" data-icon="🏃">
+  <p class="lead">Exercice 5 du prof : à partir de la distance, de la cadence et du temps d'une course à pied, on calcule le nombre de pas, la longueur d'un pas et la vitesse. Un exercice de <strong>calculs et de conversions d'unités</strong>… avec une erreur cachée dans le corrigé !</p>
+
+  <section class="topic" id="ex-course-simon-enonce" data-tags="exercice 5 course Simon running pas cadence vitesse km/h m/s distance énoncé enonce">
+    <h2>Énoncé</h2>
+    <p>Simon a couru <strong>16,06 km</strong> en <strong>73 minutes</strong> avec une cadence de <strong>181 pas par minute</strong>. Calcule et affiche :</p>
+    <ul>
+      <li>le nombre total de pas ;</li>
+      <li>la longueur moyenne d'un pas, en <strong>centimètres</strong> ;</li>
+      <li>la vitesse moyenne en <strong>km/h</strong> ;</li>
+      <li>la vitesse moyenne en <strong>m/s</strong>.</li>
+    </ul>
+<pre class="console"><code>
+Distance : 16,06 km
+Cadence  : 181 pas / minute
+Temps    : 73 minutes
+---------------------------------
+Nombre de pas     : 13213
+Longueur d'un pas : 121,55 cm
+Vitesse moyenne   : 13,20 km/h
+Vitesse moyenne   : 3,67 m/s
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-course-simon-analyse" data-tags="analyse méthode conversion unités km m cm minutes heures 3.6 1000 100 60 formule">
+    <h2>Analyse / méthode</h2>
+    <p>Tout est une question d'<strong>unités</strong>. Écris toujours l'unité en commentaire à côté de chaque variable !</p>
+    <table>
+      <tr><th>Résultat</th><th>Formule</th><th>Pourquoi</th></tr>
+      <tr><td>nombre de pas</td><td><code>cadence * temps</code></td><td>(pas/min) × min = pas</td></tr>
+      <tr><td>longueur d'un pas (cm)</td><td><code>distance * 1000 * 100 / nbPas</code></td><td>km → m (× 1000) → cm (× 100), puis on partage entre tous les pas</td></tr>
+      <tr><td>vitesse (km/h)</td><td><code>distance / temps * 60</code></td><td>km par minute × 60 = km par heure</td></tr>
+      <tr><td>vitesse (m/s)</td><td><code>vitesseKmh / 3.6</code></td><td>1 km/h = 1000 m / 3600 s = 1/3.6 m/s</td></tr>
+    </table>
+    <p>Notions : <a href="#variables">variables</a> <code>int</code> et <code>double</code>, <a href="#operateurs">opérateurs</a>, <a href="#nombres">formatage <code>:F2</code></a>, <a href="#strings">interpolation</a>.</p>
+    <div class="box tip">Truc pour se souvenir : les m/s sont un <strong>plus petit</strong> nombre que les km/h (un sprinter fait ~10 m/s = 36 km/h). Donc km/h → m/s : on <strong>divise</strong> par 3.6. m/s → km/h : on <strong>multiplie</strong> par 3.6.</div>
+  </section>
+
+  <section class="topic" id="ex-course-simon-erreurs" data-tags="erreur corrigé prof 3.6 multiplier diviser division entière int">
+    <h2>L'erreur du corrigé (et un autre piège)</h2>
+    <p>Dans le corrigé du prof, il y avait cette ligne :</p>
+<pre class="bad"><code class="cs">
+vitesseMoyenneMs = vitesseMoyenne * 3.6; // conversion en m par s
+</code></pre>
+    <div class="box warn">C'est <strong>faux</strong> ! On obtient 13.20 × 3.6 = <strong>47.52 m/s</strong>, soit plus vite qu'une voiture sur l'autoroute (171 km/h) 😄. Pour passer de km/h à m/s, il faut <strong>DIVISER</strong> par 3.6 : <code>vitesseMoyenneMs = vitesseMoyenne / 3.6;</code> → 3.67 m/s. Réflexe à avoir : toujours vérifier si le résultat est <em>réaliste</em>.</div>
+    <h3>Le piège de la division entière</h3>
+<pre class="bad"><code class="cs">
+int temps = 73;
+double heures = temps / 60;    // = 1 (et pas 1.2166...) car int / int = int !
+</code></pre>
+<pre class="good"><code class="cs">
+int temps = 73;
+double heures = temps / 60.0;  // 60.0 est un double → le résultat est un double : 1.2166...
+Console.WriteLine(heures);
+</code></pre>
+    <p>Dans l'exercice, <code>distance</code> est un <code>double</code>, donc <code>distance / temps</code> donne bien un <code>double</code>. Mais si tout est en <code>int</code>, la partie décimale est perdue. Voir <a href="#operateurs">opérateurs</a>.</p>
+  </section>
+
+  <section class="topic" id="ex-course-simon-corrige" data-tags="corrigé corrige solution complet course Simon vitesse pas">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">
+// ===== Statistiques de course de Simon =====
+
+// ----- Entrées (données de la course) -----
+double distanceKm = 16.06;   // en kilomètres
+int cadence = 181;           // en pas par minute
+int tempsMin = 73;           // en minutes
+
+// ----- Traitement -----
+int nbPas = cadence * tempsMin;                             // (pas/min) x min = pas
+double longueurPasCm = distanceKm * 1000 * 100 / nbPas;     // km -> m -> cm, divisé par le nombre de pas
+double vitesseKmh = distanceKm / tempsMin * 60;             // km/min -> km/h
+double vitesseMs = vitesseKmh / 3.6;                        // km/h -> m/s : on DIVISE par 3.6
+
+// ----- Sorties -----
+Console.WriteLine($"Distance : {distanceKm} km");
+Console.WriteLine($"Cadence  : {cadence} pas / minute");
+Console.WriteLine($"Temps    : {tempsMin} minutes");
+Console.WriteLine("---------------------------------");
+Console.WriteLine($"Nombre de pas     : {nbPas}");
+Console.WriteLine($"Longueur d'un pas : {longueurPasCm:F2} cm");
+Console.WriteLine($"Vitesse moyenne   : {vitesseKmh:F2} km/h");
+Console.WriteLine($"Vitesse moyenne   : {vitesseMs:F2} m/s");
+</code></pre>
+<pre class="console"><code>
+Distance : 16,06 km
+Cadence  : 181 pas / minute
+Temps    : 73 minutes
+---------------------------------
+Nombre de pas     : 13213
+Longueur d'un pas : 121,55 cm
+Vitesse moyenne   : 13,20 km/h
+Vitesse moyenne   : 3,67 m/s
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-course-simon-plus-loin" data-tags="aller plus loin allure min/km heures minutes modulo % saisie">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Demande la distance (double), la cadence et le temps (int) à l'utilisateur au lieu de valeurs fixes.</li>
+      <li>Affiche le temps au format <strong>« 1 h 13 min »</strong> (indice : <code>/</code> et <code>%</code>).</li>
+      <li>Affiche l'<strong>allure</strong> des coureurs : minutes par km, au format <strong>« 4 min 33 s / km »</strong>.</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+double DemanderDouble(string question)
+{
+    double valeur;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out valeur) || valeur <= 0)
+    {
+        Console.Write("Erreur, entrez un nombre positif : ");
+    }
+    return valeur;
+}
+
+int DemanderEntier(string question)
+{
+    int valeur;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out valeur) || valeur <= 0)
+    {
+        Console.Write("Erreur, entrez un entier positif : ");
+    }
+    return valeur;
+}
+
+double distanceKm = DemanderDouble("Distance (km) : ");
+int cadence = DemanderEntier("Cadence (pas/min) : ");
+int tempsMin = DemanderEntier("Temps (minutes) : ");
+
+// Temps en heures + minutes : division entière et reste (modulo)
+int heures = tempsMin / 60;    // 73 / 60 = 1
+int minutes = tempsMin % 60;   // 73 % 60 = 13
+Console.WriteLine($"Temps : {heures} h {minutes} min");
+
+// Allure = minutes par km
+double allure = tempsMin / distanceKm;                    // 4.545... min/km
+int allureMin = (int)allure;                              // partie entière : 4
+int allureSec = (int)Math.Round((allure - allureMin) * 60); // 0.545 min x 60 = 33 s
+Console.WriteLine($"Allure : {allureMin} min {allureSec} s / km");
+
+int nbPas = cadence * tempsMin;
+Console.WriteLine($"Nombre de pas : {nbPas}");
+Console.WriteLine($"Longueur d'un pas : {distanceKm * 100000 / nbPas:F2} cm");
+Console.WriteLine($"Vitesse : {distanceKm / tempsMin * 60:F2} km/h");
+</code></pre>
+<pre class="console"><code>
+Distance (km) : 16,06
+Cadence (pas/min) : 181
+Temps (minutes) : 73
+Temps : 1 h 13 min
+Allure : 4 min 33 s / km
+Nombre de pas : 13213
+Longueur d'un pas : 121,55 cm
+Vitesse : 13,20 km/h
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ NOMBRE MYSTÈRE ============================ -->
+<article class="chapter" id="ex-nombre-mystere" data-group="Exercices corrigés" data-title="Nombre mystère" data-icon="🔍">
+  <p class="lead">Le grand classique : l'ordinateur choisit un nombre au hasard, le joueur doit le deviner avec les indices « plus grand / plus petit ». On voit 3 versions : celle de l'élève, celle du prof (compteur + tableau des essais) et une version améliorée (List + rejouer).</p>
+
+  <section class="topic" id="ex-nombre-mystere-enonce" data-tags="exercice 6 7 nombre mystère mystere deviner devinette aléatoire aleatoire Random plus grand plus petit énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>L'ordinateur tire un nombre entier au hasard entre 1 et 100.</li>
+      <li>Le joueur propose un nombre. Le programme répond « C'est plus grand ! » ou « C'est plus petit ! ».</li>
+      <li>On recommence jusqu'à ce que le joueur trouve.</li>
+      <li>À la fin, on affiche le nombre d'essais et la liste de tous les essais.</li>
+    </ol>
+<pre class="console"><code>
+=== NOMBRE MYSTÈRE ===
+Essai n°1 - votre nombre (1-100) : 50
+C'est plus grand !
+Essai n°2 - votre nombre (1-100) : 75
+C'est plus petit !
+Essai n°3 - votre nombre (1-100) : 62
+Bravo ! Le nombre mystère était 62. Trouvé en 3 essai(s).
+Vos essais : [50] [75] [62]
+Rejouer ? (o/n) : n
+Merci d'avoir joué !
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-nombre-mystere-analyse" data-tags="analyse méthode Random.Shared.Next borne exclue while compteur tableau liste">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : les propositions du joueur (entiers, saisis plusieurs fois → boucle).</li>
+      <li><strong>Traitement</strong> : tirer un nombre (<code>Random.Shared.Next(1, 101)</code>), comparer avec <code><</code> / <code>></code>, compter les essais, les mémoriser.</li>
+      <li><strong>Sorties</strong> : les indices, puis le résultat final.</li>
+    </ul>
+    <p>Notions : <a href="#nombres">Random</a>, <a href="#boucles-while">while / do while</a>, <a href="#conditions">if / else if / else</a>, <a href="#fonctions">fonction de saisie</a>, <a href="#tableaux">tableau</a> ou <a href="#listes">List</a>.</p>
+    <div class="box exam"><code>Random.Shared.Next(min, max)</code> donne un nombre de <code>min</code> à <code>max - 1</code> : la borne max est <strong>EXCLUE</strong>. Pour 1 à 100 → <code>Next(1, 101)</code>. Pour 1 à 6 (dé) → <code>Next(1, 7)</code>.</div>
+    <p>On ne sait pas à l'avance combien d'essais il faudra → boucle <code>while</code> (et pas <code>for</code>). La condition : « tant que la proposition est différente du nombre mystère ».</p>
+  </section>
+
+  <section class="topic" id="ex-nombre-mystere-eleve" data-tags="code élève eleve erreurs Next(0,100) Mistere répétition orthographe">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+Random rdm = new Random();
+int nombreMystere = rdm.Next(0,100);
+
+int nbUser = GetNumberFromUser("Dites un nombre entre 1 et 100");
+
+while (nbUser != nombreMystere)
+{
+    if (nbUser < nombreMystere)
+    {
+        Console.WriteLine("Le nombre Mistere est plus grand");
+        nbUser = GetNumberFromUser("Redonnez un nombre");
+    }
+    else
+    {
+        Console.WriteLine("Le nombre Mistere est plus petit");
+        nbUser = GetNumberFromUser("Redonnez un nombre");
+    }
+}
+
+Console.WriteLine($"Bravo tu a trouvé le nombre mistere : {nombreMystere}");
+</code></pre>
+    <p>👍 Ce qui est bien : la logique fonctionne, la saisie passe par une fonction avec <code>TryParse</code> (et même des couleurs !), la boucle <code>while</code> est la bonne.</p>
+    <p>À corriger :</p>
+    <ol>
+      <li><strong>Mauvaises bornes</strong> : <code>rdm.Next(0, 100)</code> donne 0 à <strong>99</strong>. Le message dit « entre 1 et 100 » : il faut <code>Next(1, 101)</code>.</li>
+      <li><strong>Code répété</strong> : la ligne <code>nbUser = GetNumberFromUser("Redonnez un nombre");</code> est écrite deux fois (dans le <code>if</code> et le <code>else</code>). On la met une seule fois <em>après</em> le <code>if/else</code>.</li>
+      <li><strong>Pas de compteur</strong> : on ne sait pas en combien d'essais on a gagné.</li>
+      <li><strong>Pas de contrôle</strong> : on peut taper 500 ou -3 sans message d'erreur.</li>
+      <li><strong>Orthographe</strong> : « mystère » (pas « Mistere »), « tu <strong>as</strong> trouvé ».</li>
+    </ol>
+<pre class="good"><code class="cs">
+int GetNumberFromUser(string question)
+{
+    int number;
+    Console.WriteLine(question);
+    while (!int.TryParse(Console.ReadLine(), out number))
+    {
+        Console.WriteLine("Erreur : ce n'est pas un nombre valide. Réessayez :");
+    }
+    return number;
+}
+
+int nombreMystere = Random.Shared.Next(1, 101);   // 1 à 100 inclus
+int nbUser = GetNumberFromUser("Dites un nombre entre 1 et 100");
+
+while (nbUser != nombreMystere)
+{
+    if (nbUser < nombreMystere)
+    {
+        Console.WriteLine("Le nombre mystère est plus grand");
+    }
+    else
+    {
+        Console.WriteLine("Le nombre mystère est plus petit");
+    }
+    nbUser = GetNumberFromUser("Redonnez un nombre");   // écrit UNE seule fois
+}
+
+Console.WriteLine($"Bravo, tu as trouvé le nombre mystère : {nombreMystere}");
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-nombre-mystere-prof" data-tags="corrigé prof compteur tableau essais mesEssais affectation dans condition while">
+    <h2>Corrigé du prof : compteur + tableau des essais</h2>
+    <p>Le prof ajoute un <strong>compteur</strong> et un <strong>tableau</strong> pour retenir chaque essai. Il utilise une astuce : la saisie se fait <em>dans</em> la condition du <code>while</code>.</p>
+<pre class="good"><code class="cs">
+// Demande un entier, redemande si la saisie n'est pas un nombre
+int DemanderUnEntierAuUser(string maQuestion)
+{
+    int nb;
+    Console.WriteLine(maQuestion);
+    while (!int.TryParse(Console.ReadLine(), out nb))
+    {
+        Console.WriteLine("Mauvaise saisie !!! " + maQuestion);
+    }
+    return nb;
+}
+
+int borneInferieure = 1000;
+int borneSuperieure = 5000;
+// +1 car la borne max de Next est exclue
+int nbMystere = Random.Shared.Next(borneInferieure, borneSuperieure + 1);
+int compteur = 1;                 // numéro de l'essai en cours
+int[] mesEssais = new int[100];   // de la place pour 100 essais
+int nbUser;
+string maQuestion = $"Saisissez un entier entre {borneInferieure} et {borneSuperieure}";
+
+// (nbUser = ...) : on lit le nombre, on le range dans nbUser, PUIS on le compare
+while ((nbUser = DemanderUnEntierAuUser(maQuestion)) != nbMystere)
+{
+    mesEssais[compteur - 1] = nbUser;   // essai n°1 -> case 0
+    if (nbUser < nbMystere)
+    {
+        Console.WriteLine("   Trop petit, essayez un nombre plus grand !");
+        maQuestion = $"Essai #{compteur + 1} : saisissez un entier plus grand que {nbUser}";
+    }
+    else
+    {
+        Console.WriteLine("   Trop grand, essayez un nombre plus petit !");
+        maQuestion = $"Essai #{compteur + 1} : saisissez un entier plus petit que {nbUser}";
+    }
+    compteur++;
+}
+// L'essai gagnant n'est pas entré dans la boucle : on l'ajoute ici
+mesEssais[compteur - 1] = nbUser;
+
+Console.WriteLine($"Vous avez trouvé le nombre mystère {nbMystere} en {compteur} essai(s)");
+Console.Write("Voici la liste de vos essais : ");
+for (int i = 0; i < compteur; i++)
+{
+    Console.Write($"[{mesEssais[i]}] ");
+}
+Console.WriteLine();
+</code></pre>
+    <div class="box warn">Le tableau a une taille <strong>fixe</strong> (100). Au 101e essai : <code>IndexOutOfRangeException</code> et le programme plante ! C'est rare ici, mais c'est exactement le cas où une <a href="#listes">List</a> est plus adaptée : elle grandit toute seule.</div>
+    <div class="box info">Dans le code original, <code>Random.Next(1000, 5000)</code> ne pouvait jamais tirer 5000, et le message affichait « Essai #1 » pour le 2e essai. Corrigé ici avec <code>+ 1</code>.</div>
+  </section>
+
+  <section class="topic" id="ex-nombre-mystere-corrige" data-tags="corrigé corrige solution complet List Add Count rejouer do while foreach validation bornes">
+    <h2>Corrigé complet (version améliorée : List + rejouer)</h2>
+<pre class="good"><code class="cs">
+// Demande un entier compris entre min et max (redemande tant que ce n'est pas bon)
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write($"Erreur : entrez un nombre entre {min} et {max} : ");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+bool rejouer;
+do
+{
+    Console.WriteLine("=== NOMBRE MYSTÈRE ===");
+    int mystere = Random.Shared.Next(1, 101);   // 1 à 100
+    List<int> essais = new List<int>();         // la liste grandit toute seule
+    int proposition;
+
+    do
+    {
+        proposition = DemanderEntierEntre($"Essai n°{essais.Count + 1} - votre nombre (1-100) : ", 1, 100);
+        essais.Add(proposition);
+
+        if (proposition < mystere)
+        {
+            Console.WriteLine("C'est plus grand !");
+        }
+        else if (proposition > mystere)
+        {
+            Console.WriteLine("C'est plus petit !");
+        }
+    } while (proposition != mystere);
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine($"Bravo ! Le nombre mystère était {mystere}. Trouvé en {essais.Count} essai(s).");
+    Console.ResetColor();
+
+    Console.Write("Vos essais : ");
+    foreach (int essai in essais)
+    {
+        Console.Write($"[{essai}] ");
+    }
+    Console.WriteLine();
+
+    Console.Write("Rejouer ? (o/n) : ");
+    string reponse = Console.ReadLine();
+    rejouer = reponse == "o" || reponse == "O";
+} while (rejouer);
+
+Console.WriteLine("Merci d'avoir joué !");
+</code></pre>
+    <ul>
+      <li><code>essais.Count</code> remplace le compteur : c'est le nombre d'éléments dans la liste.</li>
+      <li>La boucle <code>do ... while</code> est pratique ici : on demande <strong>au moins une fois</strong>.</li>
+      <li><code>rejouer = reponse == "o" || reponse == "O";</code> donne directement <code>true</code> ou <code>false</code>, pas besoin d'un <code>if</code>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex-nombre-mystere-plus-loin" data-tags="aller plus loin niveaux difficulté essais limités perdu switch">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Ajoute 3 <strong>niveaux</strong> : 1 = facile (1-50), 2 = moyen (1-100), 3 = difficile (1-1000).</li>
+      <li>Le joueur n'a que <strong>7 essais</strong>. S'il ne trouve pas, il a perdu et on affiche le nombre.</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.Write($"Erreur : entrez un nombre entre {min} et {max} : ");
+    }
+    return nombre;
+}
+
+Console.WriteLine("Niveau : 1 = facile (1-50), 2 = moyen (1-100), 3 = difficile (1-1000)");
+int niveau = DemanderEntierEntre("Votre choix : ", 1, 3);
+
+int max;
+switch (niveau)
+{
+    case 1:
+        max = 50;
+        break;
+    case 2:
+        max = 100;
+        break;
+    default:
+        max = 1000;
+        break;
+}
+
+int essaisMax = 7;
+int mystere = Random.Shared.Next(1, max + 1);
+int essai = 0;
+bool trouve = false;
+
+// On s'arrête si on a trouvé OU si on n'a plus d'essais
+while (essai < essaisMax && !trouve)
+{
+    essai++;
+    int proposition = DemanderEntierEntre($"Essai {essai}/{essaisMax} (1-{max}) : ", 1, max);
+    if (proposition == mystere)
+    {
+        trouve = true;
+    }
+    else if (proposition < mystere)
+    {
+        Console.WriteLine("C'est plus grand !");
+    }
+    else
+    {
+        Console.WriteLine("C'est plus petit !");
+    }
+}
+
+if (trouve)
+{
+    Console.WriteLine($"Gagné en {essai} essai(s) !");
+}
+else
+{
+    Console.WriteLine($"Perdu ! Le nombre était {mystere}.");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ ROUTINE DU MATIN ============================ -->
+<article class="chapter" id="ex-routine-matin" data-group="Exercices corrigés" data-title="Routine du matin (choix multiple)" data-icon="☕">
+  <p class="lead">Une petite « histoire dont vous êtes le héros » : selon les choix de l'utilisateur, on affiche des messages différents. Parfait pour s'entraîner aux <code>if / else</code> imbriqués et au <code>switch</code>.</p>
+
+  <section class="topic" id="ex-routine-matin-enonce" data-tags="exercice routine matin choix multiple menu école pied voiture TPG café croissant histoire énoncé enonce">
+    <h2>Énoncé</h2>
+    <p>Vous venez de vous lever. Le programme propose 3 façons d'aller à l'école :</p>
+    <ul>
+      <li><strong>1 ou 2</strong> (à pied / en voiture) → « Vous arrivez pile à l'heure ! »</li>
+      <li><strong>3</strong> (TPG) → il reste du temps : on propose <strong>café</strong> (1) ou <strong>croissant</strong> (2), avec un message pour chaque.</li>
+      <li>Un autre nombre → message d'erreur (dans la version de base : « accident » 😅).</li>
+    </ul>
+<pre class="console"><code>
+Vous venez de vous lever. Comment voulez-vous aller à l'école ?
+1. À pied
+2. En voiture
+3. En TPG
+Votre choix (1-3) : 3
+Vous avez choisi les TPG : il vous reste du temps !
+1. Un café
+2. Un croissant
+Votre choix (1-2) : 2
+Votre croissant était très bon, vous arrivez à l'heure en cours.
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-routine-matin-analyse" data-tags="analyse méthode if else imbriqué switch case break menu validation">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : 1 ou 2 choix (entiers).</li>
+      <li><strong>Traitement</strong> : tester le choix ; si c'est 3, poser une 2e question → condition <strong>dans</strong> une condition (imbriquée).</li>
+      <li><strong>Sorties</strong> : un message selon le chemin choisi.</li>
+    </ul>
+    <p>Notions : <a href="#conditions">if / else if / else</a>, <a href="#switch">switch</a>, opérateur <code>||</code> (OU), <a href="#fonctions">fonction de saisie</a>, <a href="#console">couleurs de la console</a>.</p>
+    <div class="box tip">Quand on compare <strong>une seule variable</strong> à plusieurs valeurs (1, 2, 3…), le <code>switch</code> est souvent plus lisible qu'une longue chaîne de <code>else if</code>.</div>
+  </section>
+
+  <section class="topic" id="ex-routine-matin-eleve" data-tags="code élève eleve erreurs orthographe debug ligne oubliée question vide">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+Console.WriteLine("Vous vennez de vous lever vous voullez aller comment a l'école\nChoix 1 : Aller à pieds\nChoix 2 : Aller en véhicule\nChoix 3 : Aller en TPG\nÉcriver 1 ou 2 ou 3 pour choisir");
+
+int demandeUtilisateur = GetNumberFromUser(" ");
+
+Console.WriteLine($"__{demandeUtilisateur}__");
+
+if (demandeUtilisateur == 1 || demandeUtilisateur == 2)
+{
+    Console.WriteLine("Vous arriver pile poil a leur");
+}
+else if (demandeUtilisateur == 3)
+{
+    Console.WriteLine("Vous avez choisis les tpg\n il vous reste du temps vous voullez prendre un café ou un croissant");
+    int demandeUtilisateur2 = GetNumberFromUser("1 pour café\n2 pour croissant");
+
+    if (demandeUtilisateur2 == 1)
+    {
+        Console.WriteLine("Votre café été tres bon vous arriver a l'heure a votre cours");
+    }else if (demandeUtilisateur2 == 2)
+    {
+        Console.WriteLine("Votre crossant été tres bon vous arrive a l'heur a votre cours");
+    }else
+    {
+        Console.WriteLine("Vous avez choisis quch pas valide\nvous arriver en retard a votre cours c'est pas bien");
+    }
+}
+else
+{
+    Console.WriteLine("Vous avez pas choisi qqch de valide\nDonc vous avez un accident bye bye");
+}
+</code></pre>
+    <p>👍 La structure est <strong>juste</strong> : le <code>||</code> pour regrouper 1 et 2, le <code>if</code> imbriqué pour le choix 3, un <code>else</code> pour les cas invalides. Bravo !</p>
+    <p>À améliorer :</p>
+    <ol>
+      <li><strong>Ligne de test oubliée</strong> : <code>Console.WriteLine($"__{demandeUtilisateur}__");</code> servait à déboguer → à supprimer avant de rendre.</li>
+      <li><strong>Question vide</strong> : <code>GetNumberFromUser(" ")</code> affiche une ligne vide. Mieux : <code>GetNumberFromUser("Votre choix (1-3) :")</code>.</li>
+      <li><strong>Menu sur une seule ligne</strong> avec des <code>\n</code> : ça marche, mais un <code>WriteLine</code> par option est plus lisible dans le code.</li>
+      <li><strong>Accolades</strong> : <code>}else if</code> collé → mets <code>else</code> sur sa propre ligne, comme ailleurs (Visual Studio : <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>D</kbd> pour reformater).</li>
+      <li><strong>Orthographe</strong> (le prof regarde aussi les messages !) : « vous <strong>venez</strong> », « vous <strong>voulez</strong> », « à <strong>pied</strong> », « <strong>Écrivez</strong> », « vous <strong>arrivez</strong> pile <strong>à l'heure</strong> », « vous avez <strong>choisi</strong> », « <strong>était très</strong> bon », « <strong>croissant</strong> », « <strong>quelque chose</strong> ».</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-routine-matin-corrige" data-tags="corrigé corrige solution complet if else imbriqué routine matin">
+    <h2>Corrigé complet (if / else, propre)</h2>
+    <p>Même logique que l'élève, mais propre et sans fautes :</p>
+<pre class="good"><code class="cs">
+// Demande un nombre entier (redemande si ce n'est pas un nombre)
+int DemanderNombre(string question)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("Erreur : ce n'est pas un nombre valide. Réessayez : ");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+Console.WriteLine("Vous venez de vous lever. Comment voulez-vous aller à l'école ?");
+Console.WriteLine("1. À pied");
+Console.WriteLine("2. En voiture");
+Console.WriteLine("3. En TPG");
+int choix = DemanderNombre("Votre choix (1-3) : ");
+
+if (choix == 1 || choix == 2)
+{
+    Console.WriteLine("Vous arrivez pile à l'heure !");
+}
+else if (choix == 3)
+{
+    Console.WriteLine("Vous avez choisi les TPG : il vous reste du temps !");
+    Console.WriteLine("1. Un café");
+    Console.WriteLine("2. Un croissant");
+    int choix2 = DemanderNombre("Votre choix (1-2) : ");
+
+    if (choix2 == 1)
+    {
+        Console.WriteLine("Votre café était très bon, vous arrivez à l'heure en cours.");
+    }
+    else if (choix2 == 2)
+    {
+        Console.WriteLine("Votre croissant était très bon, vous arrivez à l'heure en cours.");
+    }
+    else
+    {
+        Console.WriteLine("Choix non valide... Vous arrivez en retard en cours !");
+    }
+}
+else
+{
+    Console.WriteLine("Choix non valide... Vous avez eu un accident. Bye bye !");
+}
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-routine-matin-switch" data-tags="version améliorée switch case validation DemanderChoix min max">
+    <h2>Version améliorée : switch + validation</h2>
+    <p>Une fonction <code>DemanderChoix(question, min, max)</code> refuse tout ce qui n'est pas dans la plage. Comme on est sûr que le choix est valide, plus besoin des <code>else</code> « choix non valide ».</p>
+<pre class="good"><code class="cs">
+// Demande un entier entre min et max, redemande tant que ce n'est pas valide
+int DemanderChoix(string question, int min, int max)
+{
+    int choix;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out choix) || choix < min || choix > max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write($"Choix invalide, tapez un nombre entre {min} et {max} : ");
+        Console.ResetColor();
+    }
+    return choix;
+}
+
+Console.WriteLine("Vous venez de vous lever. Comment voulez-vous aller à l'école ?");
+Console.WriteLine("1. À pied");
+Console.WriteLine("2. En voiture");
+Console.WriteLine("3. En TPG");
+int choix = DemanderChoix("Votre choix (1-3) : ", 1, 3);
+
+switch (choix)
+{
+    case 1:
+    case 2:   // 1 et 2 font la même chose : on empile les case
+        Console.WriteLine("Vous arrivez pile à l'heure !");
+        break;
+    case 3:
+        Console.WriteLine("Vous avez choisi les TPG : il vous reste du temps !");
+        Console.WriteLine("1. Un café");
+        Console.WriteLine("2. Un croissant");
+        int choix2 = DemanderChoix("Votre choix (1-2) : ", 1, 2);
+        if (choix2 == 1)
+        {
+            Console.WriteLine("Votre café était très bon, vous arrivez à l'heure en cours.");
+        }
+        else
+        {
+            Console.WriteLine("Votre croissant était très bon, vous arrivez à l'heure en cours.");
+        }
+        break;
+}
+</code></pre>
+    <div class="box warn">N'oublie pas le <code>break;</code> à la fin de chaque <code>case</code> : sans lui, le programme ne compile pas en C#.</div>
+  </section>
+
+  <section class="topic" id="ex-routine-matin-plus-loin" data-tags="aller plus loin Random retard bus Thread.Sleep Console.Clear rejouer">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Les TPG ont <strong>1 chance sur 4</strong> d'être en retard (utilise <code>Random.Shared.Next</code>).</li>
+      <li>Fais patienter l'utilisateur avec <code>Thread.Sleep(1500)</code> (« Vous attendez le bus… »).</li>
+      <li>Propose de <strong>rejouer</strong> ; à chaque nouvelle partie, efface l'écran avec <code>Console.Clear()</code>.</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+int DemanderChoix(string question, int min, int max)
+{
+    int choix;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out choix) || choix < min || choix > max)
+    {
+        Console.Write($"Choix invalide ({min}-{max}) : ");
+    }
+    return choix;
+}
+
+int rejouer;
+do
+{
+    Console.Clear();   // efface la console
+    Console.WriteLine("Comment voulez-vous aller à l'école ?");
+    Console.WriteLine("1. À pied\n2. En voiture\n3. En TPG");
+    int choix = DemanderChoix("Votre choix : ", 1, 3);
+
+    switch (choix)
+    {
+        case 1:
+            Console.WriteLine("Belle marche, vous arrivez à l'heure !");
+            break;
+        case 2:
+            Console.WriteLine("Vous arrivez pile à l'heure !");
+            break;
+        case 3:
+            Console.WriteLine("Vous attendez le bus...");
+            Thread.Sleep(1500);   // pause de 1,5 seconde
+            // Next(1, 5) donne 1, 2, 3 ou 4 -> une chance sur 4 d'avoir 1
+            if (Random.Shared.Next(1, 5) == 1)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Le bus a 10 minutes de retard... vous arrivez en retard !");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine("Le bus est à l'heure, vous avez même le temps de prendre un café !");
+            }
+            break;
+    }
+
+    rejouer = DemanderChoix("Rejouer ? (1 = oui, 2 = non) : ", 1, 2);
+} while (rejouer == 1);
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ LAPIN GROBERT ============================ -->
+<article class="chapter" id="ex-lapin" data-group="Exercices corrigés" data-title="Le lapin Grobert" data-icon="🐇">
+  <p class="lead">Grobert le lapin sautille au hasard entre plusieurs lieux. Un exercice parfait pour combiner un <strong>tableau de textes</strong>, <code>Random</code>, une <strong>boucle for</strong> et une <strong>fonction d'affichage</strong>.</p>
+
+  <section class="topic" id="ex-lapin-enonce" data-tags="exercice lapin Grobert lieux terrier prairie forêt lac sauter sautiller hasard aléatoire énoncé enonce">
+    <h2>Énoncé</h2>
+    <ul>
+      <li>Les lieux sont rangés dans un tableau : Terrier, Prairie, Forêt, Bosquet, Pré, Clairière, Rivière, Lac.</li>
+      <li>Grobert part du <strong>Terrier</strong> et fait <strong>7 sauts</strong>. À chaque saut, il va dans un lieu tiré au hasard.</li>
+      <li>Une fonction <code>Affichage</code> montre d'où il part et où il arrive.</li>
+      <li>À la fin : « Grobert est fatigué, il rentre au Terrier. »</li>
+    </ul>
+<pre class="console"><code>
+-----------------------------
+Saut n°1
+Grobert se trouve actuellement : Terrier
+et il sautille jusqu'à : Clairière
+-----------------------------
+Saut n°2
+Grobert se trouve actuellement : Clairière
+et il sautille jusqu'à : Lac
+...
+-----------------------------
+Grobert est fatigué : il quitte Forêt et rentre au Terrier.
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-lapin-analyse" data-tags="analyse méthode tableau string index Random Length fonction void position destination">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : aucune saisie ; les lieux sont dans un <code>string[]</code>.</li>
+      <li><strong>Traitement</strong> : 7 fois → tirer un <strong>indice</strong> au hasard, lire le lieu à cet indice, afficher, puis la destination devient la nouvelle position.</li>
+      <li><strong>Sorties</strong> : un bloc d'affichage par saut.</li>
+    </ul>
+    <p>Notions : <a href="#tableaux">tableaux</a> et <code>.Length</code>, <a href="#nombres">Random</a>, <a href="#boucles-for">boucle for</a>, <a href="#fonctions">fonction void avec paramètres</a>.</p>
+    <p>L'idée clé : <code>lieux[Random.Shared.Next(lieux.Length)]</code> = « un élément au hasard du tableau ». <code>Next(8)</code> donne 0 à 7, exactement les indices valides.</p>
+  </section>
+
+  <section class="topic" id="ex-lapin-eleve" data-tags="code élève eleve erreurs Next(0,7) Lac jamais tiré Length nombre magique">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+Random rdm = new Random();
+
+string[] location = [
+"Terrier",     // 0
+ "Prairie",     // 1
+ "Forêt",
+ "Bosquet",
+ "Pré",
+ "Clairière",
+ "Rivière",
+ "Lac"
+];
+
+void Affichage(string lieuMTN, string lieuapres)
+{
+    Console.WriteLine("-----------------");
+    Console.WriteLine($"Grobert se trouve actuellement :\n{lieuMTN}");
+    Console.WriteLine($"et il sautille jusqu'à : \n{lieuapres}");
+    Console.WriteLine("-----------------");
+}
+
+string origine = location[0];
+
+for (int i = 0; i < 7; i++)
+{
+    string destination = location[rdm.Next(0, 7)];
+    Affichage(origine, destination);
+    origine = destination;
+}
+
+Console.WriteLine("Grobert est fatiguer il rentere au Terrier");
+</code></pre>
+    <p>👍 Très bonne structure : tableau, fonction d'affichage avec 2 paramètres, et surtout <code>origine = destination;</code> pour avancer, c'est l'idée la plus importante de l'exercice !</p>
+    <ol>
+      <li><strong>Le Lac n'est jamais tiré</strong> : <code>rdm.Next(0, 7)</code> donne 0 à <strong>6</strong> (borne max exclue). Le Lac est à l'indice 7 → Grobert n'y va jamais. Correction : <code>rdm.Next(0, location.Length)</code> ou simplement <code>rdm.Next(location.Length)</code>. Avec <code>.Length</code>, si on ajoute un lieu, ça marche toujours.</li>
+      <li><strong>Grobert peut rester sur place</strong> : « il se trouve au Pré et sautille jusqu'au Pré ». Voir la version améliorée.</li>
+      <li><strong>Le 7 est un « nombre magique »</strong> : mets-le dans une variable <code>int nbSauts = 7;</code>, c'est plus clair.</li>
+      <li><strong>Noms de variables</strong> : <code>lieuMTN</code>, <code>lieuapres</code> → <code>lieuActuel</code>, <code>lieuSuivant</code> (camelCase, sans abréviation). <code>location</code> → <code>lieux</code> (au pluriel, c'est un tableau).</li>
+      <li><strong>Orthographe</strong> : « Grobert est <strong>fatigué</strong>, il <strong>rentre</strong> au Terrier ».</li>
+    </ol>
+    <div class="box info"><code>Random rdm = new Random();</code> puis <code>rdm.Next(...)</code> fonctionne très bien. <code>Random.Shared.Next(...)</code> fait la même chose sans créer d'objet : c'est ce que le prof utilise dans les nouveaux exercices.</div>
+  </section>
+
+  <section class="topic" id="ex-lapin-corrige" data-tags="corrigé corrige solution complet lapin Grobert ne pas rester sur place do while">
+    <h2>Corrigé complet (avec amélioration : il ne reste pas sur place)</h2>
+<pre class="good"><code class="cs">
+// ===== Le lapin Grobert =====
+string[] lieux =
+[
+    "Terrier",    // 0
+    "Prairie",    // 1
+    "Forêt",      // 2
+    "Bosquet",    // 3
+    "Pré",        // 4
+    "Clairière",  // 5
+    "Rivière",    // 6
+    "Lac"         // 7
+];
+int nbSauts = 7;
+
+// Affiche un saut de Grobert
+void AfficherSaut(int numero, string lieuActuel, string lieuSuivant)
+{
+    Console.WriteLine("-----------------------------");
+    Console.WriteLine($"Saut n°{numero}");
+    Console.WriteLine($"Grobert se trouve actuellement : {lieuActuel}");
+    Console.WriteLine($"et il sautille jusqu'à : {lieuSuivant}");
+}
+
+string position = lieux[0];   // il part du Terrier
+
+for (int saut = 1; saut <= nbSauts; saut++)
+{
+    string destination;
+    do
+    {
+        // Next(lieux.Length) donne 0 à 7 : tous les lieux sont possibles
+        destination = lieux[Random.Shared.Next(lieux.Length)];
+    } while (destination == position);   // même lieu ? on retire au sort
+
+    AfficherSaut(saut, position, destination);
+    position = destination;   // la destination devient la nouvelle position
+}
+
+Console.WriteLine("-----------------------------");
+if (position == lieux[0])
+{
+    Console.WriteLine("Grobert est fatigué : il est déjà au Terrier, il va dormir.");
+}
+else
+{
+    Console.WriteLine($"Grobert est fatigué : il quitte {position} et rentre au {lieux[0]}.");
+}
+</code></pre>
+    <div class="box tip">On peut aussi écrire le tableau avec des accolades : <code>string[] lieux = { "Terrier", "Prairie", ... };</code>. Les crochets <code>[ ... ]</code> sont la syntaxe moderne (C# 12). Les deux marchent.</div>
+  </section>
+
+  <section class="topic" id="ex-lapin-plus-loin" data-tags="aller plus loin compter visites statistiques tableau compteurs Thread.Sleep nombre de sauts">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Demande à l'utilisateur combien de sauts Grobert doit faire.</li>
+      <li>Ajoute une pause de 500 ms entre chaque saut (<code>Thread.Sleep</code>).</li>
+      <li>À la fin, affiche combien de fois Grobert est allé dans <strong>chaque lieu</strong> (indice : un 2e tableau <code>int[] visites</code> de même taille que <code>lieux</code>, et on travaille avec les <strong>indices</strong>).</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+string[] lieux = ["Terrier", "Prairie", "Forêt", "Bosquet", "Pré", "Clairière", "Rivière", "Lac"];
+int[] visites = new int[lieux.Length];   // visites[2] = nombre de visites de la Forêt
+
+int nbSauts;
+Console.Write("Combien de sauts ? ");
+while (!int.TryParse(Console.ReadLine(), out nbSauts) || nbSauts < 1)
+{
+    Console.Write("Entrez un entier positif : ");
+}
+
+int position = 0;   // on travaille avec l'INDICE du lieu (0 = Terrier)
+for (int saut = 1; saut <= nbSauts; saut++)
+{
+    int destination;
+    do
+    {
+        destination = Random.Shared.Next(lieux.Length);
+    } while (destination == position);
+
+    Console.WriteLine($"Saut {saut} : {lieux[position]} -> {lieux[destination]}");
+    visites[destination]++;   // une visite de plus pour ce lieu
+    position = destination;
+    Thread.Sleep(500);
+}
+
+Console.WriteLine("\n=== Statistiques ===");
+for (int i = 0; i < lieux.Length; i++)
+{
+    Console.WriteLine($"{lieux[i],-10} : {visites[i]} visite(s)");
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ EUROMILLIONS ============================ -->
+<article class="chapter" id="ex-euromillions" data-group="Exercices corrigés" data-title="Euromillions" data-icon="🎰">
+  <p class="lead">Le joueur remplit une grille de 5 numéros, l'ordinateur fait un tirage, et on compte les numéros communs. On verra le bug du <code>=+</code>, la <strong>double boucle</strong> du prof, la version <strong>avec fonctions</strong>, puis un tirage <strong>sans doublon</strong>.</p>
+
+  <section class="topic" id="ex-euromillions-enonce" data-tags="exercice 8 euromillions euromillion loterie loto grille tirage correspondances numéros énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Le joueur saisit <strong>5 numéros</strong> (entre 1 et 50) : c'est sa grille.</li>
+      <li>L'ordinateur tire <strong>5 numéros</strong> au hasard entre 1 et 50.</li>
+      <li>On affiche la grille et le tirage, puis le <strong>nombre de correspondances</strong> : combien de numéros de la grille se trouvent <strong>n'importe où</strong> dans le tirage.</li>
+    </ol>
+<pre class="console"><code>
+=== EUROMILLIONS ===
+Numéro 1 (1-50) : 7
+Numéro 2 (1-50) : 13
+Numéro 3 (1-50) : 13
+Vous avez déjà choisi ce numéro !
+Numéro 3 (1-50) : 22
+Numéro 4 (1-50) : 41
+Numéro 5 (1-50) : 50
+Votre grille : [7] [13] [22] [41] [50]
+Tirage       : [22] [3] [50] [18] [9]
+Vous avez 2 bon(s) numéro(s).
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-euromillions-analyse" data-tags="analyse méthode double boucle imbriquée correspondance tableau fonction retourne tableau">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : 5 entiers → un tableau <code>int[] grille = new int[5]</code> rempli avec une boucle.</li>
+      <li><strong>Traitement</strong> : remplir <code>int[] tirage</code> avec <code>Random</code> ; comparer <strong>chaque</strong> numéro de la grille avec <strong>chaque</strong> numéro du tirage → <strong>deux boucles imbriquées</strong> (5 × 5 = 25 comparaisons).</li>
+      <li><strong>Sorties</strong> : les deux tableaux et le nombre de correspondances.</li>
+    </ul>
+    <p>Notions : <a href="#tableaux">tableaux</a>, <a href="#boucles-for">for</a>, <a href="#boucles-avance">boucles imbriquées</a>, <a href="#fonctions">fonctions qui reçoivent / renvoient un tableau</a>, <a href="#operateurs">++ et +=</a>.</p>
+<pre><code class="cs">
+for (int i = 0; i < grille.Length; i++)        // pour chaque numéro de la grille...
+{
+    for (int j = 0; j < tirage.Length; j++)    // ...on regarde tous les numéros du tirage
+    {
+        if (grille[i] == tirage[j])
+        {
+            correspondances++;
+        }
+    }
+}
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-euromillions-eleve" data-tags="code élève eleve erreurs =+ += bug toujours 1 position même place doublons variables">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+int nb1 = GetNumberFromUser("donner votre 1er nombre");
+int nb2 = GetNumberFromUser("donner votre 2em nombre");
+int nb3 = GetNumberFromUser("donner votre 3em nombre");
+int nb4 = GetNumberFromUser("donner votre 4em nombre");
+int nb5 = GetNumberFromUser("donner votre 5em nombre");
+
+Random rdm = new Random();
+int nombreMystere1 = rdm.Next(1,51);
+int nombreMystere2 = rdm.Next(1,51);
+int nombreMystere3 = rdm.Next(1,51);
+int nombreMystere4 = rdm.Next(1,51);
+int nombreMystere5 = rdm.Next(1,51);
+
+Console.WriteLine($"Ta Grille :\n[{nb1}] [{nb2}] [{nb3}] [{nb4}] [{nb5}]");
+Console.WriteLine(" ");
+Console.WriteLine($"Grille tu tirage : \n[{nombreMystere1}] [{nombreMystere2}] [{nombreMystere3}] [{nombreMystere4}] [{nombreMystere5}]");
+
+int Corespendance = 0;
+
+if (nb1 == nombreMystere1)
+{
+    Corespendance =+ 1;
+}
+if (nb2 == nombreMystere2)
+{
+    Corespendance =+ 1;
+}
+// ... pareil pour nb3, nb4, nb5
+
+Console.WriteLine($"Le nombre de Corespondance est : {Corespendance}");
+</code></pre>
+    <h3>Erreur n°1 : <code>=+</code> au lieu de <code>+=</code> (le gros bug)</h3>
+    <p><code>Corespendance =+ 1;</code> se lit en réalité <code>Corespendance = +1;</code> → « mets la valeur <strong>plus un</strong> (= 1) dans la variable ». Le compteur ne dépasse donc <strong>jamais 1</strong>, même avec 5 bons numéros ! Le compilateur ne dit rien car c'est du C# valide.</p>
+<pre class="good"><code class="cs">
+int correspondances = 0;
+correspondances += 1;   // ajoute 1 → 1
+correspondances += 1;   // ajoute 1 → 2
+correspondances++;      // pareil, en plus court → 3
+Console.WriteLine(correspondances);   // 3
+</code></pre>
+    <div class="box warn">Retiens : <code>+=</code> → le <strong>+ d'abord</strong>, puis le =. Comme dans « j'ajoute puis je range ». Pareil pour <code>-=</code>, <code>*=</code>, <code>/=</code>.</div>
+    <h3>Erreur n°2 : on compare seulement à la même position</h3>
+    <p><code>nb1 == nombreMystere1</code> compare le 1er numéro avec le 1er tiré, le 2e avec le 2e… Mais à l'Euromillions, l'ordre ne compte pas : si tu as joué 7 en 1re position et que le 7 sort en 4e position, c'est gagné ! Il faut comparer <strong>chaque</strong> numéro avec <strong>tous</strong> ceux du tirage → la double boucle.</p>
+    <h3>Erreur n°3 : 5 variables au lieu d'un tableau</h3>
+    <p><code>nb1, nb2, … nb5</code> et <code>nombreMystere1 … 5</code> → 10 variables et beaucoup de copier-coller. Avec <code>int[] grille = new int[5]</code> et une boucle <code>for</code>, on écrit la saisie <strong>une seule fois</strong>. Et si on passe à 6 numéros, on change juste un chiffre.</p>
+    <h3>Autres petites choses</h3>
+    <ul>
+      <li>Le tirage peut contenir <strong>deux fois le même numéro</strong> (impossible au vrai Euromillions).</li>
+      <li>Aucune vérification que le joueur tape bien entre 1 et 50.</li>
+      <li>Nom de variable : <code>Corespendance</code> → <code>correspondances</code> (orthographe + camelCase : minuscule au début).</li>
+      <li>Messages : « Donnez votre 2<sup>e</sup> nombre », « Grille <strong>du</strong> tirage », « nombre de <strong>correspondances</strong> ». <code>Console.WriteLine(" ")</code> → <code>Console.WriteLine()</code> suffit pour une ligne vide.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex-euromillions-prof-v1" data-tags="corrigé prof version 1 double boucle DisplayNumbers GetNumberFromUser do while">
+    <h2>Corrigé du prof (v1 : tableaux + double boucle)</h2>
+    <p>Le texte publié sur Classroom avait perdu quelques accolades à la fin ; voici la version complète qui compile. Le prof tire entre 1 et 10 pour <strong>tester plus facilement</strong> (on gagne plus souvent) ; au vrai jeu, ce serait <code>Random.Shared.Next(1, 51)</code>.</p>
+<pre class="good"><code class="cs">
+// ===== Corrigé Euromillion (v1) =====
+
+// Demande un entier ; do...while : on pose la question au moins une fois
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    do
+    {
+        Console.WriteLine(question);
+    } while (!int.TryParse(Console.ReadLine(), out nombre));
+    return nombre;
+}
+
+// Affiche un tableau sous la forme [3][17][42]...
+void DisplayNumbers(int[] numbers, string category)
+{
+    Console.WriteLine($"Affichage de : {category}");
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        Console.Write($"[{numbers[i]}]");
+    }
+    Console.WriteLine();
+}
+
+// Variables
+int[] tirage = new int[5];
+int[] grille = new int[5];
+
+// Remplir la grille de l'Euromillion
+for (int i = 0; i < grille.Length; i++)
+{
+    grille[i] = GetNumberFromUser("Donne-moi un chiffre d'Euromillion s'il te plaît ?");
+}
+
+// Effectuer le tirage : Next(10) donne 0 à 9, + 1 → 1 à 10
+for (int i = 0; i < tirage.Length; i++)
+{
+    tirage[i] = Random.Shared.Next(10) + 1;
+}
+
+// Affichage
+DisplayNumbers(grille, "Grille");
+DisplayNumbers(tirage, "Tirage");
+
+int correspondance = 0;
+// Parcours des chiffres de la grille
+for (int i = 0; i < grille.Length; i++)
+{
+    // Parcours des chiffres du tirage
+    for (int j = 0; j < tirage.Length; j++)
+    {
+        if (tirage[j] == grille[i])
+        {
+            correspondance++;
+        }
+    }
+}
+
+Console.WriteLine($"Il y a {correspondance} correspondance(s).");
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-euromillions-corrige" data-tags="corrigé corrige solution complet procédural fonctions RemplirGrille EffectuerTirage ChercherCorrespondances return tableau">
+    <h2>Corrigé complet (version procédurale avec fonctions)</h2>
+    <p>Le prof a ensuite découpé le programme en <strong>fonctions</strong> : chaque fonction fait UNE chose. Le « programme principal » en bas devient très court et se lit comme une phrase. (Version complétée : il manquait des accolades dans le texte du Classroom.)</p>
+<pre class="good"><code class="cs">
+// ===== Euromillion : version procédurale =====
+
+// ---------- Fonctions ----------
+
+// Demande un entier à l'utilisateur
+int GetNumberFromUser(string question)
+{
+    int nombre;
+    do
+    {
+        Console.WriteLine(question);
+    } while (!int.TryParse(Console.ReadLine(), out nombre));
+    return nombre;
+}
+
+// Affiche un tableau de nombres avec un titre
+void DisplayNumbers(int[] numbers, string category)
+{
+    Console.WriteLine($"Affichage de : {category}");
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        Console.Write($"[{numbers[i]}]");
+    }
+    Console.WriteLine();
+}
+
+// Crée un tableau et le remplit avec les saisies de l'utilisateur
+int[] RemplirGrille(int tailleGrille)
+{
+    int[] grille = new int[tailleGrille];
+    for (int i = 0; i < grille.Length; i++)
+    {
+        grille[i] = GetNumberFromUser("Donne-moi un chiffre d'Euromillion s'il te plaît ?");
+    }
+    return grille;   // on renvoie le tableau rempli
+}
+
+// Crée un tableau et le remplit avec des nombres aléatoires de 1 à 50
+int[] EffectuerTirage(int nbTirage)
+{
+    int[] tirages = new int[nbTirage];
+    for (int i = 0; i < tirages.Length; i++)
+    {
+        tirages[i] = Random.Shared.Next(1, 51);
+    }
+    return tirages;
+}
+
+// Compte combien de numéros de la grille se trouvent dans le tirage
+int ChercherCorrespondances(int[] grille, int[] tirages)
+{
+    int correspondance = 0;
+    for (int i = 0; i < grille.Length; i++)          // chaque chiffre de la grille
+    {
+        for (int j = 0; j < tirages.Length; j++)     // chaque chiffre du tirage
+        {
+            if (tirages[j] == grille[i])
+            {
+                correspondance++;
+            }
+        }
+    }
+    return correspondance;   // le return est APRÈS les deux boucles !
+}
+
+// ---------- Programme principal ----------
+int nbTirage = 5;
+
+int[] grille = RemplirGrille(nbTirage);
+int[] tirages = EffectuerTirage(nbTirage);
+
+DisplayNumbers(grille, "Grille");
+DisplayNumbers(tirages, "Tirage");
+
+int correspondance = ChercherCorrespondances(grille, tirages);
+Console.WriteLine($"Il y a {correspondance} correspondance(s).");
+</code></pre>
+    <div class="box warn">Dans le texte du Classroom, le <code>return correspondance;</code> se retrouvait <strong>à l'intérieur</strong> de la première boucle (accolades manquantes). Un <code>return</code> <strong>quitte immédiatement</strong> la fonction : on n'aurait testé que le 1er numéro de la grille ! Il doit être placé après la fin des deux boucles.</div>
+  </section>
+
+  <section class="topic" id="ex-euromillions-ameliore" data-tags="version améliorée sans doublon doublons Contient validation 1 50 DemanderEntierEntre tirage unique">
+    <h2>Version améliorée : sans doublon + validation 1-50</h2>
+    <p>Deux règles du vrai jeu : les numéros vont de <strong>1 à 50</strong>, et un numéro ne peut pas apparaître <strong>deux fois</strong> (ni dans la grille, ni dans le tirage). On écrit une fonction <code>Contient</code> qui dit si un nombre est déjà dans les premières cases du tableau.</p>
+<pre class="good"><code class="cs">
+// ===== Euromillions : version améliorée =====
+
+// Demande un entier entre min et max
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.Write($"Erreur : entrez un nombre entre {min} et {max} : ");
+    }
+    return nombre;
+}
+
+// true si "valeur" se trouve dans les "nbCases" premières cases du tableau
+bool Contient(int[] tableau, int nbCases, int valeur)
+{
+    for (int i = 0; i < nbCases; i++)
+    {
+        if (tableau[i] == valeur)
+        {
+            return true;   // trouvé : inutile de continuer
+        }
+    }
+    return false;
+}
+
+// Saisie de la grille, sans doublon
+int[] RemplirGrille(int taille, int max)
+{
+    int[] grille = new int[taille];
+    for (int i = 0; i < taille; i++)
+    {
+        int nombre = DemanderEntierEntre($"Numéro {i + 1} (1-{max}) : ", 1, max);
+        while (Contient(grille, i, nombre))   // on ne regarde que les cases déjà remplies (0 à i-1)
+        {
+            Console.WriteLine("Vous avez déjà choisi ce numéro !");
+            nombre = DemanderEntierEntre($"Numéro {i + 1} (1-{max}) : ", 1, max);
+        }
+        grille[i] = nombre;
+    }
+    return grille;
+}
+
+// Tirage aléatoire, sans doublon
+int[] EffectuerTirage(int taille, int max)
+{
+    int[] tirage = new int[taille];
+    for (int i = 0; i < taille; i++)
+    {
+        int nombre;
+        do
+        {
+            nombre = Random.Shared.Next(1, max + 1);
+        } while (Contient(tirage, i, nombre));   // déjà tiré ? on recommence
+        tirage[i] = nombre;
+    }
+    return tirage;
+}
+
+void AfficherNombres(int[] nombres, string titre)
+{
+    Console.Write($"{titre} : ");
+    for (int i = 0; i < nombres.Length; i++)
+    {
+        Console.Write($"[{nombres[i]}] ");
+    }
+    Console.WriteLine();
+}
+
+int CompterCorrespondances(int[] grille, int[] tirage)
+{
+    int correspondances = 0;
+    for (int i = 0; i < grille.Length; i++)
+    {
+        for (int j = 0; j < tirage.Length; j++)
+        {
+            if (grille[i] == tirage[j])
+            {
+                correspondances++;
+            }
+        }
+    }
+    return correspondances;
+}
+
+// ---------- Programme principal ----------
+Console.WriteLine("=== EUROMILLIONS ===");
+int[] grille = RemplirGrille(5, 50);
+int[] tirage = EffectuerTirage(5, 50);
+
+AfficherNombres(grille, "Votre grille");
+AfficherNombres(tirage, "Tirage      ");
+
+int bons = CompterCorrespondances(grille, tirage);
+Console.WriteLine($"Vous avez {bons} bon(s) numéro(s).");
+</code></pre>
+    <div class="box tip">Les fonctions reçoivent <code>taille</code> et <code>max</code> en paramètres : on peut les réutiliser pour les <strong>étoiles</strong> (2 numéros de 1 à 12) sans rien réécrire. C'est tout l'intérêt des fonctions !</div>
+  </section>
+
+  <section class="topic" id="ex-euromillions-plus-loin" data-tags="aller plus loin étoiles etoiles gains rang switch réutiliser fonctions">
+    <h2>Pour aller plus loin</h2>
+    <ol>
+      <li>Ajoute les <strong>2 étoiles</strong> (de 1 à 12) en réutilisant les fonctions de la version améliorée.</li>
+      <li>Affiche un message selon le résultat avec un <code>switch</code> sur le nombre de bons numéros (5 → « JACKPOT ! », 3 ou 4 → « Joli ! », sinon « Perdu »).</li>
+    </ol>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+int DemanderEntierEntre(string question, int min, int max)
+{
+    int nombre;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out nombre) || nombre < min || nombre > max)
+    {
+        Console.Write($"Erreur : entrez un nombre entre {min} et {max} : ");
+    }
+    return nombre;
+}
+
+bool Contient(int[] tableau, int nbCases, int valeur)
+{
+    for (int i = 0; i < nbCases; i++)
+    {
+        if (tableau[i] == valeur)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+int[] RemplirGrille(int taille, int max)
+{
+    int[] grille = new int[taille];
+    for (int i = 0; i < taille; i++)
+    {
+        int nombre = DemanderEntierEntre($"Numéro {i + 1} (1-{max}) : ", 1, max);
+        while (Contient(grille, i, nombre))
+        {
+            Console.WriteLine("Déjà choisi !");
+            nombre = DemanderEntierEntre($"Numéro {i + 1} (1-{max}) : ", 1, max);
+        }
+        grille[i] = nombre;
+    }
+    return grille;
+}
+
+int[] EffectuerTirage(int taille, int max)
+{
+    int[] tirage = new int[taille];
+    for (int i = 0; i < taille; i++)
+    {
+        int nombre;
+        do
+        {
+            nombre = Random.Shared.Next(1, max + 1);
+        } while (Contient(tirage, i, nombre));
+        tirage[i] = nombre;
+    }
+    return tirage;
+}
+
+int CompterCorrespondances(int[] grille, int[] tirage)
+{
+    int total = 0;
+    for (int i = 0; i < grille.Length; i++)
+    {
+        for (int j = 0; j < tirage.Length; j++)
+        {
+            if (grille[i] == tirage[j])
+            {
+                total++;
+            }
+        }
+    }
+    return total;
+}
+
+Console.WriteLine("--- Vos 5 numéros ---");
+int[] numeros = RemplirGrille(5, 50);
+Console.WriteLine("--- Vos 2 étoiles ---");
+int[] etoiles = RemplirGrille(2, 12);      // même fonction, autres paramètres !
+
+int[] tirageNumeros = EffectuerTirage(5, 50);
+int[] tirageEtoiles = EffectuerTirage(2, 12);
+
+Console.WriteLine($"Tirage : {string.Join(" ", tirageNumeros)}  étoiles : {string.Join(" ", tirageEtoiles)}");
+
+int bonsNumeros = CompterCorrespondances(numeros, tirageNumeros);
+int bonnesEtoiles = CompterCorrespondances(etoiles, tirageEtoiles);
+Console.WriteLine($"{bonsNumeros} bon(s) numéro(s) et {bonnesEtoiles} bonne(s) étoile(s)");
+
+switch (bonsNumeros)
+{
+    case 5:
+        Console.WriteLine("JACKPOT !");
+        break;
+    case 3:
+    case 4:
+        Console.WriteLine("Joli !");
+        break;
+    default:
+        Console.WriteLine("Perdu, retente ta chance !");
+        break;
+}
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ MIGROS & TVA ============================ -->
+<article class="chapter" id="ex-migros" data-group="Exercices corrigés" data-title="Ticket Migros &amp; TVA" data-icon="🛒">
+  <p class="lead">Afficher un joli ticket de caisse : des articles, des prix, un total… et la TVA. On apprend à <strong>arrondir</strong>, à <strong>aligner</strong> des colonnes et à utiliser des <strong>tableaux parallèles</strong> (un tableau de noms + un tableau de prix).</p>
+
+  <section class="topic" id="ex-migros-enonce" data-tags="exercice migros ticket caisse courses articles prix total TVA TTC HT énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li><strong>Version du prof</strong> : 4 articles avec leur prix fixe. Afficher un ticket « MIGROS » avec chaque article, son prix et le total.</li>
+      <li><strong>Version de l'élève</strong> : demander la <strong>quantité</strong> de chaque article (kg ou litres), calculer le prix de chaque ligne, le total, puis proposer de calculer le prix <strong>TTC</strong> avec un taux de TVA.</li>
+    </ol>
+<pre class="console"><code>
+Quantité de Pommes Gala (kg) : 1,5
+Quantité de Viande hachée mélangée (kg) : 0,5
+Quantité de Lait entier (l) : 2
+Quantité de Farine fleur (kg) : 1
+==================================================
+= MIGROS
+==================================================
+Pommes Gala                 1,50 kg   CHF     4,20
+Viande hachée mélangée      0,50 kg   CHF    12,75
+Lait entier                 2,00 l    CHF     3,60
+Farine fleur                1,00 kg   CHF     1,90
+==================================================
+TOTAL                                 CHF    22,45
+==================================================
+Voulez-vous calculer le prix TTC ? (o/n) : o
+Taux de TVA en % : 2,6
+TVA (2,6 %)                           CHF     0,58
+TOTAL TTC                             CHF    23,03
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-migros-analyse" data-tags="analyse méthode tableaux parallèles arrondi Math.Round F2 tabulation \t alignement PadRight">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : les quantités (nombres à virgule → <code>double.TryParse</code>), le taux de TVA.</li>
+      <li><strong>Traitement</strong> : prix d'une ligne = quantité × prix unitaire ; total = somme des lignes ; TVA = total × taux / 100.</li>
+      <li><strong>Sorties</strong> : le ticket, bien aligné, avec 2 décimales.</li>
+    </ul>
+    <p><strong>Tableaux parallèles</strong> : <code>noms[0]</code>, <code>prix[0]</code> et <code>unites[0]</code> parlent du <strong>même</strong> article. Une seule boucle <code>for</code> sur l'indice <code>i</code> parcourt les trois en même temps.</p>
+    <p>Notions : <a href="#tableaux">tableaux</a>, <a href="#boucles-for">for</a>, <a href="#fonctions">fonctions</a>, <a href="#nombres">Math.Round et :F2</a>, <a href="#strings">séquences \t et \n</a>, <a href="#string-methodes">PadRight</a>.</p>
+    <h3>3 façons d'aligner des colonnes</h3>
+    <table>
+      <tr><th>Méthode</th><th>Exemple</th><th>Avis</th></tr>
+      <tr><td>Tabulation <code>\t</code></td><td><code>$"{nom}\t\tCHF {prix}"</code></td><td>rapide, mais dépend de la longueur du texte : il faut compter les <code>\t</code> à la main</td></tr>
+      <tr><td><code>PadRight</code></td><td><code>nom.PadRight(25)</code></td><td>complète avec des espaces jusqu'à 25 caractères</td></tr>
+      <tr><td>Alignement dans l'interpolation</td><td><code>$"{nom,-25}{prix,8:F2}"</code></td><td><code>-25</code> = 25 caractères aligné à gauche ; <code>8</code> = 8 caractères aligné à droite (parfait pour des prix)</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="ex-migros-prof" data-tags="corrigé prof migros tabulation \t Math.Round 15.500000000000002 virgule flottante">
+    <h2>Corrigé du prof (prix fixes, \t et Math.Round)</h2>
+<pre class="good"><code class="cs">
+// ===== Corrigé Migros =====
+string article1 = "Pommes · Gala";
+double article1Prix = 2.8;
+string article2 = "Viande hachée · mélangée";
+double article2Prix = 7.5;
+string article3 = "Lait entier · Bio, 3.5% de gras, pasteurisé";
+double article3Prix = 3.3;
+string article4 = "M-Classic · Farine fleur";
+double article4Prix = 1.9;
+
+double total = article1Prix + article2Prix + article3Prix + article4Prix;
+
+Console.WriteLine("========================================================");
+Console.WriteLine("= MIGROS");
+Console.WriteLine("========================================================");
+// \t = tabulation : saute à la prochaine "colonne" (tous les 8 caractères)
+Console.WriteLine($"{article1}\t\t\t\t\tCHF {article1Prix}");
+Console.WriteLine($"{article2}\t\t\tCHF {article2Prix}");
+Console.WriteLine($"{article3}\tCHF {article3Prix}");
+Console.WriteLine($"{article4}\t\t\tCHF {article4Prix}");
+Console.WriteLine("========================================================");
+Console.WriteLine($"TOTAL\t\t\t\t\t\tCHF {Math.Round(total, 2)}");
+</code></pre>
+<pre class="console"><code>
+========================================================
+= MIGROS
+========================================================
+Pommes · Gala                                   CHF 2,8
+Viande hachée · mélangée                        CHF 7,5
+Lait entier · Bio, 3.5% de gras, pasteurisé     CHF 3,3
+M-Classic · Farine fleur                        CHF 1,9
+========================================================
+TOTAL                                           CHF 15,5
+</code></pre>
+    <p>Ici l'alignement tombe juste parce que le prof a <strong>compté</strong> le bon nombre de <code>\t</code> pour chaque article (une tabulation avance jusqu'à la prochaine colonne multiple de 8). Si on change un nom d'article, il faut tout recompter.</p>
+    <div class="box warn">Pourquoi <code>Math.Round(total, 2)</code> ? Sans lui, le total s'affiche <code>15,500000000000002</code> ! Les <code>double</code> sont stockés en binaire et ne sont pas toujours exacts (comme 1/3 = 0,333… en décimal). Il faut donc <strong>toujours arrondir</strong> l'affichage d'un prix : <code>Math.Round(total, 2)</code> ou <code>{total:F2}</code>.</div>
+    <div class="box tip">Différence : <code>Math.Round(15.5, 2)</code> affiche <code>15,5</code> ; <code>{15.5:F2}</code> affiche <code>15,50</code> (toujours 2 décimales). Pour des francs, <code>:F2</code> est plus joli.</div>
+  </section>
+
+  <section class="topic" id="ex-migros-eleve" data-tags="code élève eleve erreurs arrondi 4.199999999999999 copier coller noms en dur CalculerTVA double demande">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+double CalculerTVA(double amount, double tvaRate)
+{
+    double prixTTC = (amount * (tvaRate / 100)) + amount;
+    return prixTTC;
+}
+
+string[] nom = [ "pomme - Gala", "Viande hacher - mélangée", "Lait - entier", "Farine - blé" ];
+double[] prix = [ 2.80, 25.5, 1.8, 1.9 ];
+
+double prix1 = GetNumberFromUser("Donner le nombre kg de pomme acheter !") * prix[0] ;
+double prix2 = GetNumberFromUser("Donner le nombre kg de viande hacher acheter !") * prix[1];
+double prix3 = GetNumberFromUser("Donner le nombre Litre de Lait acheter !") * prix[2];
+double prix4 = GetNumberFromUser("Donner le nombre kg de farine acheter !") * prix[3];
+
+Console.WriteLine("================================================");
+Console.WriteLine("= Migros");
+Console.WriteLine("================================================");
+Console.WriteLine($"Pomme               CHF : {prix1}");
+Console.WriteLine($"Viande Hachée       CHF : {prix2}");
+Console.WriteLine($"Lait                CHF : {prix3}");
+Console.WriteLine($"Farine              CHF : {prix4}");
+Console.WriteLine("================================================");
+Console.WriteLine($"Total               CHF : {prix1 + prix2 + prix3 + prix4}");
+Console.WriteLine("================================================");
+
+double demande = GetNumberFromUser("Voulez-vous calculer la TVA ?\n1 pour calculer\n2 pour arrété");
+
+if (demande == 1)
+{
+    double tauxTVA = GetNumberFromUser("Donné moi le taux de TVA");
+    Console.WriteLine($"Le Prix TTC         CHF : {CalculerTVA(prix1 + prix2 + prix3 + prix4, tauxTVA)}");
+}
+</code></pre>
+    <p>👍 Bonne idée d'utiliser des <strong>tableaux</strong> pour les noms et les prix, et une <strong>fonction</strong> pour la TVA. La formule TTC est juste.</p>
+    <ol>
+      <li><strong>Pas d'arrondi</strong> : 1,5 kg de pommes × 2,80 affiche <code>4,199999999999999</code>. → <code>{prix1:F2}</code>.</li>
+      <li><strong>Le tableau <code>nom</code> n'est jamais utilisé</strong> : les noms sont réécrits « en dur » dans les <code>WriteLine</code>. Et les 4 lignes de saisie sont des copier-coller → une boucle <code>for</code> sur les tableaux fait tout ça en 3 lignes.</li>
+      <li><strong>Le total est calculé deux fois</strong> (<code>prix1 + prix2 + prix3 + prix4</code>) → une variable <code>total</code>.</li>
+      <li><strong><code>double demande</code></strong> pour un choix de menu : on pourrait taper <code>1,5</code>. Un choix est un <code>int</code> (ou une réponse <code>o/n</code>).</li>
+      <li><strong>Nom de fonction trompeur</strong> : <code>CalculerTVA</code> renvoie en fait le prix <strong>TTC</strong>. → <code>CalculerPrixTTC</code>.</li>
+      <li><strong>Alignement à la main</strong> avec des espaces : fragile. → <code>{nom,-25}</code>.</li>
+      <li><strong>Orthographe</strong> : « Donnez », « viande <strong>hachée</strong> », « <strong>achetée</strong> », « <strong>arrêter</strong> », « <strong>Donnez-moi</strong> ».</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-migros-corrige" data-tags="corrigé corrige solution complet migros ticket tableaux boucle alignement F2 CalculerPrixTTC">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">
+// ===== Ticket Migros avec quantités et TVA =====
+
+// Demande un nombre à virgule positif ou nul (ex : 1,5)
+double DemanderQuantite(string question)
+{
+    double valeur;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out valeur) || valeur < 0)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("Erreur : entrez un nombre positif (ex : 1,5) : ");
+        Console.ResetColor();
+    }
+    return valeur;
+}
+
+// Calcule le prix TTC à partir du prix HT et du taux de TVA (en %)
+double CalculerPrixTTC(double prixHT, double tauxTVA)
+{
+    return prixHT + prixHT * tauxTVA / 100;
+}
+
+// Tableaux "parallèles" : la case i de chaque tableau parle du même article
+string[] noms = ["Pommes Gala", "Viande hachée mélangée", "Lait entier", "Farine fleur"];
+string[] unites = ["kg", "kg", "l", "kg"];
+double[] prixUnitaires = [2.80, 25.50, 1.80, 1.90];
+double[] quantites = new double[noms.Length];
+
+// 1) Saisie des quantités
+for (int i = 0; i < noms.Length; i++)
+{
+    quantites[i] = DemanderQuantite($"Quantité de {noms[i]} ({unites[i]}) : ");
+}
+
+// 2) Ticket
+double total = 0;
+Console.WriteLine("==================================================");
+Console.WriteLine("= MIGROS");
+Console.WriteLine("==================================================");
+for (int i = 0; i < noms.Length; i++)
+{
+    double prixLigne = quantites[i] * prixUnitaires[i];
+    total += prixLigne;
+    // {x,-24} : 24 caractères aligné à gauche / {x,8:F2} : 8 caractères à droite, 2 décimales
+    Console.WriteLine($"{noms[i],-24}{quantites[i],8:F2} {unites[i],-3}  CHF {prixLigne,8:F2}");
+}
+Console.WriteLine("==================================================");
+Console.WriteLine($"{"TOTAL",-38}CHF {total,8:F2}");
+Console.WriteLine("==================================================");
+
+// 3) TVA (optionnelle)
+Console.Write("Voulez-vous calculer le prix TTC ? (o/n) : ");
+string reponse = Console.ReadLine();
+if (reponse == "o" || reponse == "O")
+{
+    double taux = DemanderQuantite("Taux de TVA en % : ");
+    double totalTTC = CalculerPrixTTC(total, taux);
+    double montantTVA = totalTTC - total;
+    string libelleTVA = $"TVA ({taux} %)";
+    Console.WriteLine($"{libelleTVA,-38}CHF {montantTVA,8:F2}");
+    Console.WriteLine($"{"TOTAL TTC",-38}CHF {totalTTC,8:F2}");
+}
+</code></pre>
+    <div class="box info">En Suisse (depuis 2024), la TVA <strong>normale</strong> est de <strong>8,1 %</strong> et le taux <strong>réduit</strong> (alimentation, livres…) de <strong>2,6 %</strong>. Formules : <code>montantTVA = prixHT * taux / 100</code> et <code>prixTTC = prixHT + montantTVA</code>.</div>
+<pre><code class="cs">
+// Même alignement avec PadRight / PadLeft :
+Console.WriteLine(noms[i].PadRight(24) + "CHF " + prixLigne.ToString("F2").PadLeft(8));
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-migros-plus-loin" data-tags="aller plus loin List articles fin saisie libre panier">
+    <h2>Pour aller plus loin</h2>
+    <p>Rends le ticket « libre » : l'utilisateur ajoute autant d'articles qu'il veut (nom + prix) et tape <kbd>fin</kbd> pour terminer. Comme on ne connaît pas le nombre d'articles à l'avance, utilise des <a href="#listes">List</a>.</p>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+double DemanderPrix(string question)
+{
+    double valeur;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out valeur) || valeur < 0)
+    {
+        Console.Write("Prix invalide, recommencez : ");
+    }
+    return valeur;
+}
+
+List<string> noms = new List<string>();
+List<double> prix = new List<double>();
+
+Console.Write("Nom de l'article (ou 'fin') : ");
+string nom = Console.ReadLine();
+while (nom != "fin")
+{
+    noms.Add(nom);
+    prix.Add(DemanderPrix($"Prix de {nom} : "));
+    Console.Write("Nom de l'article (ou 'fin') : ");
+    nom = Console.ReadLine();
+}
+
+double total = 0;
+Console.WriteLine("================================");
+for (int i = 0; i < noms.Count; i++)
+{
+    Console.WriteLine($"{noms[i],-20}CHF {prix[i],8:F2}");
+    total += prix[i];
+}
+Console.WriteLine("================================");
+Console.WriteLine($"{"TOTAL",-20}CHF {total,8:F2}");
+Console.WriteLine($"{noms.Count} article(s)");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ PRIX TTC + CODE PROMO ============================ -->
+<article class="chapter" id="ex-prix-ttc" data-group="Exercices corrigés" data-title="Prix TTC avec code promo" data-icon="🧾">
+  <p class="lead">Exercice perso : l'utilisateur choisit combien d'objets il a achetés, donne le prix de chacun, peut avoir une remise, et on affiche un ticket avec la TVA suisse (8,1 %). L'objectif : <strong>un tableau dont la taille est choisie par l'utilisateur</strong>.</p>
+
+  <section class="topic" id="ex-prix-ttc-enonce" data-tags="exercice prix TTC HT TVA 8.1 remise code promo réduction rabais objets ticket énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Demander combien d'objets ont été achetés (entier ≥ 1).</li>
+      <li>Demander le prix de chaque objet et le ranger dans un tableau.</li>
+      <li>Demander si l'utilisateur a un code promo ; si oui, demander le pourcentage de remise.</li>
+      <li>Calculer : sous-total, remise, total HT, TVA (8,1 %), total TTC.</li>
+      <li>Afficher un ticket propre avec 2 décimales.</li>
+    </ol>
+<pre class="console"><code>
+=== CALCUL DU PRIX TTC ===
+Combien d'objets avez-vous achetés ? 3
+Prix de l'objet 1 en CHF : 12,50
+Prix de l'objet 2 en CHF : 4,90
+Prix de l'objet 3 en CHF : 20
+Avez-vous un code promo ? (oui/non) : oui
+Pourcentage de remise : 10
+=========================================
+Objet 1                    CHF    12,50
+Objet 2                    CHF     4,90
+Objet 3                    CHF    20,00
+-----------------------------------------
+Sous-total                 CHF    37,40
+Remise (10 %)              CHF    -3,74
+Total HT                   CHF    33,66
+TVA (8,1 %)                CHF     2,73
+=========================================
+TOTAL TTC                  CHF    36,39
+=========================================
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-prix-ttc-analyse" data-tags="analyse méthode tableau taille variable new double[n] somme pourcentage remise TVA formule">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : le nombre d'objets (<code>int</code>), les prix (<code>double</code>), oui/non, le pourcentage de remise.</li>
+      <li><strong>Traitement</strong> :
+        <ul>
+          <li><code>double[] prix = new double[nbObjets];</code> → la taille vient de l'utilisateur ;</li>
+          <li>somme avec une boucle : <code>sousTotal += prix[i];</code> ;</li>
+          <li><code>montantRemise = sousTotal * remise / 100</code> ; <code>totalHT = sousTotal - montantRemise</code> ;</li>
+          <li><code>montantTVA = totalHT * 8.1 / 100</code> ; <code>totalTTC = totalHT + montantTVA</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Sorties</strong> : le ticket.</li>
+    </ul>
+    <p>Notions : <a href="#tableaux">tableaux</a>, <a href="#boucles-for">for</a>, <a href="#conditions">if</a>, <a href="#fonctions">fonctions de saisie</a>, <a href="#nombres">:F2</a>, <a href="#strings">alignement dans l'interpolation</a>.</p>
+    <div class="box exam">« Demander combien de fois répéter, puis répéter » = <strong>une saisie d'entier + un tableau <code>new T[n]</code> + une boucle <code>for</code> jusqu'à <code>n</code></strong>. Schéma très fréquent au test.</div>
+  </section>
+
+  <section class="topic" id="ex-prix-ttc-eleve" data-tags="code élève eleve erreurs tauxSaisi pas utilisé cast int remise >= 1 étiquettes WL RC fonctions inutiles">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+<pre class="bad"><code class="cs">
+double tva = 8.1;
+
+WL("Taux de TVA en % (Suisse = 8,1) : ");
+string saisieTva = Console.ReadLine();
+if (!double.TryParse(saisieTva, out double tauxSaisi))
+{
+    Red("Taux non reconnu, j'utilise 8,1% (Suisse).");
+}
+else
+{
+    Green("Nombre pris en compte !");
+}
+
+int nombreObj = (int)GetNumberFromUser("Combien d'objets as-tu achetés ? ");
+double[] prix = new double[nombreObj];
+for (int i = 0; i < nombreObj; i++)
+{
+    double j = GetNumberFromUser($"Prix de l'objet {i + 1} en CHF : ");
+    prix[i] = j;
+}
+
+WL("Avez-vous un code promo ? (oui / non) : ");
+string promo = Console.ReadLine();
+double remise = 0;
+if (promo == "oui" || promo == "OUI")
+{
+    remise = GetNumberFromUser("Combien de remise avez-vous eu ?");
+}
+
+double totalHT = 0;
+double totalHT2;
+for (int i = 0; i < nombreObj; i++)
+{
+    totalHT = totalHT + prix[i];
+}
+if (remise >= 1)
+{
+    totalHT2 = totalHT - (totalHT * (remise / 100));
+}
+else
+{
+    totalHT2 = totalHT;
+}
+
+double totalTTC = totalHT2 * (tva / 100);
+totalTTC = totalHT2 + totalTTC;
+
+WL($"Total HT                     CHF : {totalHT2}");
+WL($"Remise                       CHF : {remise} %");
+WL($"TVA                          CHF : {tva}");
+WL($"TotalTTC                     CHF : {totalTTC}");
+
+// + les fonctions WL, RC, Green, Red, Blue, DarkGray, Cyan, DarkGreen, GetNumberFromUser
+</code></pre>
+    <p>👍 L'essentiel est là : le tableau de taille variable <code>new double[nombreObj]</code> (c'était l'objectif !), la somme avec une boucle, le refus des nombres négatifs dans <code>GetNumberFromUser</code>, des commentaires par étape. Très bon travail.</p>
+    <ol>
+      <li><strong>Bug : le taux saisi n'est jamais utilisé !</strong> <code>tauxSaisi</code> est lu, mais <code>tva</code> reste toujours à 8,1. Si on tape 7,7, le calcul utilise quand même 8,1. Il manque <code>tva = tauxSaisi;</code> dans le <code>else</code>.</li>
+      <li><strong><code>(int)GetNumberFromUser(...)</code></strong> : si on tape 2,7 objets, le cast coupe en 2 sans prévenir. Mieux : une fonction qui demande un <strong>entier</strong> avec <code>int.TryParse</code> (et ≥ 1, car 0 objet n'a pas de sens).</li>
+      <li><strong><code>if (remise >= 1)</code></strong> : une remise de 0,5 % serait ignorée. Le test est inutile : avec <code>remise = 0</code>, la formule enlève 0 → on applique toujours la formule.</li>
+      <li><strong>Les étiquettes sont fausses</strong> : « Remise CHF : 10 % » (CHF ou % ?), « TVA CHF : 8.1 » affiche le <strong>taux</strong>, pas le <strong>montant</strong> en francs. Et rien n'est arrondi → <code>:F2</code>.</li>
+      <li><strong>Trop de mini-fonctions</strong> : <code>WL(...)</code> qui fait juste <code>Console.WriteLine(...)</code>, <code>RC()</code>, <code>Blue()</code>… L'idée de factoriser est bonne, mais ici ça rend le code <strong>plus dur à lire</strong> pour quelqu'un d'autre (le prof !). Garde les fonctions qui font un vrai travail (<code>GetNumberFromUser</code>, <code>Red(texte)</code>).</li>
+      <li><strong>Noms</strong> : <code>totalHT</code> / <code>totalHT2</code> → <code>sousTotal</code> / <code>totalHT</code> ; <code>double j</code> n'est pas utile : <code>prix[i] = GetNumberFromUser(...);</code>.</li>
+      <li><strong><code>using System;</code></strong> est inutile (usings implicites) et, placé après d'autres instructions, il provoque même une erreur de compilation (CS1529).</li>
+      <li>« oui » est accepté, « OUI » aussi, mais pas « Oui » → <code>promo.ToLower() == "oui"</code> règle tous les cas.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-prix-ttc-corrige" data-tags="corrigé corrige solution complet prix TTC remise TVA ticket AfficherLigne">
+    <h2>Corrigé complet</h2>
+<pre class="good"><code class="cs">
+// ===== Prix TTC avec code promo =====
+
+// Demande un entier >= min
+int DemanderEntier(string question, int min)
+{
+    int valeur;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out valeur) || valeur < min)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write($"Erreur : entrez un nombre entier (minimum {min}) : ");
+        Console.ResetColor();
+    }
+    return valeur;
+}
+
+// Demande un nombre à virgule entre min et max
+double DemanderDecimal(string question, double min, double max)
+{
+    double valeur;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out valeur) || valeur < min || valeur > max)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write($"Erreur : entrez un nombre entre {min} et {max} : ");
+        Console.ResetColor();
+    }
+    return valeur;
+}
+
+// Affiche une ligne du ticket : libellé à gauche, montant aligné à droite
+void AfficherLigne(string libelle, double montant)
+{
+    Console.WriteLine($"{libelle,-26} CHF {montant,8:F2}");
+}
+
+double tauxTVA = 8.1;   // TVA suisse (taux normal) en %
+
+Console.WriteLine("=== CALCUL DU PRIX TTC ===");
+
+// 1) Combien d'objets ? -> taille du tableau
+int nbObjets = DemanderEntier("Combien d'objets avez-vous achetés ? ", 1);
+double[] prix = new double[nbObjets];
+
+// 2) Prix de chaque objet
+for (int i = 0; i < prix.Length; i++)
+{
+    prix[i] = DemanderDecimal($"Prix de l'objet {i + 1} en CHF : ", 0, 100000);
+}
+
+// 3) Code promo
+double pourcentRemise = 0;
+Console.Write("Avez-vous un code promo ? (oui/non) : ");
+string reponse = Console.ReadLine();
+if (reponse == "oui" || reponse == "o")
+{
+    pourcentRemise = DemanderDecimal("Pourcentage de remise : ", 0, 100);
+}
+
+// 4) Calculs
+double sousTotal = 0;
+for (int i = 0; i < prix.Length; i++)
+{
+    sousTotal += prix[i];
+}
+double montantRemise = sousTotal * pourcentRemise / 100;
+double totalHT = sousTotal - montantRemise;
+double montantTVA = totalHT * tauxTVA / 100;
+double totalTTC = totalHT + montantTVA;
+
+// 5) Ticket
+Console.WriteLine("=========================================");
+for (int i = 0; i < prix.Length; i++)
+{
+    AfficherLigne($"Objet {i + 1}", prix[i]);
+}
+Console.WriteLine("-----------------------------------------");
+AfficherLigne("Sous-total", sousTotal);
+if (pourcentRemise > 0)
+{
+    AfficherLigne($"Remise ({pourcentRemise} %)", -montantRemise);
+}
+AfficherLigne("Total HT", totalHT);
+AfficherLigne($"TVA ({tauxTVA} %)", montantTVA);
+Console.WriteLine("=========================================");
+Console.ForegroundColor = ConsoleColor.Green;
+AfficherLigne("TOTAL TTC", totalTTC);
+Console.ResetColor();
+Console.WriteLine("=========================================");
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-prix-ttc-plus-loin" data-tags="aller plus loin vrai code promo NOEL10 recherche tableau ToUpper Trim">
+    <h2>Pour aller plus loin</h2>
+    <p>Au lieu de demander le pourcentage, demande un <strong>vrai code promo</strong> (texte). Les codes valides sont dans un tableau <code>codes</code> et leur remise dans un tableau parallèle <code>remises</code>. Le code doit être reconnu même tapé en minuscules.</p>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+string[] codes = ["NOEL10", "ETE20", "CFPT5"];
+int[] remises = [10, 20, 5];   // remises[i] correspond à codes[i]
+
+// Cherche le code dans le tableau et renvoie la remise (0 si inconnu)
+int TrouverRemise(string codeSaisi)
+{
+    string code = codeSaisi.Trim().ToUpper();   // "  noel10 " -> "NOEL10"
+    for (int i = 0; i < codes.Length; i++)
+    {
+        if (codes[i] == code)
+        {
+            return remises[i];
+        }
+    }
+    return 0;
+}
+
+double sousTotal = 37.40;
+
+Console.Write("Code promo (laisser vide si aucun) : ");
+string saisie = Console.ReadLine();
+int remise = TrouverRemise(saisie);
+
+if (remise > 0)
+{
+    Console.WriteLine($"Code accepté : -{remise} %");
+}
+else if (saisie != "")
+{
+    Console.WriteLine("Code inconnu, aucune remise.");
+}
+
+double totalHT = sousTotal - sousTotal * remise / 100;
+double totalTTC = totalHT * 1.081;   // + 8,1 % de TVA
+Console.WriteLine($"Total HT  : CHF {totalHT:F2}");
+Console.WriteLine($"Total TTC : CHF {totalTTC:F2}");
+</code></pre>
+    </details>
+    <div class="box tip"><code>totalHT * 1.081</code> est un raccourci pour <code>totalHT + totalHT * 8.1 / 100</code> (100 % + 8,1 % = 108,1 % = 1.081).</div>
+  </section>
+</article>
+
+<!-- ============================ MENU DE CALCULS ============================ -->
+<article class="chapter" id="ex-calculs" data-group="Exercices corrigés" data-title="Menu de calculs (moyenne, addition…)" data-icon="➕">
+  <p class="lead">Exercices perso : addition avec couleur, moyenne de 3 nombres, puis un vrai <strong>menu</strong> qui se répète avec <code>do ... while</code>. On y trouve un bug classique de boucle qui ne s'arrête jamais.</p>
+
+  <section class="topic" id="ex-calculs-enonce" data-tags="exercice addition moyenne 3 nombres menu multiplication somme des carrés couleur rouge bleu rejouer énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li><strong>Addition</strong> : demander 2 nombres, afficher la somme en <strong>rouge</strong> si elle dépasse 100, sinon en <strong>bleu</strong>.</li>
+      <li><strong>Moyenne</strong> : demander 3 nombres (à virgule) et afficher leur moyenne.</li>
+      <li><strong>Menu</strong> : demander 3 nombres, puis proposer un menu (addition, multiplication, moyenne, somme des carrés…) qui se répète jusqu'à ce que l'utilisateur veuille quitter.</li>
+    </ol>
+<pre class="console"><code>
+Nombre 1 : 4
+Nombre 2 : 5
+Nombre 3 : 6
+
+===== MENU =====
+1. Addition
+2. Multiplication
+3. Moyenne
+4. Somme des carrés
+5. Changer les nombres
+0. Quitter
+Votre choix : 2
+4 x 5 x 6 = 120
+
+===== MENU =====
+...
+Votre choix : 0
+Fin du programme. Au revoir !
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-calculs-analyse" data-tags="analyse méthode do while menu switch fonction bool restart condition de sortie">
+    <h2>Analyse / méthode</h2>
+    <ul>
+      <li><strong>Entrées</strong> : les nombres (<code>double</code>), le choix du menu (<code>int</code>).</li>
+      <li><strong>Traitement</strong> : un calcul différent selon le choix → <code>switch</code> ; le menu revient tant que le choix n'est pas 0 → <code>do ... while (choix != 0)</code>.</li>
+      <li><strong>Sorties</strong> : le résultat de chaque calcul, en couleur.</li>
+    </ul>
+    <p>Notions : <a href="#fonctions">fonctions</a>, <a href="#boucles-while">do ... while</a>, <a href="#switch">switch</a>, <a href="#operateurs">opérateurs et priorités</a>, <a href="#console">couleurs</a>.</p>
+    <div class="box warn">Moyenne : <code>(v1 + v2 + v3) / 3</code> avec des <strong>parenthèses</strong> ! Sans elles, <code>v1 + v2 + v3 / 3</code> ne divise que <code>v3</code>. Et si les variables sont des <code>int</code>, <code>(4 + 5 + 6) / 3</code> marche, mais <code>(4 + 5 + 5) / 3</code> donne 4 au lieu de 4,67 → utilise des <code>double</code> ou divise par <code>3.0</code>.</div>
+    <div class="box exam">Le schéma « menu qui se répète » : <code>do { afficher le menu ; lire le choix ; switch (choix) {...} } while (choix != 0);</code>. À connaître par cœur !</div>
+  </section>
+
+  <section class="topic" id="ex-calculs-eleve" data-tags="code élève eleve erreurs restart boucle infinie jamais false copier coller ResetColor oublié else vide">
+    <h2>Code de l'élève (et ses erreurs)</h2>
+    <p>La version « moyenne » de l'élève répétait 3 fois le même bloc de saisie (une boucle <code>while</code> + des couleurs pour chaque nombre). Puis il a eu la bonne idée d'en faire une <strong>fonction</strong> <code>GetNumberFromUser</code> 👍. Voici la version menu :</p>
+<pre class="bad"><code class="cs">
+double v1 = GetNumberFromUser("Veillez-nous donner le premier nombre.");
+double v2 = GetNumberFromUser("Veillez-nous donner le deuxieme nombre.");
+double v3 = GetNumberFromUser("Veillez-nous donner le 3e nombre.");
+
+bool restart = false;
+
+do
+{
+    Console.ForegroundColor = ConsoleColor.Blue;
+    Console.WriteLine($"1. Addition\n2. Multiplication\n3. Plus d'options...");
+    Console.ResetColor();
+
+    string saisie1 = Console.ReadLine();
+
+    if (saisie1 == "1")
+    {
+        double addition = v1 + v2 + v3;
+        Console.WriteLine($"L'addition de tout ces nombre fait : {addition}.");
+    }
+    else if (saisie1 == "2")
+    {
+        double multiplication = v1 * v2 * v3;
+        Console.WriteLine($"La multiplication de tout ces nombre est : {multiplication}.");
+    }
+    else
+    {
+        Console.WriteLine($"1. Moyennes\n2. Addition des carré : (a * a) + (b * b) + (c * c)");
+        string saisie2 = Console.ReadLine();
+        if (saisie2 == "1")
+        {
+            double moyennes = (v1 + v2 + v3) / 3;
+            Console.WriteLine($"La moyennes de tout ces nombre est : {moyennes}.");
+        }
+        else if (saisie2 == "2")
+        {
+            double additionCarre = (v1 * v1) + (v2 * v2) + (v3 * v3);
+            Console.ForegroundColor = ConsoleColor.DarkGreen;
+            Console.WriteLine($"L'addition de tout ces carrés est : {additionCarre}");
+        }
+        else
+        {
+
+        }
+    }
+
+    Console.WriteLine("\nVoulez-vous refaire un calcul ? (y/n)");
+    string reponse = Console.ReadLine();
+
+    if (reponse == "y")
+    {
+        restart = true;
+    }
+    else
+    {
+        Console.WriteLine("Fin du Programe");
+    }
+
+} while (restart);
+</code></pre>
+    <h3>Le gros bug : la boucle ne s'arrête plus jamais</h3>
+    <p>Au 1er tour, on répond <kbd>y</kbd> → <code>restart = true</code>. Au 2e tour, on répond <kbd>n</kbd> → le programme affiche « Fin du Programe »… mais <code>restart</code> vaut <strong>toujours <code>true</code></strong> (personne ne l'a remis à <code>false</code>) → la boucle recommence ! Correction en une ligne :</p>
+<pre class="good"><code class="cs">
+bool restart;
+do
+{
+    Console.WriteLine("Calcul...");
+    Console.WriteLine("Voulez-vous refaire un calcul ? (y/n)");
+    string reponse = Console.ReadLine();
+    restart = reponse == "y";   // true si "y", false sinon : recalculé à CHAQUE tour
+} while (restart);
+Console.WriteLine("Fin du programme");
+</code></pre>
+    <h3>Les autres points</h3>
+    <ol>
+      <li><strong>N'importe quelle saisie</strong> autre que 1 ou 2 (par ex. <kbd>abc</kbd>) ouvre le sous-menu « Plus d'options ». Et le <code>else { }</code> vide ne dit rien à l'utilisateur.</li>
+      <li><strong><code>Console.ResetColor()</code> oublié</strong> après la somme des carrés → toute la suite reste en vert.</li>
+      <li><strong>Sous-menu</strong> : un menu unique avec 4-5 choix est plus simple qu'un menu dans un menu.</li>
+      <li><strong>Orthographe</strong> : « <strong>Veuillez</strong> nous donner », « <strong>deuxième</strong> », « de tous <strong>ces nombres</strong> », « la <strong>moyenne</strong> », « Fin du <strong>programme</strong> ».</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="ex-calculs-corrige" data-tags="corrigé corrige solution complet addition couleur moyenne trois nombres DemanderNombre">
+    <h2>Corrigé complet : addition en couleur + moyenne</h2>
+<pre class="good"><code class="cs">
+// Demande un nombre à virgule (redemande si la saisie est invalide)
+double DemanderNombre(string question)
+{
+    double nombre;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("Erreur : ce n'est pas un nombre valide. Réessayez : ");
+        Console.ResetColor();
+    }
+    return nombre;
+}
+
+// ----- Addition avec couleur -----
+Console.WriteLine("=== ADDITION ===");
+double a = DemanderNombre("Premier nombre : ");
+double b = DemanderNombre("Deuxième nombre : ");
+double somme = a + b;
+
+if (somme > 100)
+{
+    Console.ForegroundColor = ConsoleColor.DarkRed;
+}
+else
+{
+    Console.ForegroundColor = ConsoleColor.Blue;
+}
+Console.WriteLine($"{a} + {b} = {somme}");
+Console.ResetColor();   // toujours remettre la couleur normale
+
+// ----- Moyenne de 3 nombres -----
+Console.WriteLine();
+Console.WriteLine("=== MOYENNE ===");
+double v1 = DemanderNombre("Nombre 1 : ");
+double v2 = DemanderNombre("Nombre 2 : ");
+double v3 = DemanderNombre("Nombre 3 : ");
+double moyenne = (v1 + v2 + v3) / 3;   // parenthèses obligatoires !
+Console.WriteLine($"La moyenne de {v1}, {v2} et {v3} est : {moyenne:F2}");
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-calculs-menu" data-tags="corrigé menu switch do while quitter 0 fonctions AfficherResultat DemanderChoix">
+    <h2>Corrigé complet : le menu propre (switch + fonctions)</h2>
+<pre class="good"><code class="cs">
+// ===== Menu de calculs =====
+
+double DemanderNombre(string question)
+{
+    double nombre;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.Write("Erreur, entrez un nombre : ");
+    }
+    return nombre;
+}
+
+int DemanderChoix(string question, int min, int max)
+{
+    int choix;
+    Console.Write(question);
+    while (!int.TryParse(Console.ReadLine(), out choix) || choix < min || choix > max)
+    {
+        Console.Write($"Choix invalide ({min}-{max}) : ");
+    }
+    return choix;
+}
+
+// Affiche un résultat en vert puis remet la couleur normale
+void AfficherResultat(string texte)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine(texte);
+    Console.ResetColor();
+}
+
+double v1 = DemanderNombre("Nombre 1 : ");
+double v2 = DemanderNombre("Nombre 2 : ");
+double v3 = DemanderNombre("Nombre 3 : ");
+
+int choix;
+do
+{
+    Console.WriteLine();
+    Console.ForegroundColor = ConsoleColor.Blue;
+    Console.WriteLine("===== MENU =====");
+    Console.WriteLine("1. Addition");
+    Console.WriteLine("2. Multiplication");
+    Console.WriteLine("3. Moyenne");
+    Console.WriteLine("4. Somme des carrés");
+    Console.WriteLine("5. Changer les nombres");
+    Console.WriteLine("0. Quitter");
+    Console.ResetColor();
+
+    choix = DemanderChoix("Votre choix : ", 0, 5);
+
+    switch (choix)
+    {
+        case 1:
+            AfficherResultat($"{v1} + {v2} + {v3} = {v1 + v2 + v3}");
+            break;
+        case 2:
+            AfficherResultat($"{v1} x {v2} x {v3} = {v1 * v2 * v3}");
+            break;
+        case 3:
+            AfficherResultat($"Moyenne = {(v1 + v2 + v3) / 3:F2}");
+            break;
+        case 4:
+            AfficherResultat($"Somme des carrés = {v1 * v1 + v2 * v2 + v3 * v3}");
+            break;
+        case 5:
+            v1 = DemanderNombre("Nombre 1 : ");
+            v2 = DemanderNombre("Nombre 2 : ");
+            v3 = DemanderNombre("Nombre 3 : ");
+            break;
+        case 0:
+            Console.WriteLine("Fin du programme. Au revoir !");
+            break;
+    }
+} while (choix != 0);   // le menu revient tant qu'on ne choisit pas 0
+</code></pre>
+    <ul>
+      <li>Plus de variable <code>restart</code> : c'est le choix <code>0</code> qui arrête la boucle.</li>
+      <li>Grâce à <code>DemanderChoix(…, 0, 5)</code>, un choix invalide est impossible : pas besoin de <code>default</code>.</li>
+      <li><code>{(v1 + v2 + v3) / 3:F2}</code> : on peut mettre un calcul entre parenthèses directement dans l'interpolation.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="ex-calculs-plus-loin" data-tags="aller plus loin N nombres tableau min max fonctions Somme Moyenne paramètre tableau">
+    <h2>Pour aller plus loin</h2>
+    <p>Au lieu de 3 nombres fixes, demande d'abord <strong>combien</strong> de nombres l'utilisateur veut entrer, range-les dans un <code>double[]</code>, et écris des fonctions <code>Somme(double[] t)</code>, <code>Moyenne(double[] t)</code> et <code>Maximum(double[] t)</code>.</p>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+double DemanderNombre(string question)
+{
+    double nombre;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.Write("Erreur, entrez un nombre : ");
+    }
+    return nombre;
+}
+
+double Somme(double[] t)
+{
+    double total = 0;
+    for (int i = 0; i < t.Length; i++)
+    {
+        total += t[i];
+    }
+    return total;
+}
+
+double Moyenne(double[] t)
+{
+    return Somme(t) / t.Length;   // une fonction peut en appeler une autre
+}
+
+double Maximum(double[] t)
+{
+    double max = t[0];
+    for (int i = 1; i < t.Length; i++)
+    {
+        if (t[i] > max)
+        {
+            max = t[i];
+        }
+    }
+    return max;
+}
+
+int n;
+Console.Write("Combien de nombres ? ");
+while (!int.TryParse(Console.ReadLine(), out n) || n < 1)
+{
+    Console.Write("Entrez un entier positif : ");
+}
+
+double[] nombres = new double[n];
+for (int i = 0; i < n; i++)
+{
+    nombres[i] = DemanderNombre($"Nombre {i + 1} : ");
+}
+
+Console.WriteLine($"Somme   : {Somme(nombres)}");
+Console.WriteLine($"Moyenne : {Moyenne(nombres):F2}");
+Console.WriteLine($"Maximum : {Maximum(nombres)}");
+</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- ============================ CALCULATRICE ============================ -->
+<article class="chapter" id="ex-calculatrice" data-group="Exercices corrigés" data-title="Calculatrice simple" data-icon="🧮">
+  <p class="lead">Une calculatrice en console : deux nombres, un opérateur, un résultat, et on recommence. Ta version perso voulait tout faire d'un coup (lire « 12 + 5 * 3 » avec les priorités) : on repart ici sur une version <strong>simple, propre et sans bug</strong>, puis on ajoute la lecture en une ligne avec <code>Split</code>.</p>
+
+  <section class="topic" id="ex-calculatrice-enonce" data-tags="exercice calculatrice calculette opérateur plus moins fois divisé modulo puissance racine division par zéro rejouer énoncé enonce">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Demander un premier nombre, un opérateur, puis un deuxième nombre (trois saisies séparées).</li>
+      <li>Opérateurs acceptés : <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (reste) <code>^</code> (puissance) <code>r</code> (racine : <code>27 r 3</code> = racine cubique de 27).</li>
+      <li>Refuser la <strong>division par zéro</strong> (et le modulo / la racine avec 0).</li>
+      <li>Proposer de faire un autre calcul.</li>
+      <li><strong>Bonus</strong> : lire le calcul en une seule ligne, par exemple <kbd>12 + 5</kbd>.</li>
+    </ol>
+<pre class="console"><code>
+=== CALCULATRICE ===
+Premier nombre : 12
+Opérateur (+ - * / % ^ r) : x
+Opérateur inconnu, recommencez : *
+Deuxième nombre : 3,5
+12 * 3,5 = 42
+Un autre calcul ? (o/n) : o
+=== CALCULATRICE ===
+Premier nombre : 8
+Opérateur (+ - * / % ^ r) : /
+Deuxième nombre : 0
+Erreur : impossible de diviser par zéro !
+Un autre calcul ? (o/n) : n
+Au revoir !
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-calculatrice-analyse" data-tags="analyse méthode char opérateur switch fonction Calculer retour double Contains division zéro">
+    <h2>Analyse / méthode</h2>
+    <p>On découpe en <strong>petites fonctions</strong>, chacune avec un seul travail :</p>
+    <table>
+      <tr><th>Fonction</th><th>Rôle</th><th>Renvoie</th></tr>
+      <tr><td><code>DemanderNombre(question)</code></td><td>saisie sécurisée avec <code>double.TryParse</code></td><td><code>double</code></td></tr>
+      <tr><td><code>DemanderOperateur()</code></td><td>redemande tant que ce n'est pas un des 7 opérateurs</td><td><code>char</code></td></tr>
+      <tr><td><code>Calculer(nb1, op, nb2)</code></td><td>un <code>switch</code> sur l'opérateur</td><td><code>double</code></td></tr>
+    </table>
+    <p>Le programme principal : une boucle <code>do ... while</code> « tant que l'utilisateur veut continuer ». Avant de calculer, on vérifie le cas interdit <code>nb2 == 0</code> pour <code>/</code>, <code>%</code> et <code>r</code>.</p>
+    <p>Notions : <a href="#fonctions">fonctions</a>, <a href="#switch">switch sur un char</a>, <a href="#conversions">TryParse</a>, <a href="#nombres">Math.Pow</a>, <a href="#string-methodes">Contains et Split</a>, <a href="#boucles-while">do while</a>.</p>
+    <div class="box info">En C#, <code>8.0 / 0</code> ne plante pas : ça donne <code>∞</code> (infini). Et <code>8 / 0</code> avec des <code>int</code> fait planter le programme (<code>DivideByZeroException</code>). Dans les deux cas, il faut tester <strong>avant</strong> de diviser.</div>
+  </section>
+
+  <section class="topic" id="ex-calculatrice-eleve" data-tags="code élève eleve erreurs trop compliqué Substring index+3 recommencee résultat ignoré boucle infinie Environment.Exit priorités">
+    <h2>Code de l'élève : pourquoi c'était trop compliqué</h2>
+    <p>La version perso fait près de 400 lignes : elle essaie de lire tout un calcul (<code>12 + 5 * 3</code>) caractère par caractère, avec les <strong>priorités</strong> des opérateurs. C'est un problème vraiment difficile (même pour des développeurs expérimentés !) et ce n'est <strong>pas demandé au test</strong>. Bravo pour l'ambition 💪, mais voici ce qui coince :</p>
+    <h3>1. Le découpage « à la main » avec des indices</h3>
+<pre class="bad"><code class="cs">
+for (int i = index + 3; i < Calcule.Length; i++)
+{
+    tail = Calcule.Length - 1;
+    if (Calcule[i] == ' ')
+    {
+        indexFIN[0] = i;
+        nbStr[1] = Calcule.Substring(index + 3, i - (index + 3));
+        poseFinNb2 = i - 1;
+        // ...
+</code></pre>
+    <p><code>index + 3</code> suppose qu'il y a <strong>exactement</strong> un espace, un opérateur, un espace. Si l'utilisateur tape <kbd>12+5</kbd> ou <kbd>12  +  5</kbd>, tout se décale. <code>Split(' ')</code> fait ce travail en une ligne (voir le bonus).</p>
+    <h3>2. La réponse « recommencer ? » est ignorée</h3>
+<pre class="bad"><code class="cs">
+(reponce, continuer) = Calculer(nb[0], nb[1], operateur1, true, 'y');
+Afficher(reponce, operateur1, nb[0], nb[1]);
+recommencee(recommencer);   // renvoie true/false... mais le résultat est jeté !
+} while (continuer);        // continuer vaut toujours true -> on ne peut jamais quitter
+</code></pre>
+    <p>Une fonction qui <strong>renvoie</strong> une valeur ne change rien toute seule : il faut <strong>récupérer</strong> le résultat : <code>continuer = recommencee();</code>. Ici, <code>continuer</code> reçoit <code>true</code> de <code>Calculer</code>, donc le programme ne s'arrête jamais (sauf avec <code>Environment.Exit</code>).</p>
+    <h3>3. Les autres soucis</h3>
+    <ul>
+      <li>Avec un modulo, le calcul est fait et affiché <strong>deux fois</strong> (la branche « modulo » puis le calcul général).</li>
+      <li>Une quinzaine de variables déclarées au début, dont plusieurs jamais utilisées (<code>racinGood</code>, <code>taille</code>…).</li>
+      <li><code>bool recommencee(char recommencer)</code> écrase tout de suite son paramètre : le paramètre est inutile.</li>
+      <li>Une fonction nommée <code>TryParse</code> comme celle de .NET : source de confusion.</li>
+      <li><code>Environment.Exit(0)</code> au milieu du code : on « coupe le courant » au lieu de sortir proprement de la boucle.</li>
+    </ul>
+    <div class="box exam">Pour le test (60 min), vise <strong>simple et qui marche</strong> : des saisies séparées, un <code>switch</code>, une boucle pour rejouer. Un programme court sans bug vaut beaucoup plus qu'un programme ambitieux qui plante.</div>
+  </section>
+
+  <section class="topic" id="ex-calculatrice-corrige" data-tags="corrigé corrige solution complet calculatrice switch char DemanderOperateur Calculer division par zéro rejouer">
+    <h2>Corrigé complet (version simple)</h2>
+<pre class="good"><code class="cs">
+// ===== Calculatrice simple =====
+
+// Demande un nombre à virgule
+double DemanderNombre(string question)
+{
+    double nombre;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.Write("Ce n'est pas un nombre, recommencez : ");
+    }
+    return nombre;
+}
+
+// Demande un opérateur parmi + - * / % ^ r
+char DemanderOperateur()
+{
+    string operateursValides = "+-*/%^r";
+    Console.Write("Opérateur (+ - * / % ^ r) : ");
+    string saisie = Console.ReadLine();
+    // il faut exactement 1 caractère, et qu'il soit dans la liste
+    while (saisie.Length != 1 || !operateursValides.Contains(saisie))
+    {
+        Console.Write("Opérateur inconnu, recommencez : ");
+        saisie = Console.ReadLine();
+    }
+    return saisie[0];   // le 1er (et seul) caractère de la saisie
+}
+
+// Fait le calcul demandé et renvoie le résultat
+double Calculer(double nb1, char operateur, double nb2)
+{
+    double resultat = 0;
+    switch (operateur)
+    {
+        case '+':
+            resultat = nb1 + nb2;
+            break;
+        case '-':
+            resultat = nb1 - nb2;
+            break;
+        case '*':
+            resultat = nb1 * nb2;
+            break;
+        case '/':
+            resultat = nb1 / nb2;
+            break;
+        case '%':
+            resultat = nb1 % nb2;
+            break;
+        case '^':
+            resultat = Math.Pow(nb1, nb2);         // nb1 puissance nb2
+            break;
+        case 'r':
+            resultat = Math.Pow(nb1, 1.0 / nb2);   // racine nb2-ième de nb1
+            break;
+    }
+    return resultat;
+}
+
+// ---------- Programme principal ----------
+string reponse;
+do
+{
+    Console.WriteLine("=== CALCULATRICE ===");
+    double nb1 = DemanderNombre("Premier nombre : ");
+    char operateur = DemanderOperateur();
+    double nb2 = DemanderNombre("Deuxième nombre : ");
+
+    // Cas interdits : diviser par 0, modulo 0, racine "0-ième"
+    if ((operateur == '/' || operateur == '%' || operateur == 'r') && nb2 == 0)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Erreur : impossible de diviser par zéro !");
+        Console.ResetColor();
+    }
+    else
+    {
+        double resultat = Calculer(nb1, operateur, nb2);
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"{nb1} {operateur} {nb2} = {resultat}");
+        Console.ResetColor();
+    }
+
+    Console.Write("Un autre calcul ? (o/n) : ");
+    reponse = Console.ReadLine();
+} while (reponse == "o" || reponse == "O");
+
+Console.WriteLine("Au revoir !");
+</code></pre>
+    <div class="box tip"><code>switch</code> marche aussi avec un <code>char</code> : attention aux <strong>apostrophes simples</strong> <code>case '+':</code> (un caractère) et pas <code>case "+":</code> (un texte).</div>
+  </section>
+
+  <section class="topic" id="ex-calculatrice-bonus" data-tags="bonus une ligne Split espace morceaux 12 + 5 parsing découper string[] StringSplitOptions">
+    <h2>Bonus : lire « 12 + 5 » en une seule ligne avec Split</h2>
+    <p><code>"12 + 5".Split(' ')</code> découpe le texte à chaque espace et renvoie un tableau : <code>["12", "+", "5"]</code>. Il suffit de vérifier qu'il y a bien <strong>3 morceaux</strong>, puis de convertir le 1er et le 3e.</p>
+<pre class="good"><code class="cs">
+// ===== Calculatrice "une ligne" avec Split =====
+
+double Calculer(double nb1, char operateur, double nb2)
+{
+    double resultat = 0;
+    switch (operateur)
+    {
+        case '+': resultat = nb1 + nb2; break;
+        case '-': resultat = nb1 - nb2; break;
+        case '*': resultat = nb1 * nb2; break;
+        case '/': resultat = nb1 / nb2; break;
+        case '%': resultat = nb1 % nb2; break;
+        case '^': resultat = Math.Pow(nb1, nb2); break;
+        case 'r': resultat = Math.Pow(nb1, 1.0 / nb2); break;
+    }
+    return resultat;
+}
+
+string operateursValides = "+-*/%^r";
+
+Console.WriteLine("Tapez un calcul avec des espaces (ex : 12 + 5), ou 'fin' pour quitter.");
+Console.Write("> ");
+string ligne = Console.ReadLine();
+
+while (ligne != "fin")
+{
+    // RemoveEmptyEntries : ignore les espaces en trop ("12   +  5")
+    string[] morceaux = ligne.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    double nb1;
+    double nb2;
+
+    if (morceaux.Length != 3)
+    {
+        Console.WriteLine("Format attendu : nombre opérateur nombre (ex : 12 + 5)");
+    }
+    else if (!double.TryParse(morceaux[0], out nb1) || !double.TryParse(morceaux[2], out nb2))
+    {
+        Console.WriteLine("Un des deux nombres est invalide.");
+    }
+    else if (morceaux[1].Length != 1 || !operateursValides.Contains(morceaux[1]))
+    {
+        Console.WriteLine($"Opérateur inconnu : {morceaux[1]}");
+    }
+    else
+    {
+        char operateur = morceaux[1][0];   // "+" (string) -> '+' (char)
+        if ((operateur == '/' || operateur == '%' || operateur == 'r') && nb2 == 0)
+        {
+            Console.WriteLine("Erreur : impossible de diviser par zéro !");
+        }
+        else
+        {
+            Console.WriteLine($"= {Calculer(nb1, operateur, nb2)}");
+        }
+    }
+
+    Console.Write("> ");
+    ligne = Console.ReadLine();
+}
+Console.WriteLine("Au revoir !");
+</code></pre>
+<pre class="console"><code>
+Tapez un calcul avec des espaces (ex : 12 + 5), ou 'fin' pour quitter.
+> 12 + 5
+= 17
+> 2 ^ 10
+= 1024
+> 27 r 3
+= 3
+> 7 / 0
+Erreur : impossible de diviser par zéro !
+> 12+5
+Format attendu : nombre opérateur nombre (ex : 12 + 5)
+> fin
+Au revoir !
+</code></pre>
+  </section>
+
+  <section class="topic" id="ex-calculatrice-plus-loin" data-tags="aller plus loin historique List string calculs mémoire">
+    <h2>Pour aller plus loin</h2>
+    <p>Garde un <strong>historique</strong> : chaque calcul réussi est ajouté (sous forme de texte, ex. <code>"12 * 3 = 36"</code>) dans une <code>List<string></code>. Quand l'utilisateur quitte, affiche tout l'historique numéroté.</p>
+    <details><summary>Voir la solution</summary>
+<pre class="good"><code class="cs">
+double DemanderNombre(string question)
+{
+    double nombre;
+    Console.Write(question);
+    while (!double.TryParse(Console.ReadLine(), out nombre))
+    {
+        Console.Write("Ce n'est pas un nombre, recommencez : ");
+    }
+    return nombre;
+}
+
+List<string> historique = new List<string>();
+string reponse;
+do
+{
+    double nb1 = DemanderNombre("Premier nombre : ");
+    Console.Write("Opérateur (+ - * /) : ");
+    string op = Console.ReadLine();
+    double nb2 = DemanderNombre("Deuxième nombre : ");
+
+    double resultat = 0;
+    bool valide = true;
+    switch (op)
+    {
+        case "+": resultat = nb1 + nb2; break;
+        case "-": resultat = nb1 - nb2; break;
+        case "*": resultat = nb1 * nb2; break;
+        case "/":
+            if (nb2 == 0)
+            {
+                valide = false;
+            }
+            else
+            {
+                resultat = nb1 / nb2;
+            }
+            break;
+        default:
+            valide = false;
+            break;
+    }
+
+    if (valide)
+    {
+        string calcul = $"{nb1} {op} {nb2} = {resultat}";
+        Console.WriteLine(calcul);
+        historique.Add(calcul);   // on mémorise le calcul
+    }
+    else
+    {
+        Console.WriteLine("Calcul impossible.");
+    }
+
+    Console.Write("Continuer ? (o/n) : ");
+    reponse = Console.ReadLine();
+} while (reponse == "o");
+
+Console.WriteLine("\n=== Historique ===");
+for (int i = 0; i < historique.Count; i++)
+{
+    Console.WriteLine($"{i + 1}. {historique[i]}");
+}
+</code></pre>
+    </details>
+  </section>
+</article>

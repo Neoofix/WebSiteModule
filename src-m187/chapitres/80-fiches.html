@@ -1,0 +1,519 @@
+<!-- =====================================================================
+     Onglet « Fiches » (data-part="code") : fiches de révision courtes
+     ===================================================================== -->
+
+<article class="chapter" id="fiche-materiel" data-part="code" data-group="Fiches — Matériel et démarrage" data-title="Composants et interfaces">
+  <p class="lead">Les composants d'un PC, leur rôle et les chiffres à connaître. Théorie complète : <a href="#materiel">Architecture matérielle</a>.</p>
+
+  <section class="topic" id="fiche-materiel-composants" data-tags="composants carte mère cpu processeur ram mémoire vive gpu carte graphique psu alimentation boîtier socket chipset motherboard">
+    <h2>Les composants en un tableau</h2>
+    <table>
+      <tr><th>Composant</th><th>Rôle</th><th>À retenir</th></tr>
+      <tr><td>Carte mère</td><td>Relie tous les composants, distribue les tensions, contient le BIOS/UEFI</td><td>Format ATX / Micro-ATX / Mini-ITX (doit aller avec le boîtier). Chipset = « chef d'orchestre » des échanges</td></tr>
+      <tr><td>Processeur (CPU = Central Processing Unit)</td><td>Exécute les instructions, fait les calculs</td><td>Fréquence en GHz, nombre de cœurs et de threads. Se fixe sur un <strong>socket</strong> compatible (ex. Intel LGA1700, AMD AM5)</td></tr>
+      <tr><td>Mémoire vive (RAM = Random Access Memory)</td><td>Mémoire de travail très rapide</td><td><strong>Volatile</strong> : tout est effacé à l'extinction. DIMM (PC fixe), SO-DIMM (portable). Génération DDR3/DDR4/DDR5 imposée par la carte mère</td></tr>
+      <tr><td>Stockage (HDD / SSD)</td><td>Garde les données de façon permanente</td><td>Voir la fiche suivante</td></tr>
+      <tr><td>Carte graphique (GPU = Graphics Processing Unit)</td><td>Calcule l'image, calculs parallèles</td><td>Intégrée (bureautique) ou dédiée sur un port PCIe (jeu, 3D, vidéo, IA)</td></tr>
+      <tr><td>Alimentation (PSU = Power Supply Unit)</td><td>Convertit le 230 V du secteur en 12 V, 5 V, 3,3 V</td><td>Puissance en watts (≈ 400 W bureautique, 650–750 W+ gamer/vidéo). Certification 80 Plus = rendement. Non modulaire / semi-modulaire / modulaire</td></tr>
+      <tr><td>Boîtier et refroidissement</td><td>Protège, fixe, fait circuler l'air</td><td>Full Tower / Mid Tower / Mini Tower. Un bon câble management améliore le flux d'air</td></tr>
+    </table>
+    <div class="box exam">80 Plus, du moins au plus efficace : Standard → Bronze → Silver → Gold → Platinum → Titanium.</div>
+  </section>
+
+  <section class="topic" id="fiche-materiel-stockage" data-tags="hdd ssd sata nvme pcie m.2 débit clé usb carte sd stockage disque">
+    <h2>Stockage : HDD, SSD SATA, SSD NVMe</h2>
+    <table>
+      <tr><th>Type</th><th>Fonctionnement</th><th>Débit indicatif</th><th>Usage typique</th></tr>
+      <tr><td>HDD (Hard Disk Drive)</td><td>Plateaux magnétiques + tête de lecture</td><td>≈ 100–200 Mo/s</td><td>Grande capacité pas chère : archives, données</td></tr>
+      <tr><td>SSD SATA</td><td>Mémoire flash, interface SATA</td><td>≈ 500 Mo/s (limite du SATA)</td><td>Bon compromis : OS et logiciels</td></tr>
+      <tr><td>SSD NVMe</td><td>Mémoire flash, bus PCIe (port M.2)</td><td>Plusieurs Go/s</td><td>Postes performants : dev, VM, vidéo</td></tr>
+      <tr><td>Clé USB / carte SD</td><td>Mémoire flash amovible</td><td>Variable</td><td>Transport de fichiers, moins fiable</td></tr>
+    </table>
+    <p>Critères de choix : <strong>capacité</strong>, <strong>débit</strong> (lecture/écriture), <strong>temps d'accès</strong> (très faible sur SSD).</p>
+  </section>
+
+  <section class="topic" id="fiche-materiel-interfaces" data-tags="bus pcie sata usb hdmi displayport dvi vga thunderbolt usb-c rj45 ethernet jack bluetooth connectique ports interfaces">
+    <h2>Bus et connectiques</h2>
+    <table>
+      <tr><th>Bus / interface</th><th>Sert à</th></tr>
+      <tr><td>Bus mémoire</td><td>Relie directement CPU et RAM (« l'autoroute »)</td></tr>
+      <tr><td>PCI Express (PCIe)</td><td>Cartes d'extension : carte graphique, carte réseau, SSD NVMe</td></tr>
+      <tr><td>SATA</td><td>HDD, SSD SATA, lecteur DVD</td></tr>
+      <tr><td>USB 2.0 / 3.x / USB-C</td><td>Clavier, souris, clés, disques externes. 2.0 lent, 3.x rapide, USB-C = données + vidéo + alimentation</td></tr>
+      <tr><td>HDMI, DisplayPort, DVI, VGA</td><td>Écrans (VGA = analogique, ancien)</td></tr>
+      <tr><td>Thunderbolt / USB-C</td><td>Périphériques rapides, écrans, stations d'accueil</td></tr>
+      <tr><td>Ethernet (RJ45) / Wi-Fi</td><td>Réseau</td></tr>
+      <tr><td>Jack / Bluetooth</td><td>Audio (casque, micro, enceintes)</td></tr>
+      <tr><td>PS/2</td><td>Ancien clavier/souris, pas de branchement à chaud</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="fiche-materiel-profils" data-tags="dimensionnement profil métier bureautique développement virtualisation labo graphisme vidéo 3d configuration besoin">
+    <h2>Dimensionner un poste selon le métier</h2>
+    <table>
+      <tr><th>Profil</th><th>CPU</th><th>RAM</th><th>Stockage</th><th>GPU</th></tr>
+      <tr><td>Bureautique</td><td>2–4 cœurs</td><td>8 Go</td><td>SSD 256 Go</td><td>Intégré</td></tr>
+      <tr><td>Développement</td><td>6–8 cœurs</td><td>16 Go+</td><td>SSD NVMe 500 Go–1 To</td><td>Intégré (hors 3D)</td></tr>
+      <tr><td>Labo / virtualisation</td><td>8–16 cœurs+</td><td>32 Go+</td><td>SSD NVMe + stockage secondaire</td><td>Intégré (hors 3D)</td></tr>
+      <tr><td>Graphisme / vidéo / 3D</td><td>8 cœurs+</td><td>32 Go+</td><td>SSD NVMe 1 To + secondaire</td><td>Dédié haut de gamme</td></tr>
+    </table>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-compat" data-part="code" data-group="Fiches — Matériel et démarrage" data-title="Compatibilité et Windows 11">
+  <p class="lead">Vérifier qu'un poste peut recevoir l'OS avant de lancer quoi que ce soit. Théorie : <a href="#compatibilite">Compatibilité et prérequis</a>.</p>
+
+  <section class="topic" id="fiche-compat-win11" data-tags="windows 11 prérequis configuration minimale tpm 2.0 secure boot uefi 64 bits 4 go 64 go requirements">
+    <h2>Prérequis de Windows 11</h2>
+    <table>
+      <tr><th>Élément</th><th>Exigence</th><th>Où vérifier</th></tr>
+      <tr><td>Processeur</td><td>64 bits, 2 cœurs, 1 GHz, présent dans la liste Microsoft (pas de Intel 6e/7e génération)</td><td><code>msinfo32</code>, site du fabricant</td></tr>
+      <tr><td>RAM</td><td>4 Go minimum</td><td><code>systeminfo</code>, Gestionnaire des tâches</td></tr>
+      <tr><td>Stockage</td><td>64 Go minimum</td><td>Explorateur, Gestion des disques</td></tr>
+      <tr><td>Firmware</td><td>UEFI (pas de Legacy/CSM), Secure Boot</td><td><code>msinfo32</code> → « Mode BIOS » et « État du démarrage sécurisé »</td></tr>
+      <tr><td>TPM</td><td>TPM 2.0 <strong>activé</strong></td><td><code>tpm.msc</code></td></tr>
+    </table>
+    <div class="box exam">Exercice 3 : un i5-6500 avec BIOS Legacy et sans TPM → compatible Windows 10, <strong>pas</strong> Windows 11. Exercice 4 : matériel compatible mais CSM activé, Secure Boot et TPM désactivés → il faut régler l'UEFI avant d'installer.</div>
+  </section>
+
+  <section class="topic" id="fiche-compat-archi" data-tags="architecture x86 x64 arm 32 bits 64 bits apple silicon snapdragon iso">
+    <h2>Architectures : x86, x64, ARM</h2>
+    <table>
+      <tr><th></th><th>32 bits</th><th>64 bits</th></tr>
+      <tr><td>Mémoire adressable</td><td>≈ 4 Go max</td><td>Bien plus de 4 Go</td></tr>
+      <tr><td>Usage</td><td>Ancien (legacy)</td><td>Standard professionnel</td></tr>
+    </table>
+    <ul>
+      <li><strong>x86</strong> = Intel/AMD. En 64 bits on dit <strong>x64</strong> ou x86_64 : la majorité des PC pro.</li>
+      <li><strong>ARM</strong> = Apple Silicon, Qualcomm Snapdragon : très faible consommation, il faut des <strong>ISO et logiciels ARM</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="fiche-compat-checklist" data-tags="checklist avant installation pilotes drivers réseau chipset stockage préparer">
+    <h2>Checklist avant installation</h2>
+    <ol>
+      <li>CPU compatible (architecture, génération).</li>
+      <li>RAM suffisante (+ marge).</li>
+      <li>Stockage suffisant (+ place pour les mises à jour), SSD de préférence.</li>
+      <li>Firmware compatible : UEFI, Secure Boot, TPM, version à jour.</li>
+      <li>Pilotes identifiés et <strong>téléchargés à l'avance</strong> (réseau surtout, chipset, stockage, graphique) sur une clé USB.</li>
+    </ol>
+    <div class="box warn">Sans pilote réseau après l'installation : pas d'Internet, donc pas de mises à jour ni de pilotes. Toujours prévoir le pilote réseau sur clé.</div>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-boot" data-part="code" data-group="Fiches — Matériel et démarrage" data-title="BIOS / UEFI et démarrage">
+  <p class="lead">Firmware, séquence de démarrage et pannes de boot. Théorie : <a href="#firmware">Firmware</a> et <a href="#demarrage">Processus de démarrage</a>.</p>
+
+  <section class="topic" id="fiche-boot-bios-uefi" data-tags="bios uefi legacy csm secure boot firmware touches suppr f2 f10 esc f12 boot menu">
+    <h2>BIOS ou UEFI</h2>
+    <table>
+      <tr><th></th><th>BIOS (ancien)</th><th>UEFI (moderne)</th></tr>
+      <tr><td>Interface</td><td>Texte, clavier</td><td>Graphique, souris</td></tr>
+      <tr><td>Disque de démarrage</td><td>MBR (GPT seulement pour des données)</td><td>GPT (partition EFI)</td></tr>
+      <tr><td>Secure Boot</td><td>Non</td><td>Oui</td></tr>
+      <tr><td>Particularité</td><td>—</td><td>Mode <strong>Legacy / CSM</strong> = émule un BIOS</td></tr>
+    </table>
+    <p>Entrer dans le firmware : <kbd>Suppr</kbd>, <kbd>F2</kbd>, <kbd>F10</kbd> ou <kbd>Esc</kbd> au démarrage (selon le constructeur). Menu de démarrage rapide (boot menu) : souvent <kbd>F12</kbd>, <kbd>F11</kbd> ou <kbd>F8</kbd>.</p>
+    <div class="box exam">Pour installer Windows 11 : mode UEFI (CSM désactivé), Secure Boot activé, TPM 2.0 activé, clé USB en premier dans l'ordre de démarrage.</div>
+  </section>
+
+  <section class="topic" id="fiche-boot-sequence" data-tags="séquence démarrage boot power good post bootloader grub windows boot manager étapes ordre">
+    <h2>La séquence de démarrage</h2>
+    <ol>
+      <li><strong>Mise sous tension</strong> : le PSU alimente les composants.</li>
+      <li><strong>Power Good</strong> : le PSU confirme que les tensions sont stables.</li>
+      <li><strong>Initialisation du firmware</strong> (BIOS/UEFI).</li>
+      <li><strong>POST</strong> (Power-On Self Test) : test CPU, RAM, GPU, clavier. Erreur = message ou <strong>bips</strong>.</li>
+      <li><strong>Chargement de la configuration</strong> BIOS/UEFI (ordre de boot, mode).</li>
+      <li><strong>Lecture des infos de démarrage</strong> : MBR (BIOS) ou partition EFI avec un fichier <code>.efi</code> (UEFI).</li>
+      <li><strong>Bootloader</strong> : Windows Boot Manager, GRUB (Linux), boot.efi (macOS).</li>
+      <li><strong>Chargement de l'OS</strong> : pilotes, services, interface.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="fiche-boot-pannes" data-tags="panne démarrage no boot device found bips écran noir boucle bootloader corrompu partition efi manquante diagnostic">
+    <h2>Pannes de démarrage : symptôme → étape → action</h2>
+    <table>
+      <tr><th>Symptôme</th><th>Étape en cause</th><th>Action</th></tr>
+      <tr><td>Rien ne s'allume</td><td>Mise sous tension</td><td>Câble, prise, bouton, PSU</td></tr>
+      <tr><td>Ventilos qui tournent puis s'arrêtent</td><td>Power Good</td><td>Tester / changer l'alimentation</td></tr>
+      <tr><td>Bips, rien à l'écran</td><td>POST</td><td>Matériel : RAM, GPU, CPU (réinsérer, tester)</td></tr>
+      <tr><td>« No boot device found »</td><td>Recherche du support</td><td>POST OK : vérifier que le disque est détecté, l'ordre de boot, que l'OS est installé</td></tr>
+      <tr><td>Erreur de bootloader</td><td>Bootloader</td><td>Réparer Windows Boot Manager / GRUB (environnement de récupération)</td></tr>
+      <tr><td>Logo puis plantage après une mise à jour</td><td>Chargement de l'OS</td><td>Environnement de récupération, désinstaller la mise à jour</td></tr>
+      <tr><td>Clé USB non démarrée</td><td>Support / mode</td><td>Mode UEFI/Legacy, ordre de boot, autre port, recréer la clé</td></tr>
+    </table>
+    <div class="box tip">Méthode : 1) à quelle étape ça s'arrête ? 2) lire le message 3) contrôler le firmware (ordre, mode) 4) vérifier disque et partitions.</div>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-partitions" data-part="code" data-group="Fiches — Installation et système" data-title="Partitions et systèmes de fichiers">
+  <p class="lead">MBR ou GPT, les partitions d'un Windows et les systèmes de fichiers. Théorie : <a href="#partitionnement">Partitionnement et stockage</a>.</p>
+
+  <section class="topic" id="fiche-partitions-mbr-gpt" data-tags="mbr gpt master boot record guid partition table 2 to 4 partitions étendue schéma partitionnement">
+    <h2>MBR et GPT</h2>
+    <table>
+      <tr><th></th><th>MBR (Master Boot Record)</th><th>GPT (GUID Partition Table)</th></tr>
+      <tr><td>Âge</td><td>Ancien</td><td>Moderne</td></tr>
+      <tr><td>Partitions</td><td>4 principales, ou 3 principales + 1 étendue</td><td>Très nombreuses (128 sous Windows)</td></tr>
+      <tr><td>Taille max du disque</td><td>2 To</td><td>Bien au-delà de 2 To</td></tr>
+      <tr><td>Firmware</td><td>BIOS / Legacy</td><td>UEFI</td></tr>
+    </table>
+    <div class="box warn">UEFI + MBR (ou Legacy + GPT) : erreur de démarrage possible. Règle simple : <strong>UEFI ↔ GPT</strong>, <strong>Legacy ↔ MBR</strong>.</div>
+  </section>
+
+  <section class="topic" id="fiche-partitions-types" data-tags="partition efi système récupération données msr volume lettre c: d: point de montage">
+    <h2>Les partitions d'un poste Windows (UEFI)</h2>
+    <table>
+      <tr><th>Partition</th><th>Taille typique</th><th>Contenu</th></tr>
+      <tr><td>Système EFI</td><td>≈ 100 Mo, FAT32</td><td>Fichiers de démarrage, gestionnaires de boot. Sans elle, pas de démarrage UEFI</td></tr>
+      <tr><td>MSR (réservée Microsoft)</td><td>16 Mo</td><td>Réservée, invisible</td></tr>
+      <tr><td>Windows (C:)</td><td>Le reste, NTFS</td><td>OS, programmes, fichier d'échange</td></tr>
+      <tr><td>Récupération</td><td>≈ 500–1000 Mo</td><td>Environnement de réparation (WinRE)</td></tr>
+      <tr><td>Données (D:) – optionnel</td><td>Selon besoin</td><td>Documents : réinstaller sans les perdre</td></tr>
+    </table>
+    <p>Une <strong>partition</strong> formatée avec un système de fichiers devient un <strong>volume</strong> : lettre (C:, D:) sous Windows, point de montage (<code>/mnt</code>, <code>/media</code>) sous Linux.</p>
+  </section>
+
+  <section class="topic" id="fiche-partitions-fs" data-tags="système de fichiers ntfs fat32 exfat ext4 apfs 4 go journalisation permissions">
+    <h2>Systèmes de fichiers</h2>
+    <table>
+      <tr><th>Système</th><th>OS</th><th>Points forts</th><th>Limites</th></tr>
+      <tr><td>NTFS</td><td>Windows</td><td>Permissions, journalisation, gros fichiers, chiffrement</td><td>Écriture limitée sur macOS/Linux</td></tr>
+      <tr><td>FAT32</td><td>Tous</td><td>Compatible partout (clé USB, partition EFI)</td><td><strong>4 Go max par fichier</strong></td></tr>
+      <tr><td>exFAT</td><td>Windows, macOS</td><td>Gros fichiers, idéal pour supports amovibles</td><td>Moins robuste que NTFS (pas de journalisation)</td></tr>
+      <tr><td>EXT4</td><td>Linux</td><td>Fiable, rapide</td><td>Pas lu nativement par Windows</td></tr>
+      <tr><td>APFS</td><td>macOS</td><td>Optimisé SSD, moderne</td><td>Pas compatible Windows/Linux</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="fiche-partitions-diskpart" data-tags="diskpart clean list disk select disk convert gpt maj f10 shift f10 effacer disque partitions grisées">
+    <h2>DiskPart pour débloquer un disque</h2>
+    <p>Partitions grisées pendant l'installation (conflit MBR/GPT, ancienne installation) : <kbd>Maj</kbd>+<kbd>F10</kbd> ouvre l'invite de commandes.</p>
+<pre class="console"><code>
+X:\Sources> diskpart
+DISKPART> list disk          (repérer le bon disque par sa TAILLE)
+DISKPART> select disk 0
+DISKPART> clean              (efface TOUTES les partitions du disque)
+DISKPART> convert gpt        (optionnel : l'initialiser en GPT)
+DISKPART> exit
+</code></pre>
+    <div class="box warn"><code>clean</code> est irréversible. Sauvegarder, vérifier deux fois le numéro du disque, et si possible débrancher les autres disques (exercice 9 : SSD vide pour l'OS, HDD de données à ne pas toucher).</div>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-installation" data-part="code" data-group="Fiches — Installation et système" data-title="Installation pas à pas">
+  <p class="lead">De la clé USB au poste validé. Théorie : <a href="#installation-os">Installation de l'OS</a>.</p>
+
+  <section class="topic" id="fiche-installation-etapes" data-tags="installation windows étapes clé bootable rufus media creation tool iso installation propre personnalisée">
+    <h2>Les étapes</h2>
+    <ol>
+      <li><strong>Préparer</strong> : compatibilité, sauvegarde des données, pilotes sur clé USB.</li>
+      <li><strong>Créer la clé bootable</strong> : ISO officielle + Rufus ou Media Creation Tool (copier l'ISO ne suffit <strong>pas</strong>). En UEFI : FAT32 recommandé, schéma GPT.</li>
+      <li><strong>Démarrer sur la clé</strong> : ordre de boot ou boot menu, bon mode (UEFI).</li>
+      <li><strong>Langue, format régional, clavier</strong> (un mauvais clavier = mot de passe faux).</li>
+      <li><strong>Licence</strong> : clé produit ou « je n'ai pas de clé », accepter les conditions.</li>
+      <li><strong>Type d'installation</strong> : personnalisée = installation propre (privilégiée en entreprise) ; mise à niveau seulement si un OS compatible est présent.</li>
+      <li><strong>Choisir le disque</strong> (le bon !), créer/supprimer les partitions, DiskPart si bloqué.</li>
+      <li><strong>Copie des fichiers</strong> puis redémarrage : ne pas redémarrer sur la clé (sinon boucle).</li>
+      <li><strong>Configuration</strong> : nom du poste, compte (local ou entreprise AD / Entra ID), mot de passe, confidentialité.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="fiche-installation-apres" data-tags="après installation pilotes drivers chipset réseau graphique windows update validation gestionnaire de périphériques triangle jaune">
+    <h2>Après l'installation</h2>
+    <table>
+      <tr><th>Symptôme</th><th>Cause</th><th>Solution</th></tr>
+      <tr><td>Pas de réseau</td><td>Pilote réseau manquant</td><td>Pilote du site du fabricant, apporté par clé USB</td></tr>
+      <tr><td>Résolution faible</td><td>Pilote graphique manquant</td><td>Installer le pilote GPU</td></tr>
+      <tr><td>Périphérique inconnu (triangle jaune)</td><td>Pilote manquant</td><td>Gestionnaire de périphériques, mises à jour facultatives, site du fabricant</td></tr>
+      <tr><td>Système pas à jour</td><td>Mises à jour non faites</td><td>Windows Update (<kbd>Win</kbd>+<kbd>I</kbd>) puis redémarrer</td></tr>
+    </table>
+    <p>Ordre conseillé : <strong>réseau → Windows Update → autres pilotes</strong> (chipset, graphique) → tests.</p>
+    <ul class="checklist">
+      <li>Le système démarre correctement</li>
+      <li>Le réseau et Internet fonctionnent</li>
+      <li>Aucun périphérique inconnu</li>
+      <li>Mises à jour installées, licence activée</li>
+      <li>Performances normales, l'utilisateur peut se connecter</li>
+    </ul>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-config" data-part="code" data-group="Fiches — Installation et système" data-title="Configuration, licences et mises à jour">
+  <p class="lead">Rendre le poste conforme, sûr et maintenable. Théorie : <a href="#configuration-os">Configuration et maintien</a>.</p>
+
+  <section class="topic" id="fiche-config-licences" data-tags="licence commerciale propriétaire oem open source libre gpl activation enregistrement clé produit kms">
+    <h2>Licences et activation</h2>
+    <table>
+      <tr><th>Licence</th><th>Coût</th><th>Liberté</th><th>Exemple</th></tr>
+      <tr><td>Commerciale (propriétaire)</td><td>Payante</td><td>Limitée</td><td>Windows, macOS, Office 365</td></tr>
+      <tr><td>OEM</td><td>Incluse à l'achat du PC</td><td>Liée à la machine</td><td>Windows préinstallé</td></tr>
+      <tr><td>Open source</td><td>Gratuite</td><td>Code ouvert</td><td>LibreOffice, GIMP, VLC</td></tr>
+      <tr><td>GPL</td><td>Gratuite</td><td>Utiliser, modifier, redistribuer (sous GPL)</td><td>Noyau Linux</td></tr>
+    </table>
+    <p><strong>Activation</strong> = prouver l'usage légal (Internet, clé produit ou serveur d'entreprise). <strong>Enregistrement</strong> = s'inscrire chez le constructeur (support, garantie) : différent, pas toujours obligatoire. Vérifier : Paramètres → Système → Activation.</p>
+  </section>
+
+  <section class="topic" id="fiche-config-maj" data-tags="update upgrade patch hotfix mise à jour windows update wsus intune pswindowsupdate sécurité fonctionnalités pilotes">
+    <h2>Mises à jour : les mots à ne pas confondre</h2>
+    <table>
+      <tr><th>Terme</th><th>Sens</th><th>Exemple</th></tr>
+      <tr><td>Update</td><td>Correction ou amélioration régulière</td><td>Mise à jour cumulative Windows</td></tr>
+      <tr><td>Patch</td><td>Correction technique ciblée</td><td>Correctif KB pour une vulnérabilité</td></tr>
+      <tr><td>Hotfix</td><td>Correction urgente d'une faille critique</td><td>Correctif poussé en urgence (Exchange)</td></tr>
+      <tr><td>Upgrade</td><td>Passage à une version supérieure</td><td>Windows 10 → Windows 11</td></tr>
+    </table>
+    <p>Types : sécurité, fonctionnalités, pilotes. Outils : Windows Update, PowerShell (<code>Get-WindowsUpdate</code>, module PSWindowsUpdate), en entreprise <strong>WSUS</strong> ou <strong>Intune</strong>.</p>
+    <div class="box tip">Bonnes pratiques : sources officielles, sauvegarde avant une grosse mise à jour, redémarrages planifiés, journal de maintenance, informer les utilisateurs.</div>
+  </section>
+
+  <section class="topic" id="fiche-config-pratiques" data-tags="bonnes pratiques nom machine compte standard énergie veille pilote universel imprimante pcl postscript pcl6 classe windows">
+    <h2>Bonnes pratiques, énergie et imprimantes</h2>
+    <ul>
+      <li>Nom du poste selon la convention (ex. <code>COMPTA-PC03</code>), compte <strong>standard</strong> au quotidien, mises à jour automatiques, antivirus et pare-feu actifs, seulement les logiciels utiles.</li>
+      <li>Énergie : mise en veille, extinction de l'écran, gestion du processeur (mode « Équilibré »).</li>
+    </ul>
+    <table>
+      <tr><th>Pilote d'impression universel</th><th>Idéal pour</th></tr>
+      <tr><td>Classe Windows (Microsoft)</td><td>Dépanner vite, impression simple</td></tr>
+      <tr><td>PCL (Printer Command Language, ex. PCL6)</td><td>Bureautique, rapide et très compatible</td></tr>
+      <tr><td>PostScript (Adobe)</td><td>Graphisme, PDF complexes, qualité</td></tr>
+    </table>
+    <p>Un pilote universel = compatibilité minimale ; le pilote du constructeur reste nécessaire pour toutes les fonctions.</p>
+    <ul class="checklist">
+      <li>Licence activée</li><li>Mises à jour installées</li><li>Matériel reconnu</li><li>Horloge / fuseau horaire corrects</li><li>Énergie configurée</li><li>Point de restauration créé</li>
+    </ul>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-commandes" data-part="code" data-group="Fiches — Réseau, droits et dépannage" data-title="Commandes Windows utiles">
+  <p class="lead">Les commandes à taper dans <kbd>Win</kbd>+<kbd>R</kbd>, l'invite de commandes (cmd) ou PowerShell. Certaines demandent une console <strong>en administrateur</strong>.</p>
+
+  <section class="topic" id="fiche-commandes-reseau" data-tags="ipconfig ping tracert nslookup netstat hostname flushdns release renew commandes réseau cmd">
+    <h2>Commandes réseau</h2>
+    <table>
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td><code>ipconfig</code></td><td>Adresse IP, masque, passerelle de chaque carte</td></tr>
+      <tr><td><code>ipconfig /all</code></td><td>Tout : DNS, adresse MAC, DHCP activé ou non, bail</td></tr>
+      <tr><td><code>ipconfig /release</code> puis <code>/renew</code></td><td>Rendre puis redemander une adresse au serveur DHCP</td></tr>
+      <tr><td><code>ipconfig /flushdns</code></td><td>Vider le cache DNS</td></tr>
+      <tr><td><code>ping 192.168.1.1</code></td><td>Tester si une machine répond (<code>-t</code> en continu, <kbd>Ctrl</kbd>+<kbd>C</kbd> pour arrêter)</td></tr>
+      <tr><td><code>tracert 8.8.8.8</code></td><td>Lister les routeurs traversés jusqu'à la cible</td></tr>
+      <tr><td><code>nslookup google.com</code></td><td>Interroger le DNS : nom → adresse IP</td></tr>
+      <tr><td><code>netstat -ano</code></td><td>Connexions et ports ouverts, avec le PID du programme</td></tr>
+      <tr><td><code>hostname</code> / <code>whoami</code></td><td>Nom du poste / utilisateur connecté</td></tr>
+    </table>
+<pre class="console"><code>
+C:\> ipconfig /all
+C:\> ping 8.8.8.8
+C:\> nslookup google.com
+</code></pre>
+  </section>
+
+  <section class="topic" id="fiche-commandes-systeme" data-tags="sfc scannow dism chkdsk diskpart systeminfo winver msinfo32 gpupdate shutdown powercfg commandes système disque réparation">
+    <h2>Commandes système et disque</h2>
+    <table>
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td><code>systeminfo</code></td><td>OS, version, RAM, date d'installation, correctifs (KB)</td></tr>
+      <tr><td><code>winver</code></td><td>Fenêtre avec la version et la build de Windows</td></tr>
+      <tr><td><code>msinfo32</code></td><td>Informations système : modèle, RAM, <strong>Mode BIOS</strong> (UEFI/hérité), état du démarrage sécurisé</td></tr>
+      <tr><td><code>sfc /scannow</code></td><td>Vérifier et réparer les fichiers système Windows (admin)</td></tr>
+      <tr><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td><td>Réparer l'image Windows si sfc n'y arrive pas (admin)</td></tr>
+      <tr><td><code>chkdsk C: /f</code></td><td>Vérifier et corriger le système de fichiers (au redémarrage pour C:)</td></tr>
+      <tr><td><code>diskpart</code></td><td>Gérer disques et partitions en ligne de commande</td></tr>
+      <tr><td><code>gpupdate /force</code></td><td>Réappliquer tout de suite les stratégies de groupe (GPO)</td></tr>
+      <tr><td><code>shutdown /r /t 0</code></td><td>Redémarrer immédiatement (<code>/s</code> = éteindre)</td></tr>
+      <tr><td><code>powercfg /batteryreport</code></td><td>Rapport sur l'état de la batterie (portable)</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="fiche-commandes-consoles" data-tags="devmgmt.msc eventvwr diskmgmt compmgmt services taskmgr resmon perfmon tpm.msc ncpa.cpl lusrmgr consoles msc outils">
+    <h2>Consoles graphiques (Win + R)</h2>
+    <table>
+      <tr><th>À taper</th><th>Ouvre</th></tr>
+      <tr><td><code>devmgmt.msc</code></td><td>Gestionnaire de périphériques (pilotes, triangles jaunes)</td></tr>
+      <tr><td><code>diskmgmt.msc</code></td><td>Gestion des disques (partitions, lettres)</td></tr>
+      <tr><td><code>eventvwr.msc</code></td><td>Observateur d'événements (journaux d'erreurs)</td></tr>
+      <tr><td><code>compmgmt.msc</code></td><td>Gestion de l'ordinateur (tout-en-un)</td></tr>
+      <tr><td><code>services.msc</code></td><td>Services Windows</td></tr>
+      <tr><td><code>taskmgr</code> / <code>resmon</code> / <code>perfmon</code></td><td>Gestionnaire des tâches / Moniteur de ressources / Analyseur de performances</td></tr>
+      <tr><td><code>tpm.msc</code></td><td>État du TPM</td></tr>
+      <tr><td><code>ncpa.cpl</code></td><td>Connexions réseau (cartes, IP manuelle)</td></tr>
+      <tr><td><code>lusrmgr.msc</code></td><td>Utilisateurs et groupes locaux (pas dans l'édition Famille)</td></tr>
+      <tr><td><code>sysdm.cpl</code></td><td>Propriétés système (nom de l'ordinateur, domaine)</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="fiche-commandes-powershell" data-tags="powershell get-computerinfo get-netipconfiguration test-netconnection resolve-dnsname get-disk get-tpm confirm-securebootuefi rename-computer get-windowsupdate">
+    <h2>PowerShell</h2>
+    <table>
+      <tr><th>Commande</th><th>Rôle</th></tr>
+      <tr><td><code>Get-ComputerInfo</code></td><td>Informations détaillées sur le poste et l'OS</td></tr>
+      <tr><td><code>Get-NetIPConfiguration</code></td><td>Configuration IP (équivalent d'ipconfig)</td></tr>
+      <tr><td><code>Test-NetConnection google.com -Port 443</code></td><td>Ping + test d'un port</td></tr>
+      <tr><td><code>Resolve-DnsName google.com</code></td><td>Résolution DNS (équivalent de nslookup)</td></tr>
+      <tr><td><code>Get-Disk</code> / <code>Get-Volume</code></td><td>Disques (style MBR/GPT) / volumes</td></tr>
+      <tr><td><code>Get-Tpm</code> · <code>Confirm-SecureBootUEFI</code></td><td>État du TPM · Secure Boot actif (admin)</td></tr>
+      <tr><td><code>Rename-Computer -NewName "COMPTA-PC03" -Restart</code></td><td>Renommer le poste</td></tr>
+      <tr><td><code>Get-LocalUser</code> · <code>Get-LocalGroupMember Administrateurs</code></td><td>Comptes locaux · qui est admin</td></tr>
+      <tr><td><code>Get-WindowsUpdate</code> · <code>Install-WindowsUpdate</code></td><td>Mises à jour (module PSWindowsUpdate)</td></tr>
+    </table>
+<pre class="console"><code>
+PS C:\> Install-Module PSWindowsUpdate
+PS C:\> Get-WindowsUpdate
+PS C:\> Install-WindowsUpdate -AcceptAll
+</code></pre>
+  </section>
+
+  <section class="topic" id="fiche-commandes-raccourcis" data-tags="raccourcis clavier win+r win+x win+i win+l ctrl maj échap shift f10 verrouiller">
+    <h2>Raccourcis clavier</h2>
+    <table>
+      <tr><th>Raccourci</th><th>Action</th></tr>
+      <tr><td><kbd>Win</kbd>+<kbd>R</kbd></td><td>Exécuter (pour taper <code>devmgmt.msc</code>…)</td></tr>
+      <tr><td><kbd>Win</kbd>+<kbd>X</kbd></td><td>Menu admin (Gestion des disques, Terminal admin…)</td></tr>
+      <tr><td><kbd>Win</kbd>+<kbd>I</kbd></td><td>Paramètres</td></tr>
+      <tr><td><kbd>Win</kbd>+<kbd>L</kbd></td><td>Verrouiller la session</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd></td><td>Gestionnaire des tâches</td></tr>
+      <tr><td><kbd>Maj</kbd>+<kbd>F10</kbd></td><td>Invite de commandes pendant l'installation de Windows</td></tr>
+    </table>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-reseau" data-part="code" data-group="Fiches — Réseau, droits et dépannage" data-title="Réseau : les bases">
+  <p class="lead">Les paramètres IP et l'ordre des tests. Théorie : <a href="#reseau-securite">Réseau et sécurité</a>.</p>
+
+  <section class="topic" id="fiche-reseau-ip" data-tags="adresse ip masque sous-réseau passerelle gateway dns dhcp ip fixe statique manuelle 192.168 127.0.0.1 169.254 apipa">
+    <h2>Les 4 paramètres IP</h2>
+    <table>
+      <tr><th>Paramètre</th><th>Rôle</th><th>Exemple</th></tr>
+      <tr><td>Adresse IP</td><td>Identifie le poste sur le réseau</td><td><code>192.168.1.10</code></td></tr>
+      <tr><td>Masque de sous-réseau</td><td>Indique quelle partie de l'IP désigne le réseau</td><td><code>255.255.255.0</code> (/24)</td></tr>
+      <tr><td>Passerelle par défaut</td><td>Routeur pour sortir du réseau local (Internet)</td><td><code>192.168.1.1</code></td></tr>
+      <tr><td>DNS</td><td>Traduit un nom en adresse IP</td><td><code>8.8.8.8</code> ou le DNS de l'entreprise</td></tr>
+    </table>
+    <ul>
+      <li><strong>DHCP</strong> : un serveur donne automatiquement les 4 paramètres (cas normal, moins d'erreurs).</li>
+      <li><strong>IP manuelle (fixe)</strong> : serveurs, imprimantes réseau. Une erreur = plus de communication.</li>
+      <li><code>127.0.0.1</code> = le poste lui-même. <code>169.254.x.x</code> = aucune réponse du DHCP.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="fiche-reseau-tests" data-tags="tester connexion ordre tests ping passerelle dns internet diagnostic réseau pas internet">
+    <h2>Tester la connexion dans l'ordre</h2>
+    <table>
+      <tr><th>Test</th><th>Commande</th><th>Si ça échoue</th></tr>
+      <tr><td>1. Carte connectée, IP valide ?</td><td><code>ipconfig /all</code></td><td>Câble, Wi-Fi, pilote, DHCP</td></tr>
+      <tr><td>2. Passerelle joignable ?</td><td><code>ping 192.168.1.1</code></td><td>Réseau local, câble, switch, Wi-Fi</td></tr>
+      <tr><td>3. Internet par IP ?</td><td><code>ping 8.8.8.8</code></td><td>Passerelle / routeur / pare-feu / proxy</td></tr>
+      <tr><td>4. DNS ?</td><td><code>nslookup google.com</code></td><td>Mauvais serveur DNS</td></tr>
+      <tr><td>5. Navigation</td><td>Navigateur</td><td>Proxy, pare-feu, site bloqué</td></tr>
+    </table>
+    <div class="box exam"><code>ping 8.8.8.8</code> répond mais <code>ping google.com</code> échoue → problème de <strong>DNS</strong>. Avant tout : les autres appareils ont-ils Internet ? Si non, le problème vient du réseau, pas du poste.</div>
+  </section>
+
+  <section class="topic" id="fiche-reseau-securite" data-tags="ethernet wi-fi wpa2 wpa3 4g 5g vpn proxy pare-feu firewall antivirus virus ransomware spyware sécurité">
+    <h2>Connexions et sécurité</h2>
+    <table>
+      <tr><th>Élément</th><th>À retenir</th></tr>
+      <tr><td>Ethernet (RJ45)</td><td>Rapide, stable, peu d'interférences : entreprise, serveurs</td></tr>
+      <tr><td>Wi-Fi</td><td>Mobile, dépend du signal ; chiffrement WPA2/WPA3</td></tr>
+      <tr><td>4G / 5G</td><td>En déplacement, débit variable</td></tr>
+      <tr><td>VPN</td><td>Tunnel chiffré vers le réseau de l'entreprise (télétravail, Wi-Fi public)</td></tr>
+      <tr><td>Proxy</td><td>Contrôle / filtre l'accès Internet de l'entreprise</td></tr>
+      <tr><td>Pare-feu</td><td>Autorise ou bloque les connexions (règles entrantes/sortantes, ports, applications)</td></tr>
+      <tr><td>Virus / Ransomware / Spyware</td><td>Infecte des fichiers / chiffre les données contre rançon / espionne</td></tr>
+    </table>
+    <p>Bonnes pratiques : mots de passe forts, session verrouillée, sauvegardes, logiciels de sources fiables, mises à jour de sécurité.</p>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-droits" data-part="code" data-group="Fiches — Réseau, droits et dépannage" data-title="Comptes et droits">
+  <p class="lead">Qui peut faire quoi sur le poste et sur les dossiers. Théorie : <a href="#donnees-acces">Données et accès</a>.</p>
+
+  <section class="topic" id="fiche-droits-comptes" data-tags="compte administrateur standard invité moindre privilège groupes utilisateurs ad active directory">
+    <h2>Comptes et groupes</h2>
+    <table>
+      <tr><th>Compte</th><th>Droits</th><th>Usage</th></tr>
+      <tr><td>Administrateur</td><td>Tous les droits</td><td>Tâches techniques uniquement</td></tr>
+      <tr><td>Standard</td><td>Limités</td><td>Usage quotidien</td></tr>
+      <tr><td>Invité</td><td>Très restreints</td><td>Accès ponctuel</td></tr>
+    </table>
+    <ul>
+      <li><strong>Moindre privilège</strong> : seulement les droits nécessaires au travail.</li>
+      <li>Droits donnés à des <strong>groupes</strong> (ex. « Comptabilité »), pas à chaque personne : arrivées/départs simples, moins d'erreurs.</li>
+      <li>Supprimer les comptes inutilisés, pas de comptes partagés.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="fiche-droits-ntfs" data-tags="permissions ntfs partage contrôle total modification lecture exécution écriture héritage le plus restrictif">
+    <h2>Permissions NTFS et de partage</h2>
+    <table>
+      <tr><th>Permission NTFS</th><th>Permet</th></tr>
+      <tr><td>Contrôle total</td><td>Tout, y compris changer les permissions</td></tr>
+      <tr><td>Modification</td><td>Lire, créer, modifier, <strong>supprimer</strong></td></tr>
+      <tr><td>Lecture et exécution</td><td>Ouvrir et lancer des programmes</td></tr>
+      <tr><td>Lecture</td><td>Consulter seulement</td></tr>
+      <tr><td>Écriture</td><td>Créer ou ajouter du contenu</td></tr>
+    </table>
+    <table>
+      <tr><th></th><th>NTFS</th><th>Partage</th></tr>
+      <tr><td>S'applique</td><td>En local <strong>et</strong> par le réseau</td><td>Seulement par le réseau</td></tr>
+    </table>
+    <div class="box exam">Par le réseau, c'est le droit <strong>le plus restrictif</strong> qui gagne : partage Lecture + NTFS Modification = <strong>Lecture</strong>. En local sur la machine, seul NTFS compte (Modification).</div>
+    <p><strong>Héritage</strong> : les sous-dossiers reprennent les droits du dossier parent. Pratique, mais une erreur se propage partout.</p>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-ergonomie" data-part="code" data-group="Fiches — Réseau, droits et dépannage" data-title="Ergonomie : les chiffres">
+  <p class="lead">Les valeurs à connaître pour régler un poste. Théorie : <a href="#ergonomie">Ergonomie</a>.</p>
+
+  <section class="topic" id="fiche-ergonomie-chiffres" data-tags="ergonomie écran distance hauteur 60 70 cm bureau 72 75 cm température 20 24 pause 20-20-20 tms chaise posture">
+    <h2>Régler le poste</h2>
+    <table>
+      <tr><th>Élément</th><th>Bon réglage</th></tr>
+      <tr><td>Écran</td><td>Haut de l'écran à hauteur des yeux, à 60–70 cm (une longueur de bras), perpendiculaire à la fenêtre</td></tr>
+      <tr><td>Bras</td><td>Avant-bras parallèles au sol, coude ≈ 90°, poignets droits</td></tr>
+      <tr><td>Clavier / souris</td><td>Clavier centré ; souris proche du clavier, adaptée à la main</td></tr>
+      <tr><td>Chaise</td><td>Réglable, 5 roulettes, dossier légèrement incliné, soutien lombaire</td></tr>
+      <tr><td>Pieds</td><td>À plat au sol ou sur un repose-pied</td></tr>
+      <tr><td>Bureau</td><td>72–75 cm, idéalement réglable assis/debout</td></tr>
+      <tr><td>Température</td><td>20–24 °C, sans courant d'air</td></tr>
+      <tr><td>Air</td><td>Aérer 5–10 min plusieurs fois par jour</td></tr>
+      <tr><td>Pauses</td><td>5 min toutes les 45–60 min ; règle 20-20-20 : toutes les 20 min, regarder au loin 20 s</td></tr>
+    </table>
+    <p>But : prévenir les <strong>TMS</strong> (troubles musculosquelettiques), la fatigue visuelle et mentale. Principe : adapter le travail à l'humain, pas l'inverse.</p>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-depannage" data-part="code" data-group="Fiches — Réseau, droits et dépannage" data-title="Dépannage : méthode">
+  <p class="lead">Une démarche structurée et les bons outils. Théorie : <a href="#supervision">Supervision et diagnostic</a>.</p>
+
+  <section class="topic" id="fiche-depannage-methode" data-tags="méthode dépannage diagnostic entonnoir isoler hypothèse documenter support">
+    <h2>La méthode en entonnoir</h2>
+    <ol>
+      <li><strong>Écouter et reproduire</strong> : quel symptôme, depuis quand, qu'est-ce qui a changé ?</li>
+      <li><strong>Isoler</strong> : un seul poste ou tout le monde ? (ex. les autres ont-ils Internet ?)</li>
+      <li><strong>Du simple au complexe</strong> : câble, activé/désactivé, redémarrage… puis pilotes, configuration, matériel.</li>
+      <li><strong>Lire les messages</strong> et les journaux (Observateur d'événements).</li>
+      <li><strong>Une modification à la fois</strong>, puis retester.</li>
+      <li><strong>Valider</strong> avec l'utilisateur et <strong>documenter</strong> la solution.</li>
+    </ol>
+  </section>
+
+  <section class="topic" id="fiche-depannage-outils" data-tags="outils supervision gestionnaire des tâches moniteur de ressources observateur d'événements gestionnaire de périphériques lent plantage redémarrage">
+    <h2>Quel outil pour quel problème ?</h2>
+    <table>
+      <tr><th>Situation</th><th>Outil</th><th>Première action</th></tr>
+      <tr><td>Poste lent après quelques heures</td><td>Gestionnaire des tâches, Moniteur de ressources</td><td>Fermer les processus gourmands, désactiver les programmes au démarrage, redémarrer</td></tr>
+      <tr><td>Application qui plante</td><td>Observateur d'événements</td><td>Mettre à jour / réinstaller l'application</td></tr>
+      <tr><td>Disque système presque plein</td><td>Explorateur, Moniteur de ressources, Nettoyage de disque</td><td>Fichiers temporaires, corbeille, logiciels inutiles</td></tr>
+      <tr><td>Wi-Fi instable</td><td>Gestionnaire de périphériques, <code>ipconfig</code></td><td>Mettre à jour / réinstaller le pilote, redémarrer la carte</td></tr>
+      <tr><td>Triangle jaune sur un périphérique</td><td>Gestionnaire de périphériques</td><td>Installer / mettre à jour le pilote</td></tr>
+      <tr><td>Redémarrages sans prévenir</td><td>Observateur d'événements (erreurs critiques)</td><td>Vérifier température et alimentation</td></tr>
+      <tr><td>Fichiers système abîmés</td><td><code>sfc /scannow</code>, <code>DISM</code></td><td>Réparer puis redémarrer</td></tr>
+    </table>
+    <p>À surveiller : <strong>CPU</strong> (utilisation, température), <strong>RAM</strong> (utilisée / disponible, fuite mémoire), <strong>stockage</strong> (espace libre, santé), <strong>réseau</strong> (débit, latence, pertes).</p>
+  </section>
+</article>

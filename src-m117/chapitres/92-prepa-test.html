@@ -1,0 +1,62 @@
+<!-- Préparation au test du module 117 -->
+<article class="chapter" id="prepa-test" data-group="Préparation au test" data-title="Préparer le test">
+  <p class="lead">La liste de ce qu'il faut savoir faire, les pièges classiques et une méthode pour les calculs d'adresses.</p>
+
+  <section class="topic" id="prepa-test-checklist" data-tags="check-list révision test examen savoir faire objectifs">
+    <h2>Check-list : je sais…</h2>
+    <ul>
+      <li>☐ citer les objectifs et avantages d'un réseau, et la différence poste à poste / client-serveur ;</li>
+      <li>☐ classer PAN, LAN, MAN, WAN, GAN du plus petit au plus grand avec un exemple chacun ;</li>
+      <li>☐ donner un exemple de simplex, half-duplex et full-duplex ;</li>
+      <li>☐ expliquer le rôle du switch, du routeur, du point d'accès, du CPL, du NAS et du SAN ;</li>
+      <li>☐ expliquer DHCP (DORA, bail), DNS, VPN, proxy, pare-feu ;</li>
+      <li>☐ dessiner et comparer les topologies bus, anneau, étoile, maillée (avantages / inconvénients) ;</li>
+      <li>☐ différencier topologie physique et logique ;</li>
+      <li>☐ citer les 7 couches OSI dans l'ordre et y placer switch, routeur, hub, MAC, IP, TCP, HTTP ;</li>
+      <li>☐ faire correspondre OSI (7) et TCP/IP (4), et donner les PDU (message, segment, paquet, trame, bits) ;</li>
+      <li>☐ comparer TCP et UDP avec des exemples d'utilisation ;</li>
+      <li>☐ connaître les normes Ethernet, les catégories de câbles, la limite des 100 m ;</li>
+      <li>☐ comparer fibre monomode et multimode, citer les connecteurs SC, ST, LC, MT-RJ ;</li>
+      <li>☐ citer les 5 types de plans et à quoi ils servent ;</li>
+      <li>☐ différencier besoin / exigence et exigence fonctionnelle / technique ; citer les 5 étapes de la planification ;</li>
+      <li>☐ découper une adresse IP en partie réseau et partie hôte ; trouver sa classe ;</li>
+      <li>☐ reconnaître les adresses privées, localhost, APIPA, réseau, broadcast ;</li>
+      <li>☐ convertir un octet en binaire et inversement ;</li>
+      <li>☐ calculer réseau, broadcast, plage et nombre d'hôtes pour /8, /16, /24 (et /25 à /30 pour aller plus loin) ;</li>
+      <li>☐ utiliser <code>ipconfig</code>, <code>ipconfig /all</code>, <code>/release</code>, <code>/renew</code>, <code>ping</code>, <code>tracert</code>, <code>nslookup</code>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="prepa-test-pieges" data-tags="pièges erreurs fréquentes confusion">
+    <h2>Les pièges classiques</h2>
+    <table>
+      <tr><th>Piège</th><th>La bonne réponse</th></tr>
+      <tr><td>« Le wifi est un WAN »</td><td>Non : réseau local sans fil = <strong>WLAN</strong>. WAN = réseau étendu.</td></tr>
+      <tr><td>Switch et routeur, c'est pareil</td><td>Switch = <strong>dans</strong> un réseau (MAC, couche 2). Routeur = <strong>entre</strong> réseaux (IP, couche 3).</td></tr>
+      <tr><td>NAS et SAN</td><td>NAS = un <strong>appareil</strong> qui partage des fichiers. SAN = un <strong>réseau</strong> de stockage pour serveurs.</td></tr>
+      <tr><td>Pare-feu et proxy</td><td>Pare-feu : adresses et ports. Proxy : contenu web, journalisation, authentification.</td></tr>
+      <tr><td>TCP est plus rapide</td><td>Non : <strong>UDP</strong> est plus rapide, <strong>TCP</strong> est plus fiable.</td></tr>
+      <tr><td>« PDA »</td><td>Le sigle correct est <strong>PDU</strong> (Protocol Data Unit).</td></tr>
+      <tr><td>Un câble Ethernet de 150 m</td><td>Maximum <strong>100 m</strong>.</td></tr>
+      <tr><td>Raccorder monomode et multimode</td><td><strong>Incompatibles.</strong></td></tr>
+      <tr><td>172.32.x.x est privée</td><td>Non : la plage privée de classe B s'arrête à <strong>172.31</strong>.</td></tr>
+      <tr><td>Donner .0 ou .255 à un PC (/24)</td><td>Interdit : adresse du <strong>réseau</strong> et du <strong>broadcast</strong>.</td></tr>
+      <tr><td>Oublier le « − 2 »</td><td>Hôtes = 2<sup>n</sup> <strong>− 2</strong> (réseau + broadcast).</td></tr>
+      <tr><td>127.x.x.x est de classe A</td><td>127 est réservé au <strong>localhost</strong> ; la classe A va de 1 à 126.</td></tr>
+      <tr><td>169.254.x.x = bonne adresse</td><td>C'est <strong>APIPA</strong> : le PC n'a pas trouvé de serveur DHCP.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="prepa-test-methode-calcul" data-tags="méthode calcul test étapes sous-réseau rapide brouillon">
+    <h2>Méthode pour un calcul d'adresse au test</h2>
+    <ol>
+      <li>Écris le masque en décimal <strong>et</strong> repère le nombre de bits d'hôte (32 − CIDR).</li>
+      <li>Blocs du masque à 255 : recopie l'IP. Blocs à 0 : écris 0. C'est l'<strong>adresse du réseau</strong>.</li>
+      <li>Bloc « bizarre » (128, 192, 224…) : taille du bloc = 256 − valeur ; cherche le multiple juste en dessous.</li>
+      <li><strong>Broadcast</strong> = réseau suivant − 1 (ou partie hôte à 255).</li>
+      <li>Plage = réseau + 1 jusqu'à broadcast − 1. Hôtes = 2<sup>bits d'hôte</sup> − 2.</li>
+      <li><strong>Vérifie</strong> : l'adresse de départ doit être entre le réseau et le broadcast.</li>
+    </ol>
+    <p>Entraîne-toi avec l'<a href="#ex10">exercice 10</a> et le <a href="#calculateur">calculateur IP</a>.</p>
+  </section>
+</article>

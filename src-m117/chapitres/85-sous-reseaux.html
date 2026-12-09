@@ -1,0 +1,174 @@
+<!-- Chapitre 10 du cours : Masques de sous-réseau -->
+<article class="chapter" id="sous-reseaux" data-group="Adressage IP" data-title="Masques de sous-réseau">
+  <p class="lead">Le masque de sous-réseau indique quelle partie de l'adresse IP désigne le réseau et quelle partie désigne l'appareil. Ce chapitre explique l'idée avec l'exemple des salles du CFPT, puis la méthode de calcul : conversion en binaire, ET logique, notation CIDR et nombre d'hôtes.</p>
+
+  <section class="topic" id="sous-reseaux-definition" data-tags="masque de sous-réseau définition 32 bits bits réseau à 1 bits hôte à 0 séparer adresse">
+    <h2>Qu'est-ce qu'un masque de sous-réseau ?</h2>
+    <p>Un masque de sous-réseau est un nombre de <strong>32 bits</strong>, écrit comme une adresse IP (4 blocs), où :</p>
+    <ul>
+      <li>les bits de la <strong>partie réseau</strong> sont à <strong>1</strong> ;</li>
+      <li>les bits de la <strong>partie hôte</strong> sont à <strong>0</strong>.</li>
+    </ul>
+    <p>Posé sur une adresse IP, il <strong>sépare</strong> l'adresse du réseau et l'adresse de l'hôte. Les 1 sont toujours à gauche et les 0 à droite, sans mélange.</p>
+    <table>
+      <tr><th>Classe</th><th>Masque par défaut</th><th>Ce que le masque garde</th></tr>
+      <tr><td>A</td><td>255.0.0.0</td><td>W.0.0.0 : le 1er bloc est le réseau</td></tr>
+      <tr><td>B</td><td>255.255.0.0</td><td>W.X.0.0 : les 2 premiers blocs</td></tr>
+      <tr><td>C</td><td>255.255.255.0</td><td>W.X.Y.0 : les 3 premiers blocs</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="sous-reseaux-analogie" data-tags="démonstration exemple cfpt bâtiment étage salle c313 c315 analogie adresse postale partie commune">
+    <h2>L'idée avec les salles du CFPT</h2>
+    <p>Imaginons qu'on écrive l'« adresse » de chaque élève comme une adresse IP à 4 champs :</p>
+<pre class="console"><code>
+Bâtiment C . 3e étage . Salle C313 . Léo
+Bâtiment C . 3e étage . Salle C313 . Henri
+Bâtiment C . 3e étage . Salle C313 . Nuria
+Bâtiment C . 3e étage . Salle C315 . Martin
+</code></pre>
+    <ul>
+      <li>Avec le masque <strong>255.255.255.0</strong>, on <strong>garde</strong> les 3 premiers champs (bâtiment, étage, salle) et on <strong>laisse</strong> le dernier. Le « sous-réseau » est <strong>la salle C313</strong> : Léo, Henri et Nuria sont dans le même sous-réseau, Martin (C315) est dans un autre.</li>
+      <li>Avec le masque <strong>255.255.0.0</strong>, on garde seulement bâtiment et étage. Le sous-réseau devient <strong>tout le 3e étage</strong> : C313 et C315 sont dans le même réseau, tout le monde peut se parler directement.</li>
+    </ul>
+    <p>Le masque définit donc la <strong>partie commune</strong> à tous les membres d'un sous-réseau. Plus il y a de 255, plus le groupe est petit.</p>
+    <table>
+      <tr><th>Masque</th><th>Partie commune (le « sous-réseau »)</th><th>Taille du groupe</th></tr>
+      <tr><td>/8 = 255.0.0.0</td><td>Le site (ex. tous les élèves du site Ternier)</td><td>16 777 214 hôtes</td></tr>
+      <tr><td>/16 = 255.255.0.0</td><td>Le bâtiment et l'étage (3e étage de la tour C)</td><td>65 534 hôtes</td></tr>
+      <tr><td>/24 = 255.255.255.0</td><td>La salle (C313)</td><td>254 hôtes</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="sous-reseaux-binaire" data-tags="calcul binaire conversion décimal binaire octet 128 64 32 16 8 4 2 1 puissance de 2">
+    <h2>Convertir un bloc en binaire</h2>
+    <p>Chaque bloc de l'adresse est un octet : 8 bits qui valent, de gauche à droite :</p>
+    <table>
+      <tr><th>Bit</th><td>1er</td><td>2e</td><td>3e</td><td>4e</td><td>5e</td><td>6e</td><td>7e</td><td>8e</td></tr>
+      <tr><th>Valeur</th><td><strong>128</strong></td><td><strong>64</strong></td><td><strong>32</strong></td><td><strong>16</strong></td><td><strong>8</strong></td><td><strong>4</strong></td><td><strong>2</strong></td><td><strong>1</strong></td></tr>
+    </table>
+    <p><strong>Décimal → binaire</strong> : on parcourt les valeurs de gauche à droite. Si la valeur « rentre » dans ce qui reste, on met 1 et on la soustrait, sinon 0.</p>
+<pre class="console"><code>
+192 : 128 rentre (reste 64) → 1 ; 64 rentre (reste 0) → 1 ; le reste → 0
+192 = 1100 0000
+
+168 : 128 (reste 40) → 1 ; 64 → 0 ; 32 (reste 8) → 1 ; 16 → 0 ; 8 (reste 0) → 1 ; 4, 2, 1 → 0
+168 = 1010 1000
+
+13  : 8 (reste 5) → 1 ; 4 (reste 1) → 1 ; 2 → 0 ; 1 → 1
+13  = 0000 1101
+</code></pre>
+    <p><strong>Binaire → décimal</strong> : on additionne les valeurs des bits à 1. Exemple : <code>1110 0000</code> = 128 + 64 + 32 = <strong>224</strong>.</p>
+    <h3>Les valeurs possibles d'un bloc de masque</h3>
+    <table>
+      <tr><th>Binaire</th><td>1000 0000</td><td>1100 0000</td><td>1110 0000</td><td>1111 0000</td><td>1111 1000</td><td>1111 1100</td><td>1111 1110</td><td>1111 1111</td></tr>
+      <tr><th>Décimal</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+    </table>
+    <div class="box tip">Un bloc de masque ne peut valoir que <strong>0, 128, 192, 224, 240, 248, 252, 254 ou 255</strong>. Un masque comme 255.255.255.100 est impossible.</div>
+  </section>
+
+  <section class="topic" id="sous-reseaux-et-logique" data-tags="et logique and calcul adresse réseau masque bit à bit 0 donne 0 1 garde">
+    <h2>Trouver l'adresse du réseau : le ET logique</h2>
+    <p>Pour trouver l'adresse du réseau, on fait un <strong>ET logique</strong> bit par bit entre l'adresse IP et le masque :</p>
+    <ul>
+      <li>s'il y a un <strong>0</strong> dans le masque, le résultat est toujours <strong>0</strong> ;</li>
+      <li>s'il y a un <strong>1</strong> dans le masque, on <strong>garde</strong> le bit de l'adresse.</li>
+    </ul>
+<pre class="console"><code>
+Salle C313
+  IP      192.168.13.1    11000000.10101000.00001101.00000001
+  Masque  255.255.255.0   11111111.11111111.11111111.00000000
+  ET      ─────────────────────────────────────────────────────
+  Réseau  192.168.13.0    11000000.10101000.00001101.00000000
+
+Salle C315
+  IP      192.168.15.1    11000000.10101000.00001111.00000001
+  Masque  255.255.255.0   11111111.11111111.11111111.00000000
+  Réseau  192.168.15.0    11000000.10101000.00001111.00000000
+</code></pre>
+    <p>Les deux réseaux sont différents (192.168.<strong>13</strong>.0 et 192.168.<strong>15</strong>.0) : les deux PC ne peuvent pas se parler directement, il faut passer par un routeur.</p>
+    <div class="box tip">Raccourci : avec un bloc de masque à <strong>255</strong>, on recopie le bloc de l'IP ; avec un bloc à <strong>0</strong>, on écrit 0. Le binaire n'est utile que pour un bloc qui n'est ni 0 ni 255 (ex. 192, 224…).</div>
+  </section>
+
+  <section class="topic" id="sous-reseaux-cidr" data-tags="notation cidr slash /8 /16 /24 /25 /26 /27 /28 /30 /32 préfixe tableau des masques nombre d'adresses">
+    <h2>La notation CIDR et le tableau des masques</h2>
+    <p>La notation <strong>CIDR</strong> (<em>Classless Inter-Domain Routing</em>) écrit le masque avec une barre oblique suivie du <strong>nombre de bits à 1</strong>. Exemple : <code>192.168.1.0/24</code> = masque 255.255.255.0 (24 bits à 1).</p>
+    <table>
+      <tr><th>CIDR</th><th>Masque décimal</th><th>Masque binaire</th><th>Bits d'hôte</th><th>Hôtes utilisables</th></tr>
+      <tr><td>/0</td><td>0.0.0.0</td><td class="bin">00000000.00000000.00000000.00000000</td><td>32</td><td>(aucun intérêt)</td></tr>
+      <tr><td>/8</td><td>255.0.0.0</td><td class="bin">11111111.00000000.00000000.00000000</td><td>24</td><td>2<sup>24</sup> − 2 = 16 777 214</td></tr>
+      <tr><td>/16</td><td>255.255.0.0</td><td class="bin">11111111.11111111.00000000.00000000</td><td>16</td><td>2<sup>16</sup> − 2 = 65 534</td></tr>
+      <tr><td>/24</td><td>255.255.255.0</td><td class="bin">11111111.11111111.11111111.00000000</td><td>8</td><td>2<sup>8</sup> − 2 = 254</td></tr>
+      <tr><td>/25</td><td>255.255.255.128</td><td class="bin">11111111.11111111.11111111.10000000</td><td>7</td><td>2<sup>7</sup> − 2 = 126</td></tr>
+      <tr><td>/26</td><td>255.255.255.192</td><td class="bin">11111111.11111111.11111111.11000000</td><td>6</td><td>2<sup>6</sup> − 2 = 62</td></tr>
+      <tr><td>/27</td><td>255.255.255.224</td><td class="bin">11111111.11111111.11111111.11100000</td><td>5</td><td>2<sup>5</sup> − 2 = 30</td></tr>
+      <tr><td>/28</td><td>255.255.255.240</td><td class="bin">11111111.11111111.11111111.11110000</td><td>4</td><td>2<sup>4</sup> − 2 = 14</td></tr>
+      <tr><td>/29</td><td>255.255.255.248</td><td class="bin">11111111.11111111.11111111.11111000</td><td>3</td><td>2<sup>3</sup> − 2 = 6</td></tr>
+      <tr><td>/30</td><td>255.255.255.252</td><td class="bin">11111111.11111111.11111111.11111100</td><td>2</td><td>2<sup>2</sup> − 2 = 2</td></tr>
+      <tr><td>/31</td><td>255.255.255.254</td><td class="bin">11111111.11111111.11111111.11111110</td><td>1</td><td>2 (cas spécial : lien point à point)</td></tr>
+      <tr><td>/32</td><td>255.255.255.255</td><td class="bin">11111111.11111111.11111111.11111111</td><td>0</td><td>1 seule adresse (un hôte précis)</td></tr>
+    </table>
+    <div class="box exam">Formule à connaître : <strong>bits d'hôte = 32 − CIDR</strong> et <strong>hôtes utilisables = 2<sup>bits d'hôte</sup> − 2</strong> (on retire l'adresse du réseau et le broadcast).</div>
+  </section>
+
+  <section class="topic" id="sous-reseaux-methode" data-tags="méthode calcul adresse réseau broadcast première dernière adresse plage hôtes exercice pas à pas taille du bloc">
+    <h2>Méthode complète : réseau, broadcast, plage d'hôtes</h2>
+    <p>Données : une adresse IP et son masque. On cherche l'adresse du réseau, le broadcast, la première et la dernière adresse utilisables et le nombre d'hôtes.</p>
+    <ol>
+      <li><strong>Adresse du réseau</strong> = IP ET masque (partie hôte mise à 0).</li>
+      <li><strong>Broadcast</strong> = adresse du réseau avec la partie hôte mise à 1 (la dernière adresse du réseau).</li>
+      <li><strong>Première adresse</strong> utilisable = réseau + 1.</li>
+      <li><strong>Dernière adresse</strong> utilisable = broadcast − 1.</li>
+      <li><strong>Nombre d'hôtes</strong> = 2<sup>bits d'hôte</sup> − 2.</li>
+    </ol>
+    <h3>Exemple 1 : 192.168.1.25 /24</h3>
+<pre class="console"><code>
+Masque       255.255.255.0  → les 3 premiers blocs sont le réseau
+Réseau       192.168.1.0
+Broadcast    192.168.1.255
+1re adresse  192.168.1.1
+Dernière     192.168.1.254
+Hôtes        2^8 - 2 = 254
+</code></pre>
+    <h3>Exemple 2 : 172.20.45.7 /16</h3>
+<pre class="console"><code>
+Masque       255.255.0.0    → les 2 premiers blocs sont le réseau
+Réseau       172.20.0.0
+Broadcast    172.20.255.255
+1re adresse  172.20.0.1
+Dernière     172.20.255.254
+Hôtes        2^16 - 2 = 65 534
+</code></pre>
+    <h3>Exemple 3 (pour aller plus loin) : 192.168.1.100 /26</h3>
+    <p>Le 4e bloc du masque vaut 192 (<code>1100 0000</code>) : il n'est ni 0 ni 255, on passe par la <strong>taille du bloc</strong> = 256 − 192 = <strong>64</strong>. Les réseaux commencent donc à .0, .64, .128, .192. L'adresse .100 est entre 64 et 127.</p>
+<pre class="console"><code>
+Masque       255.255.255.192
+Réseau       192.168.1.64     (multiple de 64 juste en dessous de 100)
+Broadcast    192.168.1.127    (réseau suivant 128, moins 1)
+1re adresse  192.168.1.65
+Dernière     192.168.1.126
+Hôtes        2^6 - 2 = 62
+
+Vérification en binaire du 4e bloc :
+  100 = 0110 0100
+  192 = 1100 0000
+  ET  = 0100 0000 = 64  ✔
+</code></pre>
+    <div class="box tip">Vérifie tes calculs avec le <a href="#calculateur">calculateur IP</a> de l'onglet Entraînement.</div>
+  </section>
+
+  <section class="topic" id="sous-reseaux-meme-reseau" data-tags="même réseau deux adresses communiquer directement passerelle routeur vérifier">
+    <h2>Deux machines sont-elles dans le même réseau ?</h2>
+    <p>On calcule l'adresse du réseau de chacune avec <strong>son</strong> masque. Si les deux adresses de réseau sont identiques, elles communiquent directement (par le switch). Sinon, il faut passer par la <strong>passerelle</strong> (routeur).</p>
+<pre class="console"><code>
+PC A : 192.168.13.20 /24   → réseau 192.168.13.0
+PC B : 192.168.13.200 /24  → réseau 192.168.13.0   → MÊME réseau ✔
+
+PC A : 192.168.13.20 /24   → réseau 192.168.13.0
+PC C : 192.168.15.20 /24   → réseau 192.168.15.0   → réseaux DIFFÉRENTS ✘
+
+PC A : 192.168.13.20 /16   → réseau 192.168.0.0
+PC C : 192.168.15.20 /16   → réseau 192.168.0.0    → MÊME réseau ✔ (comme « tout l'étage »)
+</code></pre>
+  </section>
+</article>

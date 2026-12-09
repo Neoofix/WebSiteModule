@@ -1,0 +1,94 @@
+<!-- Chapitre 8 du cours : Planification -->
+<article class="chapter" id="planification" data-group="Documenter et planifier" data-title="Planification">
+  <p class="lead">La planification est l'étape la plus importante d'un projet d'infrastructure : avant d'acheter ou de câbler, on comprend les besoins, on visite les lieux et on écrit un cahier des charges. Dans ce module, on en voit une version simplifiée.</p>
+
+  <section class="topic" id="planification-definition" data-tags="planification définition livrable cahier des charges importance">
+    <h2>Pourquoi planifier ?</h2>
+    <ul>
+      <li>La planification est <strong>l'élément le plus important</strong> de la mise en place d'une infrastructure (comme du développement d'un programme).</li>
+      <li>Son <strong>livrable</strong> (le document produit) est un <strong>cahier des charges</strong> sur lequel on s'appuie pour monter l'infrastructure.</li>
+      <li>Une erreur de planification coûte cher : un local serveur trop petit, des prises manquantes, un budget dépassé.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="planification-besoin-exigence" data-tags="besoin exigence différence analyse des exigences j'ai besoin le système doit">
+    <h2>Besoin ou exigence ?</h2>
+    <table>
+      <tr><th></th><th>Besoin</th><th>Exigence</th></tr>
+      <tr><td><strong>Définition</strong></td><td>Ce que l'utilisateur exprime : un <strong>manque</strong>, une insatisfaction, une nécessité ou un désir.</td><td>Une <strong>caractéristique</strong> à laquelle la solution doit <strong>obligatoirement</strong> répondre.</td></tr>
+      <tr><td><strong>Formulation</strong></td><td>« J'ai besoin de… », « Je veux que… », « Il me faut un… »</td><td>« Le système doit + verbe d'action », « L'utilisateur peut + verbe d'action »</td></tr>
+      <tr><td><strong>Exemple</strong></td><td>« J'aimerais avoir internet dans la salle de réunion. »</td><td>« Le système doit fournir une couverture wifi dans la salle de réunion. »</td></tr>
+    </table>
+    <div class="box tip">Le travail de l'informaticien : transformer un <strong>besoin</strong> (flou, dans les mots du client) en <strong>exigence</strong> (précise et vérifiable).</div>
+  </section>
+
+  <section class="topic" id="planification-fonctionnel-technique" data-tags="exigences fonctionnelles techniques non fonctionnelles quoi comment exemples wifi réseau invité disponibilité">
+    <h2>Exigences fonctionnelles et techniques</h2>
+    <table>
+      <tr><th>Exigences fonctionnelles</th><th>Exigences techniques</th></tr>
+      <tr><td><strong>CE QUE</strong> le système doit faire.</td><td><strong>COMMENT</strong> il va le faire (chiffres, performances, contraintes).</td></tr>
+      <tr><td>
+        <ul>
+          <li>Fournir une couverture wifi</li>
+          <li>Avoir un réseau invité</li>
+          <li>Être interopérable avec l'existant</li>
+          <li>Authentifier chaque connexion</li>
+          <li>Couvrir plusieurs sites</li>
+          <li>Arrêter le système en cas de cyberattaque</li>
+        </ul>
+      </td><td>
+        <ul>
+          <li>Connexions à 10 Mbit/s minimum</li>
+          <li>Disponibilité 24 h/24, 7 j/7, intervention sur site en 2 h</li>
+          <li>Chaque requête traitée en moins de 10 ms</li>
+          <li>Supporter 30 utilisateurs simultanés</li>
+        </ul>
+      </td></tr>
+    </table>
+    <div class="box exam">Pour classer une exigence : s'il y a un <strong>chiffre</strong> (débit, délai, nombre d'utilisateurs, disponibilité), elle est presque toujours <strong>technique</strong>. Si elle décrit un <strong>service rendu</strong>, elle est <strong>fonctionnelle</strong>.</div>
+  </section>
+
+  <section class="topic" id="planification-etapes" data-tags="étapes planification des travaux concept objectif recueil des besoins étude des lieux planification contrat cdc livrables parties prenantes convention de nommage plan ip budget">
+    <h2>Les 5 étapes de la planification</h2>
+    <table>
+      <tr><th>Étape</th><th>Ce qu'on fait</th><th>Livrable</th></tr>
+      <tr><td><strong>1. Concept et objectif</strong></td><td>Définir les objectifs et le <strong>périmètre</strong> (ce qui est compris dans le projet et ce qui ne l'est pas), analyser les <strong>parties prenantes</strong> (qui est concerné).</td><td>Objectifs et périmètre définis</td></tr>
+      <tr><td><strong>2. Recueil des besoins</strong></td><td>Analyser les exigences et les contraintes du client.</td><td>Exigences du client connues et notées</td></tr>
+      <tr><td><strong>3. Étude des lieux</strong></td><td>Visiter : murs, étages, bâtiments. Réutiliser l'existant (patch panels). Trouver un local <strong>fermé, refroidi et sécurisé</strong> pour le matériel.</td><td>Plan détaillé des lieux et de l'emplacement des systèmes</td></tr>
+      <tr><td><strong>4. Planification</strong></td><td>Établir les besoins en matériel, en personnes et en argent, et un planning. Définir la <strong>convention de nommage</strong> et le <strong>plan IP</strong>.</td><td>Cahier des charges, planning et budget</td></tr>
+      <tr><td><strong>5. Contrat et CDC</strong></td><td>Finaliser le cahier des charges et signer le contrat : paiement, garantie, prestations de support et leurs coûts.</td><td>Cahier des charges et contrat signés</td></tr>
+    </table>
+    <div class="box info"><strong>Convention de nommage</strong> : une règle pour nommer tous les appareils de la même façon, par exemple <code>PC-C313-01</code> (type-salle-numéro) ou <code>SRV-FICHIERS-01</code>. On sait tout de suite ce qu'est l'appareil et où il se trouve.</div>
+  </section>
+
+  <section class="topic" id="planification-collecte" data-tags="méthodes de collecte des besoins interview questionnaire atelier observation apprentissage recherche réutilisation">
+    <h2>Comment recueillir les besoins</h2>
+    <ul>
+      <li><strong>Interview</strong> : questions directes au client ou aux utilisateurs.</li>
+      <li><strong>Questionnaire</strong> : pour interroger beaucoup de personnes.</li>
+      <li><strong>Atelier</strong> : réunion de travail avec plusieurs personnes concernées.</li>
+      <li><strong>Observation</strong> : regarder les gens travailler.</li>
+      <li><strong>Apprentissage</strong> : apprendre soi-même le métier ou l'outil du client.</li>
+      <li><strong>Recherche</strong> sur un système existant (documentation, configuration).</li>
+      <li><strong>Réutilisation</strong> : copier ce qui a fonctionné dans un projet semblable.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="planification-cdc" data-tags="cahier des charges cdc document formel contenu projet">
+    <h2>Le cahier des charges (CDC)</h2>
+    <p>Le cahier des charges est un <strong>document formel</strong> qui contient <strong>toutes les informations nécessaires</strong> à la réalisation du projet, de la conception jusqu'à la mise en service. En général : contexte et objectifs, exigences fonctionnelles et techniques, contraintes (lieux, budget, délais), liste du matériel, plans, planning, conditions (garantie, support).</p>
+  </section>
+
+  <section class="topic" id="planification-cfpt" data-tags="use case cfpt exercice planification liste de matériel prix plan de bureau ip plan dossier visio powerpoint">
+    <h2>Le travail demandé dans ce module</h2>
+    <p>Pour l'exercice de planification du module, on se limite à :</p>
+    <ol>
+      <li>l'<strong>analyse des besoins</strong> (questions / réponses avec le « client ») ;</li>
+      <li>une <strong>liste de matériel avec les prix</strong> ;</li>
+      <li>un <strong>plan de bureau</strong> (où vont les postes, prises, imprimantes) ;</li>
+      <li>un <strong>plan IP</strong> ;</li>
+      <li>un <strong>dossier complet</strong> construit à partir des données récoltées (avec Visio et PowerPoint).</li>
+    </ol>
+    <p>Voir l'<a href="#ex-pme">exercice corrigé « Réseau d'une petite entreprise »</a> pour un exemple complet.</p>
+  </section>
+</article>

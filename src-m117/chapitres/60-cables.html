@@ -1,0 +1,130 @@
+<!-- Chapitre 6 du cours : Les câbles -->
+<article class="chapter" id="cables" data-group="Architecture et modèles" data-title="Les câbles">
+  <p class="lead">Le câblage est l'ensemble des fils en cuivre ou en fibre optique qui relient les ordinateurs et les composants réseau. Ce chapitre présente les câbles Ethernet (paires torsadées), leurs normes et catégories, puis la fibre optique, ses types et ses connecteurs, et enfin le panneau de brassage.</p>
+
+  <section class="topic" id="cables-ethernet" data-tags="câble ethernet paire torsadée rj45 cuivre 4 paires 8 fils t568a t568b droit croisé">
+    <h2>Le câble Ethernet (paire torsadée)</h2>
+    <p>Le câble réseau classique contient <strong>8 fils de cuivre</strong> regroupés en <strong>4 paires torsadées</strong>, terminé par une prise <strong>RJ45</strong>. Les fils de chaque paire sont enroulés l'un autour de l'autre : la torsion annule les perturbations électriques. <strong>Plus la torsion est serrée, meilleure est la transmission.</strong></p>
+    <p>L'ordre des couleurs dans la prise suit une norme : <strong>T568B</strong> (la plus utilisée) ou <strong>T568A</strong>.</p>
+    <table>
+      <tr><th>Broche</th><th>T568B</th><th>T568A</th></tr>
+      <tr><td>1</td><td>Blanc-orange</td><td>Blanc-vert</td></tr>
+      <tr><td>2</td><td>Orange</td><td>Vert</td></tr>
+      <tr><td>3</td><td>Blanc-vert</td><td>Blanc-orange</td></tr>
+      <tr><td>4</td><td>Bleu</td><td>Bleu</td></tr>
+      <tr><td>5</td><td>Blanc-bleu</td><td>Blanc-bleu</td></tr>
+      <tr><td>6</td><td>Vert</td><td>Orange</td></tr>
+      <tr><td>7</td><td>Blanc-brun</td><td>Blanc-brun</td></tr>
+      <tr><td>8</td><td>Brun</td><td>Brun</td></tr>
+    </table>
+    <ul>
+      <li><strong>Câble droit</strong> : même norme aux deux bouts. Pour relier un PC à un switch : c'est le cas normal.</li>
+      <li><strong>Câble croisé</strong> : T568A d'un côté, T568B de l'autre. Servait à relier deux appareils de même type (PC–PC, switch–switch). Les équipements modernes s'adaptent tout seuls (<strong>Auto-MDIX</strong>).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="cables-normes" data-tags="normes ethernet 10base-t 100base-tx fast ethernet 1000base-t gigabit 10gbase-t ieee 802.3 débit longueur 100 mètres">
+    <h2>Les normes Ethernet</h2>
+    <table>
+      <tr><th>Nom usuel</th><th>Dénomination</th><th>Standard</th><th>Débit</th><th>Longueur max.</th></tr>
+      <tr><td>Ethernet</td><td>10Base-T</td><td>IEEE 802.3</td><td>10 Mbit/s</td><td>100 m</td></tr>
+      <tr><td>Fast Ethernet</td><td>100Base-TX</td><td>IEEE 802.3u</td><td>100 Mbit/s</td><td>100 m</td></tr>
+      <tr><td>Gigabit Ethernet</td><td>1000Base-T</td><td>IEEE 802.3ab</td><td>1 000 Mbit/s (1 Gbit/s)</td><td>100 m</td></tr>
+      <tr><td>10 Gigabit Ethernet</td><td>10GBase-T</td><td>IEEE 802.3an</td><td>10 Gbit/s</td><td>100 m</td></tr>
+    </table>
+    <p>Lire le nom : <strong>1000Base-T</strong> = <strong>1000</strong> Mbit/s, transmission en bande de <strong>Base</strong> (un seul signal sur le câble), sur paire <strong>T</strong>orsadée.</p>
+    <div class="box exam">Quelle que soit la norme, un câble Ethernet en cuivre ne dépasse pas <strong>100 mètres</strong>. Au-delà, il faut un switch intermédiaire ou de la fibre.</div>
+  </section>
+
+  <section class="topic" id="cables-categories" data-tags="catégories câble cat5e cat6 cat6a cat7 cat7a fréquence bande passante mhz classe d e ea f fa débit">
+    <h2>Les catégories de câbles</h2>
+    <table>
+      <tr><th>Catégorie</th><th>Fréquence (bande passante)</th><th>Classe de liaison</th><th>Débit</th></tr>
+      <tr><td>Cat5e</td><td>100 MHz</td><td>Classe D</td><td>jusqu'à 1 Gbit/s</td></tr>
+      <tr><td>Cat6</td><td>250 MHz</td><td>Classe E</td><td>1 Gbit/s (10 Gbit/s sur courte distance)</td></tr>
+      <tr><td>Cat6a</td><td>500 MHz</td><td>Classe Ea</td><td>10 Gbit/s sur 100 m</td></tr>
+      <tr><td>Cat7</td><td>600 MHz</td><td>Classe F</td><td>10 Gbit/s</td></tr>
+      <tr><td>Cat7a</td><td>1 000 MHz</td><td>Classe Fa</td><td>10 Gbit/s</td></tr>
+    </table>
+    <div class="box tip">Plus la catégorie est élevée, plus la <strong>fréquence</strong> (et donc le débit possible) est haute. Pour une nouvelle installation en entreprise, on choisit au minimum du <strong>Cat6a</strong> pour être prêt pour le 10 Gbit/s.</div>
+  </section>
+
+  <section class="topic" id="cables-blindage" data-tags="blindage utp stp ftp sftp paire torsadée blindée non blindée interférences perturbations">
+    <h2>Blindé ou non blindé : UTP et STP</h2>
+    <table>
+      <tr><th>UTP (Unshielded Twisted Pair) — non blindé</th><th>STP / FTP (Shielded / Foiled) — blindé</th></tr>
+      <tr><td>
+        <ul><li>Seulement les paires torsadées, sans protection métallique</li><li>Moins cher, plus souple</li><li>Suffisant pour un bureau</li></ul>
+      </td><td>
+        <ul><li>Une feuille ou une tresse métallique entoure les paires</li><li><strong>Empêche les interférences</strong> (moteurs, câbles électriques, ateliers)</li><li>Meilleure transmission sur les <strong>longues distances</strong></li><li><strong>Plus cher</strong></li></ul>
+      </td></tr>
+    </table>
+    <p>Sur l'étiquette du câble : <strong>U/UTP</strong> (rien), <strong>F/UTP</strong> (une feuille autour de tout), <strong>S/FTP</strong> (une tresse autour + une feuille par paire, le mieux protégé).</p>
+  </section>
+
+  <section class="topic" id="cables-fibre" data-tags="fibre optique lumière verre cœur gaine kevlar revêtement structure avantages inconvénients">
+    <h2>La fibre optique</h2>
+    <p>La fibre transporte les données sous forme de <strong>lumière</strong> dans un fil de verre très fin. Elle n'est pas sensible aux perturbations électriques.</p>
+    <h3>Structure, du centre vers l'extérieur</h3>
+    <ol>
+      <li><strong>Le cœur</strong> : confine le signal lumineux et le propage.</li>
+      <li><strong>La gaine optique</strong> : renvoie la lumière vers le cœur, ce qui aide à la propagation du signal.</li>
+      <li><strong>Le revêtement</strong> : protège mécaniquement la fibre.</li>
+      <li><strong>Les fibres de renfort en Kevlar</strong> : résistance à la traction.</li>
+      <li><strong>La gaine de protection extérieure.</strong></li>
+    </ol>
+    <table>
+      <tr><th>Avantages</th><th>Inconvénients</th></tr>
+      <tr><td>
+        <ul><li>Très <strong>grandes distances</strong> (plusieurs km)</li><li><strong>Débits élevés</strong>, bande passante presque illimitée</li><li>Insensible aux interférences électromagnétiques</li><li>Utilisée aussi en médecine (fibroscopie), pour des mesures et l'éclairage</li></ul>
+      </td><td>
+        <ul><li><strong>Fragile</strong> (ne pas plier fort)</li><li><strong>Chère</strong> (câble, connecteurs, soudure)</li></ul>
+      </td></tr>
+    </table>
+    <p>Pour l'entreprise, la fibre accélère les gros transferts de fichiers et les sauvegardes, facilite le travail collaboratif, les VPN et le bureau virtuel (VDI).</p>
+  </section>
+
+  <section class="topic" id="cables-fibre-types" data-tags="fibre monomode multimode os1 os2 om1 om2 om3 om4 diamètre 9/125 50/125 62.5/125 distance incompatibles">
+    <h2>Fibre monomode et multimode</h2>
+    <table>
+      <tr><th></th><th>Multimode</th><th>Monomode</th></tr>
+      <tr><td>Principe</td><td>Cœur plus large : la lumière suit plusieurs chemins (« modes »)</td><td>Cœur très fin (9 µm) : la lumière suit un seul chemin</td></tr>
+      <tr><td>Distance</td><td><strong>Courtes distances</strong> (&lt; 5 km, souvent quelques centaines de mètres)</td><td><strong>Longues distances</strong> (&gt; 5 km)</td></tr>
+      <tr><td>Bande passante</td><td>Limitée</td><td>Pratiquement infinie (en théorie)</td></tr>
+      <tr><td>Prix</td><td>Plus simple, moins chère, la première utilisée</td><td>Fabrication plus coûteuse</td></tr>
+      <tr><td>Usage</td><td>Dans un bâtiment, datacenter</td><td>Entre bâtiments, opérateurs</td></tr>
+    </table>
+    <div class="box warn">Monomode et multimode <strong>ne sont pas compatibles</strong> : on ne peut pas les raccorder ensemble.</div>
+    <table>
+      <tr><th>Type</th><th>Mode</th><th>Diamètre (cœur / gaine)</th><th>Débit courant</th><th>Distance</th><th>Usage</th></tr>
+      <tr><td>OS1 / OS2</td><td>Monomode</td><td>9 / 125 µm</td><td>Illimité</td><td>Très longue (&gt; 5 km)</td><td>Liaison entre bâtiments</td></tr>
+      <tr><td>OM1</td><td>Multimode</td><td>62,5 / 125 µm</td><td>100 Mbit/s</td><td>&lt; 5 km</td><td>Vidéosurveillance, réseau</td></tr>
+      <tr><td>OM2</td><td>Multimode</td><td>50 / 125 µm</td><td>100 Mbit/s et 1 Gbit/s</td><td>&lt; 550 m</td><td>Vidéosurveillance, réseau</td></tr>
+      <tr><td>OM3</td><td>Multimode</td><td>50 / 125 µm</td><td>10 Gbit/s</td><td>&lt; 300 m</td><td>Gigabit, datacenter</td></tr>
+      <tr><td>OM4</td><td>Multimode</td><td>50 / 125 µm</td><td>10 et 40 Gbit/s</td><td>&lt; 150 m (à 40 Gbit/s)</td><td>Gigabit, datacenter</td></tr>
+    </table>
+    <div class="box tip"><strong>OS</strong> = <strong>S</strong>ingle mode (monomode). <strong>OM</strong> = <strong>M</strong>ultimode.</div>
+  </section>
+
+  <section class="topic" id="cables-connecteurs-fibre" data-tags="connecteurs fibre sc st lc mt-rj baïonnette push pull bi-fibre">
+    <h2>Les connecteurs fibre</h2>
+    <table>
+      <tr><th>Connecteur</th><th>Forme et particularités</th></tr>
+      <tr><td><strong>SC</strong></td><td>Carré, on le pousse et il se clipse (<em>push-pull</em>). Le <strong>plus employé</strong> actuellement. Ne se déconnecte pas si on tire sur le câble, embout bien protégé de la poussière.</td></tr>
+      <tr><td><strong>ST</strong></td><td>Rond, verrouillage par <strong>quart de tour</strong> (baïonnette, comme une prise BNC). Ancien standard très répandu.</td></tr>
+      <tr><td><strong>LC</strong></td><td><strong>Petit</strong> (embout de 1,25 mm), souvent en paire (bi-fibre). Moitié de la taille d'un SC : beaucoup de ports dans peu de place. Très utilisé sur les switchs (modules SFP).</td></tr>
+      <tr><td><strong>MT-RJ</strong></td><td>Un seul embout rectangulaire qui contient <strong>2 fibres</strong> (aller et retour), format proche d'une prise RJ45.</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="cables-patch-panel" data-tags="panneau de brassage patch panel baie rack armoire brassage câble de brassage prise murale">
+    <h2>Le panneau de brassage (patch panel)</h2>
+    <p>Le panneau de brassage est une rangée de prises montée dans l'<strong>armoire réseau</strong> (rack). Chaque prise est reliée en permanence par un câble posé dans les murs à une <strong>prise murale</strong> d'un bureau.</p>
+    <p>Pour activer une prise de bureau, on relie le port correspondant du panneau à un port du switch avec un <strong>câble de brassage</strong> (un câble court). On peut ainsi changer les connexions sans toucher au câblage des murs.</p>
+    <p>Il existe des panneaux pour les câbles <strong>Ethernet</strong> (RJ45) et pour la <strong>fibre</strong>.</p>
+<pre class="console"><code>
+Bureau C313, prise 12  ──(câble dans le mur)──  Patch panel, port 12
+Patch panel, port 12   ──(câble de brassage)──  Switch, port 5
+</code></pre>
+  </section>
+</article>

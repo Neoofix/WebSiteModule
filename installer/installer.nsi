@@ -8,7 +8,7 @@ Unicode true
 
 !define NOM      "Révisions CFPT"
 !ifndef VERSION
-  !define VERSION "1.0.1"      ; remplacé par makensis -DVERSION=x.y.z
+  !define VERSION "1.1.0"      ; remplacé par makensis -DVERSION=x.y.z
 !endif
 !define DOSSIER  "Revisions-CFPT"
 !define CLE_DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${DOSSIER}"
@@ -28,7 +28,7 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !define MUI_ICON   "icone.ico"
 !define MUI_UNICON "icone.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "Ce programme installe le site de révision hors ligne (Module 319 — C# et CIE 187) sur cet ordinateur.$\r$\n$\r$\nAucune connexion internet n'est nécessaire.$\r$\n$\r$\nUn raccourci sera créé sur le Bureau et dans le menu Démarrer."
+!define MUI_WELCOMEPAGE_TEXT "Ce programme installe le site de révision hors ligne (tous les modules de révision) sur cet ordinateur.$\r$\n$\r$\nAucune connexion internet n'est nécessaire.$\r$\n$\r$\nUn raccourci sera créé sur le Bureau et dans le menu Démarrer."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Ouvrir ${NOM} maintenant"
 !define MUI_FINISHPAGE_RUN_FUNCTION Ouvrir
@@ -78,10 +78,9 @@ Section "Installer"
   File "..\index.html"
   File "..\README.md"
   File "icone.ico"
-  SetOutPath "$INSTDIR\modules\M319"
-  File "..\modules\M319\index.html"
-  SetOutPath "$INSTDIR\modules\M187"
-  File "..\modules\M187\index.html"
+  ; tous les modules générés (modules/<CODE>/index.html), y compris les futurs
+  SetOutPath "$INSTDIR\modules"
+  File /r "..\modules\*.*"
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Desinstaller.exe"

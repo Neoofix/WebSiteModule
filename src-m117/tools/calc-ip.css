@@ -1,0 +1,21 @@
+/* Calculateur IP du module 117 */
+.ipc { margin: 8px 0 4px; }
+.ipc-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.ipc-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; color: var(--text-soft); }
+.ipc-in {
+  font: inherit; font-size: 15px; font-family: ui-monospace, Consolas, monospace;
+  padding: 7px 10px; width: 13em; border-radius: var(--radius, 6px);
+  border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+}
+.ipc-in.ipc-in-s { width: 11em; }
+.ipc-in:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ipc-table th { white-space: nowrap; text-align: left; }
+.ipc-table td { font-family: ui-monospace, Consolas, monospace; }
+.ipc-h { font-weight: 600; margin: 14px 0 6px; }
+.ipc-legend { font-weight: 400; color: var(--text-soft); font-size: 13.5px; }
+.ipc-net { color: var(--accent); font-weight: 700; }
+.ipc-host { opacity: .65; }
+.ipc-err, .ipc-warn { padding: 8px 12px; border-radius: var(--radius, 6px); border: 1px solid var(--border); background: var(--bg-soft); }
+.ipc-err { border-left: 4px solid #dc2626; }
+.ipc-warn { border-left: 4px solid #f59e0b; }
+.ipc-q { margin: 10px 0; }

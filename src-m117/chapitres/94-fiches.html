@@ -1,0 +1,152 @@
+<!-- =====================================================================
+     Onglet « Fiches » (data-part="code") : fiches de révision courtes
+     ===================================================================== -->
+
+<article class="chapter" id="fiche-osi" data-part="code" data-group="Fiches de révision" data-title="Fiche — OSI, TCP/IP et appareils">
+  <p class="lead">Tout le modèle OSI sur une page.</p>
+  <section class="topic" id="fiche-osi-tableau" data-tags="fiche osi tcp/ip couches appareils pdu protocoles tableau récapitulatif">
+    <h2>Le tableau à connaître par cœur</h2>
+    <table>
+      <tr><th>N°</th><th>OSI</th><th>TCP/IP</th><th>PDU</th><th>Adresse / protocoles</th><th>Appareil</th></tr>
+      <tr><td>7</td><td>Application</td><td rowspan="3">Application</td><td rowspan="3">Message</td><td rowspan="3">HTTP(S), FTP, SSH, DNS, DHCP, SMTP, SNMP</td><td rowspan="3">—</td></tr>
+      <tr><td>6</td><td>Présentation</td></tr>
+      <tr><td>5</td><td>Session</td></tr>
+      <tr><td>4</td><td>Transport</td><td>Transport</td><td>Segment</td><td>TCP, UDP, ports</td><td>(pare-feu)</td></tr>
+      <tr><td>3</td><td>Réseau</td><td>Internet</td><td>Paquet</td><td>Adresse IP</td><td>Routeur, switch L3</td></tr>
+      <tr><td>2</td><td>Liaison</td><td rowspan="2">Accès réseau</td><td>Trame</td><td>Adresse MAC, Ethernet</td><td>Switch, point d'accès</td></tr>
+      <tr><td>1</td><td>Physique</td><td>Bits</td><td>Câbles, fibre, ondes</td><td>Hub, répéteur, câble</td></tr>
+    </table>
+    <p>Mnémotechnique (1 → 7) : « <strong>P</strong>our <strong>L</strong>e <strong>R</strong>éseau <strong>T</strong>out <strong>S</strong>e <strong>P</strong>asse <strong>A</strong>utomatiquement ». Détails : <a href="#osi">chapitre 5</a>.</p>
+  </section>
+  <section class="topic" id="fiche-osi-tcp-udp" data-tags="fiche tcp udp ports connus">
+    <h2>TCP / UDP et ports</h2>
+    <table>
+      <tr><th>TCP</th><th>UDP</th></tr>
+      <tr><td>Connecté, accusés de réception, renvoi des pertes : <strong>fiable, plus lent</strong>. Web, fichiers, e-mail, SSH.</td><td>Sans connexion, pas de renvoi : <strong>rapide, sans garantie</strong>. Visio, jeux, streaming, DNS.</td></tr>
+    </table>
+    <p>Ports : HTTP <strong>80</strong> · HTTPS <strong>443</strong> · FTP <strong>21</strong> · SSH <strong>22</strong> · SMTP <strong>25</strong> · DNS <strong>53</strong> · DHCP <strong>67/68</strong> · SMB <strong>445</strong> · RDP <strong>3389</strong>.</p>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-reseaux" data-part="code" data-group="Fiches de révision" data-title="Fiche — Réseaux, composants, services">
+  <p class="lead">Chapitres 1 à 4 en tableaux.</p>
+  <section class="topic" id="fiche-reseaux-tailles" data-tags="fiche pan lan man wan gan simplex duplex">
+    <h2>Tailles de réseaux et communication</h2>
+    <table>
+      <tr><th>PAN</th><th>LAN</th><th>MAN</th><th>WAN</th><th>GAN</th></tr>
+      <tr><td>Quelques mètres (Bluetooth)</td><td>Bâtiment (Ethernet, wifi)</td><td>Ville (opérateur)</td><td>Pays / continent (ATM, SDH, MPLS)</td><td>Monde (internet)</td></tr>
+    </table>
+    <p><strong>Simplex</strong> : un sens (radio). <strong>Half-duplex</strong> : deux sens chacun son tour (talkie-walkie). <strong>Full-duplex</strong> : deux sens en même temps (téléphone).</p>
+  </section>
+  <section class="topic" id="fiche-reseaux-composants" data-tags="fiche composants switch routeur point d'accès cpl nas san">
+    <h2>Composants</h2>
+    <table>
+      <tr><th>Appareil</th><th>En une phrase</th></tr>
+      <tr><td>Switch</td><td>Relie les appareils d'un même LAN, envoie au bon port grâce aux adresses MAC (couche 2).</td></tr>
+      <tr><td>Routeur</td><td>Relie des réseaux différents, passerelle par défaut, lit les adresses IP (couche 3).</td></tr>
+      <tr><td>Point d'accès (WAP)</td><td>Connecte les appareils sans fil au réseau filaire.</td></tr>
+      <tr><td>CPL (Powerline)</td><td>Fait passer le réseau par les prises électriques du même circuit.</td></tr>
+      <tr><td>NAS</td><td>Boîtier de disques qui partage des fichiers (SMB, NFS, AFP), RAID, pas cher.</td></tr>
+      <tr><td>SAN</td><td>Réseau de stockage haut débit pour serveurs, vu comme des disques locaux.</td></tr>
+    </table>
+  </section>
+  <section class="topic" id="fiche-reseaux-services" data-tags="fiche services dhcp dns vpn proxy pare-feu cloud">
+    <h2>Services</h2>
+    <table>
+      <tr><th>DHCP</th><td>Donne IP, masque, passerelle, DNS automatiquement. Pool, bail, DORA.</td></tr>
+      <tr><th>DNS</th><td>Nom de domaine → adresse IP.</td></tr>
+      <tr><th>VPN</th><td>Tunnel chiffré à travers internet (télétravail, sites distants).</td></tr>
+      <tr><th>Proxy</th><td>Intermédiaire web : filtrage de contenu, journalisation, authentification.</td></tr>
+      <tr><th>Pare-feu</th><td>Filtre le trafic entre zones selon IP, ports, protocoles.</td></tr>
+      <tr><th>Cloud</th><td>Services loués chez un fournisseur : IaaS, PaaS, SaaS.</td></tr>
+    </table>
+  </section>
+  <section class="topic" id="fiche-reseaux-topologies" data-tags="fiche topologies bus anneau étoile maillée avantages inconvénients">
+    <h2>Topologies</h2>
+    <table>
+      <tr><th>Topologie</th><th>+</th><th>−</th></tr>
+      <tr><td>Bus</td><td>Peu de câble, simple, extensible</td><td>Câble coupé = tout coupé, collisions, pannes dures à trouver</td></tr>
+      <tr><td>Anneau</td><td>Accès égalitaire, performances régulières</td><td>Une panne peut couper l'anneau, reconfiguration = interruption</td></tr>
+      <tr><td>Étoile</td><td>Ajout facile, gestion centralisée, panne d'un poste sans effet</td><td>Switch en panne = tous coupés</td></tr>
+      <tr><td>Maillée</td><td>Plusieurs chemins, tolérance de panne</td><td>Coûteuse, beaucoup de liens</td></tr>
+    </table>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-cables" data-part="code" data-group="Fiches de révision" data-title="Fiche — Câbles et fibre">
+  <p class="lead">Chapitre 6 en un coup d'œil.</p>
+  <section class="topic" id="fiche-cables-resume" data-tags="fiche câbles cat5e cat6 cat6a cat7 utp stp fibre om os sc st lc mt-rj 100 m">
+    <h2>À retenir</h2>
+    <table>
+      <tr><th>Cuivre (RJ45)</th><td>4 paires torsadées, <strong>100 m max</strong>. Cat5e 1 Gbit/s · Cat6 250 MHz · <strong>Cat6a</strong> 10 Gbit/s sur 100 m · Cat7 600 MHz · Cat7a 1000 MHz. UTP non blindé (bureau), STP blindé (interférences).</td></tr>
+      <tr><th>Normes</th><td>10Base-T (10 Mbit/s) · 100Base-TX (100) · 1000Base-T (1 Gbit/s) · 10GBase-T (10 Gbit/s).</td></tr>
+      <tr><th>Fibre multimode (OM)</th><td>Courtes distances (&lt; 5 km, souvent &lt; 550 m), moins chère. OM1 62,5 µm, OM2-OM4 50 µm.</td></tr>
+      <tr><th>Fibre monomode (OS)</th><td>Longues distances (&gt; 5 km), cœur 9 µm, plus chère. <strong>Incompatible</strong> avec la multimode.</td></tr>
+      <tr><th>Connecteurs fibre</th><td><strong>SC</strong> carré push-pull (le plus courant) · <strong>ST</strong> rond quart de tour · <strong>LC</strong> petit, bi-fibre · <strong>MT-RJ</strong> 2 fibres dans un embout.</td></tr>
+      <tr><th>Patch panel</th><td>Panneau de prises dans l'armoire, relié aux prises murales ; câble de brassage vers le switch.</td></tr>
+    </table>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-projet" data-part="code" data-group="Fiches de révision" data-title="Fiche — Plans et planification">
+  <p class="lead">Chapitres 7 et 8.</p>
+  <section class="topic" id="fiche-projet-plans" data-tags="fiche plans documentation architecte implémentation schéma logique adressage">
+    <h2>Les 5 documents</h2>
+    <ol>
+      <li><strong>Plan d'architecte</strong> : locaux, passages de câbles, dimensions et longueurs.</li>
+      <li><strong>Plan d'implémentation réseau</strong> : prises RJ45 et bornes wifi (position, nombre, numéro), armoires, périphériques.</li>
+      <li><strong>Schéma réseau physique</strong> : équipements par local, type de connexion.</li>
+      <li><strong>Schéma logique</strong> : flux, réseaux, routage, vision macro.</li>
+      <li><strong>Plan d'adressage IP</strong> : quelle IP pour quel appareil.</li>
+    </ol>
+  </section>
+  <section class="topic" id="fiche-projet-planification" data-tags="fiche planification étapes besoin exigence fonctionnelle technique cahier des charges">
+    <h2>Planification</h2>
+    <p><strong>Besoin</strong> = ce que le client exprime (« j'ai besoin de… »). <strong>Exigence</strong> = ce que la solution doit obligatoirement faire (« le système doit… »).</p>
+    <p><strong>Fonctionnelle</strong> = QUOI (réseau invité, wifi). <strong>Technique</strong> = COMMENT, avec des chiffres (débit, disponibilité, nb d'utilisateurs).</p>
+    <p><strong>5 étapes</strong> : 1. Concept et objectif → 2. Recueil des besoins → 3. Étude des lieux → 4. Planification (matériel, budget, planning, nommage, plan IP) → 5. Contrat et cahier des charges.</p>
+    <p><strong>Collecte</strong> : interview, questionnaire, atelier, observation, apprentissage, recherche, réutilisation.</p>
+  </section>
+</article>
+
+<article class="chapter" id="fiche-ip" data-part="code" data-group="Fiches de révision" data-title="Fiche — Adressage IP et masques">
+  <p class="lead">Chapitres 9 et 10 : les valeurs à connaître et la méthode de calcul.</p>
+  <section class="topic" id="fiche-ip-classes" data-tags="fiche classes ip privées spéciales apipa localhost">
+    <h2>Classes et adresses spéciales</h2>
+    <table>
+      <tr><th>Classe</th><th>1er bloc</th><th>Masque</th><th>Hôtes</th><th>Privées</th></tr>
+      <tr><td>A</td><td>1 – 126</td><td>255.0.0.0 /8</td><td>16 777 214</td><td>10.0.0.0 – 10.255.255.255</td></tr>
+      <tr><td>B</td><td>128 – 191</td><td>255.255.0.0 /16</td><td>65 534</td><td>172.16.0.0 – 172.31.255.255</td></tr>
+      <tr><td>C</td><td>192 – 223</td><td>255.255.255.0 /24</td><td>254</td><td>192.168.0.0 – 192.168.255.255</td></tr>
+      <tr><td>D</td><td>224 – 239</td><td colspan="3">Multicast</td></tr>
+      <tr><td>E</td><td>240 – 255</td><td colspan="3">Réservée</td></tr>
+    </table>
+    <p><strong>127.0.0.1</strong> localhost · <strong>0.0.0.0</strong> aucune adresse · <strong>169.254.x.x</strong> APIPA (pas de DHCP) · partie hôte à 0 = <strong>réseau</strong> · partie hôte à 1 = <strong>broadcast</strong>.</p>
+  </section>
+  <section class="topic" id="fiche-ip-masques" data-tags="fiche masques cidr binaire 128 64 32 16 8 4 2 1 calcul hôtes formule">
+    <h2>Masques et calcul</h2>
+    <p>Valeurs des bits : <strong>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</strong>. Blocs de masque possibles : 0, 128, 192, 224, 240, 248, 252, 254, 255.</p>
+    <table>
+      <tr><th>CIDR</th><td>/8</td><td>/16</td><td>/24</td><td>/25</td><td>/26</td><td>/27</td><td>/28</td><td>/29</td><td>/30</td></tr>
+      <tr><th>Dernier bloc non nul</th><td>255.0.0.0</td><td>255.255.0.0</td><td>.0</td><td>.128</td><td>.192</td><td>.224</td><td>.240</td><td>.248</td><td>.252</td></tr>
+      <tr><th>Hôtes</th><td>16 777 214</td><td>65 534</td><td>254</td><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td>2</td></tr>
+    </table>
+    <p><strong>Bits d'hôte</strong> = 32 − CIDR. <strong>Hôtes</strong> = 2<sup>bits d'hôte</sup> − 2. <strong>Réseau</strong> = IP ET masque. <strong>Broadcast</strong> = dernière adresse. <strong>Plage</strong> = réseau + 1 → broadcast − 1.</p>
+  </section>
+  <section class="topic" id="fiche-ip-commandes" data-tags="fiche commandes ipconfig ping tracert nslookup netstat ip a traceroute">
+    <h2>Commandes</h2>
+<pre class="console"><code>
+ipconfig            IP, masque, passerelle
+ipconfig /all       + MAC, DHCP, bail, DNS
+ipconfig /release   libère l'adresse DHCP
+ipconfig /renew     redemande une adresse DHCP
+ping 192.168.1.1    l'hôte répond-il ?
+tracert 8.8.8.8     routeurs traversés
+nslookup nom        test DNS
+netstat             connexions réseau
+arp -a              table IP ↔ MAC
+
+Linux : ip a · ping -c 4 · traceroute · netstat / ss · arp · ethtool
+</code></pre>
+  </section>
+</article>

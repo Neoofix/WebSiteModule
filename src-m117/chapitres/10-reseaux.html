@@ -1,0 +1,106 @@
+<!-- Chapitre 1 du cours : Les réseaux -->
+<article class="chapter" id="reseaux" data-group="Les bases du réseau" data-title="Les réseaux">
+  <p class="lead">Un réseau, c'est des appareils reliés entre eux pour échanger des données et partager des ressources. Ce chapitre pose le vocabulaire de base : à quoi sert un réseau, comment les machines s'organisent, comment les données circulent et comment on classe les réseaux selon leur taille.</p>
+
+  <section class="topic" id="reseaux-definitions" data-tags="définition réseau network networking mise en réseau infrastructure objets interconnectés">
+    <h2>Définitions</h2>
+    <table>
+      <tr><th>Terme</th><th>Signification</th></tr>
+      <tr><td><strong>Réseau</strong></td><td>Ensemble d'objets (ordinateurs, imprimantes, téléphones…) <strong>interconnectés</strong> les uns avec les autres.</td></tr>
+      <tr><td><strong>Network</strong> (réseau)</td><td>L'<strong>infrastructure</strong> elle-même : câbles, switchs, routeurs, bornes wifi, serveurs.</td></tr>
+      <tr><td><strong>Networking</strong> (mise en réseau)</td><td>Le <strong>travail</strong> de mise en œuvre : choisir, installer et configurer les outils qui relient les ressources.</td></tr>
+    </table>
+    <p>On met en place un réseau pour <strong>transférer des données</strong> d'un système à un autre et pour <strong>partager des ressources</strong> : un serveur de fichiers, une base de données, une imprimante, l'accès à internet.</p>
+  </section>
+
+  <section class="topic" id="reseaux-objectifs" data-tags="objectifs avantages réseau partage ressources communication coûts standardisation disponibilité">
+    <h2>Objectifs et avantages d'un réseau</h2>
+        <h3>Objectifs</h3>
+        <ul>
+          <li><strong>Partager des ressources</strong> : une seule imprimante pour 20 personnes, un seul serveur de fichiers.</li>
+          <li><strong>Permettre la communication</strong> entre personnes (mail, messagerie, visio) et entre processus (une application qui interroge une base de données).</li>
+          <li><strong>Optimiser l'utilisation des périphériques</strong> : un équipement cher est utilisé par tous au lieu de dormir sur un bureau.</li>
+        </ul>
+        <h3>Avantages</h3>
+        <ul>
+          <li><strong>Diminution des coûts</strong> : moins de matériel à acheter.</li>
+          <li><strong>Standardisation des applications</strong> : tout le monde utilise la même version.</li>
+          <li><strong>Disponibilité des données</strong> : les fichiers sont accessibles depuis n'importe quel poste.</li>
+          <li><strong>Communication et organisation plus efficaces.</strong></li>
+        </ul>
+  </section>
+
+  <section class="topic" id="reseaux-interconnexions" data-tags="poste à poste peer to peer p2p client serveur cloud type interconnexion architecture centralisation">
+    <h2>Types d'interconnexion : poste à poste, client-serveur, cloud</h2>
+    <table>
+      <tr><th></th><th>Poste à poste (Peer-to-Peer)</th><th>Client-serveur</th><th>Cloud</th></tr>
+      <tr><td><strong>Principe</strong></td><td>Pas de serveur dédié : <strong>chaque machine</strong> partage ses propres ressources.</td><td>Le réseau est <strong>organisé autour d'un serveur</strong> qui fournit les services aux clients.</td><td>Les serveurs et services sont <strong>chez un fournisseur</strong>, accessibles par internet.</td></tr>
+      <tr><td><strong>Avantages</strong></td><td>Simple, pas cher, rien à installer.</td><td>Données centralisées, sauvegardes et sécurité gérées à un seul endroit.</td><td>Pas de matériel à acheter ni à entretenir, accessible de partout.</td></tr>
+      <tr><td><strong>Inconvénients</strong></td><td>Peu de sécurité, données <strong>éparpillées</strong>, pas de centralisation.</td><td>Le serveur coûte et doit être administré.</td><td>Dépend de la connexion internet et du fournisseur ; abonnement.</td></tr>
+      <tr><td><strong>Exemple</strong></td><td>Deux PC à la maison qui partagent un dossier.</td><td>Une PME avec un serveur de fichiers et un Active Directory.</td><td>Microsoft 365, Google Drive.</td></tr>
+    </table>
+    <div class="box info">Le client-serveur est approfondi dans le module 123 (services serveur).</div>
+  </section>
+
+  <section class="topic" id="reseaux-filaire-sans-fil" data-tags="filaire câblé sans fil wifi wlan ondes radio">
+    <h2>Filaire ou sans fil</h2>
+    <ul>
+      <li><strong>Filaire (câblé)</strong> : les ordinateurs sont reliés par des câbles (cuivre ou fibre). Plus rapide, plus stable, plus sûr.</li>
+      <li><strong>Sans fil</strong> (WLAN, <em>Wireless LAN</em>) : les appareils communiquent par <strong>ondes radio</strong> (wifi). Pratique et mobile, mais débit partagé, sensible aux murs et aux interférences.</li>
+    </ul>
+    <div class="box warn">Le support du cours écrit « Sans fil (WAN) » : c'est une coquille. Le réseau local sans fil s'appelle <strong>WLAN</strong>. Le <strong>WAN</strong> est un réseau étendu (voir plus bas).</div>
+  </section>
+
+  <section class="topic" id="reseaux-transmissions" data-tags="types de transmissions adsl câble fibre optique rtc cpl gsm 4g 5g wifi wimax satellite starlink">
+    <h2>Les moyens de transmission</h2>
+    <table>
+      <tr><th>Filaire</th><th>Ondes radio</th><th>Satellite</th></tr>
+      <tr><td>
+        <ul>
+          <li><strong>ADSL</strong> : internet sur la ligne téléphonique en cuivre</li>
+          <li><strong>Câble</strong> coaxial (réseau TV)</li>
+          <li><strong>Fibre optique</strong> : la lumière, le plus rapide</li>
+          <li><strong>RTC</strong> (réseau téléphonique commuté) : l'ancien modem 56 kbit/s</li>
+          <li><strong>CPL</strong> (courant porteur en ligne) : les données passent par les prises 230 V</li>
+        </ul>
+      </td><td>
+        <ul>
+          <li><strong>GSM</strong> / téléphonie mobile : 4G, 5G</li>
+          <li><strong>Wifi</strong> (y compris les hotspots publics)</li>
+          <li><strong>WiMax</strong> : radio longue portée, pour le « dernier kilomètre » jusqu'au client</li>
+        </ul>
+      </td><td>
+        <ul>
+          <li>Satellites géostationnaires (ex. Eutelsat)</li>
+          <li>Constellations en orbite basse : <strong>Starlink</strong> (SpaceX)</li>
+          <li>Utile dans les zones sans câble</li>
+        </ul>
+      </td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="reseaux-communications" data-tags="type de communication simplex half duplex full duplex unidirectionnel bidirectionnel alterné simultané radio talkie walkie téléphone">
+    <h2>Simplex, half-duplex, full-duplex</h2>
+    <p>Ces trois mots décrivent <strong>dans quel sens</strong> et <strong>quand</strong> les données peuvent circuler entre deux appareils.</p>
+    <table>
+      <tr><th>Mode</th><th>Sens</th><th>Exemple</th></tr>
+      <tr><td><strong>Simplex</strong></td><td><strong>Unidirectionnel</strong> : toujours dans le même sens.</td><td>La radio FM, la télévision : l'émetteur parle, toi tu écoutes.</td></tr>
+      <tr><td><strong>Half-duplex</strong></td><td><strong>Bidirectionnel alterné</strong> : dans les deux sens, mais <strong>chacun son tour</strong>.</td><td>Le talkie-walkie (« à toi », « terminé »), l'interphone, le wifi, un ancien hub.</td></tr>
+      <tr><td><strong>Full-duplex</strong></td><td><strong>Bidirectionnel simultané</strong> : dans les deux sens <strong>en même temps</strong>.</td><td>Le téléphone, un câble Ethernet entre un PC et un switch.</td></tr>
+    </table>
+    <div class="box exam">Question classique : « donne un exemple de chaque mode ». Retiens <strong>radio / talkie-walkie / téléphone</strong>.</div>
+  </section>
+
+  <section class="topic" id="reseaux-pan-lan-man-wan-gan" data-tags="types de réseaux taille portée pan lan man wan gan personal local metropolitan wide global internet ethernet bluetooth atm sdh pdh mpls câbles sous-marins">
+    <h2>Les types de réseaux selon leur taille : PAN, LAN, MAN, WAN, GAN</h2>
+    <table>
+      <tr><th>Sigle</th><th>Nom</th><th>Portée</th><th>Exemple / technologie</th></tr>
+      <tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>Quelques mètres</td><td>Smartphone + montre + écouteurs + laptop, objets connectés (IoT). Bluetooth, USB.</td></tr>
+      <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Une maison, un bâtiment</td><td>De 2 PC à plusieurs centaines d'appareils d'une entreprise. Norme commune : <strong>Ethernet</strong> (et le wifi pour le WLAN).</td></tr>
+      <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>Une ville</td><td>Réseaux urbains très performants gérés par des opérateurs (ex. réseau fibre d'une ville, liaison entre les sites d'une école). Peut faire partie d'un WAN.</td></tr>
+      <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Un pays, un continent</td><td>Relie un nombre illimité de LAN. Exploité par des opérateurs privés avec des technologies comme ATM, SDH, PDH, MPLS.</td></tr>
+      <tr><td><strong>GAN</strong></td><td>Global Area Network</td><td>La planète</td><td><strong>Internet</strong> : relie les WAN entre eux par des câbles sous-marins et des satellites.</td></tr>
+    </table>
+    <div class="box tip">Ordre du plus petit au plus grand : <strong>P</strong>AN &lt; <strong>L</strong>AN &lt; <strong>M</strong>AN &lt; <strong>W</strong>AN &lt; <strong>G</strong>AN. Moyen mnémotechnique : « <strong>P</strong>etit <strong>L</strong>apin <strong>M</strong>ange <strong>W</strong>agon <strong>G</strong>éant ».</div>
+  </section>
+</article>

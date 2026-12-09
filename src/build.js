@@ -14,6 +14,7 @@ const ROOT = path.join(SHARED, '..');
 const MODULES = {
   M319: 'src',
   M187: 'src-m187',
+  M117: 'src-m117',
 };
 
 function decode(s) {

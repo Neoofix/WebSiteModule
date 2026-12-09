@@ -1,0 +1,131 @@
+<!-- Chapitre 5 du cours : Modèle OSI -->
+<article class="chapter" id="osi" data-group="Architecture et modèles" data-title="Modèle OSI et TCP/IP">
+  <p class="lead">Le modèle OSI découpe une communication réseau en 7 couches, de la prise électrique jusqu'à l'application. Il sert à comprendre qui fait quoi et à dépanner méthodiquement. Le modèle TCP/IP, utilisé en pratique, en est une version simplifiée à 4 couches.</p>
+
+  <section class="topic" id="osi-introduction" data-tags="modèle osi open systems interconnection définition couches pourquoi dépannage iso">
+    <h2>À quoi sert le modèle OSI ?</h2>
+    <p>Le modèle OSI (<strong>Open Systems Interconnection</strong>, interconnexion des systèmes ouverts) décrit les fonctions d'un système réseau en les découpant en <strong>7 couches</strong>. Chaque couche a un rôle précis et rend service à la couche du dessus.</p>
+    <ul>
+      <li>Pour l'<strong>administrateur réseau</strong> : savoir à quel niveau se trouve un problème (un câble débranché = couche 1 ; une mauvaise adresse IP = couche 3 ; un site web en panne = couche 7).</li>
+      <li>Pour le <strong>programmeur</strong> : savoir avec quelles couches son application doit travailler.</li>
+      <li>Pour les <strong>fabricants</strong> : du matériel de marques différentes peut communiquer parce que tout le monde suit les mêmes couches.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="osi-couches" data-tags="7 couches osi physique liaison réseau transport session présentation application rôle exemples matériel protocoles">
+    <h2>Les 7 couches</h2>
+    <table>
+      <tr><th>N°</th><th>Couche</th><th>Rôle</th><th>Exemples</th></tr>
+      <tr><td>7</td><td><strong>Application</strong></td><td>La plus proche de l'utilisateur : l'interface entre les logiciels et le réseau.</td><td>Navigateur, messagerie, HTTP, FTP, DNS, DHCP</td></tr>
+      <tr><td>6</td><td><strong>Présentation</strong></td><td>Met en forme les données : traduction de format, <strong>chiffrement</strong>, <strong>compression</strong>.</td><td>Chiffrement TLS, JPEG, encodage des caractères</td></tr>
+      <tr><td>5</td><td><strong>Session</strong></td><td>Ouvre, synchronise et ferme le dialogue entre deux applications (délais d'attente, reprise).</td><td>Ouverture d'une session entre deux hôtes</td></tr>
+      <tr><td>4</td><td><strong>Transport</strong></td><td>Transfert de bout en bout entre les deux machines : découpage, rythme, fiabilité, <strong>ports</strong>.</td><td><strong>TCP</strong>, <strong>UDP</strong>, numéros de port</td></tr>
+      <tr><td>3</td><td><strong>Réseau</strong></td><td>Acheminement des paquets entre réseaux différents : <strong>adressage IP</strong> et <strong>routage</strong>.</td><td><strong>Routeur</strong>, adresse IP, switch niveau 3</td></tr>
+      <tr><td>2</td><td><strong>Liaison de données</strong></td><td>Transfert entre deux appareils <strong>directement reliés</strong>, correction des erreurs de la couche 1. Sous-couches MAC et LLC.</td><td><strong>Switch</strong>, <strong>adresse MAC</strong>, Ethernet, trame</td></tr>
+      <tr><td>1</td><td><strong>Physique</strong></td><td>Le support : signaux électriques, lumineux ou radio, câbles, connecteurs, tensions.</td><td>Câble RJ45, fibre, wifi (ondes), hub, répéteur</td></tr>
+    </table>
+    <div class="box tip">Pour retenir l'ordre de 1 à 7 : « <strong>P</strong>our <strong>L</strong>e <strong>R</strong>éseau <strong>T</strong>out <strong>S</strong>e <strong>P</strong>asse <strong>A</strong>utomatiquement » = <strong>P</strong>hysique, <strong>L</strong>iaison, <strong>R</strong>éseau, <strong>T</strong>ransport, <strong>S</strong>ession, <strong>P</strong>résentation, <strong>A</strong>pplication.</div>
+    <div class="box exam">Les 3 associations les plus demandées : <strong>hub / câble → couche 1</strong>, <strong>switch / adresse MAC → couche 2</strong>, <strong>routeur / adresse IP → couche 3</strong>. Et <strong>TCP, UDP, ports → couche 4</strong>.</div>
+    <div class="box tip">En dépannage, on part du bas : le câble est-il branché, la LED du port allumée (couche 1) ? Avant de chercher un problème compliqué, on vérifie la prise.</div>
+  </section>
+
+  <section class="topic" id="osi-use-case" data-tags="use case exemple communication deux ordinateurs routeur traverse couches descend monte">
+    <h2>Exemple : un message entre deux PC à travers un routeur</h2>
+    <figure class="schema">
+      <svg viewBox="0 0 520 250" role="img" aria-label="Le message descend les 7 couches du PC émetteur, passe par les couches 1 à 3 du routeur, puis remonte les 7 couches du PC destinataire">
+        <g>
+          <rect class="boite" x="20" y="10" width="110" height="26" rx="3"/><text x="75" y="28" text-anchor="middle">Application</text>
+          <rect class="boite" x="20" y="40" width="110" height="26" rx="3"/><text x="75" y="58" text-anchor="middle">Présentation</text>
+          <rect class="boite" x="20" y="70" width="110" height="26" rx="3"/><text x="75" y="88" text-anchor="middle">Session</text>
+          <rect class="boite" x="20" y="100" width="110" height="26" rx="3"/><text x="75" y="118" text-anchor="middle">Transport</text>
+          <rect class="boite-2" x="20" y="130" width="110" height="26" rx="3"/><text x="75" y="148" text-anchor="middle">Réseau</text>
+          <rect class="boite-2" x="20" y="160" width="110" height="26" rx="3"/><text x="75" y="178" text-anchor="middle">Liaison</text>
+          <rect class="boite-2" x="20" y="190" width="110" height="26" rx="3"/><text x="75" y="208" text-anchor="middle">Physique</text>
+        </g>
+        <g>
+          <rect class="boite-3" x="205" y="130" width="110" height="26" rx="3"/><text x="260" y="148" text-anchor="middle">Réseau</text>
+          <rect class="boite-3" x="205" y="160" width="110" height="26" rx="3"/><text x="260" y="178" text-anchor="middle">Liaison</text>
+          <rect class="boite-3" x="205" y="190" width="110" height="26" rx="3"/><text x="260" y="208" text-anchor="middle">Physique</text>
+          <text x="260" y="118" text-anchor="middle">Routeur</text>
+        </g>
+        <g>
+          <rect class="boite" x="390" y="10" width="110" height="26" rx="3"/><text x="445" y="28" text-anchor="middle">Application</text>
+          <rect class="boite" x="390" y="40" width="110" height="26" rx="3"/><text x="445" y="58" text-anchor="middle">Présentation</text>
+          <rect class="boite" x="390" y="70" width="110" height="26" rx="3"/><text x="445" y="88" text-anchor="middle">Session</text>
+          <rect class="boite" x="390" y="100" width="110" height="26" rx="3"/><text x="445" y="118" text-anchor="middle">Transport</text>
+          <rect class="boite-2" x="390" y="130" width="110" height="26" rx="3"/><text x="445" y="148" text-anchor="middle">Réseau</text>
+          <rect class="boite-2" x="390" y="160" width="110" height="26" rx="3"/><text x="445" y="178" text-anchor="middle">Liaison</text>
+          <rect class="boite-2" x="390" y="190" width="110" height="26" rx="3"/><text x="445" y="208" text-anchor="middle">Physique</text>
+        </g>
+        <polyline class="lien-ok" points="10,20 10,232 200,232 200,140"/>
+        <polyline class="lien-ok" points="320,140 320,232 510,232 510,20"/>
+        <text x="75" y="246" text-anchor="middle">PC émetteur</text><text x="445" y="246" text-anchor="middle">PC destinataire</text>
+      </svg>
+    </figure>
+    <ol>
+      <li>Sur le PC émetteur, le message <strong>descend</strong> les 7 couches : chaque couche ajoute ses informations.</li>
+      <li>Le <strong>routeur</strong> ne remonte que jusqu'à la <strong>couche 3</strong> : il lit l'adresse IP de destination pour choisir la route, puis renvoie le paquet vers le bon réseau.</li>
+      <li>Sur le PC destinataire, le message <strong>remonte</strong> les 7 couches jusqu'à l'application.</li>
+    </ol>
+    <div class="box info">De la même façon, un <strong>switch</strong> ne remonte que jusqu'à la couche 2 (il lit l'adresse MAC) et un <strong>hub</strong> reste à la couche 1 (il répète le signal).</div>
+  </section>
+
+  <section class="topic" id="osi-tcp-ip" data-tags="modèle tcp/ip 4 couches application transport internet accès au réseau correspondance osi protocoles http ssh snmp ftp dns dhcp">
+    <h2>Le modèle TCP/IP (4 couches)</h2>
+    <p>Le modèle <strong>TCP/IP</strong> est celui qu'utilise réellement internet. Il regroupe les couches OSI en <strong>4 couches</strong>, car la plupart des applications gèrent elles-mêmes la présentation et la session.</p>
+    <table>
+      <tr><th>Modèle OSI</th><th>Exemples</th><th>Modèle TCP/IP</th></tr>
+      <tr><td>7 Application<br>6 Présentation<br>5 Session</td><td>DHCP, DNS, FTP, HTTP, SSH, SNMP</td><td><strong>Application</strong></td></tr>
+      <tr><td>4 Transport</td><td>TCP, UDP</td><td><strong>Transport</strong></td></tr>
+      <tr><td>3 Réseau</td><td>Adresse IP</td><td><strong>Internet</strong></td></tr>
+      <tr><td>2 Liaison<br>1 Physique</td><td>Adresse MAC, câbles Ethernet, fibre, wifi, Bluetooth</td><td><strong>Accès au réseau</strong></td></tr>
+    </table>
+    <div class="box exam">OSI = <strong>7</strong> couches (modèle théorique de référence). TCP/IP = <strong>4</strong> couches (modèle pratique d'internet).</div>
+  </section>
+
+  <section class="topic" id="osi-encapsulation" data-tags="encapsulation désencapsulation pdu protocol data unit message segment datagramme paquet trame bits en-tête">
+    <h2>Encapsulation et PDU</h2>
+    <p>Quand un message part, chaque couche <strong>ajoute un en-tête</strong> (ses propres informations) autour des données reçues de la couche du dessus : c'est l'<strong>encapsulation</strong>, comme une lettre qu'on met dans une enveloppe, puis dans un colis, puis dans un camion. À l'arrivée, chaque couche retire son en-tête : c'est la <strong>désencapsulation</strong>.</p>
+    <p>Le nom du bloc de données à chaque couche s'appelle le <strong>PDU</strong> (<em>Protocol Data Unit</em>, unité de données de protocole) :</p>
+    <table>
+      <tr><th>Couche TCP/IP</th><th>PDU</th><th>Ce qui est ajouté</th></tr>
+      <tr><td>Application</td><td><strong>Message</strong> (données)</td><td>Les données de l'application</td></tr>
+      <tr><td>Transport</td><td><strong>Segment</strong> (TCP) / datagramme (UDP)</td><td>En-tête TCP/UDP : ports source et destination</td></tr>
+      <tr><td>Internet</td><td><strong>Paquet</strong> (datagramme IP)</td><td>En-tête IP : adresses IP source et destination</td></tr>
+      <tr><td>Accès réseau</td><td><strong>Trame</strong></td><td>En-tête Ethernet : adresses MAC source et destination</td></tr>
+      <tr><td>Physique</td><td><strong>Bits</strong></td><td>Les 0 et 1 envoyés sur le câble ou les ondes</td></tr>
+    </table>
+    <div class="box warn">Le support écrit « PDA » : le bon sigle est <strong>PDU</strong> (Protocol Data Unit).</div>
+    <div class="box tip">Ordre à l'envoi : <strong>Message → Segment → Paquet → Trame → Bits</strong>.</div>
+  </section>
+
+  <section class="topic" id="osi-tcp-udp" data-tags="tcp udp différence transmission control protocol user datagram protocol connexion poignée de main three way handshake accusé réception fiabilité vitesse streaming jeu">
+    <h2>TCP ou UDP</h2>
+    <table>
+      <tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr>
+      <tr><td><strong>Connexion</strong></td><td><strong>Mode connecté</strong> : une connexion est établie avant d'envoyer (la « poignée de main » en 3 étapes : SYN, SYN-ACK, ACK).</td><td><strong>Sans connexion</strong> : on envoie directement, sans prévenir.</td></tr>
+      <tr><td><strong>Fiabilité</strong></td><td>Les paquets sont numérotés, le destinataire <strong>accuse réception</strong>. Un paquet perdu ou abîmé est <strong>renvoyé</strong>.</td><td>Paquets non numérotés. Les erreurs sont détectées mais <strong>rien n'est renvoyé</strong>.</td></tr>
+      <tr><td><strong>Vitesse</strong></td><td>Plus lent (contrôles, accusés de réception).</td><td>Plus rapide et plus léger.</td></tr>
+      <tr><td><strong>Image</strong></td><td>Un recommandé avec accusé de réception.</td><td>Une carte postale : on l'envoie et on espère qu'elle arrive.</td></tr>
+      <tr><td><strong>Utilisé pour</strong></td><td>Ce qui doit arriver <strong>parfait</strong> : web, transfert de fichiers, e-mail, SSH.</td><td>Le <strong>temps réel</strong> : jeux vidéo, appels audio et vidéo, streaming, DNS.</td></tr>
+    </table>
+    <div class="box exam">TCP = <strong>qualité</strong> (fiable, lent). UDP = <strong>vitesse</strong> (rapide, sans garantie). En visio, mieux vaut perdre une image que tout bloquer pour la renvoyer : on utilise UDP.</div>
+  </section>
+
+  <section class="topic" id="osi-ports" data-tags="ports connus numéros de port http 80 https 443 ftp 21 ssh 22 telnet 23 smtp 25 dns 53 dhcp 67 68 rdp 3389 smb 445">
+    <h2>Les ports à connaître</h2>
+    <p>Le <strong>port</strong> (couche 4) indique à quel service les données sont destinées sur la machine. L'adresse IP désigne l'immeuble, le port désigne l'appartement.</p>
+    <table>
+      <tr><th>Service</th><th>Port</th><th>Transport</th></tr>
+      <tr><td>HTTP (web)</td><td>80</td><td>TCP</td></tr>
+      <tr><td>HTTPS (web sécurisé)</td><td>443</td><td>TCP</td></tr>
+      <tr><td>FTP (transfert de fichiers)</td><td>20 / 21</td><td>TCP</td></tr>
+      <tr><td>SSH (accès distant sécurisé)</td><td>22</td><td>TCP</td></tr>
+      <tr><td>SMTP (envoi d'e-mail)</td><td>25</td><td>TCP</td></tr>
+      <tr><td>DNS</td><td>53</td><td>UDP (et TCP)</td></tr>
+      <tr><td>DHCP</td><td>67 (serveur) / 68 (client)</td><td>UDP</td></tr>
+      <tr><td>SMB (partage de fichiers Windows)</td><td>445</td><td>TCP</td></tr>
+      <tr><td>RDP (bureau à distance)</td><td>3389</td><td>TCP</td></tr>
+    </table>
+  </section>
+</article>

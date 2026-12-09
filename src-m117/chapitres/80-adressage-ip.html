@@ -1,0 +1,168 @@
+<!-- Chapitre 9 du cours : Adressage IP -->
+<article class="chapter" id="adressage-ip" data-group="Adressage IP" data-title="Adressage IP">
+  <p class="lead">Chaque appareil d'un réseau IP a une adresse unique, comme chaque maison d'une rue. Ce chapitre explique la structure d'une adresse IPv4 (partie réseau et partie hôte), les règles d'adressage, les classes A à E, les adresses spéciales et privées, l'attribution automatique (DHCP, APIPA) et les commandes pour vérifier tout ça.</p>
+
+  <section class="topic" id="adressage-ip-structure" data-tags="adresse ip ipv4 structure 32 bits 4 octets 0 255 netid hostid identificateur réseau hôte notation décimale pointée">
+    <h2>Structure d'une adresse IPv4</h2>
+    <p>Une adresse IP (<strong>Internet Protocol</strong>) identifie de façon unique un ordinateur, un serveur ou un périphérique dans un réseau. Une adresse IPv4 :</p>
+    <ul>
+      <li>fait <strong>32 bits</strong>, écrits en <strong>4 blocs de 8 bits</strong> (4 <strong>octets</strong>) séparés par des points ;</li>
+      <li>chaque bloc vaut de <strong>0 à 255</strong> (8 bits = 2<sup>8</sup> = 256 valeurs) ;</li>
+      <li>se découpe en deux parties :
+        <ul>
+          <li>l'<strong>identificateur réseau</strong> (<em>NetID</em>) : le réseau auquel appartient l'appareil (la rue) ;</li>
+          <li>l'<strong>identificateur d'hôte</strong> (<em>HostID</em>) : l'appareil dans ce réseau (le numéro de la maison).</li>
+        </ul>
+      </li>
+    </ul>
+<pre class="console"><code>
+Adresse :  192.168.1.25      masque 255.255.255.0
+           └─── réseau ───┘└ hôte
+           NetID = 192.168.1    HostID = 25
+</code></pre>
+    <p>C'est le <a href="#sous-reseaux">masque de sous-réseau</a> qui indique où s'arrête la partie réseau. Avec <code>255.255.0.0</code>, les deux premiers blocs sont la partie réseau.</p>
+    <h3>Les fonctions du protocole IP</h3>
+    <ul>
+      <li>Communiquer avec une <strong>adresse unique</strong>.</li>
+      <li>Indiquer de façon <strong>hiérarchique</strong> la structure logique du réseau (réseau, puis hôte).</li>
+      <li>Fournir aux paquets les informations d'adressage pour les <strong>acheminer correctement</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="adressage-ip-regles" data-tags="règles d'adressage 127 hôte tout à 0 tout à 255 unique interdit valide">
+    <h2>Les règles d'adressage</h2>
+    <ul>
+      <li>Le premier bloc ne peut pas être <strong>127</strong> (réservé au localhost, la boucle locale).</li>
+      <li>La partie hôte ne peut pas être <strong>uniquement des 0</strong> : c'est l'<strong>adresse du réseau</strong>.</li>
+      <li>La partie hôte ne peut pas être <strong>uniquement des 1</strong> (255 en décimal pour un bloc entier) : c'est l'adresse de <strong>broadcast</strong>.</li>
+      <li>La partie hôte doit être <strong>unique</strong> dans le réseau : deux appareils avec la même IP = conflit, aucun des deux ne marche bien.</li>
+    </ul>
+    <div class="box exam">Avec un masque 255.255.255.0 : un hôte ne peut finir ni par <strong>.0</strong> (adresse du réseau) ni par <strong>.255</strong> (broadcast). Il reste <strong>.1 à .254</strong>, soit <strong>254</strong> hôtes.</div>
+  </section>
+
+  <section class="topic" id="adressage-ip-classes" data-tags="classes ip classe a b c d e plages premier octet nombre de réseaux nombre d'hôtes masque par défaut multicast réservée">
+    <h2>Les classes d'adresses</h2>
+    <p>À l'origine, les adresses IPv4 étaient rangées en <strong>5 classes</strong> selon la valeur du <strong>premier bloc</strong>. La classe donne le masque par défaut.</p>
+    <table>
+      <tr><th>Classe</th><th>1er bloc</th><th>Masque par défaut</th><th>Partie réseau</th><th>Nb de réseaux</th><th>Hôtes par réseau</th></tr>
+      <tr><td><strong>A</strong></td><td>1 à 126</td><td>255.0.0.0 (/8)</td><td>1 bloc</td><td>126</td><td>16 777 214</td></tr>
+      <tr><td><strong>B</strong></td><td>128 à 191</td><td>255.255.0.0 (/16)</td><td>2 blocs</td><td>16 384</td><td>65 534</td></tr>
+      <tr><td><strong>C</strong></td><td>192 à 223</td><td>255.255.255.0 (/24)</td><td>3 blocs</td><td>2 097 152</td><td>254</td></tr>
+      <tr><td><strong>D</strong></td><td>224 à 239</td><td>—</td><td colspan="3">Réservée au <strong>multicast</strong> (envoi à un groupe)</td></tr>
+      <tr><td><strong>E</strong></td><td>240 à 255</td><td>—</td><td colspan="3"><strong>Réservée</strong> (expérimentale)</td></tr>
+    </table>
+    <ul>
+      <li>Classe A : réseaux de 1.0.0.0 à 126.0.0.0 — peu de réseaux, énormément d'hôtes.</li>
+      <li>Classe B : réseaux de 128.0.0.0 à 191.255.0.0.</li>
+      <li>Classe C : réseaux de 192.0.0.0 à 223.255.255.0 — beaucoup de réseaux, 254 hôtes chacun.</li>
+    </ul>
+    <div class="box tip">Nombre d'hôtes = 2<sup>(bits d'hôte)</sup> − 2 (on enlève l'adresse du réseau et le broadcast). Classe C : 8 bits d'hôte → 2<sup>8</sup> − 2 = <strong>254</strong>. Classe B : 16 bits → 2<sup>16</sup> − 2 = <strong>65 534</strong>.</div>
+    <div class="box info">127 n'est dans aucune classe : il est réservé au localhost. Le support indique la classe E jusqu'à 247.255.255.255 ; la plage officielle va jusqu'à 255.255.255.255 (dont 255.255.255.255 = broadcast général).</div>
+    <div class="box info">Aujourd'hui, on n'utilise plus vraiment les classes : on écrit le masque librement avec la <a href="#sous-reseaux-cidr">notation CIDR</a> (/8, /16, /24, /26…). Mais les classes restent au programme et servent à trouver le masque par défaut.</div>
+  </section>
+
+  <section class="topic" id="adressage-ip-speciales" data-tags="adresses spéciales localhost 127.0.0.1 0.0.0.0 passerelle par défaut default gateway adresse réseau broadcast unicast multicast">
+    <h2>Les adresses spéciales</h2>
+    <table>
+      <tr><th>Adresse</th><th>Rôle</th><th>Exemple</th></tr>
+      <tr><td><strong>Localhost</strong> (boucle locale)</td><td>Désigne <strong>le PC lui-même</strong>. Sert à tester sa propre carte réseau / pile TCP/IP.</td><td>127.0.0.1</td></tr>
+      <tr><td><strong>0.0.0.0</strong></td><td>« Aucune adresse » : un appareil qui n'a pas encore d'IP, ou la route par défaut.</td><td>0.0.0.0</td></tr>
+      <tr><td><strong>Passerelle par défaut</strong></td><td>L'interface du <strong>routeur de sortie</strong>. Souvent la première adresse du réseau.</td><td>192.168.1.1</td></tr>
+      <tr><td><strong>Adresse du réseau</strong></td><td>Désigne le réseau lui-même (partie hôte à 0). <strong>Ne peut pas être donnée à un appareil.</strong></td><td>192.168.1.0</td></tr>
+      <tr><td><strong>Broadcast</strong> (diffusion)</td><td>La <strong>dernière</strong> adresse du réseau : un paquet envoyé là arrive à <strong>tous</strong> les hôtes du réseau. Ne peut pas être donnée à un appareil.</td><td>192.168.1.255</td></tr>
+    </table>
+    <h3>Unicast, broadcast, multicast</h3>
+    <table>
+      <tr><th>Type</th><th>Destinataire</th><th>Exemple</th></tr>
+      <tr><td><strong>Unicast</strong></td><td>Une seule machine</td><td>192.168.1.55</td></tr>
+      <tr><td><strong>Broadcast</strong></td><td>Toutes les machines du réseau</td><td>192.168.1.255</td></tr>
+      <tr><td><strong>Multicast</strong></td><td>Un groupe précis de machines (classe D)</td><td>224.0.0.251</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="adressage-ip-privees" data-tags="adresses privées publiques rfc 1918 10.0.0.0 172.16.0.0 172.31 192.168.0.0 nat internet maison entreprise">
+    <h2>Adresses privées et publiques</h2>
+    <p>Certaines plages sont réservées à un <strong>usage privé</strong> (maison, entreprise). Elles ne sont <strong>pas utilisées sur internet</strong> : chaque réseau privé peut réutiliser les mêmes.</p>
+    <table>
+      <tr><th>Classe</th><th>Réseau privé</th><th>Plage d'adresses</th></tr>
+      <tr><td>A</td><td>10.0.0.0 /8</td><td>10.0.0.1 à 10.255.255.254</td></tr>
+      <tr><td>B</td><td>172.16.0.0 /12</td><td>172.16.0.1 à 172.31.255.254</td></tr>
+      <tr><td>C</td><td>192.168.0.0 /16</td><td>192.168.0.1 à 192.168.255.254</td></tr>
+    </table>
+    <p>Pour sortir sur internet, le routeur remplace l'adresse privée par son <strong>adresse publique</strong> (unique au monde, fournie par l'opérateur) : c'est le <strong>NAT</strong> (<em>Network Address Translation</em>).</p>
+    <div class="box exam">Piège fréquent : <strong>172.32.0.1</strong> n'est <strong>pas</strong> privée (la plage s'arrête à 172.<strong>31</strong>). <strong>192.169.1.1</strong> non plus.</div>
+  </section>
+
+  <section class="topic" id="adressage-ip-dhcp-apipa" data-tags="configuration automatique dhcp apipa 169.254 bail non routable lan pas de serveur dhcp">
+    <h2>Configuration automatique : DHCP et APIPA</h2>
+    <table>
+      <tr><th>DHCP</th><th>APIPA (Automatic Private IP Addressing)</th></tr>
+      <tr><td>
+        <ul>
+          <li>L'appareil demande une adresse au démarrage : plus besoin de configurer chaque poste à la main.</li>
+          <li>L'adresse est prêtée pour une durée définie : le <strong>bail</strong>.</li>
+          <li>DHCP n'est <strong>pas routable</strong> : il se limite à un réseau local (sauf avec un relais DHCP).</li>
+          <li>Détails : <a href="#services-dhcp">chapitre 3</a>.</li>
+        </ul>
+      </td><td>
+        <ul>
+          <li>Si <strong>aucun serveur DHCP ne répond</strong>, Windows se donne tout seul une adresse.</li>
+          <li>Plage <strong>169.254.0.1 à 169.254.255.254</strong>, masque <strong>255.255.0.0</strong>.</li>
+          <li>Permet seulement de parler aux autres machines APIPA du même réseau : <strong>pas d'internet</strong>.</li>
+        </ul>
+      </td></tr>
+    </table>
+    <div class="box exam">Un PC qui affiche une adresse <strong>169.254.x.x</strong> = il <strong>n'a pas trouvé de serveur DHCP</strong>. Vérifier le câble, le wifi, le serveur DHCP, puis faire <code>ipconfig /renew</code>.</div>
+  </section>
+
+  <section class="topic" id="adressage-ip-plan" data-tags="planification d'adresses plan d'adressage maison rue partageable">
+    <h2>Planifier les adresses</h2>
+    <p>Comme chaque maison d'une rue a son numéro, chaque appareil a sa propre adresse. Le <strong>plan d'adressage IP</strong> liste les adresses et à quoi elles correspondent ; il doit être <strong>partagé et disponible</strong> pour tous les intervenants. Exemple et bonnes pratiques : <a href="#plans-adressage">chapitre 7</a>.</p>
+  </section>
+
+  <section class="topic" id="adressage-ip-commandes-windows" data-tags="commandes réseau windows ipconfig ipconfig /all ipconfig /release ipconfig /renew ping tracert netstat nslookup arp -a">
+    <h2>Commandes réseau Windows</h2>
+    <table>
+      <tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
+      <tr><td><code>ipconfig</code></td><td>Affiche l'adresse IP, le masque et la passerelle.</td></tr>
+      <tr><td><code>ipconfig /all</code></td><td>Affiche <strong>tous</strong> les paramètres : adresse MAC, DHCP activé ou non, serveur DHCP, bail, serveurs DNS.</td></tr>
+      <tr><td><code>ipconfig /release</code></td><td><strong>Libère</strong> l'adresse obtenue par DHCP.</td></tr>
+      <tr><td><code>ipconfig /renew</code></td><td><strong>Redemande</strong> une adresse au serveur DHCP.</td></tr>
+      <tr><td><code>ping 192.168.1.1</code></td><td>Teste si un hôte est <strong>joignable</strong> (et le temps de réponse).</td></tr>
+      <tr><td><code>tracert 8.8.8.8</code></td><td>Affiche la <strong>route</strong> : tous les routeurs traversés.</td></tr>
+      <tr><td><code>netstat</code></td><td>Affiche les connexions et statistiques réseau.</td></tr>
+      <tr><td><code>nslookup nom</code></td><td>Interroge le DNS : quelle IP pour ce nom ?</td></tr>
+      <tr><td><code>arp -a</code></td><td>Affiche la table ARP : les adresses MAC connues des IP voisines.</td></tr>
+    </table>
+<pre class="console"><code>
+C:\> ipconfig
+
+Carte Ethernet Ethernet :
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.25
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Passerelle par défaut. . . . . . . . . : 192.168.1.1
+
+C:\> ping 192.168.1.1
+
+Envoi d'une requête 'Ping'  192.168.1.1 avec 32 octets de données :
+Réponse de 192.168.1.1 : octets=32 temps=1 ms TTL=64
+Réponse de 192.168.1.1 : octets=32 temps<1ms TTL=64
+</code></pre>
+    <div class="box tip">Méthode de dépannage avec <code>ping</code>, du plus proche au plus loin : <strong>127.0.0.1</strong> (ma carte) → <strong>ma propre IP</strong> → <strong>la passerelle</strong> → <strong>une IP sur internet</strong> (8.8.8.8) → <strong>un nom</strong> (www.google.ch). La première qui échoue indique où est le problème. Si 8.8.8.8 répond mais pas le nom, c'est le <strong>DNS</strong>.</div>
+  </section>
+
+  <section class="topic" id="adressage-ip-commandes-linux" data-tags="commandes réseau linux ip a ip addr traceroute netstat ss netcat nc arp ethtool">
+    <h2>Commandes réseau Linux</h2>
+    <table>
+      <tr><th>Commande</th><th>Ce qu'elle fait</th><th>Équivalent Windows</th></tr>
+      <tr><td><code>ip a</code></td><td>Affiche les interfaces et leurs adresses</td><td><code>ipconfig</code></td></tr>
+      <tr><td><code>ping -c 4 hôte</code></td><td>Teste la connexion (4 envois)</td><td><code>ping</code></td></tr>
+      <tr><td><code>traceroute hôte</code></td><td>Affiche les routes</td><td><code>tracert</code></td></tr>
+      <tr><td><code>netstat</code> / <code>ss</code></td><td>Affiche les connexions réseau</td><td><code>netstat</code></td></tr>
+      <tr><td><code>netcat</code> (<code>nc</code>)</td><td>Teste une connexion vers un port</td><td>—</td></tr>
+      <tr><td><code>arp</code></td><td>Affiche la table ARP (IP ↔ MAC)</td><td><code>arp -a</code></td></tr>
+      <tr><td><code>ethtool eth0</code></td><td>Infos de la carte : vitesse, duplex, lien</td><td>—</td></tr>
+    </table>
+    <div class="box info">Le support dit que <code>arp</code> « interroge une table de routage » : en réalité il affiche la <strong>table ARP</strong> (correspondance adresse IP ↔ adresse MAC). La table de routage s'affiche avec <code>ip route</code> (Linux) ou <code>route print</code> (Windows).</div>
+  </section>
+</article>

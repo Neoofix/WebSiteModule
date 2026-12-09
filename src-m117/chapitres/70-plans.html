@@ -1,0 +1,73 @@
+<!-- Chapitre 7 du cours : Plans et documentation -->
+<article class="chapter" id="plans" data-group="Documenter et planifier" data-title="Plans et documentation">
+  <p class="lead">Une infrastructure se documente avec plusieurs plans, chacun pour un usage et un métier différents : l'architecte, le technicien qui câble, l'administrateur réseau. Ce chapitre présente les 5 documents à connaître, du plan des locaux au plan d'adressage IP.</p>
+
+  <section class="topic" id="plans-pourquoi" data-tags="documentation pourquoi plans types usages métiers">
+    <h2>Pourquoi plusieurs plans ?</h2>
+    <p>Un seul schéma qui contient tout devient illisible. On fait donc <strong>plusieurs plans</strong>, chacun utile à un métier :</p>
+    <table>
+      <tr><th>Document</th><th>Répond à la question</th><th>Pour qui</th></tr>
+      <tr><td><a href="#plans-architecte">Plan d'architecte</a></td><td>Où sont les locaux, par où passent les câbles ?</td><td>Architecte, électricien, installateur</td></tr>
+      <tr><td><a href="#plans-implementation">Plan d'implémentation réseau</a></td><td>Où sont les prises, les bornes wifi, les PC, les imprimantes ?</td><td>Technicien qui câble et installe</td></tr>
+      <tr><td><a href="#plans-schema-physique">Schéma de réseau (physique)</a></td><td>Quels équipements dans chaque local, reliés comment ?</td><td>Technicien réseau</td></tr>
+      <tr><td><a href="#plans-schema-logique">Schéma logique</a></td><td>Comment circulent les données, quels réseaux ?</td><td>Administrateur réseau</td></tr>
+      <tr><td><a href="#plans-adressage">Plan d'adressage IP</a></td><td>Quelle adresse IP pour quel appareil ?</td><td>Administrateur, support</td></tr>
+    </table>
+  </section>
+
+  <section class="topic" id="plans-architecte" data-tags="plan d'architecte locaux local technique local informatique onduleur patch panel câblage étages gaines canaux dimensions longueurs">
+    <h2>Le plan d'architecte</h2>
+    <p>Basé sur le plan du bâtiment, il montre :</p>
+    <ul>
+      <li><strong>Les locaux</strong> : le local technique (électricité, onduleur), le local informatique (serveurs), l'emplacement des patch panels.</li>
+      <li><strong>Le câblage</strong> : les passages entre les étages, les gaines et canaux qui distribuent les câbles.</li>
+      <li><strong>Les dimensions</strong> : taille des locaux, longueur des câbles depuis les patch panels, distance entre le local informatique et les patch panels.</li>
+    </ul>
+    <div class="box tip">Les longueurs sont importantes : un câble Ethernet ne doit pas dépasser <a href="#cables-normes">100 mètres</a>. Si une prise est trop loin, il faut une armoire de brassage intermédiaire ou de la fibre.</div>
+  </section>
+
+  <section class="topic" id="plans-implementation" data-tags="plan d'implémentation réseau prises rj45 access point position nombre numérotation armoire de brassage salle machine périphériques imprimantes mfp copieur">
+    <h2>Le plan d'implémentation réseau</h2>
+    <p>On reprend le plan d'architecte et on y ajoute :</p>
+    <ul>
+      <li><strong>Le réseau utilisateur</strong> : prises RJ45 et points d'accès wifi, avec leur <strong>position</strong>, leur <strong>nombre</strong> et leur <strong>numérotation</strong> (ex. prise C313-12).</li>
+      <li><strong>Le réseau d'administration</strong> : armoires de brassage, salles machines, points stratégiques.</li>
+      <li><strong>La position des périphériques</strong> : PC, imprimantes, copieurs multifonctions (MFP, <em>Multi Function Printer</em>).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="plans-schema-physique" data-tags="schéma de réseau informatique physique infrastructure regroupement équipements par local nombre type de connexions paires fibre radio sans fil">
+    <h2>Le schéma de réseau (physique)</h2>
+    <p>Il représente l'infrastructure réelle :</p>
+    <ul>
+      <li>les équipements <strong>regroupés par local</strong> : ordinateurs, imprimantes, serveurs ;</li>
+      <li>le <strong>nombre</strong> d'équipements par local ;</li>
+      <li>le <strong>type de connexion</strong> : paires torsadées (cuivre), fibre optique, radio / sans fil.</li>
+    </ul>
+    <p>C'est la <a href="#topologies-physique-logique">topologie physique</a> du réseau.</p>
+  </section>
+
+  <section class="topic" id="plans-schema-logique" data-tags="schéma logique fonctionnement flux routage vision macro architecture réseau vlan">
+    <h2>Le schéma logique</h2>
+    <p>Il sert à <strong>comprendre le fonctionnement</strong> du réseau. On ne dessine pas où sont les appareils dans le bâtiment, mais <strong>comment ils sont organisés logiquement</strong> :</p>
+    <ul>
+      <li>une <strong>vision « macro »</strong> de l'architecture ;</li>
+      <li>les <strong>flux d'informations</strong> et la <strong>logique de routage</strong> (quels réseaux, quels VLAN, quel routeur relie quoi) ;</li>
+      <li>il <strong>complète</strong> le schéma physique, qui montre les emplacements.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="plans-adressage" data-tags="plan d'adressage ip document répartition adresses périphériques tableau exemple nom ip masque passerelle">
+    <h2>Le plan d'adressage IP</h2>
+    <p>Un plan d'adressage IP est un document qui montre <strong>comment les adresses IP sont réparties</strong> entre les appareils selon l'architecture du réseau. Il doit être <strong>partagé et disponible</strong> pour tous les intervenants. Il peut aussi contenir d'autres informations (emplacement, prise, VLAN).</p>
+    <table>
+      <tr><th>Appareil</th><th>Nom</th><th>Adresse IP</th><th>Masque</th><th>Passerelle</th><th>Attribution</th></tr>
+      <tr><td>Routeur</td><td>RT-01</td><td>192.168.10.1</td><td>255.255.255.0</td><td>—</td><td>Fixe</td></tr>
+      <tr><td>Switch</td><td>SW-01</td><td>192.168.10.2</td><td>255.255.255.0</td><td>192.168.10.1</td><td>Fixe</td></tr>
+      <tr><td>Serveur de fichiers</td><td>SRV-01</td><td>192.168.10.10</td><td>255.255.255.0</td><td>192.168.10.1</td><td>Fixe</td></tr>
+      <tr><td>Imprimante</td><td>PRT-01</td><td>192.168.10.20</td><td>255.255.255.0</td><td>192.168.10.1</td><td>Fixe</td></tr>
+      <tr><td>Postes de travail</td><td>PC-01 à PC-30</td><td>192.168.10.100 à .200</td><td>255.255.255.0</td><td>192.168.10.1</td><td>DHCP</td></tr>
+    </table>
+    <div class="box tip">Bonne pratique : réserver le début de la plage aux équipements fixes (routeur, switchs, serveurs, imprimantes) et donner la fin au DHCP. Chacun sait tout de suite à quoi correspond une adresse.</div>
+  </section>
+</article>

@@ -1,0 +1,74 @@
+<!-- Chapitre 2 du cours : Les composants réseau et le stockage -->
+<article class="chapter" id="composants" data-group="Les bases du réseau" data-title="Les composants">
+  <p class="lead">Les appareils qui construisent un réseau : le switch relie les machines d'un même réseau, le routeur relie des réseaux différents, le point d'accès ajoute le wifi, le CPL passe par les prises électriques. Et deux façons de stocker les données en réseau : NAS et SAN.</p>
+
+  <section class="topic" id="composants-switch" data-tags="switch commutateur lan adresse mac table ports vlan switch niveau 3 layer 3 couche 2 hub concentrateur">
+    <h2>Le switch (commutateur)</h2>
+    <p>Le switch <strong>connecte les appareils d'un même réseau local</strong> (LAN) : PC, imprimantes, serveurs, points d'accès. Il reçoit les données et les <strong>transmet uniquement au port du destinataire</strong>.</p>
+    <p>Comment il sait où envoyer ? Il apprend l'<strong>adresse MAC</strong> (l'adresse physique unique de chaque carte réseau) de chaque appareil branché sur chacun de ses ports, et la note dans sa <strong>table MAC</strong>. Il travaille donc à la <a href="#osi-couches">couche 2 (liaison)</a> du modèle OSI.</p>
+    <table>
+      <tr><th>Appareil</th><th>Comportement</th></tr>
+      <tr><td><strong>Hub</strong> (concentrateur, ancien)</td><td>Répète tout ce qu'il reçoit sur <strong>tous</strong> les ports : collisions, lenteur, aucune confidentialité. Couche 1.</td></tr>
+      <tr><td><strong>Switch</strong></td><td>Envoie seulement au bon port grâce à la table MAC. Full-duplex. Couche 2.</td></tr>
+      <tr><td><strong>Switch de niveau 3</strong> (Layer 3)</td><td>Switch qui sait aussi <strong>router</strong> entre plusieurs réseaux IP, par exemple entre VLAN. Couche 3.</td></tr>
+    </table>
+    <div class="box info"><strong>VLAN</strong> (Virtual LAN, réseau local virtuel) : on découpe un switch physique en plusieurs réseaux séparés. Exemple : les ports 1 à 12 pour l'administration, 13 à 24 pour les élèves. Les deux groupes ne se voient pas, comme s'il y avait deux switchs.</div>
+  </section>
+
+  <section class="topic" id="composants-routeur" data-tags="routeur router passerelle par défaut default gateway routage table de routage interfaces réseaux différents coupe-feu box internet couche 3">
+    <h2>Le routeur</h2>
+    <p>Le routeur <strong>oriente les données entre des réseaux différents</strong>. Il a au moins deux interfaces, chacune dans un réseau (par exemple ton LAN 192.168.1.0 et internet). Il choisit le chemin grâce à sa <strong>table de routage</strong> et aux protocoles de routage.</p>
+    <ul>
+      <li>C'est la <strong>passerelle par défaut</strong> (<em>default gateway</em>) : quand un PC veut joindre une adresse qui n'est pas dans son réseau, il envoie les paquets au routeur.</li>
+      <li>Il peut intégrer un <a href="#services-pare-feu">pare-feu</a> (coupe-feu), du NAT, un serveur DHCP…</li>
+      <li>Il travaille à la <strong>couche 3 (réseau)</strong> : il lit les <strong>adresses IP</strong>.</li>
+    </ul>
+    <div class="box tip">La « box » internet de la maison est en fait 4 appareils en un : <strong>routeur</strong> + <strong>switch</strong> (les 4 prises RJ45) + <strong>point d'accès wifi</strong> + modem, avec un serveur DHCP en plus.</div>
+    <div class="box exam">Switch = relie des machines <strong>dans</strong> un réseau (adresses MAC, couche 2). Routeur = relie <strong>des réseaux entre eux</strong> (adresses IP, couche 3).</div>
+  </section>
+
+  <section class="topic" id="composants-point-acces" data-tags="point d'accès wap access point borne wifi sans fil wireless ssid">
+    <h2>Le point d'accès sans fil (WAP)</h2>
+    <p>Le point d'accès (<strong>WAP</strong>, <em>Wireless Access Point</em>) permet aux <strong>appareils sans fil de se connecter au réseau filaire</strong>. Il est branché par câble sur un switch et diffuse un réseau wifi identifié par son nom (<strong>SSID</strong>).</p>
+    <p>Dans une entreprise, on en place plusieurs (au plafond, dans les couloirs) pour couvrir tout le bâtiment. Ils sont souvent alimentés directement par le câble réseau (<strong>PoE</strong>, <em>Power over Ethernet</em>).</p>
+  </section>
+
+  <section class="topic" id="composants-cpl" data-tags="powerline cpl courant porteur en ligne prise électrique 230v réseau électrique étendre réseau">
+    <h2>Le CPL (Powerline)</h2>
+    <p>Le CPL (<strong>courant porteur en ligne</strong>, <em>Powerline</em>) fait passer les données informatiques <strong>par le réseau électrique</strong> existant. On branche un adaptateur près de la box (relié en RJ45) et un autre dans la pièce à desservir.</p>
+    <ul>
+      <li>Principe : on <strong>superpose</strong> au courant électrique (50 Hz) un signal de <strong>plus haute fréquence et de faible énergie</strong> qui transporte les données.</li>
+      <li>Utile pour <strong>étendre un réseau local</strong> sans tirer de câble.</li>
+      <li>Limite : fonctionne seulement sur le <strong>même réseau électrique</strong> (même compteur) ; le débit baisse avec la distance et les multiprises.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="composants-nas" data-tags="nas network attached storage stockage réseau fichiers nfs smb cifs afp raid sauvegarde pme maison synology">
+    <h2>Le NAS (stockage de fichiers en réseau)</h2>
+    <p>Un NAS (<strong>Network Attached Storage</strong>) est un boîtier avec plusieurs disques, branché sur le réseau, qui partage des <strong>fichiers</strong> à tous les postes.</p>
+    <ul>
+      <li>Protocoles de partage : <strong>SMB / CIFS</strong> (Windows), <strong>NFS</strong> (Linux), <strong>AFP</strong> (anciens Mac).</li>
+      <li><strong>RAID</strong> : les disques sont combinés pour qu'une panne de disque ne fasse pas perdre les données (ex. RAID 1 = miroir).</li>
+      <li>Fonctions de <strong>sauvegarde</strong> intégrées.</li>
+      <li>Solution <strong>peu chère</strong>, idéale pour la maison ou une PME (petite et moyenne entreprise).</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="composants-san" data-tags="san storage area network stockage haut débit serveurs pool disques blocs fibre channel iscsi datacenter">
+    <h2>Le SAN (réseau de stockage)</h2>
+    <p>Un SAN (<strong>Storage Area Network</strong>) est un <strong>réseau à haut débit dédié au stockage</strong> qui relie plusieurs serveurs à des baies de disques partagées.</p>
+    <ul>
+      <li>Chaque serveur voit l'espace de stockage <strong>comme s'il était un disque branché directement</strong> sur lui (accès « en mode bloc »).</li>
+      <li>Technologies : Fibre Channel, iSCSI.</li>
+      <li>Cher et complexe : réservé aux grandes entreprises et datacenters (virtualisation, bases de données).</li>
+    </ul>
+    <table>
+      <tr><th></th><th>NAS</th><th>SAN</th></tr>
+      <tr><td>Ce qu'il partage</td><td>Des <strong>fichiers</strong> (dossiers partagés)</td><td>Des <strong>disques</strong> (blocs), vus comme des disques locaux</td></tr>
+      <tr><td>Qui l'utilise</td><td>Les postes des utilisateurs</td><td>Les serveurs</td></tr>
+      <tr><td>Réseau</td><td>Le LAN normal</td><td>Un réseau dédié très rapide</td></tr>
+      <tr><td>Prix / public</td><td>Peu cher, maison et PME</td><td>Cher, grandes entreprises</td></tr>
+    </table>
+    <div class="box tip">Pour ne pas les confondre : <strong>NAS</strong> = un <strong>appareil</strong> (une boîte avec des disques). <strong>SAN</strong> = un <strong>réseau</strong> entier de stockage.</div>
+  </section>
+</article>

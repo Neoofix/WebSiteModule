@@ -69,7 +69,7 @@ jobs:
           V=${{ steps.v.outputs.version }}
           TAG=v$V
           cat > notes.md <<NOTES
-          Site de révision **hors ligne** — Module 319 (C#) et CIE 187.
+          Site de révision **hors ligne** — modules 319 (C#), 117 (réseau) et CIE 187.
 
           ## Installation (Windows, recommandé)
           1. Télécharger \`Revisions-CFPT-Installateur-v$V.exe\`.

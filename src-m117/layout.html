@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision — Module 117</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="icon-btn home-btn" href="../../index.html" title="Accueil : tous les modules" aria-label="Accueil : tous les modules">⌂</a>
+  <a class="brand" href="#accueil"><span class="brand-logo">117</span><span class="brand-text">Infrastructure réseau</span></a>
+  <nav class="part-tabs" id="partTabs" aria-label="Parties du site">
+    <a class="part-tab" data-part="theorie" href="#accueil"><span>Cours</span></a>
+    <a class="part-tab" data-part="code" href="#accueil"><span>Fiches</span></a>
+    <a class="part-tab" data-part="outils" href="#accueil"><span>Entraînement</span></a>
+  </nav>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="search" type="search" placeholder="Rechercher… (ex : OSI, switch, DHCP, /24, fibre)" autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd">Ctrl K</kbd>
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Changer le thème" title="Thème clair / sombre">◐</button>
+</header>
+
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapitres"></nav>
+  <main id="content" class="content">
+
+<article class="chapter" id="accueil" data-group="Démarrer" data-title="Accueil">
+  <div class="hero">
+    <h1>Module 117 — Mettre en place l'infrastructure informatique et réseau d'une petite entreprise</h1>
+    <p class="lead">Les 10 chapitres du cours, reformulés et expliqués depuis la base : types de réseaux, composants, services, topologies, modèle OSI, câbles, plans, planification, adressage IP et masques de sous-réseau. Avec des exercices corrigés, des fiches de révision, un quiz et un calculateur IP.</p>
+    <div class="hero-search-hint">Utilise la <strong>barre de recherche</strong> en haut (<kbd>Ctrl</kbd>+<kbd>K</kbd> ou <kbd>/</kbd>) : <em>LAN, switch, DHCP, OSI, TCP, fibre, RJ45, classe C, /24, broadcast…</em></div>
+  </div>
+  <section class="topic" id="accueil-mode-emploi" data-tags="mode d'emploi utilisation site comment">
+    <h2>Comment utiliser ce site</h2>
+    <ul>
+      <li><strong>Cours</strong> : les 10 chapitres du module dans l'ordre du cours, puis les exercices corrigés et la préparation au test.</li>
+      <li><strong>Fiches</strong> : des fiches de révision courtes (tableaux à connaître, sigles, commandes, méthode de calcul).</li>
+      <li><strong>Entraînement</strong> : un quiz chapitre par chapitre et un calculateur d'adresses IP pour vérifier tes calculs de sous-réseaux.</li>
+      <li>Le menu à gauche liste les chapitres de la partie ouverte. En haut de chaque chapitre, les pastilles permettent d'aller directement à un sujet.</li>
+      <li>Les encadrés : <span class="pill tip">Astuce</span> <span class="pill info">Info</span> <span class="pill warn">Attention</span> <span class="pill exam">Pour le test</span></li>
+      <li>Le site marche <strong>sans internet</strong>. Le bouton ⌂ en haut à gauche ramène à l'accueil de tous les modules.</li>
+    </ul>
+  </section>
+  <section class="topic" id="accueil-plan" data-tags="plan programme chapitres sommaire contenu du module">
+    <h2>Plan du module</h2>
+    <table>
+      <tr><th>Chapitre</th><th>Ce que tu dois savoir</th></tr>
+      <tr><td><a href="#reseaux">1. Les réseaux</a></td><td>À quoi sert un réseau, poste à poste / client-serveur, simplex / duplex, PAN, LAN, MAN, WAN, GAN</td></tr>
+      <tr><td><a href="#composants">2. Les composants</a></td><td>Switch, routeur, point d'accès, CPL, NAS, SAN</td></tr>
+      <tr><td><a href="#services">3. Les services réseau</a></td><td>DHCP, DNS, VPN, proxy, pare-feu, cloud</td></tr>
+      <tr><td><a href="#topologies">4. Topologies</a></td><td>Physique / logique, bus, anneau, étoile, maillée, faire un schéma réseau</td></tr>
+      <tr><td><a href="#osi">5. Modèle OSI</a></td><td>Les 7 couches, TCP/IP, encapsulation, TCP vs UDP</td></tr>
+      <tr><td><a href="#cables">6. Les câbles</a></td><td>Paires torsadées, catégories, fibre monomode / multimode, connecteurs, patch panel</td></tr>
+      <tr><td><a href="#plans">7. Plans et documentation</a></td><td>Plan d'architecte, plan d'implémentation, schéma physique et logique, plan d'adressage</td></tr>
+      <tr><td><a href="#planification">8. Planification</a></td><td>Besoin / exigence, fonctionnel / technique, 5 étapes, cahier des charges</td></tr>
+      <tr><td><a href="#adressage-ip">9. Adressage IP</a></td><td>NetID / HostID, classes, adresses spéciales et privées, APIPA, commandes</td></tr>
+      <tr><td><a href="#sous-reseaux">10. Masques de sous-réseau</a></td><td>Masque, ET logique, binaire, notation CIDR, nombre d'hôtes</td></tr>
+    </table>
+  </section>
+</article>
+
+<!--CHAPITRES-->
+
+  </main>
+</div>
+<div id="toast" class="toast" hidden>Copié !</div>
+<button id="toTop" class="to-top" type="button" title="Remonter en haut" hidden>↑</button>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

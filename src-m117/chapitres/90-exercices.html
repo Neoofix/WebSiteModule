@@ -1,0 +1,439 @@
+<!-- =====================================================================
+     Module 117 — EXERCICES CORRIGÉS
+     Chaque exercice : énoncé, puis correction repliée (<details>)
+     ===================================================================== -->
+
+<article class="chapter" id="ex1" data-group="Exercices corrigés" data-title="Exercice 1 — Types de réseaux et de communication">
+  <p class="lead">Chapitre 1. Classer des situations selon la taille du réseau, le mode de communication et l'architecture.</p>
+  <section class="topic" id="ex1-enonce" data-tags="exercice 1 pan lan man wan gan simplex half duplex full duplex peer to peer client serveur">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> Pour chaque situation, donne le type de réseau (PAN, LAN, MAN, WAN, GAN).</p>
+    <ol>
+      <li>Ta montre connectée envoie tes pas à ton smartphone en Bluetooth.</li>
+      <li>Les 40 PC du 3e étage du CFPT reliés au même switch.</li>
+      <li>Le réseau fibre qui relie les écoles de la ville de Genève.</li>
+      <li>Une banque relie ses agences de Genève, Zurich et Lugano.</li>
+      <li>Tu regardes une vidéo hébergée sur un serveur aux États-Unis.</li>
+    </ol>
+    <p><strong>B.</strong> Simplex, half-duplex ou full-duplex ?</p>
+    <ol>
+      <li>Une émission de radio FM.</li>
+      <li>Un appel téléphonique.</li>
+      <li>Deux talkies-walkies sur un chantier.</li>
+      <li>Un PC branché en Ethernet sur un switch.</li>
+    </ol>
+    <p><strong>C.</strong> Trois amis partagent chacun un dossier de leur PC pour s'échanger des fichiers. Une PME stocke tous ses fichiers sur un serveur. Quelle architecture dans chaque cas ? Cite un inconvénient de la première.</p>
+    <details>
+      <summary>Voir la correction</summary>
+      <p><strong>A.</strong> 1. <strong>PAN</strong> (quelques mètres, appareils personnels) — 2. <strong>LAN</strong> — 3. <strong>MAN</strong> (une ville) — 4. <strong>WAN</strong> (un pays) — 5. <strong>GAN</strong> (internet, entre continents).</p>
+      <p><strong>B.</strong> 1. <strong>Simplex</strong> (un seul sens) — 2. <strong>Full-duplex</strong> (les deux parlent en même temps) — 3. <strong>Half-duplex</strong> (chacun son tour) — 4. <strong>Full-duplex</strong>.</p>
+      <p><strong>C.</strong> Les amis : <strong>poste à poste</strong> (peer-to-peer). La PME : <strong>client-serveur</strong>. Inconvénients du poste à poste : données éparpillées sur chaque PC, peu de sécurité, pas de sauvegarde centralisée, le fichier est inaccessible si le PC de l'ami est éteint.</p>
+      <p>Théorie : <a href="#reseaux-pan-lan-man-wan-gan">types de réseaux</a>, <a href="#reseaux-communications">modes de communication</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex2" data-group="Exercices corrigés" data-title="Exercice 2 — Choisir le bon composant">
+  <p class="lead">Chapitre 2. Associer chaque besoin au bon appareil.</p>
+  <section class="topic" id="ex2-enonce" data-tags="exercice 2 composant switch routeur point d'accès cpl nas san hub choisir">
+    <h2>Énoncé</h2>
+    <p>Quel appareil faut-il ?</p>
+    <ol>
+      <li>Relier les 20 PC d'un open space entre eux.</li>
+      <li>Relier le réseau de l'entreprise (192.168.10.0) à internet.</li>
+      <li>Donner le wifi aux portables des employés.</li>
+      <li>Amener le réseau au garage d'une maison sans tirer de câble, la box étant au salon.</li>
+      <li>Une PME de 8 personnes veut un espace de fichiers partagé et sauvegardé, sans gros budget.</li>
+      <li>Un datacenter veut que ses 30 serveurs de virtualisation accèdent à des baies de disques partagées comme à des disques locaux.</li>
+      <li>Pourquoi a-t-on remplacé les hubs par des switchs ?</li>
+    </ol>
+    <details>
+      <summary>Voir la correction</summary>
+      <ol>
+        <li>Un <strong>switch</strong> (au moins 24 ports pour garder de la réserve).</li>
+        <li>Un <strong>routeur</strong> : il relie des réseaux différents et sert de passerelle par défaut (idéalement avec un pare-feu intégré).</li>
+        <li>Un ou plusieurs <strong>points d'accès wifi</strong> (WAP) reliés au switch.</li>
+        <li>Une paire d'adaptateurs <strong>CPL</strong> (Powerline), si le garage est sur le même réseau électrique (même compteur).</li>
+        <li>Un <strong>NAS</strong> avec des disques en RAID et une sauvegarde.</li>
+        <li>Un <strong>SAN</strong> (réseau de stockage dédié, accès en mode bloc).</li>
+        <li>Le hub renvoie tout sur tous les ports (collisions, lenteur, tout le monde voit tout). Le switch apprend les adresses MAC et n'envoie qu'au bon port, en full-duplex.</li>
+      </ol>
+      <p>Théorie : <a href="#composants">chapitre 2</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex3" data-group="Exercices corrigés" data-title="Exercice 3 — Quel service réseau ?">
+  <p class="lead">Chapitre 3. Reconnaître le service qui répond à une situation.</p>
+  <section class="topic" id="ex3-enonce" data-tags="exercice 3 service dhcp dns vpn proxy pare-feu cloud saas situation">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Un nouveau PC branché au réseau reçoit tout seul son adresse IP, son masque et sa passerelle.</li>
+      <li>Tu tapes <code>www.cfpt.ch</code> et ton PC trouve l'adresse IP du serveur.</li>
+      <li>Un employé en télétravail accède au serveur de fichiers de l'entreprise de façon sécurisée.</li>
+      <li>L'école veut bloquer l'accès aux jeux en ligne et garder une trace des sites visités.</li>
+      <li>L'entreprise veut bloquer toutes les connexions qui viennent d'internet sauf vers son serveur web (port 443).</li>
+      <li>L'entreprise n'achète plus de serveur de messagerie et utilise Microsoft 365. Quel modèle de cloud ?</li>
+      <li>Que signifie DORA ?</li>
+    </ol>
+    <details>
+      <summary>Voir la correction</summary>
+      <ol>
+        <li><strong>DHCP</strong>.</li>
+        <li><strong>DNS</strong> (résolution de nom).</li>
+        <li><strong>VPN</strong> (tunnel chiffré à travers internet).</li>
+        <li><strong>Proxy</strong> (filtrage de contenu + journalisation).</li>
+        <li><strong>Pare-feu</strong> (règle sur l'adresse et le port).</li>
+        <li><strong>SaaS</strong> (le logiciel est fourni prêt à l'emploi).</li>
+        <li>Les 4 messages DHCP : <strong>Discover, Offer, Request, Ack</strong>.</li>
+      </ol>
+      <p>Théorie : <a href="#services">chapitre 3</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex4" data-group="Exercices corrigés" data-title="Exercice 4 — Topologies">
+  <p class="lead">Chapitre 4. Identifier une topologie et analyser les conséquences d'une panne.</p>
+  <section class="topic" id="ex4-enonce" data-tags="exercice 4 topologie bus anneau étoile maillée panne switch tolérance physique logique">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Dans une salle, chaque PC a son câble vers un switch au fond de la salle. Quelle topologie ? Que se passe-t-il si un câble de PC est coupé ? Et si le switch tombe en panne ?</li>
+      <li>Tous les postes sont branchés en dérivation sur un même câble coaxial. Le câble est coupé au milieu. Conséquence ?</li>
+      <li>Une entreprise ne peut accepter <strong>aucune</strong> coupure de son réseau. Quelle topologie lui proposer, et quel est son principal inconvénient ?</li>
+      <li>Un schéma montre les VLAN, les réseaux IP et le routeur qui les relie, sans les câbles. Physique ou logique ?</li>
+      <li>Remets dans l'ordre les étapes pour dessiner un diagramme réseau : ajouter les connexions — inventorier le matériel — placer les symboles — faire un brouillon — regrouper les formes.</li>
+    </ol>
+    <details>
+      <summary>Voir la correction</summary>
+      <ol>
+        <li><strong>Étoile</strong>. Câble coupé : <strong>seul ce PC</strong> perd le réseau. Switch en panne : <strong>tous</strong> les PC de la salle sont coupés (point unique de défaillance).</li>
+        <li><strong>Bus</strong> : la coupure du câble arrête tout le réseau (et le problème est difficile à localiser).</li>
+        <li>Topologie <strong>maillée</strong> (switchs core / distribution / access reliés par plusieurs chemins) : tolérance de panne. Inconvénient : le <strong>coût</strong> et le nombre de liaisons.</li>
+        <li><strong>Logique</strong> (flux et réseaux, pas l'emplacement physique).</li>
+        <li>Inventorier le matériel → faire un brouillon → placer les symboles → regrouper les formes → ajouter les connexions.</li>
+      </ol>
+      <p>Théorie : <a href="#topologies">chapitre 4</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex5" data-group="Exercices corrigés" data-title="Exercice 5 — Modèle OSI">
+  <p class="lead">Chapitre 5. Placer les équipements et protocoles dans les bonnes couches, encapsulation, TCP ou UDP.</p>
+  <section class="topic" id="ex5-enonce" data-tags="exercice 5 osi couche switch routeur hub adresse mac ip tcp udp http encapsulation pdu">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> À quelle couche OSI (numéro et nom) se rattache chaque élément ?</p>
+    <p>Câble RJ45 — switch — routeur — adresse MAC — adresse IP — TCP — port 443 — HTTP — chiffrement des données — hub — wifi (ondes radio).</p>
+    <p><strong>B.</strong> Cite les 7 couches dans l'ordre, de 1 à 7.</p>
+    <p><strong>C.</strong> Dans l'ordre de l'envoi, comment s'appelle le bloc de données à chaque couche du modèle TCP/IP ?</p>
+    <p><strong>D.</strong> TCP ou UDP ? Un téléchargement de fichier — un appel vidéo — un e-mail — un jeu en ligne.</p>
+    <p><strong>E.</strong> Ton PC n'a plus internet. Le câble est débranché. Quelle couche ? Et si l'adresse IP est fausse ?</p>
+    <details>
+      <summary>Voir la correction</summary>
+      <table>
+        <tr><th>Élément</th><th>Couche</th></tr>
+        <tr><td>Câble RJ45, hub, wifi (ondes)</td><td>1 — Physique</td></tr>
+        <tr><td>Switch, adresse MAC</td><td>2 — Liaison de données</td></tr>
+        <tr><td>Routeur, adresse IP</td><td>3 — Réseau</td></tr>
+        <tr><td>TCP, port 443</td><td>4 — Transport</td></tr>
+        <tr><td>Chiffrement des données</td><td>6 — Présentation</td></tr>
+        <tr><td>HTTP</td><td>7 — Application</td></tr>
+      </table>
+      <p><strong>B.</strong> Physique, Liaison, Réseau, Transport, Session, Présentation, Application (« Pour Le Réseau Tout Se Passe Automatiquement »).</p>
+      <p><strong>C.</strong> Message (données) → Segment → Paquet (datagramme) → Trame → Bits.</p>
+      <p><strong>D.</strong> Fichier : <strong>TCP</strong>. Appel vidéo : <strong>UDP</strong>. E-mail : <strong>TCP</strong>. Jeu en ligne : <strong>UDP</strong>.</p>
+      <p><strong>E.</strong> Câble : <strong>couche 1</strong>. Adresse IP : <strong>couche 3</strong>.</p>
+      <p>Théorie : <a href="#osi">chapitre 5</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex6" data-group="Exercices corrigés" data-title="Exercice 6 — Choisir les câbles">
+  <p class="lead">Chapitre 6. Choisir le bon câble selon la distance, le débit et l'environnement.</p>
+  <section class="topic" id="ex6-enonce" data-tags="exercice 6 câble choix cat6a fibre monomode multimode utp stp 100 mètres distance connecteur lc">
+    <h2>Énoncé</h2>
+    <ol>
+      <li>Câbler des bureaux neufs avec la possibilité de passer au 10 Gbit/s plus tard. Quelle catégorie ?</li>
+      <li>Une prise est à 130 m de l'armoire réseau. Peut-on utiliser un câble Ethernet en cuivre ?</li>
+      <li>Relier deux bâtiments distants de 8 km.</li>
+      <li>Relier deux armoires d'un datacenter distantes de 80 m, à 10 Gbit/s, en fibre.</li>
+      <li>Câbler un atelier plein de machines électriques.</li>
+      <li>Que signifie 1000Base-T ?</li>
+      <li>Peut-on raccorder une fibre OM3 à une fibre OS2 ?</li>
+    </ol>
+    <details>
+      <summary>Voir la correction</summary>
+      <ol>
+        <li><strong>Cat6a</strong> (500 MHz, 10 Gbit/s sur 100 m).</li>
+        <li><strong>Non</strong> : 100 m maximum. Il faut une armoire de brassage intermédiaire (avec un switch) ou une liaison en fibre.</li>
+        <li>Fibre <strong>monomode</strong> (OS1/OS2), seule adaptée au-delà de 5 km.</li>
+        <li>Fibre <strong>multimode OM3</strong> (ou OM4), 10 Gbit/s jusqu'à 300 m, souvent avec des connecteurs <strong>LC</strong>.</li>
+        <li>Un câble <strong>blindé</strong> (STP / S/FTP) pour résister aux interférences, ou de la fibre.</li>
+        <li><strong>1000</strong> Mbit/s, transmission en bande de <strong>Base</strong>, sur paire <strong>T</strong>orsadée (Gigabit Ethernet, 100 m max).</li>
+        <li><strong>Non</strong> : multimode (OM) et monomode (OS) ne sont pas compatibles.</li>
+      </ol>
+      <p>Théorie : <a href="#cables">chapitre 6</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex7" data-group="Exercices corrigés" data-title="Exercice 7 — Besoins, exigences et plans">
+  <p class="lead">Chapitres 7 et 8. Reformuler des besoins, classer des exigences, choisir le bon plan.</p>
+  <section class="topic" id="ex7-enonce" data-tags="exercice 7 besoin exigence fonctionnelle technique reformuler plan d'architecte implémentation schéma logique plan d'adressage étapes">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> Reformule en exigence : « J'aimerais que mes clients puissent avoir internet dans la salle d'attente, mais sans accès à nos fichiers. »</p>
+    <p><strong>B.</strong> Fonctionnelle ou technique ?</p>
+    <ol>
+      <li>Le système doit fournir un réseau invité.</li>
+      <li>Le réseau doit supporter 50 utilisateurs simultanés.</li>
+      <li>Chaque utilisateur doit s'authentifier pour se connecter.</li>
+      <li>Disponibilité 99,9 %, intervention sur site en moins de 4 h.</li>
+    </ol>
+    <p><strong>C.</strong> Quel document consulter pour : trouver la longueur de câble entre l'armoire et un bureau — savoir quelle IP a l'imprimante — voir où sont les prises RJ45 numérotées — comprendre comment les VLAN sont routés ?</p>
+    <p><strong>D.</strong> Remets dans l'ordre : planification — contrat et CDC — concept et objectif — étude des lieux — recueil des besoins.</p>
+    <details>
+      <summary>Voir la correction</summary>
+      <p><strong>A.</strong> « Le système doit fournir un réseau wifi invité dans la salle d'attente, isolé du réseau interne (aucun accès aux serveurs de l'entreprise). »</p>
+      <p><strong>B.</strong> 1. Fonctionnelle — 2. Technique — 3. Fonctionnelle — 4. Technique.</p>
+      <p><strong>C.</strong> Longueur de câble : <strong>plan d'architecte</strong>. IP de l'imprimante : <strong>plan d'adressage IP</strong>. Prises numérotées : <strong>plan d'implémentation réseau</strong>. Routage des VLAN : <strong>schéma logique</strong>.</p>
+      <p><strong>D.</strong> Concept et objectif → recueil des besoins → étude des lieux → planification → contrat et CDC.</p>
+      <p>Théorie : <a href="#plans">chapitre 7</a>, <a href="#planification">chapitre 8</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex8" data-group="Exercices corrigés" data-title="Exercice 8 — Classes et adresses valides">
+  <p class="lead">Chapitre 9. Trouver la classe, reconnaître les adresses privées et les adresses qu'on ne peut pas donner à un appareil.</p>
+  <section class="topic" id="ex8-enonce" data-tags="exercice 8 classe a b c d e adresse privée valide hôte réseau broadcast localhost apipa multicast">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> Donne la classe et le masque par défaut : 15.1.1.1 — 130.10.0.1 — 200.1.1.1 — 191.255.0.1 — 223.0.0.1 — 230.1.1.1.</p>
+    <p><strong>B.</strong> Privée ou publique ? 10.12.0.1 — 172.32.0.1 — 192.168.200.1 — 172.20.5.5 — 8.8.8.8 — 192.169.1.1.</p>
+    <p><strong>C.</strong> Peut-on donner cette adresse à un PC (avec le masque par défaut de sa classe) ? Justifie.</p>
+    <ol>
+      <li>192.168.1.0</li>
+      <li>192.168.1.255</li>
+      <li>192.168.1.254</li>
+      <li>10.0.0.1</li>
+      <li>172.16.300.1</li>
+      <li>127.0.0.1</li>
+      <li>224.0.0.5</li>
+    </ol>
+    <details>
+      <summary>Voir la correction</summary>
+      <p><strong>A.</strong> 15.1.1.1 : <strong>A</strong>, 255.0.0.0 — 130.10.0.1 : <strong>B</strong>, 255.255.0.0 — 200.1.1.1 : <strong>C</strong>, 255.255.255.0 — 191.255.0.1 : <strong>B</strong> — 223.0.0.1 : <strong>C</strong> — 230.1.1.1 : <strong>D</strong> (multicast, pas de masque par défaut).</p>
+      <p><strong>B.</strong> 10.12.0.1 <strong>privée</strong> — 172.32.0.1 <strong>publique</strong> (la plage privée s'arrête à 172.31) — 192.168.200.1 <strong>privée</strong> — 172.20.5.5 <strong>privée</strong> — 8.8.8.8 <strong>publique</strong> (DNS de Google) — 192.169.1.1 <strong>publique</strong>.</p>
+      <p><strong>C.</strong></p>
+      <ol>
+        <li>Non : partie hôte à 0 = <strong>adresse du réseau</strong>.</li>
+        <li>Non : dernière adresse = <strong>broadcast</strong>.</li>
+        <li><strong>Oui</strong> : dernière adresse utilisable du réseau 192.168.1.0 /24.</li>
+        <li><strong>Oui</strong> : classe A privée, première adresse du réseau 10.0.0.0.</li>
+        <li>Non : <strong>300 &gt; 255</strong>, un bloc va de 0 à 255.</li>
+        <li>Non : <strong>localhost</strong>, désigne la machine elle-même.</li>
+        <li>Non : <strong>multicast</strong> (classe D), pour un groupe et pas un hôte.</li>
+      </ol>
+      <p>Théorie : <a href="#adressage-ip-classes">classes</a>, <a href="#adressage-ip-speciales">adresses spéciales</a>, <a href="#adressage-ip-privees">adresses privées</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex9" data-group="Exercices corrigés" data-title="Exercice 9 — Conversions binaires">
+  <p class="lead">Chapitre 10. S'entraîner à passer du décimal au binaire et inversement.</p>
+  <section class="topic" id="ex9-enonce" data-tags="exercice 9 binaire décimal conversion octet 128 64 32 16 8 4 2 1 masque cidr">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> Convertis en binaire (8 bits) : 10 — 172 — 255 — 224 — 63 — 1.</p>
+    <p><strong>B.</strong> Convertis en décimal : 1100 0000 — 1010 1010 — 0001 1001 — 1111 1100 — 1000 0001.</p>
+    <p><strong>C.</strong> Écris en binaire le masque 255.255.255.224. Combien de bits à 1 ? Quelle notation CIDR ?</p>
+    <p><strong>D.</strong> Écris le masque /20 en décimal.</p>
+    <details>
+      <summary>Voir la correction</summary>
+<pre class="console"><code>
+A.  10  = 0000 1010   (8 + 2)
+    172 = 1010 1100   (128 + 32 + 8 + 4)
+    255 = 1111 1111
+    224 = 1110 0000   (128 + 64 + 32)
+    63  = 0011 1111   (32 + 16 + 8 + 4 + 2 + 1)
+    1   = 0000 0001
+
+B.  1100 0000 = 192   (128 + 64)
+    1010 1010 = 170   (128 + 32 + 8 + 2)
+    0001 1001 = 25    (16 + 8 + 1)
+    1111 1100 = 252
+    1000 0001 = 129   (128 + 1)
+
+C.  255.255.255.224 = 11111111.11111111.11111111.11100000
+    8 + 8 + 8 + 3 = 27 bits à 1  →  /27
+
+D.  /20 = 8 + 8 + 4 → 11111111.11111111.11110000.00000000
+    = 255.255.240.0
+</code></pre>
+      <p>Théorie : <a href="#sous-reseaux-binaire">convertir en binaire</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex10" data-group="Exercices corrigés" data-title="Exercice 10 — Calculer un sous-réseau">
+  <p class="lead">Chapitre 10. Trouver le réseau, le broadcast, la plage et le nombre d'hôtes, puis dire si deux machines sont dans le même réseau.</p>
+  <section class="topic" id="ex10-enonce" data-tags="exercice 10 calcul sous-réseau adresse réseau broadcast première dernière nombre d'hôtes cidr /8 /16 /24 /25 /27 même réseau">
+    <h2>Énoncé</h2>
+    <p><strong>A.</strong> Pour chaque adresse, donne : l'adresse du réseau, le broadcast, la première et la dernière adresse utilisables, le nombre d'hôtes.</p>
+    <ol>
+      <li>10.5.200.3 /8</li>
+      <li>172.16.33.9 /16</li>
+      <li>192.168.50.77 /24</li>
+      <li>192.168.10.200 /25</li>
+      <li>192.168.10.45 /27</li>
+    </ol>
+    <p><strong>B.</strong> Les deux machines sont-elles dans le même réseau ?</p>
+    <ol>
+      <li>192.168.1.10 /24 et 192.168.2.10 /24</li>
+      <li>10.1.2.3 /8 et 10.200.1.1 /8</li>
+      <li>192.168.10.100 /25 et 192.168.10.130 /25</li>
+    </ol>
+    <p><strong>C.</strong> Il faut un réseau pour 50 PC. /24, /26 ou /27 : lequel est le plus petit qui suffit ?</p>
+    <details>
+      <summary>Voir la correction</summary>
+<pre class="console"><code>
+A1. 10.5.200.3 /8       Réseau 10.0.0.0       Broadcast 10.255.255.255
+                         1re 10.0.0.1          Dernière 10.255.255.254   Hôtes 16 777 214
+A2. 172.16.33.9 /16     Réseau 172.16.0.0     Broadcast 172.16.255.255
+                         1re 172.16.0.1        Dernière 172.16.255.254   Hôtes 65 534
+A3. 192.168.50.77 /24   Réseau 192.168.50.0   Broadcast 192.168.50.255
+                         1re 192.168.50.1      Dernière 192.168.50.254   Hôtes 254
+A4. 192.168.10.200 /25  masque .128, taille du bloc 256-128 = 128 → réseaux .0 et .128
+                         Réseau 192.168.10.128 Broadcast 192.168.10.255
+                         1re 192.168.10.129    Dernière 192.168.10.254   Hôtes 126
+A5. 192.168.10.45 /27   masque .224, taille du bloc 256-224 = 32 → .0 .32 .64 …
+                         45 est entre 32 et 63
+                         Réseau 192.168.10.32  Broadcast 192.168.10.63
+                         1re 192.168.10.33     Dernière 192.168.10.62    Hôtes 30
+</code></pre>
+      <p><strong>B.</strong></p>
+      <ol>
+        <li>Réseaux 192.168.<strong>1</strong>.0 et 192.168.<strong>2</strong>.0 : <strong>non</strong>, il faut passer par un routeur.</li>
+        <li>Réseau 10.0.0.0 pour les deux : <strong>oui</strong>.</li>
+        <li>Taille du bloc 128 : .100 est dans 192.168.10.<strong>0</strong>, .130 dans 192.168.10.<strong>128</strong> : <strong>non</strong>.</li>
+      </ol>
+      <p><strong>C.</strong> /27 = 30 hôtes : trop petit. /26 = 62 hôtes : <strong>suffit</strong>, c'est le plus petit. (/24 = 254 marche aussi, mais gaspille des adresses.)</p>
+      <p>Théorie : <a href="#sous-reseaux-methode">méthode complète</a>. Vérifie avec le <a href="#calculateur">calculateur IP</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex11" data-group="Exercices corrigés" data-title="Exercice 11 — Dépannage avec ipconfig et ping">
+  <p class="lead">Chapitres 3, 9 et 10. Lire une configuration IP et trouver la panne.</p>
+  <section class="topic" id="ex11-enonce" data-tags="exercice 11 dépannage ipconfig ping apipa 169.254 passerelle dns masque erreur diagnostic">
+    <h2>Énoncé</h2>
+    <p>Pour chaque cas, trouve la cause probable et la solution.</p>
+    <p><strong>Cas 1</strong> — Le PC n'a ni réseau ni internet.</p>
+<pre class="console"><code>
+Adresse IPv4. . . . . . . . . . . . . .: 169.254.33.7
+Masque de sous-réseau. . . . . . . . . : 255.255.0.0
+Passerelle par défaut. . . . . . . . . :
+</code></pre>
+    <p><strong>Cas 2</strong> — Le PC voit les autres PC de la salle, mais pas internet.</p>
+<pre class="console"><code>
+Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.50
+Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+Passerelle par défaut. . . . . . . . . : 192.168.2.1
+</code></pre>
+    <p><strong>Cas 3</strong> — <code>ping 8.8.8.8</code> répond, mais <code>ping www.google.ch</code> affiche « La requête Ping n'a pas pu trouver l'hôte ».</p>
+    <p><strong>Cas 4</strong> — Deux PC configurés à la main affichent « Conflit d'adresses IP ».</p>
+    <details>
+      <summary>Voir la correction</summary>
+      <ol>
+        <li><strong>Adresse APIPA</strong> (169.254.x.x) : le PC <strong>n'a pas obtenu d'adresse du serveur DHCP</strong>. Vérifier le câble ou le wifi, que le serveur DHCP fonctionne, puis <code>ipconfig /release</code> et <code>ipconfig /renew</code>.</li>
+        <li>La <strong>passerelle</strong> 192.168.2.1 n'est <strong>pas dans le réseau</strong> du PC (192.168.1.0 /24). Le PC ne peut pas l'atteindre : corriger la passerelle en 192.168.1.1 (l'adresse du routeur).</li>
+        <li>Internet fonctionne (l'IP répond) mais les noms ne sont pas traduits : problème de <strong>DNS</strong>. Vérifier les serveurs DNS avec <code>ipconfig /all</code> et tester avec <code>nslookup</code>.</li>
+        <li>Deux appareils ont <strong>la même adresse IP</strong> : la partie hôte doit être unique. Changer l'une des deux et tenir le <strong>plan d'adressage</strong> à jour (ou passer en DHCP).</li>
+      </ol>
+      <p>Théorie : <a href="#adressage-ip-commandes-windows">commandes Windows</a>, <a href="#adressage-ip-dhcp-apipa">DHCP et APIPA</a>.</p>
+    </details>
+  </section>
+</article>
+
+<article class="chapter" id="ex-pme" data-group="Exercices corrigés" data-title="Exercice 12 — Réseau d'une petite entreprise">
+  <p class="lead">Synthèse de tout le module : de l'analyse des besoins au plan IP, comme dans l'exercice de planification du cours.</p>
+  <section class="topic" id="ex-pme-enonce" data-tags="exercice 12 synthèse projet pme petite entreprise besoins exigences matériel prix topologie plan ip vlan invités convention de nommage">
+    <h2>Énoncé</h2>
+    <p>Une fiduciaire de <strong>12 employés</strong> s'installe sur un étage : 2 bureaux (6 postes chacun), une salle de réunion, une salle d'attente pour les clients et un petit local fermé. Ce que dit la directrice :</p>
+    <ul>
+      <li>« Chaque employé a un PC fixe. Il nous faut une imprimante multifonction pour tout le monde. »</li>
+      <li>« Nos dossiers clients doivent être au même endroit et sauvegardés. »</li>
+      <li>« Les employés veulent le wifi pour leurs portables, et les clients doivent pouvoir aller sur internet dans la salle d'attente, sans voir nos dossiers. »</li>
+      <li>« On télétravaille parfois. »</li>
+    </ul>
+    <p>Travail : (1) lister les exigences fonctionnelles et techniques, (2) la liste du matériel, (3) la topologie et le câblage, (4) une convention de nommage, (5) le plan d'adressage IP.</p>
+  </section>
+  <section class="topic" id="ex-pme-correction" data-tags="correction proposition solution pme">
+    <h2>Correction (une solution possible)</h2>
+    <details>
+      <summary>1. Exigences</summary>
+      <table>
+        <tr><th>Fonctionnelles</th><th>Techniques</th></tr>
+        <tr><td>
+          <ul>
+            <li>Le système doit relier 12 PC et une imprimante multifonction.</li>
+            <li>Le système doit centraliser et sauvegarder les dossiers clients.</li>
+            <li>Le système doit fournir un wifi employés et un wifi invités isolé.</li>
+            <li>L'employé peut accéder aux dossiers depuis chez lui de façon sécurisée.</li>
+          </ul>
+        </td><td>
+          <ul>
+            <li>Postes reliés en Gigabit Ethernet (1 Gbit/s).</li>
+            <li>Câblage Cat6a, 100 m maximum par lien.</li>
+            <li>Sauvegarde quotidienne, données sur 2 disques (RAID 1).</li>
+            <li>Réseau prévu pour au moins 30 appareils (marge pour l'avenir).</li>
+          </ul>
+        </td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>2. Liste du matériel</summary>
+      <table>
+        <tr><th>Matériel</th><th>Qté</th><th>Rôle</th><th>Prix indicatif</th></tr>
+        <tr><td>Routeur / pare-feu avec VPN</td><td>1</td><td>Accès internet, filtrage, télétravail</td><td>300 à 600 CHF</td></tr>
+        <tr><td>Switch 24 ports Gigabit PoE, gérable (VLAN)</td><td>1</td><td>Relie tout, alimente les bornes wifi</td><td>250 à 500 CHF</td></tr>
+        <tr><td>Points d'accès wifi (2 SSID : employés / invités)</td><td>2</td><td>Wifi des bureaux et de la salle d'attente</td><td>150 à 250 CHF pièce</td></tr>
+        <tr><td>NAS 2 baies + 2 disques (RAID 1)</td><td>1</td><td>Dossiers partagés</td><td>500 à 800 CHF</td></tr>
+        <tr><td>Disque de sauvegarde externe ou service cloud</td><td>1</td><td>Copie hors du NAS</td><td>100 à 200 CHF</td></tr>
+        <tr><td>Patch panel 24 ports Cat6a + câbles de brassage</td><td>1</td><td>Brassage dans l'armoire</td><td>150 à 250 CHF</td></tr>
+        <tr><td>Armoire réseau (rack) + onduleur</td><td>1</td><td>Dans le local fermé</td><td>400 à 700 CHF</td></tr>
+        <tr><td>Imprimante multifonction réseau</td><td>1</td><td>Impression / scan</td><td>500 à 1 000 CHF</td></tr>
+      </table>
+      <p class="box info">Les prix sont des ordres de grandeur pour s'entraîner. Dans le vrai dossier, il faut des prix de fournisseurs (avec les références).</p>
+    </details>
+    <details>
+      <summary>3. Topologie et câblage</summary>
+      <ul>
+        <li>Topologie <strong>en étoile</strong> : chaque prise est reliée au patch panel de l'armoire placée dans le <strong>local fermé</strong> (sécurisé, ventilé), puis au switch.</li>
+        <li>Câble <strong>Cat6a</strong> ; vérifier sur le plan d'architecte qu'aucune prise n'est à plus de 100 m de l'armoire.</li>
+        <li>Prises : 12 postes + imprimante + 2 bornes wifi + quelques prises de réserve en salle de réunion.</li>
+        <li>Deux réseaux séparés par <strong>VLAN</strong> : employés (VLAN 10) et invités (VLAN 20). Le pare-feu interdit au VLAN 20 d'aller vers le VLAN 10.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>4. Convention de nommage</summary>
+<pre class="console"><code>
+TYPE-LIEU-NUMÉRO
+PC-B1-01 … PC-B1-06   (bureau 1)
+PC-B2-01 … PC-B2-06   (bureau 2)
+PRT-01                (imprimante)
+NAS-01  SW-01  RT-01  AP-01  AP-02
+</code></pre>
+    </details>
+    <details>
+      <summary>5. Plan d'adressage IP</summary>
+      <table>
+        <tr><th>Réseau</th><th>Appareil</th><th>Adresse</th><th>Attribution</th></tr>
+        <tr><td rowspan="6">Employés<br>192.168.10.0 /24<br>passerelle .1</td><td>RT-01 (passerelle)</td><td>192.168.10.1</td><td>Fixe</td></tr>
+        <tr><td>SW-01</td><td>192.168.10.2</td><td>Fixe</td></tr>
+        <tr><td>AP-01, AP-02</td><td>192.168.10.3 et .4</td><td>Fixe</td></tr>
+        <tr><td>NAS-01</td><td>192.168.10.10</td><td>Fixe</td></tr>
+        <tr><td>PRT-01</td><td>192.168.10.20</td><td>Fixe</td></tr>
+        <tr><td>PC et portables</td><td>192.168.10.100 à .200</td><td>DHCP</td></tr>
+        <tr><td>Invités<br>192.168.20.0 /24</td><td>Appareils des clients</td><td>192.168.20.100 à .200 (passerelle 192.168.20.1)</td><td>DHCP</td></tr>
+      </table>
+      <p>Les deux réseaux sont des plages <strong>privées</strong> de classe C. Le routeur fait le NAT vers internet et sert de serveur VPN pour le télétravail.</p>
+    </details>
+  </section>
+</article>

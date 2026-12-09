@@ -1,0 +1,85 @@
+<!-- Chapitre 3 du cours : Les services réseau -->
+<article class="chapter" id="services" data-group="Les bases du réseau" data-title="Les services réseau">
+  <p class="lead">Les services qui font fonctionner un réseau au quotidien : le DHCP distribue les adresses IP, le DNS traduit les noms en adresses, le VPN relie à distance de façon sécurisée, le proxy et le pare-feu filtrent le trafic, et le cloud fournit tout cela à distance.</p>
+
+  <section class="topic" id="services-dhcp" data-tags="dhcp dynamic host configuration protocol attribution automatique adresse ip pool plage bail lease dora discover offer request ack">
+    <h2>DHCP : attribuer les adresses IP automatiquement</h2>
+    <p>Le DHCP (<strong>Dynamic Host Configuration Protocol</strong>) donne automatiquement une configuration IP à chaque appareil qui se connecte : <strong>adresse IP, masque, passerelle, serveurs DNS</strong>.</p>
+    <ul>
+      <li>Le serveur pioche une adresse libre dans un <strong>pool</strong> (une plage d'adresses disponibles, ex. 192.168.1.100 à 192.168.1.200).</li>
+      <li>L'adresse est prêtée pour une durée limitée : le <strong>bail</strong> (<em>lease</em>). L'appareil le renouvelle tant qu'il est connecté.</li>
+      <li>Quand l'appareil part, l'adresse redevient disponible après la fin du bail. À la prochaine connexion, il <strong>n'aura pas forcément la même adresse</strong>.</li>
+    </ul>
+    <p>L'échange se fait en 4 messages, à retenir avec le mot <strong>DORA</strong> :</p>
+    <ol>
+      <li><strong>D</strong>iscover : le PC crie à tout le réseau « y a-t-il un serveur DHCP ? »</li>
+      <li><strong>O</strong>ffer : le serveur propose une adresse.</li>
+      <li><strong>R</strong>equest : le PC demande à recevoir cette adresse.</li>
+      <li><strong>A</strong>ck : le serveur confirme, le bail commence.</li>
+    </ol>
+    <div class="box info">Les serveurs, imprimantes et routeurs reçoivent plutôt une adresse <strong>fixe</strong> (configurée à la main, ou une <strong>réservation</strong> DHCP), pour qu'on les trouve toujours à la même adresse. Si aucun serveur DHCP ne répond, Windows se donne une adresse <a href="#adressage-ip-dhcp-apipa">APIPA</a> en 169.254.x.x.</div>
+  </section>
+
+  <section class="topic" id="services-dns" data-tags="dns domain name system nom de domaine résolution adresse ip annuaire nslookup www">
+    <h2>DNS : traduire les noms en adresses IP</h2>
+    <p>Le DNS (<strong>Domain Name System</strong>) est l'<strong>annuaire</strong> du réseau : il associe un <strong>nom compréhensible</strong> (le nom de domaine, ex. <code>www.cfpt.ch</code>) à une <strong>adresse IP</strong> (ex. <code>193.134.x.x</code>).</p>
+    <ul>
+      <li>Sans DNS, il faudrait retenir l'adresse IP de chaque site.</li>
+      <li>Le nom de domaine et l'adresse IP sont <strong>uniques</strong> : ton message arrive au bon destinataire et pas à quelqu'un qui a un nom ressemblant.</li>
+      <li>Si un site s'ouvre avec son adresse IP mais pas avec son nom, le problème vient du DNS.</li>
+    </ul>
+<pre class="console"><code>
+C:\> nslookup www.example.com
+Serveur :   dns.google
+Address:  8.8.8.8
+
+Nom :    www.example.com
+Address:  93.184.215.14
+</code></pre>
+  </section>
+
+  <section class="topic" id="services-vpn" data-tags="vpn virtual private network réseau privé virtuel tunnel chiffré télétravail sécurité site à site">
+    <h2>VPN : réseau privé virtuel</h2>
+    <p>Un VPN (<strong>Virtual Private Network</strong>) crée un <strong>tunnel chiffré</strong> à travers un réseau public (internet) pour relier logiquement des systèmes, comme s'ils étaient dans le même réseau local.</p>
+    <ul>
+      <li><strong>Télétravail</strong> : depuis chez lui, l'employé accède au serveur de fichiers de l'entreprise.</li>
+      <li><strong>Site à site</strong> : relier le réseau du siège à celui d'une succursale.</li>
+      <li>Les données sont <strong>chiffrées</strong> : même sur un wifi public, personne ne peut les lire.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="services-proxy" data-tags="proxy serveur mandataire filtrage contenu journalisation logs authentification intermédiaire bloquer sites web cache">
+    <h2>Proxy : l'intermédiaire</h2>
+    <p>Le proxy (serveur mandataire) se place <strong>au milieu</strong> entre les postes du réseau privé et internet. Les postes ne vont pas directement sur le web : ils demandent au proxy, qui va chercher la page pour eux.</p>
+    <ul>
+      <li><strong>Filtrage du contenu</strong> : interdire certains sites (réseaux sociaux, jeux…).</li>
+      <li><strong>Journalisation</strong> : garder une trace des requêtes (qui a consulté quoi, quand).</li>
+      <li><strong>Authentification</strong> : seuls les utilisateurs identifiés sortent sur internet.</li>
+      <li>Souvent aussi un <strong>cache</strong> : une page déjà demandée est renvoyée plus vite.</li>
+    </ul>
+  </section>
+
+  <section class="topic" id="services-pare-feu" data-tags="pare-feu firewall coupe-feu filtrage trafic règles adresse ip port zones sécurité dmz">
+    <h2>Pare-feu (firewall)</h2>
+    <p>Le pare-feu est un <strong>logiciel ou matériel</strong> qui assure la sécurité d'un réseau en <strong>contrôlant et filtrant le trafic</strong> entre différentes zones (par exemple internet et le réseau interne).</p>
+    <p>Il applique des <strong>règles</strong> selon des critères :</p>
+    <ul>
+      <li>l'<strong>adresse IP</strong> d'origine ou de destination ;</li>
+      <li>le <strong>port</strong> (donc le service : 80/443 pour le web, 22 pour SSH…) ;</li>
+      <li>le protocole (TCP, UDP), la taille des données…</li>
+    </ul>
+    <p>Exemple de règle : « autoriser le web (port 443) vers internet, bloquer toute connexion qui entre depuis internet ».</p>
+    <div class="box tip">Proxy et pare-feu filtrent tous les deux, mais pas au même niveau : le <strong>pare-feu</strong> regarde les adresses et les ports (« d'où ça vient, où ça va »), le <strong>proxy</strong> regarde le contenu web (« quelle page, quel site »).</div>
+  </section>
+
+  <section class="topic" id="services-cloud" data-tags="cloud nuage informatique en nuage iaas paas saas services en ligne fournisseur azure aws microsoft 365">
+    <h2>Le cloud</h2>
+    <p>Le cloud fournit des outils et composants réseau <strong>hébergés chez un fournisseur</strong>, accessibles par internet : serveurs, stockage, pare-feu, applications. On les loue au lieu de les acheter.</p>
+    <table>
+      <tr><th>Modèle</th><th>Le fournisseur gère</th><th>Exemple</th></tr>
+      <tr><td><strong>IaaS</strong> (Infrastructure as a Service)</td><td>Le matériel ; toi tu gères l'OS et les applications</td><td>Une machine virtuelle sur Azure ou AWS</td></tr>
+      <tr><td><strong>PaaS</strong> (Platform as a Service)</td><td>Matériel + OS ; toi tu déploies ton application</td><td>Hébergement d'un site web ou d'une base de données</td></tr>
+      <tr><td><strong>SaaS</strong> (Software as a Service)</td><td>Tout : tu utilises juste le logiciel</td><td>Microsoft 365, Gmail, Teams</td></tr>
+    </table>
+  </section>
+</article>

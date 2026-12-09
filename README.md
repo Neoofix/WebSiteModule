@@ -5,6 +5,7 @@ Site de révision **hors ligne** : il suffit d'ouvrir `index.html` dans un navig
 | Module | Contenu | Page |
 |---|---|---|
 | **319** — Concevoir et implémenter des applications | C# procédural en console : théorie, code à copier, testeur de code, analyseur d'erreurs, assistant | `modules/M319/index.html` |
+| **117** — Mettre en place l'infrastructure informatique et réseau d'une petite entreprise | Réseaux, composants, services, topologies, OSI, câbles, plans, planification, adressage IP, sous-réseaux, quiz de 140 questions, calculateur IP | `modules/M117/index.html` |
 | **CIE 187** — Mettre en service un poste de travail ICT | Matériel, UEFI, partitions, installation et configuration de l'OS, réseau, diagnostic, quiz de 200 questions | `modules/M187/index.html` |
 
 Aucune IA dans le site : tous les outils (moteur C#, analyseur, assistant, quiz) sont des algorithmes écrits à l'avance et exécutés dans le navigateur.
@@ -15,6 +16,7 @@ Aucune IA dans le site : tous les outils (moteur C#, analyseur, assistant, quiz)
 index.html            accueil : liste et recherche des modules
 modules/<CODE>/       site généré de chaque module (un seul fichier HTML)
 src/                  partagé (style.css, theme.css, app.js, build.js) + sources du M319
+src-m117/             sources du module 117
 src-m187/             sources du module 187
 ```
 
@@ -24,7 +26,7 @@ Il faut [Node.js](https://nodejs.org).
 
 ```
 node src/build.js          # tous les modules
-node src/build.js M187     # un seul module
+node src/build.js M117     # un seul module
 ```
 
 ## Ajouter un module

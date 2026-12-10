@@ -952,6 +952,77 @@ body[data-part="outils"] .part-tab.active { color: #d0622b; }
 .sia-steps li { margin: 5px 0; }
 .sia-steps code { white-space: normal; }
 
+/* ===== tools/93-cs-repair-ui.css ===== */
+/* =====================================================================
+   Réparer mon code (93-cs-repair-ui.js) — page #reparer
+   ===================================================================== */
+#reparer.chapter { max-width: 1000px; }
+.csr-host { margin: 12px 0 8px; }
+.csr-ex { margin: 0 0 12px; }
+.csr-ex-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-soft); }
+.csr-chips { margin-top: 6px; }
+.csr-chip { cursor: pointer; font-family: inherit; }
+.csr-inputs { margin: 10px 0 0; font-size: 14.5px; }
+.csr-inputs summary { cursor: pointer; font-weight: 600; }
+.csr-inputs p { margin: 6px 0; color: var(--text-soft); }
+.csr-in {
+  width: 100%; box-sizing: border-box; font-family: var(--font-mono, ui-monospace, Consolas, monospace); font-size: 14px;
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg-elev); color: var(--text); resize: vertical;
+}
+.csr-bar { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; }
+.csr-go { font-size: 16px; padding: 10px 18px; }
+.csr-status { color: var(--text-soft); font-size: 14px; }
+.csr-out { margin-top: 14px; }
+
+.csr-msg { border-left: 5px solid; border-radius: 10px; padding: 10px 16px; margin: 0 0 16px; }
+.csr-ok { border-color: var(--tip); background: var(--tip-bg); }
+.csr-warn { border-color: var(--warn); background: var(--warn-bg); }
+.csr-h { margin: 22px 0 10px; font-size: 18px; }
+
+.csr-card {
+  border: 1px solid var(--border); border-left: 5px solid var(--tip); border-radius: 12px; background: var(--bg-elev);
+  padding: 12px 16px 12px; margin: 0 0 14px; box-shadow: var(--shadow); cursor: pointer;
+}
+.csr-card.csr-todo { border-left-color: var(--csu-err, #c62f2f); }
+.csr-card.csr-risk { border-left-color: var(--warn); }
+.csr-card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.csr-card h4 { margin: 8px 0 6px; font-size: 16.5px; }
+.csr-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
+}
+.csr-badge { font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.csr-b-comp { background: var(--info-bg); color: var(--info); }
+.csr-b-run { background: var(--csu-err-bg, #fdecec); color: var(--csu-err, #c62f2f); }
+.csr-b-risk { background: var(--warn-bg); color: var(--warn); }
+.csr-line { font-size: 13px; color: var(--text-soft); margin-left: auto; }
+.csr-vals { margin: 4px 0 8px; font-size: 14.5px; }
+.csr-why, .csr-how { margin: 6px 0; line-height: 1.55; }
+.csr-note { font-size: 14px; color: var(--text-soft); margin: 4px 0; }
+.csr-diff, .csr-code-line, .csr-ex2 pre, .csr-final pre {
+  background: var(--code-bg); color: var(--code-text); border-radius: 8px; font-size: 13.5px; line-height: 1.55;
+  font-family: var(--font-mono, ui-monospace, Consolas, monospace);
+}
+.csr-diff { margin: 10px 0 6px; padding: 6px 0; overflow-x: auto; }
+.csr-diff-h { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .7; padding: 4px 12px 2px; }
+.csr-dl { white-space: pre; padding: 0 12px 0 6px; }
+.csr-sign { display: inline-block; width: 18px; opacity: .8; user-select: none; }
+.csr-del { background: rgba(220, 38, 38, .18); }
+.csr-add { background: rgba(22, 163, 74, .2); }
+.csr-code-line { padding: 8px 12px; margin: 6px 0; white-space: pre; overflow-x: auto; }
+.csr-ex2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.csr-ex2 pre { padding: 8px 12px; margin: 0; white-space: pre; overflow-x: auto; }
+@media (max-width: 700px) { .csr-ex2 { grid-template-columns: 1fr; } }
+.csr-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.csr-ok-tag { font-size: 13.5px; font-weight: 600; color: var(--tip); }
+.csr-final pre { padding: 10px 0; overflow-x: auto; margin: 0; }
+.csr-fl { display: block; white-space: pre; padding: 0 12px 0 0; }
+.csr-ln { display: inline-block; width: 34px; text-align: right; margin-right: 12px; opacity: .45; user-select: none; }
+.csr-chg { background: rgba(22, 163, 74, .2); box-shadow: inset 3px 0 0 #16a34a; }
+.csr-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+.csr-legend { font-size: 13px; color: var(--text-soft); margin: 4px 0; }
+.csr-chg-demo { display: inline-block; width: 14px; height: 12px; vertical-align: -1px; background: rgba(22, 163, 74, .35); border-left: 3px solid #16a34a; }
+
 /* ===== theme.css ===== */
 /* =====================================================================
    Direction artistique v2 — sobre et lisible
@@ -24705,6 +24776,43 @@ else
   </section>
 </article>
 
+<article class="chapter" id="reparer" data-part="outils" data-group="Outils" data-title="Réparer mon code" data-icon="🩺">
+  <p class="lead">Colle ton code : je trouve les <strong>erreurs de compilation</strong> et les plantages <strong>« out of range »</strong> (<code>IndexOutOfRangeException</code>, <code>ArgumentOutOfRangeException</code>), je t'explique pourquoi avec les vraies valeurs, je corrige, je <strong>vérifie</strong> en exécutant le code corrigé, et je te rends le programme complet qui fonctionne.</p>
+
+  <section class="topic" id="reparer-outil" data-tags="réparer reparer corriger correction automatique erreur compilation plantage crash out of range outofrange IndexOutOfRangeException ArgumentOutOfRangeException index hors limites tableau liste dépasse case trop loin i <= Length">
+    <h2>Trouve et répare</h2>
+    <div class="csr-host" id="reparer-app">
+      <div class="csu-loading">Chargement du réparateur… (si ce message reste affiché, le JavaScript est désactivé dans ton navigateur)</div>
+    </div>
+  </section>
+
+  <section class="topic" id="reparer-aide" data-tags="comment ça marche réparer limites out of range exécution saisies vérifié">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li><strong>Compilation</strong> : je cherche les erreurs <code>CSxxxx</code> (comme Visual Studio). Quand la correction est sûre (<code>;</code> oublié, <code>Lenght</code> au lieu de <code>Length</code>…), je l'applique et je recommence, une erreur à la fois. Sinon, je t'explique quoi changer.</li>
+      <li><strong>Exécution</strong> : quand le code compile, je le lance avec plusieurs séries de saisies (normales, zéros, valeurs limites comme <code>-1</code> ou <code>99</code>), ou avec <em>tes</em> saisies si tu les donnes. S'il plante « out of range », je regarde <strong>la ligne, l'index et la taille</strong> au moment du plantage.</li>
+      <li><strong>Correction vérifiée</strong> : je reconnais les erreurs classiques et je propose la correction, puis je <strong>ré-exécute</strong> le code corrigé : elle n'est gardée que si le plantage a disparu.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Erreur reconnue</th><th>Exemple</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr><td>Un tour de trop</td><td><code>i &lt;= tab.Length</code></td><td><code>i &lt; tab.Length</code></td></tr>
+        <tr><td>Case d'après au dernier tour</td><td><code>tab[i + 1]</code></td><td>la boucle s'arrête à <code>tab.Length - 1</code></td></tr>
+        <tr><td>Case d'avant au premier tour</td><td><code>tab[i - 1]</code> avec <code>i = 0</code></td><td>commencer à <code>i = 1</code></td></tr>
+        <tr><td>Le nombre de cases utilisé comme index</td><td><code>tab[tab.Length]</code>, <code>tab[5]</code> sur 5 cases</td><td><code>tab[tab.Length - 1]</code>, <code>tab[4]</code></td></tr>
+        <tr><td>Compte à rebours trop haut</td><td><code>int i = tab.Length; …; i--</code></td><td><code>int i = tab.Length - 1</code></td></tr>
+        <tr><td>Deux tableaux de tailles différentes</td><td><code>a[i] + b[i]</code></td><td><code>i &lt; Math.Min(a.Length, b.Length)</code></td></tr>
+        <tr><td>Tableau 2D</td><td><code>GetLength(0)</code> / <code>GetLength(1)</code> inversés</td><td>les remettre dans le bon ordre</td></tr>
+        <tr><td>Index tapé par l'utilisateur, liste vide</td><td><code>fruits[choix]</code>, <code>liste[0]</code></td><td>un <code>if</code> qui vérifie l'index avant</td></tr>
+        <tr><td><code>RemoveAt</code> dans une boucle</td><td><code>for (i = 0; …; i++) l.RemoveAt(i)</code></td><td>supprimer en partant de la fin</td></tr>
+        <tr><td><code>Substring</code> trop long</td><td><code>prenom.Substring(0, 4)</code> sur « Léa »</td><td><code>Math.Min(4, prenom.Length - 0)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Ce n'est <strong>pas une IA</strong> : il ne devine pas ce que ton programme <em>devait</em> faire. Une correction empêche le plantage, mais lis toujours l'explication et vérifie que le résultat est bien celui de l'énoncé. Au test, tu dois savoir corriger seul : sers-toi de l'outil pour <strong>comprendre</strong> tes erreurs. Voir aussi <a href="#tableaux-index-out-of-range">IndexOutOfRangeException</a> et <a href="#analyseur">Trouver mes erreurs</a>.</div>
+  </section>
+</article>
+
+
 
 <!-- ===== 85-assistant.html ===== -->
 <article class="chapter" id="assistant" data-part="outils" data-group="Outils" data-title="Assistant de code" data-icon="💡" data-hidden="true">
@@ -31075,7 +31183,7 @@ la recette avec le plus grand score est choisie</code></pre>
     function fail(e) {
       if (e === env.$.EXIT) return finish('exit', null, env.$.exitCode);
       if (e instanceof CS.rt.CSException) {
-        return finish('exception', { type: e.type, message: e.message, line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme' });
+        return finish('exception', { type: e.type, message: e.message, line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme', oor: e.oor || null });
       }
       if (e instanceof RangeError && /call stack/i.test(e.message)) {
         return finish('exception', { type: 'System.StackOverflowException', message: 'Exception of type \'System.StackOverflowException\' was thrown.', line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme' });
@@ -32161,13 +32269,13 @@ la recette avec le plus grand score est choisie</code></pre>
   R.ag = function (a, i) {
     if (a === null) throw R.nre();
     if (typeof i === 'bigint') i = Number(i);
-    if (i < 0 || i >= a.data.length || a.dims.length !== 1) { if (a.dims.length !== 1) return R.agN(a, [i]); throw R.ex('IndexOutOfRangeException', MSG.idx); }
+    if (i < 0 || i >= a.data.length || a.dims.length !== 1) { if (a.dims.length !== 1) return R.agN(a, [i]); throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array', index: i, length: a.data.length } }); }
     return a.data[i];
   };
   R.as = function (a, i, v) {
     if (a === null) throw R.nre();
     if (typeof i === 'bigint') i = Number(i);
-    if (i < 0 || i >= a.data.length) throw R.ex('IndexOutOfRangeException', MSG.idx);
+    if (i < 0 || i >= a.data.length) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array', index: i, length: a.data.length } });
     a.data[i] = v;
     return v;
   };
@@ -32176,7 +32284,7 @@ la recette avec le plus grand score est choisie</code></pre>
     var k = 0;
     for (var d = 0; d < a.dims.length; d++) {
       var i = Number(idx[d]);
-      if (i < 0 || i >= a.dims[d]) throw R.ex('IndexOutOfRangeException', MSG.idx);
+      if (i < 0 || i >= a.dims[d]) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array2d', index: i, length: a.dims[d], dim: d, rank: a.dims.length } });
       k = k * a.dims[d] + i;
     }
     return k;
@@ -32185,18 +32293,18 @@ la recette avec le plus grand score est choisie</code></pre>
   R.asN = function (a, idx, v) { a.data[R.flatIndex(a, idx)] = v; return v; };
   R.lg = function (l, i) {
     if (l === null) throw R.nre();
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', index: i, length: l.items.length } });
     return l.items[i];
   };
   R.ls = function (l, i, v) {
     if (l === null) throw R.nre();
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', index: i, length: l.items.length } });
     l.items[i] = v; l.ver++;
     return v;
   };
   R.sc = function (s, i) {
     if (s === null) throw R.nre();
-    if (i < 0 || i >= s.length) throw R.ex('IndexOutOfRangeException', MSG.idx);
+    if (i < 0 || i >= s.length) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'string', index: i, length: s.length } });
     return s.charCodeAt(i);
   };
   R.nn = function (v) { if (v === null || v === undefined) throw R.nre(); return v; };
@@ -32472,11 +32580,12 @@ la recette avec le plus grand score est choisie</code></pre>
   R.aoor = aoor;
   R.substring = function (s, start, len) {
     R.nn(s);
-    if (start < 0) throw aoor('startIndex', 'StartIndex cannot be less than zero.');
-    if (start > s.length) throw aoor('startIndex', 'startIndex cannot be larger than length of string.');
+    var so = { kind: 'string', method: 'Substring', index: start, count: len, length: s.length };
+    if (start < 0) throw R.ex('ArgumentOutOfRangeException', 'StartIndex cannot be less than zero. (Parameter \'startIndex\')', { oor: so });
+    if (start > s.length) throw R.ex('ArgumentOutOfRangeException', 'startIndex cannot be larger than length of string. (Parameter \'startIndex\')', { oor: so });
     if (len === undefined) return s.slice(start);
-    if (len < 0) throw aoor('length', 'Length cannot be less than zero.');
-    if (start + len > s.length) throw aoor('length', 'Index and length must refer to a location within the string.');
+    if (len < 0) throw R.ex('ArgumentOutOfRangeException', 'Length cannot be less than zero. (Parameter \'length\')', { oor: so });
+    if (start + len > s.length) throw R.ex('ArgumentOutOfRangeException', 'Index and length must refer to a location within the string. (Parameter \'length\')', { oor: so });
     return s.substr(start, len);
   };
   R.split = function (s, seps, options, count) {
@@ -32584,7 +32693,7 @@ la recette avec le plus grand score est choisie</code></pre>
   };
   R.lRemoveAt = function (l, i) {
     R.nn(l);
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', method: 'RemoveAt', index: i, length: l.items.length } });
     l.items.splice(i, 1); l.ver++;
   };
   R.lIndexOf = function (arr, x, start) {
@@ -46852,6 +46961,557 @@ la recette avec le plus grand score est choisie</code></pre>
   CS._assistParams = function (t) { return new Params(t); };
 })();
 
+;/* ===== tools/60-cs-repair.js ===== */
+/* =====================================================================
+   60-cs-repair.js — « Réparer mon code » (M319)
+   On lui donne un programme : il trouve
+     1) les erreurs de COMPILATION (CSxxxx), les explique et applique la
+        correction quand elle est sûre ;
+     2) les plantages « OUT OF RANGE » (IndexOutOfRangeException,
+        ArgumentOutOfRangeException) en EXÉCUTANT le programme avec des
+        saisies d'exemple : ligne, valeur de l'index, taille du tableau ;
+        il explique pourquoi, propose une correction, la ré-exécute pour
+        vérifier qu'elle marche, et rend le code complet corrigé.
+   Pas d'IA : l'analyseur (12), le catalogue d'erreurs (20), le moteur
+   d'exécution (13/16) et le détecteur de pièges (30) du site.
+   Moteur PUR (aucun accès au DOM) : testable dans Node.
+   API :
+     CS.repair(code, { inputs: ['3', 'n'] | null }) → Promise<Rapport>
+     Rapport = { original, final, change, ok, compile: bool, etapes: [Etape],
+                 restants: [Probleme], risques: [Probleme], scenarios: [...] }
+   ===================================================================== */
+(function () {
+  'use strict';
+  var G = typeof window !== 'undefined' ? window : globalThis;
+  var CS = G.CS = G.CS || {};
+
+  /* ---------------- petits outils ---------------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function c(s) { return '<code>' + esc(String(s).replace(/\s+/g, ' ').trim()) + '</code>'; }
+  function cases(n) { return n + ' case' + (n > 1 ? 's' : ''); }
+  function plage(n) { return n > 0 ? 'index ' + c('0') + ' à ' + c(String(n - 1)) : 'aucun index valide : il est <strong>vide</strong>'; }
+
+  // (ligne, colonne) 1-based → position dans le texte
+  function offsets(code) {
+    var starts = [0];
+    for (var i = 0; i < code.length; i++) if (code.charCodeAt(i) === 10) starts.push(i + 1);
+    return starts;
+  }
+  function pos(starts, line, col) { return (starts[line - 1] || 0) + col - 1; }
+  function slice(code, n) {
+    var st = offsets(code);
+    return code.slice(pos(st, n.line, n.col), pos(st, n.endLine, n.endCol));
+  }
+  // edits = [{ line, col, endLine, endCol, text }] ; appliqués de la fin vers le début
+  function applyEdits(code, edits) {
+    var st = offsets(code);
+    var list = edits.map(function (e) { return { a: pos(st, e.line, e.col), b: pos(st, e.endLine, e.endCol), t: e.text }; });
+    list.sort(function (x, y) { return y.a - x.a; });
+    for (var i = 1; i < list.length; i++) if (list[i].b > list[i - 1].a) return null; // chevauchement
+    list.forEach(function (e) { code = code.slice(0, e.a) + e.t + code.slice(e.b); });
+    return code;
+  }
+  function at(n, text) { return { line: n.line, col: n.col, endLine: n.endLine, endCol: n.endCol, text: text }; }
+  function lineOf(code, l) { return code.split('\n')[l - 1] || ''; }
+
+  /* ---------------- parcours de l'arbre ---------------- */
+  var SKIP = { sym: 1, ref: 1, member: 1, typeRef: 1, scope: 1, decl: 1, fn: 1, type: 1, varType: 1, operandType: 1, parent: 1, constValue: 1 };
+  function walk(root, fn) {
+    var seen = typeof WeakSet !== 'undefined' ? new WeakSet() : null, stack = [];
+    (function go(x) {
+      if (!x || typeof x !== 'object') return;
+      if (seen) { if (seen.has(x)) return; seen.add(x); }
+      if (Array.isArray(x)) { x.forEach(go); return; }
+      var isNode = typeof x.kind === 'string' && typeof x.line === 'number';
+      if (isNode) fn(x, stack);
+      if (isNode) stack.push(x);
+      for (var k in x) if (!SKIP[k] && Object.prototype.hasOwnProperty.call(x, k)) { var v = x[k]; if (v && typeof v === 'object') go(v); }
+      if (isNode) stack.pop();
+    })(root);
+  }
+  function strip(e) { while (e && e.kind === 'Paren') e = e.expr; return e; }
+  function nameOf(e) { e = strip(e); return e && e.kind === 'Name' ? e.name : null; }
+  function constOf(e) {
+    e = strip(e);
+    if (!e) return null;
+    if (e.kind === 'Literal' && typeof e.value === 'number') return e.value;
+    if (e.kind === 'Unary' && e.op === '-' && strip(e.operand) && strip(e.operand).kind === 'Literal') return -strip(e.operand).value;
+    return null;
+  }
+  function lenOf(e) { // tab.Length / liste.Count → nom de l'objet
+    e = strip(e);
+    if (e && e.kind === 'Member' && (e.name === 'Length' || e.name === 'Count')) return { obj: e.object, name: nameOf(e.object), prop: e.name };
+    return null;
+  }
+  function isLoop(n) { return n && (n.kind === 'For' || n.kind === 'While' || n.kind === 'DoWhile'); }
+  function conds(e) { var out = []; (function f(x) { x = strip(x); if (!x) return; if (x.kind === 'Binary' && x.op === '&&') { f(x.left); f(x.right); } else out.push(x); })(e); return out; }
+  // la comparaison de la boucle qui limite la variable v : { b, op, bound, mirrored }
+  function boundOf(loop, v) {
+    var cs = conds(loop.cond);
+    for (var i = 0; i < cs.length; i++) {
+      var b = cs[i];
+      if (b.kind !== 'Binary') continue;
+      if ((b.op === '<' || b.op === '<=') && nameOf(b.left) === v) return { b: b, op: b.op, bound: b.right, mirrored: false };
+      if ((b.op === '>' || b.op === '>=') && nameOf(b.right) === v) return { b: b, op: b.op === '>' ? '<' : '<=', bound: b.left, mirrored: true };
+      if ((b.op === '>' || b.op === '>=') && nameOf(b.left) === v) return { b: b, op: b.op, bound: b.right, mirrored: false, down: true };
+    }
+    return null;
+  }
+  function forVar(loop) {
+    if (loop.kind !== 'For' || !loop.init || loop.init.length !== 1) return null;
+    var d = loop.init[0];
+    if (d.kind === 'VarDecl' && d.declarators.length === 1) return { name: d.declarators[0].name, init: d.declarators[0].init };
+    var a = strip(d);
+    if (a && a.kind === 'Assign' && nameOf(a.target || a.left)) return { name: nameOf(a.target || a.left), init: a.value || a.right };
+    return null;
+  }
+  function stepOf(loop, v) {
+    var ups = loop.kind === 'For' ? loop.update || [] : [];
+    for (var i = 0; i < ups.length; i++) {
+      var u = strip(ups[i]);
+      if ((u.kind === 'Postfix' || u.kind === 'Unary' || u.kind === 'Prefix') && nameOf(u.operand) === v) return { node: u, dir: u.op === '++' ? 1 : -1 };
+    }
+    return null;
+  }
+  // la boucle la plus proche (parmi les ancêtres) qui fait varier v
+  function loopFor(anc, v) {
+    for (var i = anc.length - 1; i >= 0; i--) {
+      var L = anc[i];
+      if (!isLoop(L)) continue;
+      var fv = forVar(L);
+      if ((fv && fv.name === v) || boundOf(L, v)) return L;
+    }
+    return null;
+  }
+
+  /* ---------------- exécution ---------------- */
+  var AUTO = [
+    { nom: 'valeurs normales', entrees: ['3', '5', '2', '4', '1', 'n', 'non', 'q', '0'] },
+    { nom: 'zéros et réponses vides', entrees: ['0', '0', '0', '', 'n', 'non', 'q'] },
+    { nom: 'valeurs limites', entrees: ['10', '-1', '99', 'n', 'non', 'q', '0'] }
+  ];
+  function runOnce(code, inputs, timeoutMs) {
+    return new Promise(function (resolve) {
+      var out = '', q = inputs.slice(), h = null, ended = false, starved = false, timer = null;
+      function end(r) {
+        if (ended) return; ended = true; if (timer) clearTimeout(timer);
+        resolve({ status: r.status, exception: r.exception || null, out: out, starved: starved, timeout: r.status === 'stopped' && !starved });
+      }
+      function next() {
+        if (!q.length) { starved = true; if (h) h.stop(); return new Promise(function () { }); }
+        return Promise.resolve(q.shift());
+      }
+      var io = {
+        write: function (t) { out += String(t); if (out.length > 20000 && h) h.stop(); },
+        readLine: next,
+        readKey: function () { return next().then(function (v) { v = String(v || ' '); return { keyChar: v.charAt(0), key: /[a-z]/i.test(v.charAt(0)) ? v.charAt(0).toUpperCase() : 'Enter' }; }); },
+        clear: function () { }, beep: function () { }, setTitle: function () { }, setCursorPosition: function () { }
+      };
+      try { h = CS.run(code, io, { culture: 'fr-CH', seed: 319, sleepScale: 0 }); } catch (e) { return end({ status: 'internal' }); }
+      timer = setTimeout(function () { if (h) h.stop(); }, timeoutMs || 2500);
+      h.done.then(end, function () { end({ status: 'internal' }); });
+    });
+  }
+  function isOOR(ex) { return ex && /IndexOutOfRangeException|ArgumentOutOfRangeException/.test(ex.type); }
+
+  /* ---------------- trouver l'accès fautif ---------------- */
+  function typeKind(t) {
+    t = String(t || '');
+    if (/\[,/.test(t)) return 'array2d';
+    if (/\[\]$/.test(t)) return 'array';
+    if (t === 'string') return 'string';
+    if (/^List</.test(t)) return 'list';
+    return null;
+  }
+  function knownLength(ast, name) {
+    var n = null;
+    walk(ast, function (x) {
+      if (n != null || x.kind !== 'VarDecl') return;
+      x.declarators.forEach(function (d) {
+        if (d.name !== name || !d.init) return;
+        var i = strip(d.init);
+        if (i.kind === 'ArrayInit' && i.elements) n = i.elements.length;
+        else if (i.kind === 'NewArray' && i.init && i.init.elements) n = i.init.elements.length;
+        else if (i.kind === 'NewArray' && i.sizes && i.sizes.length === 1 && constOf(i.sizes[0]) != null) n = constOf(i.sizes[0]);
+      });
+    });
+    return n;
+  }
+  function candidates(ast, ex) {
+    var o = ex.oor, stmt = null, list = [];
+    walk(ast, function (n, anc) { if (n.line === ex.line && n.col === ex.col && !stmt && /Decl|Expr|Statement|Return|If|For|While|Do|Switch|Assign|Call/.test(n.kind)) stmt = n; });
+    var lo = ex.line, hi = stmt ? (isLoop(stmt) || stmt.kind === 'If' ? ex.line : stmt.endLine) : ex.line;
+    walk(ast, function (n, anc) {
+      if (n.line < lo || n.line > hi) return;
+      if (o.method) {
+        if (n.kind === 'Call' && n.callee && n.callee.kind === 'Member' && n.callee.name === o.method) list.push({ node: n, anc: anc.slice(), call: true });
+        return;
+      }
+      if (n.kind !== 'Index') return;
+      var k = typeKind(n.object && n.object.type);
+      if (k && k !== o.kind) return;
+      list.push({ node: n, anc: anc.slice() });
+    });
+    list.forEach(function (cd) {
+      var s = 0, idx = cd.call ? (cd.node.args[0] && cd.node.args[0].expr) : cd.node.indices[o.dim || 0];
+      cd.idx = idx;
+      if (!idx) return;
+      var over = o.index >= o.length, under = o.index < 0, e = strip(idx);
+      if (constOf(e) === o.index) s += 6;
+      if (over && lenOf(e)) s += 6;
+      if (over && e.kind === 'Binary' && e.op === '+') s += 3;
+      if (under && e.kind === 'Binary' && e.op === '-') s += 4;
+      if (e.kind === 'Name') s += 1;
+      var on = nameOf(cd.call ? cd.node.callee.object : cd.node.object), kl = on && o.kind === 'array' ? knownLength(ast, on) : null;
+      if (kl != null) s += kl === o.length ? 4 : -20;   // la taille ne correspond pas : ce n'est pas ce tableau-là
+      cd.score = s;
+    });
+    list.sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+    return { list: list, stmt: stmt };
+  }
+
+  /* ---------------- les règles de correction ----------------
+     Chaque règle reçoit le contexte et renvoie null, ou
+     { titre, pourquoi (html), comment (html), edits: [...] }       */
+  var RULES = [];
+  function rule(f) { RULES.push(f); }
+
+  function lenTxt(X) { var k = X.o.kind; return X.arr + (k === 'list' ? '.Count' : k === 'array2d' ? '.GetLength(' + (X.o.dim || 0) + ')' : '.Length'); }
+
+  // 1. i <= tab.Length → i < tab.Length (et départ à 1 au lieu de 0)
+  rule(function egal(X) {
+    var v = nameOf(X.idx); if (!v || X.o.index < X.o.length) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var bd = boundOf(L, v); if (!bd || bd.op !== '<=' || bd.down) return null;
+    var b = bd.b, edits = [{ line: b.opLine, col: b.opCol, endLine: b.opLine, endCol: b.opCol + 2, text: bd.mirrored ? '>' : '<' }];
+    var fv = forVar(L), un = fv && constOf(fv.init) === 1 && lenOf(bd.bound);
+    if (un) edits.push(at(strip(fv.init), '0'));
+    return {
+      titre: 'La boucle fait un tour de trop (' + c('<=') + ' au lieu de ' + c('<') + ')',
+      pourquoi: 'Au dernier tour, ' + c(v) + ' vaut ' + c(X.o.index) + '. Or ' + c(X.arr) + ' a ' + cases(X.o.length) + ' : ' + plage(X.o.length) + '. Avec ' + c(slice(X.code, b)) + ', la boucle va jusqu\'à ' + c(slice(X.code, bd.bound)) + ' inclus, donc une case trop loin.' +
+        (un ? ' En plus, elle commence à ' + c('1') + ' : la première case (' + c(X.arr + '[0]') + ') était oubliée.' : ''),
+      comment: 'Remplacer ' + c('<=') + ' par ' + c('<') + (un ? ' et commencer à ' + c('0') : '') + ' : les index vont de ' + c('0') + ' à ' + c(slice(X.code, bd.bound) + ' - 1') + '.',
+      lien: '#boucles-for-piege-length', edits: edits
+    };
+  });
+  // 2. tab[i + 1] dans une boucle jusqu'à tab.Length
+  rule(function plusK(X) {
+    var e = strip(X.idx); if (!e || e.kind !== 'Binary' || e.op !== '+' || X.o.index < X.o.length) return null;
+    var v = nameOf(e.left), k = constOf(e.right);
+    if (!v) { v = nameOf(e.right); k = constOf(e.left); }
+    if (!v || !(k > 0)) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var bd = boundOf(L, v); if (!bd || bd.down || bd.mirrored) return null;
+    var bt = slice(X.code, bd.bound);
+    return {
+      titre: c(slice(X.code, X.idx)) + ' dépasse au dernier tour',
+      pourquoi: 'Au dernier tour, ' + c(v) + ' vaut ' + c(X.o.index - k) + ', donc ' + c(slice(X.code, X.idx)) + ' = ' + c(X.o.index) + '. Mais ' + c(X.arr) + ' a ' + cases(X.o.length) + ' (' + plage(X.o.length) + ') : la case ' + c(X.arr + '[' + X.o.index + ']') + ' n\'existe pas.',
+      comment: 'Quand on regarde la case « d\'après », la boucle doit s\'arrêter ' + k + ' tour' + (k > 1 ? 's' : '') + ' plus tôt : ' + c(v + ' ' + bd.op + ' ' + bt + ' - ' + k) + '.',
+      lien: '#tableaux-index-out-of-range', edits: [at(bd.bound, bt + ' - ' + k)]
+    };
+  });
+  // 3. tab[i - 1] dans une boucle qui commence à 0
+  rule(function moinsK(X) {
+    var e = strip(X.idx); if (!e || e.kind !== 'Binary' || e.op !== '-' || X.o.index >= 0) return null;
+    var v = nameOf(e.left), k = constOf(e.right); if (!v || !(k > 0)) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var fv = forVar(L), st = stepOf(L, v);
+    if (!fv || fv.name !== v || !st || st.dir !== 1 || constOf(fv.init) == null || constOf(fv.init) >= k) return null;
+    return {
+      titre: c(slice(X.code, X.idx)) + ' vaut ' + c(X.o.index) + ' au premier tour',
+      pourquoi: 'Au premier tour, ' + c(v) + ' vaut ' + c(constOf(fv.init)) + ', donc ' + c(slice(X.code, X.idx)) + ' = ' + c(X.o.index) + '. Un index négatif n\'existe jamais : la première case est ' + c(X.arr + '[0]') + '.',
+      comment: 'Quand on regarde la case « d\'avant », il faut commencer à ' + c(k) + ' : ' + c('int ' + v + ' = ' + k) + '.',
+      lien: '#tableaux-index-out-of-range', edits: [at(strip(fv.init), String(k))]
+    };
+  });
+  // 4. for (int i = tab.Length; …; i--)
+  rule(function rebours(X) {
+    var v = nameOf(X.idx); if (!v || X.o.index < X.o.length) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var fv = forVar(L), st = stepOf(L, v);
+    if (!fv || fv.name !== v || !st || st.dir !== -1 || !lenOf(fv.init)) return null;
+    var it = slice(X.code, fv.init);
+    return {
+      titre: 'Le compte à rebours commence une case trop loin',
+      pourquoi: 'Au premier tour, ' + c(v) + ' = ' + c(it) + ' = ' + c(X.o.index) + ', mais la dernière case de ' + c(X.arr) + ' est la n° ' + c(X.o.length - 1) + ' (' + plage(X.o.length) + ').',
+      comment: 'Commencer à la dernière case : ' + c('int ' + v + ' = ' + it + ' - 1') + '.',
+      lien: '#boucles-for-rebours', edits: [at(fv.init, it + ' - 1')]
+    };
+  });
+  // 5. tab[tab.Length]
+  rule(function indexLength(X) {
+    var l = lenOf(X.idx); if (!l || X.o.index !== X.o.length) return null;
+    var t = slice(X.code, X.idx);
+    return {
+      titre: c(X.arr + '[' + t + ']') + ' n\'existe jamais',
+      pourquoi: c(t) + ' vaut ' + c(X.o.length) + ' : c\'est le <strong>nombre</strong> de cases. Comme on compte à partir de 0, les cases vont de ' + c('0') + ' à ' + c(X.o.length - 1) + '.',
+      comment: 'La dernière case est ' + c(X.arr + '[' + t + ' - 1]') + '.',
+      lien: '#tableaux-index-out-of-range', edits: [at(X.idx, t + ' - 1')]
+    };
+  });
+  // 6. deux tableaux de tailles différentes dans la même boucle
+  rule(function deuxTableaux(X) {
+    var v = nameOf(X.idx); if (!v || X.o.index < X.o.length) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var bd = boundOf(L, v); if (!bd || bd.op !== '<' || bd.down) return null;
+    var l = lenOf(bd.bound); if (!l || !l.name || l.name === X.arr) return null;
+    var other = l.name + '.' + l.prop, mine = lenTxt(X);
+    return {
+      titre: 'La boucle suit ' + c(l.name) + ' mais lit aussi ' + c(X.arr),
+      pourquoi: 'La boucle va jusqu\'à ' + c(other) + ', mais ' + c(X.arr) + ' est plus petit : il a ' + cases(X.o.length) + ' (' + plage(X.o.length) + '). Quand ' + c(v) + ' arrive à ' + c(X.o.index) + ', ' + c(X.arr + '[' + v + ']') + ' n\'existe pas.',
+      comment: 'S\'arrêter à la taille du <strong>plus petit</strong> des deux : ' + c(v + ' < Math.Min(' + other + ', ' + mine + ')') + '. (Ou vérifier que les deux tableaux ont la même taille.)',
+      lien: '#tableaux-index-out-of-range', edits: [at(bd.bound, 'Math.Min(' + other + ', ' + mine + ')')]
+    };
+  });
+  // 7. tableau 2D : GetLength(0) et GetLength(1) inversés
+  rule(function getLength(X) {
+    if (X.o.kind !== 'array2d' || X.call) return null;
+    var edits = [], expl = [];
+    X.node.indices.forEach(function (ix, d) {
+      var v = nameOf(ix); if (!v) return;
+      var L = loopFor(X.anc, v); if (!L) return;
+      var bd = boundOf(L, v); if (!bd) return;
+      var b = strip(bd.bound);
+      if (!b || b.kind !== 'Call' || !b.callee || b.callee.name !== 'GetLength' || !b.args[0]) return;
+      var k = constOf(b.args[0].expr);
+      if (k == null || k === d) return;
+      edits.push(at(strip(b.args[0].expr), String(d)));
+      expl.push(c(v) + ' est utilisé en position ' + (d + 1) + ' (' + (d === 0 ? 'lignes' : 'colonnes') + ') : sa boucle doit aller jusqu\'à ' + c(X.arr + '.GetLength(' + d + ')') + ', pas ' + c('GetLength(' + k + ')'));
+    });
+    if (!edits.length) return null;
+    return {
+      titre: c('GetLength(0)') + ' et ' + c('GetLength(1)') + ' sont inversés',
+      pourquoi: 'Pour un ' + c('[lignes, colonnes]') + ', ' + c('GetLength(0)') + ' = nombre de lignes et ' + c('GetLength(1)') + ' = nombre de colonnes. La dimension ' + ((X.o.dim || 0) + 1) + ' de ' + c(X.arr) + ' n\'a que ' + cases(X.o.length) + ', mais l\'index est arrivé à ' + c(X.o.index) + '.',
+      comment: expl.join(' ; ') + '.',
+      lien: '#tableaux-2d-getlength', edits: edits
+    };
+  });
+  // 8. index constant trop grand : tab[5] sur 5 cases
+  rule(function constant(X) {
+    var k = constOf(X.idx); if (k == null || k < X.o.length || X.o.length === 0) return null;
+    if (k === X.o.length) return {
+      titre: c(X.arr + '[' + k + ']') + ' : la case n° ' + k + ' n\'existe pas',
+      pourquoi: c(X.arr) + ' a ' + cases(X.o.length) + ' : ' + plage(X.o.length) + '. On compte à partir de 0, donc la ' + k + '<sup>e</sup> case est ' + c(X.arr + '[' + (k - 1) + ']') + '.',
+      comment: 'Pour la dernière case (la ' + k + '<sup>e</sup>) : ' + c(X.arr + '[' + (k - 1) + ']') + '. Si tu as vraiment besoin d\'une case de plus, crée un tableau plus grand.',
+      lien: '#tableaux-index', edits: [at(strip(X.idx), String(k - 1))]
+    };
+    return null;
+  });
+  // 9. RemoveAt dans une boucle qui avance
+  rule(function removeAt(X) {
+    if (X.o.method !== 'RemoveAt') return null;
+    var v = nameOf(X.idx); if (!v) return null;
+    var L = loopFor(X.anc, v); if (!L) return null;
+    var fv = forVar(L), st = stepOf(L, v), bd = boundOf(L, v);
+    if (!fv || fv.name !== v || !st || st.dir !== 1 || !bd || bd.down || bd.mirrored) return null;
+    var debut = slice(X.code, fv.init), fin = slice(X.code, bd.bound), kb = constOf(bd.bound), last = bd.op === '<' ? (kb != null ? String(kb - 1) : fin + ' - 1') : fin;
+    return {
+      titre: c('RemoveAt') + ' dans une boucle qui avance',
+      pourquoi: 'Chaque ' + c('RemoveAt') + ' <strong>décale</strong> les éléments suivants d\'une place et la liste rétrécit. Au tour où ' + c(v) + ' vaut ' + c(X.o.index) + ', ' + c(X.arr) + ' n\'a plus que ' + cases(X.o.length) + ' (' + plage(X.o.length) + ').',
+      comment: 'Supprimer en partant de la <strong>fin</strong> : les éléments pas encore traités ne bougent plus.',
+      lien: '#listes-remove',
+      edits: [at(fv.init, last), at(bd.b, v + ' >= ' + debut), at(st.node, v + '--')]
+    };
+  });
+  // 10. Substring trop long
+  rule(function substring(X) {
+    if (X.o.method !== 'Substring' || !X.call) return null;
+    var a = X.node.args, s = slice(X.code, X.node.callee.object), st = slice(X.code, a[0].expr);
+    if (a.length === 2 && X.o.index >= 0 && X.o.index <= X.o.length && X.o.count > 0) {
+      var ln = slice(X.code, a[1].expr);
+      return {
+        titre: c(s + '.Substring(' + st + ', ' + ln + ')') + ' sort du texte',
+        pourquoi: 'Le texte ' + c(s) + ' ne fait que ' + X.o.length + ' caractère' + (X.o.length > 1 ? 's' : '') + ' : à partir de la position ' + X.o.index + ', il en reste ' + (X.o.length - X.o.index) + ', mais on en demande ' + X.o.count + '.',
+        comment: 'Ne jamais prendre plus que ce qui reste : ' + c('Math.Min(' + ln + ', ' + s + '.Length - ' + st + ')') + '.',
+        lien: '#string-methodes-substring', edits: [at(a[1].expr, 'Math.Min(' + ln + ', ' + s + '.Length - ' + st + ')')]
+      };
+    }
+    return null;
+  });
+  // 11. dernier recours : entourer l'instruction d'un if qui vérifie l'index
+  rule(function garde(X) {
+    if (X.call || !X.stmt || X.o.kind === 'array2d') return null;
+    var st = X.stmt;
+    if (/Decl/.test(st.kind) || isLoop(st) || st.kind === 'If' || st.kind === 'Return') return null;
+    var ix = slice(X.code, X.idx), cond, sinon;
+    if (X.o.length === 0 && constOf(X.idx) === 0) { cond = lenTxt(X) + ' > 0'; sinon = X.o.kind === 'list' ? 'La liste est vide.' : 'Le tableau est vide.'; }
+    else if (nameOf(X.idx) && !loopFor(X.anc, nameOf(X.idx))) { cond = ix + ' >= 0 && ' + ix + ' < ' + lenTxt(X); sinon = 'Numéro invalide.'; }
+    else return null;
+    var lines = X.code.split('\n'), first = lines[st.line - 1], indent = /^\s*/.exec(first)[0];
+    var body = X.code.split('\n').slice(st.line - 1, st.endLine).map(function (l) { return '    ' + l; }).join('\n');
+    var txt = indent + 'if (' + cond + ')\n' + indent + '{\n' + body + '\n' + indent + '}\n' + indent + 'else\n' + indent + '{\n' + indent + '    Console.WriteLine("' + sinon + '");\n' + indent + '}';
+    return {
+      titre: X.o.length === 0 ? c(X.arr) + ' est vide' : 'L\'index ' + c(ix) + ' n\'est jamais vérifié',
+      pourquoi: X.o.length === 0 ? c(X.arr) + ' ne contient <strong>aucun</strong> élément quand on lit ' + c(X.arr + '[' + ix + ']') + ' : même la case 0 n\'existe pas.'
+        : c(ix) + ' valait ' + c(X.o.index) + ' (par exemple un nombre tapé par l\'utilisateur), mais ' + c(X.arr) + ' a ' + cases(X.o.length) + ' (' + plage(X.o.length) + '). Vérifier que c\'est un nombre (TryParse) ne suffit pas : il faut aussi vérifier qu\'il est dans la bonne plage.',
+      comment: 'Vérifier avant d\'utiliser l\'index : ' + c('if (' + cond + ')') + '.',
+      lien: '#tableaux-index-out-of-range',
+      edits: [{ line: st.line, col: 1, endLine: st.endLine, endCol: (lines[st.endLine - 1] || '').length + 1, text: txt }]
+    };
+  });
+
+  // explication quand aucune règle ne sait corriger
+  function generic(X) {
+    var o = X.o, ix = X.idx ? slice(X.code, X.idx) : '?';
+    var quoi = o.method ? c(o.method) : c(X.arr + '[' + ix + ']');
+    return 'Ligne ' + X.ex.line + ' : ' + quoi + ' avec l\'index ' + c(o.index) + ', alors que ' + c(X.arr || 'la collection') + ' a ' + cases(o.length) + ' (' + plage(o.length) + '). ' +
+      (o.index < 0 ? 'Un index n\'est jamais négatif.' : 'Le plus grand index possible est ' + c(o.length - 1) + '.') +
+      ' Cherche d\'où vient la valeur ' + c(o.index) + ' (boucle, calcul, saisie) et ajoute la vérification qui manque.';
+  }
+
+  /* ---------------- autres plantages (explication seulement) ---------------- */
+  var AUTRES = {
+    FormatException: ['La conversion d\'un texte en nombre a échoué', 'L\'utilisateur a tapé autre chose qu\'un nombre (ou rien) et ' + c('int.Parse') + ' / ' + c('Convert.ToInt32') + ' plante.', 'Utilise ' + c('int.TryParse') + ' dans un ' + c('while') + ' pour redemander.', '#conversions-tryparse-while'],
+    DivideByZeroException: ['Division par zéro', 'Une division entière par 0 est impossible.', 'Vérifie le diviseur avant : ' + c('if (diviseur != 0)') + '.', '#operateurs-division-entiere'],
+    NullReferenceException: ['Variable vide (null)', 'On utilise une variable qui ne contient rien (' + c('null') + ').', 'Initialise-la, ou utilise ' + c('Console.ReadLine() ?? ""') + '.', '#erreurs'],
+    InvalidOperationException: ['Opération impossible', 'Souvent : modifier une liste pendant un ' + c('foreach') + ', ou ' + c('Max()') + ' sur une liste vide.', 'Utilise une boucle ' + c('for') + ' (en partant de la fin pour supprimer).', '#boucles-avance-foreach-limites'],
+    OverflowException: ['Nombre trop grand', 'Le nombre dépasse ce que le type peut contenir.', 'Utilise ' + c('long') + ' ou vérifie la saisie.', '#operateurs-debordement'],
+    StackOverflowException: ['Fonction qui s\'appelle sans fin', 'Une fonction s\'appelle elle-même sans condition d\'arrêt.', 'Ajoute un cas où elle ne se rappelle pas.', '#fonctions-erreurs']
+  };
+
+  /* ---------------- risques signalés par le détecteur de pièges ---------------- */
+  var OOR_LINT = { L003: 1, L004: 1, L010: 1, L022: 1, L031: 1, L032: 1, L034: 1 };
+  function risques(code) {
+    try {
+      var a = CS.analyze(code);
+      if (!a.ast || a.diagnostics.some(function (d) { return d.severity === 'error'; })) return [];
+      return (CS.lint(a.ast, code, a.diagnostics) || []).filter(function (x) { return x && OOR_LINT[x.code]; }).map(function (x) {
+        return { code: x.code, ligne: x.line, titre: x.message, explication: x.explication, correction: x.correction, exemple: x.exemple || null, lien: x.lien || null };
+      });
+    } catch (e) { return []; }
+  }
+
+  // retire « Ta ligne N : … Corrigée : … » (déjà montré dans le bloc Avant / Après)
+  function sansLignes(h) {
+    return String(h).replace(/<p>\s*Ta ligne[^<]*<\/p>\s*<pre class="mini">[\s\S]*?<\/pre>/g, '').replace(/<p>\s*Corrigée[^<]*<\/p>\s*<pre class="mini">[\s\S]*?<\/pre>/g, '').replace(/\s*:\s*<\/p>\s*$/, '.</p>').trim();
+  }
+  /* ---------------- phase 1 : compilation ---------------- */
+  function errorsOf(code) { var a = CS.analyze(code); return { a: a, errs: a.diagnostics.filter(function (d) { return d.severity === 'error'; }) }; }
+  function compilePhase(code, etapes) {
+    for (var k = 0; k < 25; k++) {
+      var r = errorsOf(code);
+      if (!r.errs.length) return { code: code, restants: [] };
+      var done = false;
+      for (var i = 0; i < r.errs.length && !done; i++) {
+        var d = r.errs[i], e = null;
+        try { e = CS.explainDiagnostic(d, code); } catch (x) { e = null; }
+        var f = e && e.correctionAuto;
+        if (!f) continue;
+        var ls = code.split('\n');
+        if (ls[f.line - 1] !== f.avant) continue;
+        ls[f.line - 1] = f.apres;
+        var nc = ls.join('\n'), r2 = errorsOf(nc);
+        if (r2.errs.length >= r.errs.length && !(r2.errs[0] && (r2.errs[0].line !== d.line || r2.errs[0].code !== d.code))) continue;
+        etapes.push({ phase: 'compilation', code: d.code, ligne: f.line, titre: e.titre, message: d.message, pourquoi: e.explication || '', comment: sansLignes(e.correction || ''), lien: e.lien || null, avant: f.avant, apres: f.apres, verifie: true });
+        code = nc; done = true;
+      }
+      if (!done) {
+        return {
+          code: code, restants: r.errs.slice(0, 6).map(function (d) {
+            var e = null; try { e = CS.explainDiagnostic(d, code); } catch (x) { e = null; }
+            return { phase: 'compilation', code: d.code, ligne: d.line, titre: (e && e.titre) || d.message, message: d.message, explication: (e && e.explication) || '', correction: (e && e.correction) || '', exemple: (e && e.exemple) || null, lien: (e && e.lien) || null, texte: lineOf(code, d.line) };
+          })
+        };
+      }
+    }
+    return { code: code, restants: [{ phase: 'compilation', titre: 'Trop d\'erreurs', explication: 'Corrige d\'abord les premières erreurs, puis relance.', ligne: 1 }] };
+  }
+
+  /* ---------------- phase 2 : exécution ---------------- */
+  function diagnose(code, ex) {
+    var a = CS.analyze(code);
+    if (!a.ast || !ex.oor) return null;
+    var cd = candidates(a.ast, ex), first = null;
+    for (var j = 0; j < cd.list.length; j++) {
+      var best = cd.list[j];
+      if (!best.idx || (best.score || 0) < -5) continue;
+      var X = { code: code, ex: ex, o: ex.oor, stmt: cd.stmt, node: best.node, idx: best.idx, anc: best.anc, call: best.call, arr: slice(code, best.call ? best.node.callee.object : best.node.object) };
+      if (!first) first = X;
+      for (var i = 0; i < RULES.length; i++) {
+        var f = null;
+        try { f = RULES[i](X); } catch (e) { f = null; }
+        if (f) { f.regle = RULES[i].name; return { X: X, fix: f }; }
+      }
+    }
+    return { X: first || { code: code, ex: ex, o: ex.oor, arr: '', anc: [] }, fix: null };
+  }
+  function sameCrash(a, b) { return a && b && a.type === b.type && a.line === b.line && JSON.stringify(a.oor) === JSON.stringify(b.oor); }
+  function changedLines(a, b) {
+    var A = a.split('\n'), B = b.split('\n'), out = [];
+    B.forEach(function (l, i) { if (A.indexOf(l) < 0) out.push(i + 1); });
+    return out;
+  }
+
+  CS.repair = function (code, options) {
+    options = options || {};
+    var original = String(code || '').replace(/\r\n?/g, '\n'), etapes = [], restants = [];
+    var scen = options.inputs && options.inputs.length ? [{ nom: 'tes saisies', entrees: options.inputs.slice() }] : AUTO;
+    var tmo = options.timeoutMs || 2500;
+    var cp = compilePhase(original, etapes);
+    var cur = cp.code;
+    if (cp.restants.length) {
+      return Promise.resolve({ original: original, final: cur, change: cur !== original, lignesModifiees: changedLines(original, cur), compile: false, ok: false, etapes: etapes, restants: cp.restants, risques: [], scenarios: [] });
+    }
+    var scenarios = [];
+    function runAll(i) {
+      if (i >= scen.length) return Promise.resolve(null);
+      return runOnce(cur, scen[i].entrees, tmo).then(function (r) {
+        scenarios[i] = { nom: scen[i].nom, entrees: scen[i].entrees, statut: r.status, plantage: r.exception, sortie: r.out.slice(0, 3000) };
+        if (r.status === 'exception') return { r: r, s: scen[i] };
+        return runAll(i + 1);
+      });
+    }
+    var tours = 0;
+    function loop() {
+      scenarios = [];
+      return runAll(0).then(function (crash) {
+        if (!crash) return null;
+        var ex = crash.r.exception;
+        if (!isOOR(ex)) {
+          var k = ex.type.replace(/^.*\./, ''), A = AUTRES[k];
+          restants.push({ phase: 'execution', code: k, ligne: ex.line, titre: A ? A[0] : k, explication: (A ? A[1] : ex.message) + ' (avec les saisies « ' + crash.s.nom + ' »)', correction: A ? A[2] : '', lien: A ? A[3] : null, texte: lineOf(cur, ex.line), horsSujet: true });
+          return null;
+        }
+        var dg = diagnose(cur, ex);
+        var valeurs = 'Index : ' + c(ex.oor.index) + (ex.oor.method === 'Substring' ? ', longueur demandée : ' + c(ex.oor.count) : '') + ' — taille : ' + c(ex.oor.length) + (dg && dg.X.arr ? ' (' + c(dg.X.arr) + ')' : '');
+        if (!dg || !dg.fix || ++tours > 8) {
+          restants.push({ phase: 'execution', code: ex.type.replace(/^.*\./, ''), ligne: ex.line, titre: 'Plantage « out of range » ligne ' + ex.line, explication: dg ? generic(dg.X) : 'Le programme sort d\'un tableau, d\'une liste ou d\'un texte.', valeurs: valeurs, correction: '', lien: '#tableaux-index-out-of-range', texte: lineOf(cur, ex.line) });
+          return null;
+        }
+        var nc = applyEdits(cur, dg.fix.edits);
+        if (!nc || errorsOf(nc).errs.length) {
+          restants.push({ phase: 'execution', code: ex.type.replace(/^.*\./, ''), ligne: ex.line, titre: dg.fix.titre, explication: dg.fix.pourquoi, valeurs: valeurs, correction: dg.fix.comment, lien: dg.fix.lien, texte: lineOf(cur, ex.line) });
+          return null;
+        }
+        return runOnce(nc, crash.s.entrees, tmo).then(function (r2) {
+          var again = r2.status === 'exception' && sameCrash(r2.exception, ex);
+          if (again) {
+            restants.push({ phase: 'execution', code: ex.type.replace(/^.*\./, ''), ligne: ex.line, titre: dg.fix.titre, explication: dg.fix.pourquoi, valeurs: valeurs, correction: dg.fix.comment, lien: dg.fix.lien, texte: lineOf(cur, ex.line) });
+            return null;
+          }
+          var av = cur.split('\n'), ap = nc.split('\n'), l0 = ex.line;
+          var s = Math.min.apply(null, dg.fix.edits.map(function (e) { return e.line; })), e2 = Math.max.apply(null, dg.fix.edits.map(function (e) { return e.endLine; }));
+          var delta = ap.length - av.length, lignes = [];
+          for (var n = s; n <= e2 + delta; n++) lignes.push(n);
+          etapes.push({
+            phase: 'execution', code: ex.type.replace(/^.*\./, ''), ligne: l0, titre: dg.fix.titre, message: ex.message, valeurs: valeurs, scenario: crash.s.nom,
+            pourquoi: dg.fix.pourquoi, comment: dg.fix.comment, lien: dg.fix.lien, regle: dg.fix.regle,
+            avant: av.slice(s - 1, e2).join('\n'), apres: ap.slice(s - 1, e2 + delta).join('\n'), debut: s,
+            lignes: lignes, verifie: true
+          });
+          cur = nc;
+          return loop();
+        });
+      });
+    }
+    return loop().then(function () {
+      var ok = !restants.length;
+      return { original: original, final: cur, change: cur !== original, lignesModifiees: changedLines(original, cur), compile: true, ok: ok, etapes: etapes, restants: restants, risques: risques(cur), scenarios: scenarios };
+    });
+  };
+  CS.repairRules = RULES.map(function (f) { return f.name; });
+})();
+
 ;/* ===== tools/90-cs-ui.js ===== */
 /* =====================================================================
    90-cs-ui.js — Interface du testeur de code et de l'analyseur d'erreurs
@@ -48257,9 +48917,12 @@ la recette avec le plus grand score est choisie</code></pre>
         '<div class="csu-pb-body">' +
         (help ? '<p>' + help[0] + '</p><p><strong>Comment corriger :</strong> ' + help[1] + ' <a href="' + help[2] + '">Revoir la théorie →</a></p>'
           : '<p>Une erreur s\'est produite pendant l\'exécution : le programme s\'est arrêté à cet endroit.</p>') +
+        (/OutOfRange/.test(type) && G.CSRepair ? '<p><button type="button" class="csu-btn csu-repair">🩺 Me montrer l\'erreur et la correction</button> <span class="csu-muted">(avec l\'index et la taille au moment du plantage)</span></p>' : '') +
         '<p class="csu-muted">Message .NET (en anglais, comme dans la vraie console) : <em>' + esc(ex.message || '') + '</em></p></div>';
       this.problems.innerHTML = h;
       this.problems.hidden = false;
+      var rb = this.problems.querySelector('.csu-repair'), me = this;
+      if (rb) rb.addEventListener('click', function () { G.CSRepair.load(me.ed.getValue()); });
     },
     _problems: function (diags, mode) {
       var code = this.ed.getValue(), list = (diags || []).slice().sort(function (a, b) { return sevRank(a.severity) - sevRank(b.severity) || byPos(a, b); });
@@ -48970,6 +49633,159 @@ la recette avec le plus grand score est choisie</code></pre>
   host.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.classList.contains('sia-input')) e.target.closest('.sia-proof').querySelector('.sia-run').click();
   });
+})();
+
+;/* ===== tools/93-cs-repair-ui.js ===== */
+/* =====================================================================
+   93-cs-repair-ui.js — Interface de la page « Réparer mon code » (#reparer)
+   Utilise CS.repair (60-cs-repair.js), CS.ui.Editor (90-cs-ui.js),
+   CS.highlight (app.js) et window.CSTester.load.
+   Expose window.CSRepair = { load(code) }.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var G = typeof window !== 'undefined' ? window : globalThis;
+  var CS = G.CS = G.CS || {};
+  if (typeof document === 'undefined') return;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function hl(code) { try { if (typeof CS.highlight === 'function') return CS.highlight(code); } catch (e) { } return esc(code); }
+  function safeHref(h) { h = String(h || ''); return /^#[\w-]+$/.test(h) && document.getElementById(h.slice(1)) ? h : null; }
+  function copyText(text, btn) {
+    var old = btn.innerHTML;
+    function done(ok) { btn.innerHTML = ok ? '✓ Copié' : 'Sélectionne + Ctrl+C'; setTimeout(function () { btn.innerHTML = old; }, 1500); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
+  }
+
+  var EXEMPLES = [
+    { nom: 'Moyenne (plusieurs erreurs)', code: '// Moyenne des notes\nint[] notes = { 5, 4, 6, 3 }\nint somme = 0;\nfor (int i = 0; i <= notes.Lenght; i++)\n{\n    somme += notes[i];\n}\ndouble moyenne = (double)somme / notes.Length;\nConsole.WriteLine($"Moyenne : {moyenne:F2}");\nConsole.WriteLine($"Dernière note : {notes[notes.Length]}");' },
+    { nom: 'tab[i + 1]', code: '// Le tableau est-il trié ?\nint[] tab = { 1, 3, 2, 5 };\nbool trie = true;\nfor (int i = 0; i < tab.Length; i++)\n{\n    if (tab[i] > tab[i + 1])\n    {\n        trie = false;\n    }\n}\nConsole.WriteLine($"Trié : {trie}");' },
+    { nom: 'tab[i - 1]', code: '// Écart entre deux températures qui se suivent\nint[] temp = { 12, 15, 11, 18 };\nfor (int i = 0; i < temp.Length; i++)\n{\n    Console.WriteLine($"Écart : {temp[i] - temp[i - 1]}");\n}' },
+    { nom: 'Choix de l\'utilisateur', code: 'string[] fruits = { "pomme", "poire", "kiwi" };\nConsole.Write("Numéro du fruit (0 à 2) : ");\nint choix;\nwhile (!int.TryParse(Console.ReadLine(), out choix))\n{\n    Console.Write("Un nombre : ");\n}\nConsole.WriteLine($"Tu as choisi : {fruits[choix]}");' },
+    { nom: 'Liste vide', code: 'List<string> prenoms = new List<string>();\nConsole.WriteLine($"Premier inscrit : {prenoms[0]}");' },
+    { nom: 'Tableau 2D', code: 'int[,] grille = new int[3, 5];\nfor (int ligne = 0; ligne < grille.GetLength(1); ligne++)\n{\n    for (int col = 0; col < grille.GetLength(0); col++)\n    {\n        grille[ligne, col] = ligne + col;\n    }\n}\nConsole.WriteLine("Grille remplie !");' },
+    { nom: 'RemoveAt', code: 'List<int> nombres = new List<int> { 4, 8, 15, 16 };\nfor (int i = 0; i < 4; i++)\n{\n    nombres.RemoveAt(i);\n}\nConsole.WriteLine($"Reste : {nombres.Count}");' },
+    { nom: 'Substring', code: 'string prenom = "Léa";\nstring debut = prenom.Substring(0, 4);\nConsole.WriteLine($"Les 4 premières lettres : {debut}");' }
+  ];
+
+  var host = document.getElementById('reparer-app');
+  if (!host || !CS.ui || !CS.ui.Editor || typeof CS.repair !== 'function') return;
+
+  host.innerHTML =
+    '<div class="csr-ex"><span class="csr-ex-title">Exemples de code qui plante :</span><div class="chips csr-chips">' +
+    EXEMPLES.map(function (e, i) { return '<button type="button" class="chip csr-chip" data-i="' + i + '">' + esc(e.nom) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="csr-ed"></div>' +
+    '<details class="csr-inputs"><summary>⌨️ Ce que tape l\'utilisateur (facultatif)</summary>' +
+    '<p>Une réponse par ligne, dans l\'ordre où le programme les demande. Laisse vide : j\'essaie tout seul plusieurs séries de saisies (normales, zéros, valeurs limites).</p>' +
+    '<textarea class="csr-in" rows="3" spellcheck="false" placeholder="3&#10;n"></textarea></details>' +
+    '<div class="csr-bar"><button type="button" class="csu-btn csu-run csr-go">🩺 Trouver et réparer</button><span class="csr-status" aria-live="polite"></span></div>' +
+    '<div class="csr-out" aria-live="polite"></div>';
+
+  var ed = new CS.ui.Editor(host.querySelector('.csr-ed'), { initial: EXEMPLES[0].code, storageKey: 'cs-reparer-code', height: '300px', label: 'Code à réparer' });
+  var go = host.querySelector('.csr-go'), out = host.querySelector('.csr-out'), status = host.querySelector('.csr-status'), inp = host.querySelector('.csr-in');
+  var last = null, busy = false;
+
+  host.querySelector('.csr-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.csr-chip'); if (!b) return;
+    ed.setValue(EXEMPLES[+b.getAttribute('data-i')].code, true);
+    out.innerHTML = ''; ed.clearLines(); run();
+  });
+  go.addEventListener('click', run);
+
+  function phaseBadge(x) {
+    return x.phase === 'compilation' ? '<span class="csr-badge csr-b-comp">Compilation · ' + esc(x.code) + '</span>'
+      : '<span class="csr-badge csr-b-run">Plantage · ' + esc(x.code) + '</span>';
+  }
+  function diffBlock(avant, apres) {
+    function lines(t, cls, sign) { return String(t).split('\n').map(function (l) { return '<div class="csr-dl ' + cls + '"><span class="csr-sign">' + sign + '</span>' + (hl(l) || ' ') + '</div>'; }).join(''); }
+    return '<div class="csr-diff"><div class="csr-diff-h">Avant</div>' + lines(avant, 'csr-del', '−') + '<div class="csr-diff-h">Après</div>' + lines(apres, 'csr-add', '+') + '</div>';
+  }
+  function lien(h) { var s = safeHref(h); return s ? '<a class="chip" href="' + s + '">📖 La théorie</a>' : ''; }
+
+  function render(r) {
+    var h = '', nb = r.etapes.length;
+    if (r.ok && !r.change) h += '<div class="csr-msg csr-ok">✅ <strong>Aucun problème trouvé.</strong> Ton code compile et ne plante pas « out of range » avec ' + (r.scenarios.length > 1 ? 'les ' + r.scenarios.length + ' séries de saisies essayées' : 'tes saisies') + '.' + (r.risques.length ? ' Regarde quand même les risques ci-dessous.' : '') + '</div>';
+    else if (r.ok) h += '<div class="csr-msg csr-ok">✅ <strong>' + nb + ' problème' + (nb > 1 ? 's' : '') + ' trouvé' + (nb > 1 ? 's' : '') + ' et corrigé' + (nb > 1 ? 's' : '') + '.</strong> Le code corrigé compile et ne plante plus (vérifié en l\'exécutant). Lis chaque explication pour comprendre, puis copie le code corrigé en bas.</div>';
+    else h += '<div class="csr-msg csr-warn">⚠️ ' + (nb ? '<strong>' + nb + ' problème' + (nb > 1 ? 's' : '') + ' corrigé' + (nb > 1 ? 's' : '') + '</strong>, mais ' : '') + '<strong>' + r.restants.length + ' problème' + (r.restants.length > 1 ? 's' : '') + ' à corriger toi-même</strong> (je t\'explique comment).' + (!r.compile ? ' Tant que le code ne compile pas, je ne peux pas l\'exécuter pour chercher les plantages.' : '') + '</div>';
+
+    if (nb) {
+      h += '<h3 class="csr-h">🔧 Ce que j\'ai trouvé et corrigé</h3>';
+      r.etapes.forEach(function (e, i) {
+        h += '<article class="csr-card" data-line="' + e.ligne + '"><header>' + '<span class="csr-num">' + (i + 1) + '</span>' + phaseBadge(e) + '<span class="csr-line">Ligne ' + e.ligne + '</span></header>' +
+          '<h4>' + e.titre + '</h4>' +
+          (e.valeurs ? '<p class="csr-vals">💥 Au moment du plantage' + (e.scenario ? ' (saisies : ' + esc(e.scenario) + ')' : '') + ' — ' + e.valeurs + '</p>' : '') +
+          '<div class="csr-why"><strong>Pourquoi ?</strong> ' + e.pourquoi + '</div>' +
+          (e.comment ? '<div class="csr-how"><strong>Comment corriger :</strong> ' + e.comment + '</div>' : '') +
+          diffBlock(e.avant, e.apres) +
+          '<div class="csr-foot">' + (e.phase === 'execution' ? '<span class="csr-ok-tag">✔ Vérifié : le programme ne plante plus à cet endroit</span>' : '<span class="csr-ok-tag">✔ Cette erreur a disparu</span>') + lien(e.lien) + '</div></article>';
+      });
+    }
+    if (r.restants.length) {
+      h += '<h3 class="csr-h">✋ À corriger toi-même</h3>';
+      r.restants.forEach(function (e) {
+        h += '<article class="csr-card csr-todo" data-line="' + e.ligne + '"><header>' + phaseBadge(e) + '<span class="csr-line">Ligne ' + e.ligne + '</span></header><h4>' + e.titre + '</h4>' +
+          (e.texte ? '<pre class="csr-code-line">' + hl(e.texte.trim()) + '</pre>' : '') +
+          (e.valeurs ? '<p class="csr-vals">💥 ' + e.valeurs + '</p>' : '') +
+          (e.horsSujet ? '<p class="csr-note">Ce n\'est pas une erreur « out of range », mais elle fait aussi planter le programme.</p>' : '') +
+          '<div class="csr-why">' + (e.explication || '') + '</div>' + (e.correction ? '<div class="csr-how"><strong>Comment corriger :</strong> ' + e.correction + '</div>' : '') +
+          (e.exemple && e.exemple.faux ? '<div class="csr-ex2"><div><div class="csr-diff-h">❌ Faux</div><pre>' + hl(e.exemple.faux) + '</pre></div><div><div class="csr-diff-h">✅ Juste</div><pre>' + hl(e.exemple.juste) + '</pre></div></div>' : '') +
+          '<div class="csr-foot">' + lien(e.lien) + '</div></article>';
+      });
+    }
+    if (r.risques.length) {
+      h += '<h3 class="csr-h">🎲 Risques (pas de plantage pendant mes essais, mais ça peut arriver)</h3>';
+      r.risques.forEach(function (e) {
+        h += '<article class="csr-card csr-risk" data-line="' + e.ligne + '"><header><span class="csr-badge csr-b-risk">Piège · ' + esc(e.code) + '</span><span class="csr-line">Ligne ' + e.ligne + '</span></header><h4>' + esc(e.titre) + '</h4>' +
+          '<div class="csr-why">' + (e.explication || '') + '</div>' + (e.correction ? '<div class="csr-how"><strong>Comment corriger :</strong> ' + e.correction + '</div>' : '') + '<div class="csr-foot">' + lien(e.lien) + '</div></article>';
+      });
+    }
+    if (r.change) {
+      var mod = {}; r.lignesModifiees.forEach(function (n) { mod[n] = 1; });
+      h += '<h3 class="csr-h">📄 Ton code corrigé' + (r.ok ? '' : ' (en partie)') + '</h3>' +
+        '<div class="csr-final"><pre>' + r.final.split('\n').map(function (l, i) { return '<span class="csr-fl' + (mod[i + 1] ? ' csr-chg' : '') + '"><span class="csr-ln">' + (i + 1) + '</span>' + (hl(l) || ' ') + '</span>'; }).join('') + '</pre></div>' +
+        '<div class="csr-actions"><button type="button" class="csu-btn csr-copy">📋 Copier le code corrigé</button><button type="button" class="csu-btn csr-use">✏️ Mettre dans l\'éditeur</button>' +
+        (G.CSTester ? '<button type="button" class="csu-btn csu-run csr-test">▶ Tester</button>' : '') + '</div>' +
+        '<p class="csr-legend"><span class="csr-chg-demo"></span> lignes modifiées</p>';
+    }
+    out.innerHTML = h;
+    var cp = out.querySelector('.csr-copy'), us = out.querySelector('.csr-use'), te = out.querySelector('.csr-test');
+    if (cp) cp.addEventListener('click', function () { copyText(r.final, cp); });
+    if (us) us.addEventListener('click', function () { ed.setValue(r.final, true); ed.clearLines(); out.innerHTML = '<div class="csr-msg csr-ok">✏️ Le code corrigé est dans l\'éditeur. Clique sur <strong>🩺 Trouver et réparer</strong> pour revérifier.</div>'; ed.focus(); });
+    if (te) te.addEventListener('click', function () { G.CSTester.load(r.final, true); });
+    ed.clearLines();
+  }
+  out.addEventListener('click', function (e) {
+    var card = e.target.closest('.csr-card'); if (!card || e.target.closest('a,button')) return;
+    var l = +card.getAttribute('data-line'); if (!l) return;
+    ed.clearLines(); ed.setLine('error', l); ed.goTo(l, 1, false);
+  });
+
+  function run() {
+    if (busy) return;
+    busy = true; go.disabled = true; status.textContent = '⏳ Je compile et j\'exécute ton code…'; out.innerHTML = '';
+    var entrees = inp.value.trim() ? inp.value.replace(/\r/g, '').split('\n') : null;
+    var code = ed.getValue();
+    setTimeout(function () {
+      CS.repair(code, { inputs: entrees }).then(function (r) {
+        last = r; render(r);
+        status.textContent = '';
+      }, function (err) {
+        out.innerHTML = '<div class="csr-msg csr-warn">Le réparateur n\'a pas pu analyser ce code (' + esc(err && err.message) + ').</div>';
+        status.textContent = '';
+      }).then(function () { busy = false; go.disabled = false; });
+    }, 30);
+  }
+
+  G.CSRepair = {
+    load: function (code) {
+      if (decodeURIComponent(location.hash.slice(1)) !== 'reparer') location.hash = 'reparer';
+      setTimeout(function () { ed.setValue(code, true); host.scrollIntoView({ block: 'start' }); run(); }, 80);
+    }
+  };
 })();
 
 </script>

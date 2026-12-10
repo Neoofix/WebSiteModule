@@ -1402,9 +1402,12 @@
         '<div class="csu-pb-body">' +
         (help ? '<p>' + help[0] + '</p><p><strong>Comment corriger :</strong> ' + help[1] + ' <a href="' + help[2] + '">Revoir la théorie →</a></p>'
           : '<p>Une erreur s\'est produite pendant l\'exécution : le programme s\'est arrêté à cet endroit.</p>') +
+        (/OutOfRange/.test(type) && G.CSRepair ? '<p><button type="button" class="csu-btn csu-repair">🩺 Me montrer l\'erreur et la correction</button> <span class="csu-muted">(avec l\'index et la taille au moment du plantage)</span></p>' : '') +
         '<p class="csu-muted">Message .NET (en anglais, comme dans la vraie console) : <em>' + esc(ex.message || '') + '</em></p></div>';
       this.problems.innerHTML = h;
       this.problems.hidden = false;
+      var rb = this.problems.querySelector('.csu-repair'), me = this;
+      if (rb) rb.addEventListener('click', function () { G.CSRepair.load(me.ed.getValue()); });
     },
     _problems: function (diags, mode) {
       var code = this.ed.getValue(), list = (diags || []).slice().sort(function (a, b) { return sevRank(a.severity) - sevRank(b.severity) || byPos(a, b); });

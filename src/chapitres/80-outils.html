@@ -75,3 +75,40 @@
     <div class="box warn">L'analyseur ne trouve pas <strong>tout</strong> : un programme sans erreur peut quand même donner un mauvais résultat. Teste-le toujours avec plusieurs valeurs (normales, limites, fausses). Voir aussi <a href="#erreurs">Erreurs fréquentes et comment les corriger</a>.</div>
   </section>
 </article>
+
+<article class="chapter" id="reparer" data-part="outils" data-group="Outils" data-title="Réparer mon code" data-icon="🩺">
+  <p class="lead">Colle ton code : je trouve les <strong>erreurs de compilation</strong> et les plantages <strong>« out of range »</strong> (<code>IndexOutOfRangeException</code>, <code>ArgumentOutOfRangeException</code>), je t'explique pourquoi avec les vraies valeurs, je corrige, je <strong>vérifie</strong> en exécutant le code corrigé, et je te rends le programme complet qui fonctionne.</p>
+
+  <section class="topic" id="reparer-outil" data-tags="réparer reparer corriger correction automatique erreur compilation plantage crash out of range outofrange IndexOutOfRangeException ArgumentOutOfRangeException index hors limites tableau liste dépasse case trop loin i <= Length">
+    <h2>Trouve et répare</h2>
+    <div class="csr-host" id="reparer-app">
+      <div class="csu-loading">Chargement du réparateur… (si ce message reste affiché, le JavaScript est désactivé dans ton navigateur)</div>
+    </div>
+  </section>
+
+  <section class="topic" id="reparer-aide" data-tags="comment ça marche réparer limites out of range exécution saisies vérifié">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li><strong>Compilation</strong> : je cherche les erreurs <code>CSxxxx</code> (comme Visual Studio). Quand la correction est sûre (<code>;</code> oublié, <code>Lenght</code> au lieu de <code>Length</code>…), je l'applique et je recommence, une erreur à la fois. Sinon, je t'explique quoi changer.</li>
+      <li><strong>Exécution</strong> : quand le code compile, je le lance avec plusieurs séries de saisies (normales, zéros, valeurs limites comme <code>-1</code> ou <code>99</code>), ou avec <em>tes</em> saisies si tu les donnes. S'il plante « out of range », je regarde <strong>la ligne, l'index et la taille</strong> au moment du plantage.</li>
+      <li><strong>Correction vérifiée</strong> : je reconnais les erreurs classiques et je propose la correction, puis je <strong>ré-exécute</strong> le code corrigé : elle n'est gardée que si le plantage a disparu.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Erreur reconnue</th><th>Exemple</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr><td>Un tour de trop</td><td><code>i &lt;= tab.Length</code></td><td><code>i &lt; tab.Length</code></td></tr>
+        <tr><td>Case d'après au dernier tour</td><td><code>tab[i + 1]</code></td><td>la boucle s'arrête à <code>tab.Length - 1</code></td></tr>
+        <tr><td>Case d'avant au premier tour</td><td><code>tab[i - 1]</code> avec <code>i = 0</code></td><td>commencer à <code>i = 1</code></td></tr>
+        <tr><td>Le nombre de cases utilisé comme index</td><td><code>tab[tab.Length]</code>, <code>tab[5]</code> sur 5 cases</td><td><code>tab[tab.Length - 1]</code>, <code>tab[4]</code></td></tr>
+        <tr><td>Compte à rebours trop haut</td><td><code>int i = tab.Length; …; i--</code></td><td><code>int i = tab.Length - 1</code></td></tr>
+        <tr><td>Deux tableaux de tailles différentes</td><td><code>a[i] + b[i]</code></td><td><code>i &lt; Math.Min(a.Length, b.Length)</code></td></tr>
+        <tr><td>Tableau 2D</td><td><code>GetLength(0)</code> / <code>GetLength(1)</code> inversés</td><td>les remettre dans le bon ordre</td></tr>
+        <tr><td>Index tapé par l'utilisateur, liste vide</td><td><code>fruits[choix]</code>, <code>liste[0]</code></td><td>un <code>if</code> qui vérifie l'index avant</td></tr>
+        <tr><td><code>RemoveAt</code> dans une boucle</td><td><code>for (i = 0; …; i++) l.RemoveAt(i)</code></td><td>supprimer en partant de la fin</td></tr>
+        <tr><td><code>Substring</code> trop long</td><td><code>prenom.Substring(0, 4)</code> sur « Léa »</td><td><code>Math.Min(4, prenom.Length - 0)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="box warn">Ce n'est <strong>pas une IA</strong> : il ne devine pas ce que ton programme <em>devait</em> faire. Une correction empêche le plantage, mais lis toujours l'explication et vérifie que le résultat est bien celui de l'énoncé. Au test, tu dois savoir corriger seul : sers-toi de l'outil pour <strong>comprendre</strong> tes erreurs. Voir aussi <a href="#tableaux-index-out-of-range">IndexOutOfRangeException</a> et <a href="#analyseur">Trouver mes erreurs</a>.</div>
+  </section>
+</article>
+

@@ -84,13 +84,13 @@
   R.ag = function (a, i) {
     if (a === null) throw R.nre();
     if (typeof i === 'bigint') i = Number(i);
-    if (i < 0 || i >= a.data.length || a.dims.length !== 1) { if (a.dims.length !== 1) return R.agN(a, [i]); throw R.ex('IndexOutOfRangeException', MSG.idx); }
+    if (i < 0 || i >= a.data.length || a.dims.length !== 1) { if (a.dims.length !== 1) return R.agN(a, [i]); throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array', index: i, length: a.data.length } }); }
     return a.data[i];
   };
   R.as = function (a, i, v) {
     if (a === null) throw R.nre();
     if (typeof i === 'bigint') i = Number(i);
-    if (i < 0 || i >= a.data.length) throw R.ex('IndexOutOfRangeException', MSG.idx);
+    if (i < 0 || i >= a.data.length) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array', index: i, length: a.data.length } });
     a.data[i] = v;
     return v;
   };
@@ -99,7 +99,7 @@
     var k = 0;
     for (var d = 0; d < a.dims.length; d++) {
       var i = Number(idx[d]);
-      if (i < 0 || i >= a.dims[d]) throw R.ex('IndexOutOfRangeException', MSG.idx);
+      if (i < 0 || i >= a.dims[d]) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'array2d', index: i, length: a.dims[d], dim: d, rank: a.dims.length } });
       k = k * a.dims[d] + i;
     }
     return k;
@@ -108,18 +108,18 @@
   R.asN = function (a, idx, v) { a.data[R.flatIndex(a, idx)] = v; return v; };
   R.lg = function (l, i) {
     if (l === null) throw R.nre();
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', index: i, length: l.items.length } });
     return l.items[i];
   };
   R.ls = function (l, i, v) {
     if (l === null) throw R.nre();
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', index: i, length: l.items.length } });
     l.items[i] = v; l.ver++;
     return v;
   };
   R.sc = function (s, i) {
     if (s === null) throw R.nre();
-    if (i < 0 || i >= s.length) throw R.ex('IndexOutOfRangeException', MSG.idx);
+    if (i < 0 || i >= s.length) throw R.ex('IndexOutOfRangeException', MSG.idx, { oor: { kind: 'string', index: i, length: s.length } });
     return s.charCodeAt(i);
   };
   R.nn = function (v) { if (v === null || v === undefined) throw R.nre(); return v; };
@@ -395,11 +395,12 @@
   R.aoor = aoor;
   R.substring = function (s, start, len) {
     R.nn(s);
-    if (start < 0) throw aoor('startIndex', 'StartIndex cannot be less than zero.');
-    if (start > s.length) throw aoor('startIndex', 'startIndex cannot be larger than length of string.');
+    var so = { kind: 'string', method: 'Substring', index: start, count: len, length: s.length };
+    if (start < 0) throw R.ex('ArgumentOutOfRangeException', 'StartIndex cannot be less than zero. (Parameter \'startIndex\')', { oor: so });
+    if (start > s.length) throw R.ex('ArgumentOutOfRangeException', 'startIndex cannot be larger than length of string. (Parameter \'startIndex\')', { oor: so });
     if (len === undefined) return s.slice(start);
-    if (len < 0) throw aoor('length', 'Length cannot be less than zero.');
-    if (start + len > s.length) throw aoor('length', 'Index and length must refer to a location within the string.');
+    if (len < 0) throw R.ex('ArgumentOutOfRangeException', 'Length cannot be less than zero. (Parameter \'length\')', { oor: so });
+    if (start + len > s.length) throw R.ex('ArgumentOutOfRangeException', 'Index and length must refer to a location within the string. (Parameter \'length\')', { oor: so });
     return s.substr(start, len);
   };
   R.split = function (s, seps, options, count) {
@@ -507,7 +508,7 @@
   };
   R.lRemoveAt = function (l, i) {
     R.nn(l);
-    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx);
+    if (i < 0 || i >= l.items.length) throw R.ex('ArgumentOutOfRangeException', MSG.listIdx, { oor: { kind: 'list', method: 'RemoveAt', index: i, length: l.items.length } });
     l.items.splice(i, 1); l.ver++;
   };
   R.lIndexOf = function (arr, x, start) {

@@ -1656,7 +1656,7 @@
     function fail(e) {
       if (e === env.$.EXIT) return finish('exit', null, env.$.exitCode);
       if (e instanceof CS.rt.CSException) {
-        return finish('exception', { type: e.type, message: e.message, line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme' });
+        return finish('exception', { type: e.type, message: e.message, line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme', oor: e.oor || null });
       }
       if (e instanceof RangeError && /call stack/i.test(e.message)) {
         return finish('exception', { type: 'System.StackOverflowException', message: 'Exception of type \'System.StackOverflowException\' was thrown.', line: e.line || 0, col: e.col || 0, functionName: e.functionName || 'Programme' });

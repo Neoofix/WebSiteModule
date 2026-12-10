@@ -1789,6 +1789,485 @@ Proposez une lettre :
   </section>
 </article>
 
+<article class="chapter" id="secret-santa" data-group="Projets du cours" data-title="Secret Santa (tirage au sort)" data-icon="🎅">
+  <p class="lead">Le Secret Santa réunit des listes, du hasard, une boucle de saisie, des couleurs, un tuple et un <code>do … while</code> pour rejouer. On le découpe en petites fonctions, puis on regarde les pièges qu'il cache.</p>
+
+  <section class="topic" id="santa-enonce" data-tags="énoncé consigne secret santa père noël cadeau tirage au sort prénoms offrir projet exercice noël">
+    <h2>L'énoncé du Secret Santa</h2>
+    <p><strong>But :</strong> dans un groupe, chaque personne offre un cadeau à <strong>une seule</strong> autre personne, tirée au sort. Le programme fait le tirage.</p>
+    <h3>Règles</h3>
+    <ul>
+      <li>L'utilisateur tape les prénoms un par un. Une <strong>ligne vide</strong> termine la saisie.</li>
+      <li>Il faut <strong>au moins 3 prénoms</strong>, et le même prénom ne peut pas être entré deux fois.</li>
+      <li>Chaque personne <strong>offre</strong> exactement un cadeau et en <strong>reçoit</strong> exactement un.</li>
+      <li>Personne ne doit s'offrir un cadeau <strong>à soi-même</strong>.</li>
+      <li>À la fin, on propose de rejouer : <code>o</code> (nouveaux prénoms), <code>m</code> (même liste, nouveau tirage) ou <code>n</code> (quitter).</li>
+    </ul>
+    <h3>Fonctionnalités attendues</h3>
+    <ol>
+      <li>Saisir la liste des prénoms (validation : vide, doublon, minimum 3).</li>
+      <li>Faire le tirage au sort.</li>
+      <li>Afficher une petite animation « Nous calculons… ».</li>
+      <li>Afficher le résultat en couleur.</li>
+      <li>Demander si on rejoue, avec ou sans les mêmes prénoms.</li>
+    </ol>
+    <h3>Exemple d'exécution</h3>
+<pre class="console"><code>
+=== Secret Santa ===
+Donnez les prénoms des personnes qui jouent au Secret Santa (Entrée vide pour terminer)
+Ana
+Bob
+Ana
+Il ne peut pas y avoir 2 fois le même prénom dans la liste.
+Cid
+
+=================== Resultat ===================
+Cid offre à Bob
+Bob offre à Ana
+Ana offre à Cid
+================================================
+Voulez-vous refaire un tirage ? (o/n)
+Avec les mêmes prénoms ? (m)
+m
+=== Secret Santa ===
+=================== Resultat ===================
+Bob offre à Cid
+Cid offre à Ana
+Ana offre à Bob
+================================================
+Voulez-vous refaire un tirage ? (o/n)
+Avec les mêmes prénoms ? (m)
+n
+Merci d'avoir joué, au revoir !
+</code></pre>
+  </section>
+
+  <section class="topic" id="santa-analyse" data-tags="analyse découpage fonctions données list string bool tuple boucle principale do while">
+    <h2>Analyse : les données et les fonctions</h2>
+    <h3>De quoi a-t-on besoin ?</h3>
+    <table>
+      <tr><th>Donnée</th><th>Type</th><th>Rôle</th></tr>
+      <tr><td><code>prenoms</code></td><td><code>List&lt;string&gt;</code></td><td>Les prénoms du tirage en cours</td></tr>
+      <tr><td><code>prenomsBackUp</code></td><td><code>List&lt;string&gt;</code></td><td>Garde la liste pour un nouveau tirage avec les mêmes prénoms</td></tr>
+      <tr><td><code>resultat</code></td><td><code>List&lt;string&gt;</code></td><td>Les lignes « X offre à Y »</td></tr>
+      <tr><td><code>rejouer</code></td><td><code>bool</code></td><td>Condition du <code>do … while</code></td></tr>
+      <tr><td><code>memePrenom</code></td><td><code>bool</code></td><td>Reprendre la liste précédente au lieu d'en demander une nouvelle</td></tr>
+    </table>
+    <h3>Le découpage en fonctions</h3>
+    <table>
+      <tr><th>Fonction</th><th>Entrée</th><th>Sortie</th></tr>
+      <tr><td><code>GetStringListFromUser</code></td><td>la question</td><td>la liste des prénoms</td></tr>
+      <tr><td><code>FaireLeTirage</code></td><td>les prénoms</td><td>les lignes « X offre à Y »</td></tr>
+      <tr><td><code>AfficherTempsCalcule</code></td><td>—</td><td>— (animation)</td></tr>
+      <tr><td><code>AfficherResultat</code> / <code>AfficherListeString</code></td><td>une liste</td><td>— (affichage)</td></tr>
+      <tr><td><code>Rejouer</code></td><td>la question</td><td><code>(bool, bool)</code> : rejouer ? mêmes prénoms ?</td></tr>
+      <tr><td><code>EcrireCouleur</code> / <code>EcrireCouleurSansRetour</code></td><td>texte, couleur</td><td>— (affichage)</td></tr>
+    </table>
+    <h3>Le programme principal en pseudo-code</h3>
+<pre><code class="cs">
+// FAIRE
+//     effacer l'écran, afficher le titre
+//     SI on ne garde pas les mêmes prénoms -> demander une nouvelle liste
+//     SINON -> reprendre la liste sauvegardée
+//     sauvegarder la liste
+//     faire le tirage, animation, afficher le résultat
+//     demander : rejouer ? mêmes prénoms ?
+// TANT QUE rejouer
+// message d'au revoir
+</code></pre>
+  </section>
+
+  <section class="topic" id="santa-saisie" data-tags="saisir liste prénoms jusqu'à ligne vide do while Contains doublon minimum 3 ?? Trim priorité opérateur null piège bug">
+    <h2>Étape 1 : saisir les prénoms</h2>
+<pre><code class="cs">
+// Demande des prénoms jusqu'à une ligne vide (au moins 3, sans doublon).
+List<string> GetStringListFromUser(string question)
+{
+    List<string> liste = new List<string>();
+    EcrireCouleur(question + " (Entrée vide pour terminer)", ConsoleColor.Yellow);
+
+    string saisie;
+    do
+    {
+        saisie = (Console.ReadLine() ?? "").Trim();
+
+        if (saisie == "")
+        {
+            if (liste.Count < 3)
+                EcrireCouleur("Il faut au moins 3 prénoms (" + liste.Count + " pour l'instant).", ConsoleColor.Red);
+        }
+        else if (liste.Contains(saisie))
+        {
+            EcrireCouleur("Il ne peut pas y avoir 2 fois le même prénom dans la liste.", ConsoleColor.Red);
+        }
+        else
+        {
+            liste.Add(saisie);
+        }
+
+    } while (saisie != "" || liste.Count < 3);
+
+    return liste;
+}
+</code></pre>
+    <p>La condition <code>saisie != "" || liste.Count &lt; 3</code> veut dire : on continue <strong>tant que</strong> l'utilisateur tape quelque chose, <strong>ou</strong> tant qu'il n'y a pas encore 3 prénoms. On sort seulement avec une ligne vide <strong>et</strong> au moins 3 prénoms.</p>
+    <div class="box warn"><strong>Piège : les parenthèses autour de <code>??</code>.</strong> Dans la première version, il y avait <code>Console.ReadLine() ?? "".Trim();</code>. Le <code>.Trim()</code> s'applique alors seulement à <code>""</code>, pas à ce que l'utilisateur a tapé ! Résultat : <code>" Ana"</code> (avec un espace devant) n'est pas reconnu comme un doublon de <code>"Ana"</code>, et une ligne avec seulement des espaces devient un prénom. Il faut écrire <code>(Console.ReadLine() ?? "").Trim()</code> : d'abord on remplace <code>null</code> par <code>""</code>, <em>ensuite</em> on enlève les espaces. Voir <a href="#operateurs-priorite">la priorité des opérateurs</a>.</div>
+    <div class="box info"><code>liste.Contains(saisie)</code> respecte les majuscules : <code>"ana"</code> et <code>"Ana"</code> sont différents. Pour les considérer comme identiques, voir <a href="#santa-variantes">les variantes</a>.</div>
+  </section>
+
+  <section class="topic" id="santa-tirage" data-tags="tirage au sort mélanger Fisher-Yates cercle modulo % suivant dernier premier personne ne s'offre pas à soi-même Random">
+    <h2>Étape 2 : faire le tirage</h2>
+    <p>L'astuce : on <strong>mélange</strong> les prénoms, puis on les place en <strong>cercle</strong>. Chacun offre au suivant, et le dernier offre au premier.</p>
+<pre><code class="cs">
+// Mélange les prénoms puis chacun offre au suivant (le dernier au premier).
+List<string> FaireLeTirage(List<string> prenoms)
+{
+    Random rdm = new Random();
+    List<string> resultat = new List<string>();
+    List<string> melange = new List<string>(prenoms); // copie : on ne touche pas à l'original
+
+    // 1) Mélange de Fisher-Yates
+    for (int i = melange.Count - 1; i > 0; i--)
+    {
+        int j = rdm.Next(0, i + 1);
+        string tmp = melange[i];
+        melange[i] = melange[j];
+        melange[j] = tmp;
+    }
+
+    // 2) En cercle : chacun offre au suivant
+    for (int i = 0; i < melange.Count; i++)
+    {
+        string donneur = melange[i];
+        string receveur = melange[(i + 1) % melange.Count];
+        resultat.Add(donneur + " offre à " + receveur);
+    }
+
+    return resultat;
+}
+</code></pre>
+    <h3>Pourquoi ça marche ?</h3>
+    <ul>
+      <li><code>(i + 1) % melange.Count</code> donne l'indice suivant, et revient à <code>0</code> après le dernier (voir <a href="#operateurs-modulo">le modulo</a>). Sans le <code>%</code>, <code>melange[i + 1]</code> au dernier tour planterait avec un <strong>ArgumentOutOfRangeException</strong>.</li>
+      <li>Comme chaque prénom n'apparaît qu'une fois et que le suivant est toujours une <strong>autre</strong> case, personne ne s'offre de cadeau à soi-même.</li>
+      <li>Chacun est « donneur » une fois (sa case) et « receveur » une fois (la case d'avant).</li>
+      <li><code>new List&lt;string&gt;(prenoms)</code> fait une <strong>copie</strong> : mélanger <code>melange</code> ne change pas la liste sauvegardée.</li>
+    </ul>
+    <div class="box tip">Le mélange est expliqué pas à pas dans <a href="#nombres-melanger">Mélanger un tableau (Fisher-Yates)</a>. Sur une <code>List</code>, c'est exactement pareil, avec <code>Count</code> au lieu de <code>Length</code>.</div>
+    <div class="box info">Mauvaise idée fréquente : tirer un receveur au hasard pour chaque personne et « recommencer si c'est soi-même ». On risque de donner deux cadeaux à la même personne, ou d'arriver au dernier sans personne de libre. Le cercle évite tous ces cas.</div>
+  </section>
+
+  <section class="topic" id="santa-rejouer" data-tags="rejouer oui non même tuple (bool,bool) déconstruire (rejouer, memePrenom) = renvoyer deux valeurs ToLower Trim while true">
+    <h2>Étape 3 : rejouer avec un tuple</h2>
+    <p>La question de fin a <strong>trois</strong> réponses possibles, donc un seul <code>bool</code> ne suffit pas. La fonction renvoie un <strong>tuple</strong> de deux <code>bool</code> : <em>rejouer ?</em> et <em>mêmes prénoms ?</em></p>
+<pre><code class="cs">
+// Demande si on rejoue. Renvoie (rejouer, memesPrenoms) :
+// o -> (true, false)   n -> (false, false)   m -> (true, true)
+(bool, bool) Rejouer(string question)
+{
+    while (true)
+    {
+        EcrireCouleur(question, ConsoleColor.Yellow);
+        string reponse = (Console.ReadLine() ?? "").Trim().ToLower();
+        if (reponse == "o" || reponse == "oui" || reponse == "y" || reponse == "yes")
+        {
+            return (true, false);
+        }
+        if (reponse == "n" || reponse == "non" || reponse == "no")
+        {
+            return (false, false);
+        }
+        if (reponse == "m" || reponse == "meme" || reponse == "même")
+        {
+            return (true, true);
+        }
+        EcrireCouleur("Répondez par o (oui), n (non) ou m (même prénoms).", ConsoleColor.Red);
+    }
+}
+</code></pre>
+    <p>À l'appel, on <strong>déconstruit</strong> le tuple directement dans deux variables qui existent déjà :</p>
+<pre><code class="cs">
+bool rejouer;
+bool memePrenom = false;
+(rejouer, memePrenom) = Rejouer("Voulez-vous refaire un tirage ? (o/n)\nAvec les mêmes prénoms ? (m)");
+</code></pre>
+    <div class="box info"><code>while (true)</code> n'est pas une boucle infinie ici : chaque bonne réponse fait un <code>return</code>, qui quitte la boucle <em>et</em> la fonction. Seule une mauvaise réponse fait reposer la question. Plus de détails sur les tuples : <a href="#fonctions-tuple">retourner plusieurs valeurs</a>.</div>
+  </section>
+
+  <section class="topic" id="santa-animation" data-tags="animation nous calculons points \r retour chariot même ligne Thread.Sleep attendre effacer la ligne Write">
+    <h2>Étape 4 : l'animation « Nous calculons… »</h2>
+<pre><code class="cs">
+// Petite animation "Nous calculons..." sur une seule ligne grâce à \r.
+void AfficherTempsCalcule()
+{
+    for (int i = 0; i < 2; i++)
+    {
+        EcrireCouleurSansRetour("\rNous calculons.   ", ConsoleColor.Yellow);
+        Thread.Sleep(500);
+        EcrireCouleurSansRetour("\rNous calculons..  ", ConsoleColor.Yellow);
+        Thread.Sleep(500);
+        EcrireCouleurSansRetour("\rNous calculons... ", ConsoleColor.Yellow);
+        Thread.Sleep(500);
+    }
+
+    Console.Write("\r                    \r"); // efface la ligne
+}
+</code></pre>
+    <ul>
+      <li><code>\r</code> (retour chariot) ramène le curseur au <strong>début de la ligne</strong> sans descendre : le texte suivant écrase l'ancien. C'est pour ça qu'on utilise <code>Write</code> et pas <code>WriteLine</code>.</li>
+      <li>Les espaces après les points (<code>"Nous calculons.   "</code>) effacent les points de l'affichage précédent, qui était plus long.</li>
+      <li>La dernière ligne écrit des espaces sur toute la ligne puis revient au début : la ligne est « effacée ».</li>
+      <li><code>Thread.Sleep(500)</code> attend une demi-seconde (voir <a href="#console-sleep">Thread.Sleep</a>).</li>
+    </ul>
+    <div class="box info">Le tirage est instantané : l'animation est là seulement pour faire durer le suspense. Dans le testeur du site, <code>\r</code> peut s'afficher différemment d'un vrai terminal : lance le programme dans Visual Studio pour voir l'effet.</div>
+  </section>
+
+  <section class="topic" id="santa-corrige" data-tags="corrigé complet solution secret santa programme principal code entier">
+    <h2>Corrigé complet du Secret Santa</h2>
+<pre><code class="cs">
+//////////////////////
+///  Secret Santa  ///
+//////////////////////
+
+// ========= Fonctions ========= //
+
+// Demande si on rejoue. Renvoie (rejouer, memesPrenoms) :
+// o -> (true, false)   n -> (false, false)   m -> (true, true)
+(bool,bool) Rejouer(string question)
+{
+    while (true)
+    {
+        EcrireCouleur(question, ConsoleColor.Yellow);
+        string reponse = (Console.ReadLine() ?? "").Trim().ToLower();
+        if (reponse == "o" || reponse == "oui" || reponse == "y" || reponse == "yes")
+        {
+            return (true,false);
+        }
+        if (reponse == "n" || reponse == "non" || reponse == "no")
+        {
+            return (false,false);
+        }
+        if (reponse == "m" || reponse == "meme" || reponse == "même")
+        {
+            return (true,true);
+        }
+        EcrireCouleur("Répondez par o (oui), n (non) ou m (même prénoms).", ConsoleColor.Red);
+    }
+}
+
+// Affiche un texte en couleur, puis remet la couleur par défaut.
+void EcrireCouleur(string texte, ConsoleColor couleur)
+{
+    Console.ForegroundColor = couleur;
+    Console.WriteLine(texte);
+    Console.ResetColor(); // TRÈS important, sinon tout reste en couleur !
+}
+
+// Pareil, mais sans aller à la ligne (Write au lieu de WriteLine).
+void EcrireCouleurSansRetour(string texte, ConsoleColor couleur)
+{
+    Console.ForegroundColor = couleur;
+    Console.Write(texte);
+    Console.ResetColor();
+}
+
+// Demande des prénoms jusqu'à une ligne vide (au moins 3, sans doublon).
+List<string> GetStringListFromUser(string question)
+{
+    List<string> liste = new List<string>();
+    EcrireCouleur(question + " (Entrée vide pour terminer)", ConsoleColor.Yellow);
+    string saisie;
+    do
+    {
+        saisie = (Console.ReadLine() ?? "").Trim();
+        if (saisie == "")
+        {
+            if (liste.Count < 3)
+                EcrireCouleur("Il faut au moins 3 prénoms (" + liste.Count + " pour l'instant).", ConsoleColor.Red);
+        }
+        else if (liste.Contains(saisie))
+        {
+            EcrireCouleur("Il ne peut pas y avoir 2 fois le même prénom dans la liste.", ConsoleColor.Red);
+        }
+        else
+        {
+            liste.Add(saisie);
+        }
+    } while (saisie != "" || liste.Count < 3);
+    return liste;
+}
+
+// Affiche chaque élément de la liste sur une ligne.
+void AfficherListeString(List<string> liste)
+{
+    if (liste.Count == 0)
+    {
+        Console.WriteLine("(liste vide)");
+        return;
+    }
+    foreach (string element in liste)
+    {
+        Console.WriteLine($"{element} ");
+    }
+}
+
+// Mélange les prénoms puis chacun offre au suivant (le dernier au premier).
+List<string> FaireLeTirage(List<string> prenoms)
+{
+    Random rdm = new Random();
+    List<string> resultat = new List<string>();
+    List<string> melange = new List<string>(prenoms);
+    for (int i = melange.Count - 1; i > 0; i--)
+    {
+        int j = rdm.Next(0, i + 1);
+        string tmp = melange[i];
+        melange[i] = melange[j];
+        melange[j] = tmp;
+    }
+    for (int i = 0; i < melange.Count; i++)
+    {
+        string donneur = melange[i];
+        string receveur = melange[(i + 1) % melange.Count];
+        resultat.Add(donneur + " offre à " + receveur);
+    }
+    return resultat;
+}
+
+// Petite animation "Nous calculons..." sur une seule ligne grâce à \r.
+void AfficherTempsCalcule()
+{
+    for (int i = 0; i < 2; i++)
+    {
+        EcrireCouleurSansRetour("\rNous calculons.   ",ConsoleColor.Yellow);
+        Thread.Sleep(500);
+        EcrireCouleurSansRetour("\rNous calculons..  ", ConsoleColor.Yellow);
+        Thread.Sleep(500);
+        EcrireCouleurSansRetour("\rNous calculons... ", ConsoleColor.Yellow);
+        Thread.Sleep(500);
+    }
+    Console.Write("\r                    \r"); // efface la ligne
+}
+
+// Affiche le résultat du tirage entre deux lignes de séparation.
+void AfficherResultat(List<string> resultat)
+{
+    EcrireCouleur("=================== Resultat ===================", ConsoleColor.Gray);
+    AfficherListeString(resultat);
+    EcrireCouleur("================================================", ConsoleColor.Gray);
+}
+
+// ========= Programme principal ========= //
+
+List<string> prenomsBackUp = new List<string>();
+bool memePrenom = false;
+bool rejouer;
+do
+{
+    Console.Clear();
+    Console.WriteLine("=== Secret Santa ===");
+    List<string> prenoms = new List<string>();
+    List<string> resultat = new List<string>();
+    if (!memePrenom)
+    {
+        prenoms = GetStringListFromUser("Donnez les prénoms des personnes qui jouent au Secret Santa");
+    }
+    else
+    {
+        prenoms = prenomsBackUp;
+    }
+    prenomsBackUp = prenoms;
+    resultat = FaireLeTirage(prenoms);
+    AfficherTempsCalcule();
+    AfficherResultat(resultat);
+    (rejouer, memePrenom) = Rejouer("Voulez-vous refaire un tirage ? (o/n)\nAvec les mêmes prénoms ? (m)");
+} while (rejouer); // on recommence tant que rejouer vaut true
+EcrireCouleur("Merci d'avoir joué, au revoir !", ConsoleColor.DarkGreen);
+</code></pre>
+    <div class="box tip"><strong>Ce qui a été corrigé par rapport à la première version :</strong>
+      <ul>
+        <li><code>Console.ReadLine() ?? "".Trim()</code> est devenu <code>(Console.ReadLine() ?? "").Trim()</code> (voir <a href="#santa-saisie">le piège</a>).</li>
+        <li>Le message d'erreur de <code>Rejouer</code> parle aussi de <code>m</code>.</li>
+        <li>Fautes dans les textes affichés : « Sercet » → « Secret », « des personne qui joue » → « des personnes qui jouent », « les même prénom » → « les mêmes prénoms ».</li>
+      </ul>
+    </div>
+    <div class="box info">Les lignes <code>List&lt;string&gt; prenoms = new List&lt;string&gt;();</code> et <code>resultat = new List&lt;string&gt;();</code> dans la boucle créent des listes qui sont tout de suite remplacées. Ce n'est pas une erreur, mais on pourrait écrire directement <code>List&lt;string&gt; resultat = FaireLeTirage(prenoms);</code>.</div>
+  </section>
+
+  <section class="topic" id="santa-variantes" data-tags="variantes bonus résultat secret un par un ReadKey Clear chacun découvre majuscules ana Ana ToLower doublon">
+    <h2>Variantes : résultat secret, doublons sans majuscules</h2>
+    <h3>Chacun découvre SON résultat</h3>
+    <p>Dans la vraie vie, le tirage doit rester secret ! Ici, chaque personne vient devant l'écran, appuie sur une touche, lit son résultat, puis l'écran est effacé avant la suivante. On sépare le <strong>mélange</strong> de l'<strong>affichage</strong>.</p>
+<pre><code class="cs">
+void EcrireCouleur(string texte, ConsoleColor couleur)
+{
+    Console.ForegroundColor = couleur;
+    Console.WriteLine(texte);
+    Console.ResetColor();
+}
+
+// Mélange une copie de la liste (Fisher-Yates) et la renvoie
+List<string> Melanger(List<string> prenoms)
+{
+    List<string> melange = new List<string>(prenoms);
+    for (int i = melange.Count - 1; i > 0; i--)
+    {
+        int j = Random.Shared.Next(0, i + 1);
+        string tmp = melange[i];
+        melange[i] = melange[j];
+        melange[j] = tmp;
+    }
+    return melange;
+}
+
+// Chaque personne découvre SON résultat, seule devant l'écran
+void AfficherEnSecret(List<string> melange)
+{
+    for (int i = 0; i < melange.Count; i++)
+    {
+        string donneur = melange[i];
+        string receveur = melange[(i + 1) % melange.Count];
+
+        Console.Clear();
+        EcrireCouleur($"{donneur}, viens devant l'écran (les autres, regardez ailleurs !)", ConsoleColor.Yellow);
+        Console.WriteLine("Appuie sur une touche pour voir à qui tu offres un cadeau...");
+        Console.ReadKey(true);
+        EcrireCouleur($"Tu offres un cadeau à : {receveur}", ConsoleColor.Green);
+        Console.WriteLine("Appuie sur une touche pour cacher le résultat.");
+        Console.ReadKey(true);
+    }
+    Console.Clear();
+    EcrireCouleur("Tout le monde connaît son destinataire. Joyeux Noël !", ConsoleColor.DarkGreen);
+}
+
+// Contains qui ignore les majuscules : "ana" et "Ana" sont le même prénom
+bool ContientSansCasse(List<string> liste, string texte)
+{
+    foreach (string element in liste)
+    {
+        if (element.ToLower() == texte.ToLower())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// --- Utilisation (exemple) ---
+List<string> prenoms = new List<string> { "Ana", "Bob", "Cid", "Dan" };
+Console.WriteLine(ContientSansCasse(prenoms, "ana")); // True
+AfficherEnSecret(Melanger(prenoms));
+</code></pre>
+    <h3>« ana » et « Ana » : le même prénom</h3>
+    <p>Dans <code>GetStringListFromUser</code>, remplace <code>liste.Contains(saisie)</code> par <code>ContientSansCasse(liste, saisie)</code> (la fonction est dans le code ci-dessus) : elle compare tout en minuscules avec <code>ToLower()</code>.</p>
+    <h3>Autres idées</h3>
+    <ul>
+      <li>Interdire certains couples (deux personnes d'une même famille) : refaire le mélange tant qu'un couple interdit apparaît.</li>
+      <li>Afficher le nombre de participants avant le tirage.</li>
+      <li>Demander un budget maximum pour les cadeaux et l'afficher avec le résultat.</li>
+    </ul>
+  </section>
+</article>
+
 <article class="chapter" id="test-methode" data-group="Préparation au test" data-title="Méthode pour réussir le test" data-icon="🎯">
   <p class="lead">Le 14 décembre, tu auras 60 minutes pour écrire un programme console à partir d'un énoncé. Savoir coder ne suffit pas : il faut aussi savoir gérer son temps, avancer par étapes et vérifier son travail. Voici une méthode simple.</p>
 
